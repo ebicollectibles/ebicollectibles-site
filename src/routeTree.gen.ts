@@ -101,8 +101,12 @@ import { Route as BlogDynamaxClashThunderSetGuideRouteImport } from './routes/bl
 import { Route as BlogDynamaxTacticsCardOriginsRouteImport } from './routes/blog/dynamax-tactics-card-origins'
 import { Route as BlogDynamaxTacticsReleaseNewsRouteImport } from './routes/blog/dynamax-tactics-release-news'
 import { Route as BlogDynamaxTacticsSetGuideRouteImport } from './routes/blog/dynamax-tactics-set-guide'
+import { Route as BlogEeveeBadgeSetReleaseNewsRouteImport } from './routes/blog/eevee-badge-set-release-news'
+import { Route as BlogEeveeCoinSetReleaseNewsRouteImport } from './routes/blog/eevee-coin-set-release-news'
+import { Route as BlogEeveeCollectionGiftBoxReleaseNewsRouteImport } from './routes/blog/eevee-collection-gift-box-release-news'
 import { Route as BlogEeveeDreamPaintingFiguresReleaseNewsRouteImport } from './routes/blog/eevee-dream-painting-figures-release-news'
 import { Route as BlogEeveeGiftBoxReleaseNewsRouteImport } from './routes/blog/eevee-gift-box-release-news'
+import { Route as BlogEeveeQuicksandPendantGiftBoxReleaseNewsRouteImport } from './routes/blog/eevee-quicksand-pendant-gift-box-release-news'
 import { Route as BlogEspeonUmbreonDeluxeDeckReleaseNewsRouteImport } from './routes/blog/espeon-umbreon-deluxe-deck-release-news'
 import { Route as BlogEternalBirthCardOriginsRouteImport } from './routes/blog/eternal-birth-card-origins'
 import { Route as BlogEternalBirthReleaseNewsRouteImport } from './routes/blog/eternal-birth-release-news'
@@ -154,6 +158,12 @@ import { Route as BlogJapanese30thCelebrationReleaseNewsRouteImport } from './ro
 import { Route as BlogJourneyGiftBoxesReleaseNewsRouteImport } from './routes/blog/journey-gift-boxes-release-news'
 import { Route as BlogLillieNBattleBoxReleaseNewsRouteImport } from './routes/blog/lillie-n-battle-box-release-news'
 import { Route as BlogLisiaGiftBoxReleaseNewsRouteImport } from './routes/blog/lisia-gift-box-release-news'
+import { Route as BlogMarineShadowBanishCardOriginsRouteImport } from './routes/blog/marine-shadow-banish-card-origins'
+import { Route as BlogMarineShadowBanishReleaseNewsRouteImport } from './routes/blog/marine-shadow-banish-release-news'
+import { Route as BlogMarineShadowBanishSetGuideRouteImport } from './routes/blog/marine-shadow-banish-set-guide'
+import { Route as BlogMarineShadowRoarCardOriginsRouteImport } from './routes/blog/marine-shadow-roar-card-origins'
+import { Route as BlogMarineShadowRoarReleaseNewsRouteImport } from './routes/blog/marine-shadow-roar-release-news'
+import { Route as BlogMarineShadowRoarSetGuideRouteImport } from './routes/blog/marine-shadow-roar-set-guide'
 import { Route as BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRouteImport } from './routes/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news'
 import { Route as BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRouteImport } from './routes/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news'
 import { Route as BlogMiracleJourneyCardOriginsRouteImport } from './routes/blog/miracle-journey-card-origins'
@@ -784,6 +794,24 @@ const BlogDynamaxTacticsSetGuideRoute =
     path: '/blog/dynamax-tactics-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogEeveeBadgeSetReleaseNewsRoute =
+  BlogEeveeBadgeSetReleaseNewsRouteImport.update({
+    id: '/blog/eevee-badge-set-release-news',
+    path: '/blog/eevee-badge-set-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogEeveeCoinSetReleaseNewsRoute =
+  BlogEeveeCoinSetReleaseNewsRouteImport.update({
+    id: '/blog/eevee-coin-set-release-news',
+    path: '/blog/eevee-coin-set-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogEeveeCollectionGiftBoxReleaseNewsRoute =
+  BlogEeveeCollectionGiftBoxReleaseNewsRouteImport.update({
+    id: '/blog/eevee-collection-gift-box-release-news',
+    path: '/blog/eevee-collection-gift-box-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogEeveeDreamPaintingFiguresReleaseNewsRoute =
   BlogEeveeDreamPaintingFiguresReleaseNewsRouteImport.update({
     id: '/blog/eevee-dream-painting-figures-release-news',
@@ -794,6 +822,12 @@ const BlogEeveeGiftBoxReleaseNewsRoute =
   BlogEeveeGiftBoxReleaseNewsRouteImport.update({
     id: '/blog/eevee-gift-box-release-news',
     path: '/blog/eevee-gift-box-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute =
+  BlogEeveeQuicksandPendantGiftBoxReleaseNewsRouteImport.update({
+    id: '/blog/eevee-quicksand-pendant-gift-box-release-news',
+    path: '/blog/eevee-quicksand-pendant-gift-box-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute =
@@ -1079,6 +1113,42 @@ const BlogLisiaGiftBoxReleaseNewsRoute =
   BlogLisiaGiftBoxReleaseNewsRouteImport.update({
     id: '/blog/lisia-gift-box-release-news',
     path: '/blog/lisia-gift-box-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogMarineShadowBanishCardOriginsRoute =
+  BlogMarineShadowBanishCardOriginsRouteImport.update({
+    id: '/blog/marine-shadow-banish-card-origins',
+    path: '/blog/marine-shadow-banish-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogMarineShadowBanishReleaseNewsRoute =
+  BlogMarineShadowBanishReleaseNewsRouteImport.update({
+    id: '/blog/marine-shadow-banish-release-news',
+    path: '/blog/marine-shadow-banish-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogMarineShadowBanishSetGuideRoute =
+  BlogMarineShadowBanishSetGuideRouteImport.update({
+    id: '/blog/marine-shadow-banish-set-guide',
+    path: '/blog/marine-shadow-banish-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogMarineShadowRoarCardOriginsRoute =
+  BlogMarineShadowRoarCardOriginsRouteImport.update({
+    id: '/blog/marine-shadow-roar-card-origins',
+    path: '/blog/marine-shadow-roar-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogMarineShadowRoarReleaseNewsRoute =
+  BlogMarineShadowRoarReleaseNewsRouteImport.update({
+    id: '/blog/marine-shadow-roar-release-news',
+    path: '/blog/marine-shadow-roar-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogMarineShadowRoarSetGuideRoute =
+  BlogMarineShadowRoarSetGuideRouteImport.update({
+    id: '/blog/marine-shadow-roar-set-guide',
+    path: '/blog/marine-shadow-roar-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute =
@@ -1856,8 +1926,12 @@ export interface FileRoutesByFullPath {
   '/blog/dynamax-tactics-card-origins': typeof BlogDynamaxTacticsCardOriginsRoute
   '/blog/dynamax-tactics-release-news': typeof BlogDynamaxTacticsReleaseNewsRoute
   '/blog/dynamax-tactics-set-guide': typeof BlogDynamaxTacticsSetGuideRoute
+  '/blog/eevee-badge-set-release-news': typeof BlogEeveeBadgeSetReleaseNewsRoute
+  '/blog/eevee-coin-set-release-news': typeof BlogEeveeCoinSetReleaseNewsRoute
+  '/blog/eevee-collection-gift-box-release-news': typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   '/blog/eevee-dream-painting-figures-release-news': typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
   '/blog/eevee-gift-box-release-news': typeof BlogEeveeGiftBoxReleaseNewsRoute
+  '/blog/eevee-quicksand-pendant-gift-box-release-news': typeof BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute
   '/blog/espeon-umbreon-deluxe-deck-release-news': typeof BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute
   '/blog/eternal-birth-card-origins': typeof BlogEternalBirthCardOriginsRoute
   '/blog/eternal-birth-release-news': typeof BlogEternalBirthReleaseNewsRoute
@@ -1909,6 +1983,12 @@ export interface FileRoutesByFullPath {
   '/blog/journey-gift-boxes-release-news': typeof BlogJourneyGiftBoxesReleaseNewsRoute
   '/blog/lillie-n-battle-box-release-news': typeof BlogLillieNBattleBoxReleaseNewsRoute
   '/blog/lisia-gift-box-release-news': typeof BlogLisiaGiftBoxReleaseNewsRoute
+  '/blog/marine-shadow-banish-card-origins': typeof BlogMarineShadowBanishCardOriginsRoute
+  '/blog/marine-shadow-banish-release-news': typeof BlogMarineShadowBanishReleaseNewsRoute
+  '/blog/marine-shadow-banish-set-guide': typeof BlogMarineShadowBanishSetGuideRoute
+  '/blog/marine-shadow-roar-card-origins': typeof BlogMarineShadowRoarCardOriginsRoute
+  '/blog/marine-shadow-roar-release-news': typeof BlogMarineShadowRoarReleaseNewsRoute
+  '/blog/marine-shadow-roar-set-guide': typeof BlogMarineShadowRoarSetGuideRoute
   '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news': typeof BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute
   '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news': typeof BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute
   '/blog/miracle-journey-card-origins': typeof BlogMiracleJourneyCardOriginsRoute
@@ -2121,8 +2201,12 @@ export interface FileRoutesByTo {
   '/blog/dynamax-tactics-card-origins': typeof BlogDynamaxTacticsCardOriginsRoute
   '/blog/dynamax-tactics-release-news': typeof BlogDynamaxTacticsReleaseNewsRoute
   '/blog/dynamax-tactics-set-guide': typeof BlogDynamaxTacticsSetGuideRoute
+  '/blog/eevee-badge-set-release-news': typeof BlogEeveeBadgeSetReleaseNewsRoute
+  '/blog/eevee-coin-set-release-news': typeof BlogEeveeCoinSetReleaseNewsRoute
+  '/blog/eevee-collection-gift-box-release-news': typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   '/blog/eevee-dream-painting-figures-release-news': typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
   '/blog/eevee-gift-box-release-news': typeof BlogEeveeGiftBoxReleaseNewsRoute
+  '/blog/eevee-quicksand-pendant-gift-box-release-news': typeof BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute
   '/blog/espeon-umbreon-deluxe-deck-release-news': typeof BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute
   '/blog/eternal-birth-card-origins': typeof BlogEternalBirthCardOriginsRoute
   '/blog/eternal-birth-release-news': typeof BlogEternalBirthReleaseNewsRoute
@@ -2174,6 +2258,12 @@ export interface FileRoutesByTo {
   '/blog/journey-gift-boxes-release-news': typeof BlogJourneyGiftBoxesReleaseNewsRoute
   '/blog/lillie-n-battle-box-release-news': typeof BlogLillieNBattleBoxReleaseNewsRoute
   '/blog/lisia-gift-box-release-news': typeof BlogLisiaGiftBoxReleaseNewsRoute
+  '/blog/marine-shadow-banish-card-origins': typeof BlogMarineShadowBanishCardOriginsRoute
+  '/blog/marine-shadow-banish-release-news': typeof BlogMarineShadowBanishReleaseNewsRoute
+  '/blog/marine-shadow-banish-set-guide': typeof BlogMarineShadowBanishSetGuideRoute
+  '/blog/marine-shadow-roar-card-origins': typeof BlogMarineShadowRoarCardOriginsRoute
+  '/blog/marine-shadow-roar-release-news': typeof BlogMarineShadowRoarReleaseNewsRoute
+  '/blog/marine-shadow-roar-set-guide': typeof BlogMarineShadowRoarSetGuideRoute
   '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news': typeof BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute
   '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news': typeof BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute
   '/blog/miracle-journey-card-origins': typeof BlogMiracleJourneyCardOriginsRoute
@@ -2387,8 +2477,12 @@ export interface FileRoutesById {
   '/blog/dynamax-tactics-card-origins': typeof BlogDynamaxTacticsCardOriginsRoute
   '/blog/dynamax-tactics-release-news': typeof BlogDynamaxTacticsReleaseNewsRoute
   '/blog/dynamax-tactics-set-guide': typeof BlogDynamaxTacticsSetGuideRoute
+  '/blog/eevee-badge-set-release-news': typeof BlogEeveeBadgeSetReleaseNewsRoute
+  '/blog/eevee-coin-set-release-news': typeof BlogEeveeCoinSetReleaseNewsRoute
+  '/blog/eevee-collection-gift-box-release-news': typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   '/blog/eevee-dream-painting-figures-release-news': typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
   '/blog/eevee-gift-box-release-news': typeof BlogEeveeGiftBoxReleaseNewsRoute
+  '/blog/eevee-quicksand-pendant-gift-box-release-news': typeof BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute
   '/blog/espeon-umbreon-deluxe-deck-release-news': typeof BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute
   '/blog/eternal-birth-card-origins': typeof BlogEternalBirthCardOriginsRoute
   '/blog/eternal-birth-release-news': typeof BlogEternalBirthReleaseNewsRoute
@@ -2440,6 +2534,12 @@ export interface FileRoutesById {
   '/blog/journey-gift-boxes-release-news': typeof BlogJourneyGiftBoxesReleaseNewsRoute
   '/blog/lillie-n-battle-box-release-news': typeof BlogLillieNBattleBoxReleaseNewsRoute
   '/blog/lisia-gift-box-release-news': typeof BlogLisiaGiftBoxReleaseNewsRoute
+  '/blog/marine-shadow-banish-card-origins': typeof BlogMarineShadowBanishCardOriginsRoute
+  '/blog/marine-shadow-banish-release-news': typeof BlogMarineShadowBanishReleaseNewsRoute
+  '/blog/marine-shadow-banish-set-guide': typeof BlogMarineShadowBanishSetGuideRoute
+  '/blog/marine-shadow-roar-card-origins': typeof BlogMarineShadowRoarCardOriginsRoute
+  '/blog/marine-shadow-roar-release-news': typeof BlogMarineShadowRoarReleaseNewsRoute
+  '/blog/marine-shadow-roar-set-guide': typeof BlogMarineShadowRoarSetGuideRoute
   '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news': typeof BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute
   '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news': typeof BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute
   '/blog/miracle-journey-card-origins': typeof BlogMiracleJourneyCardOriginsRoute
@@ -2654,8 +2754,12 @@ export interface FileRouteTypes {
     | '/blog/dynamax-tactics-card-origins'
     | '/blog/dynamax-tactics-release-news'
     | '/blog/dynamax-tactics-set-guide'
+    | '/blog/eevee-badge-set-release-news'
+    | '/blog/eevee-coin-set-release-news'
+    | '/blog/eevee-collection-gift-box-release-news'
     | '/blog/eevee-dream-painting-figures-release-news'
     | '/blog/eevee-gift-box-release-news'
+    | '/blog/eevee-quicksand-pendant-gift-box-release-news'
     | '/blog/espeon-umbreon-deluxe-deck-release-news'
     | '/blog/eternal-birth-card-origins'
     | '/blog/eternal-birth-release-news'
@@ -2707,6 +2811,12 @@ export interface FileRouteTypes {
     | '/blog/journey-gift-boxes-release-news'
     | '/blog/lillie-n-battle-box-release-news'
     | '/blog/lisia-gift-box-release-news'
+    | '/blog/marine-shadow-banish-card-origins'
+    | '/blog/marine-shadow-banish-release-news'
+    | '/blog/marine-shadow-banish-set-guide'
+    | '/blog/marine-shadow-roar-card-origins'
+    | '/blog/marine-shadow-roar-release-news'
+    | '/blog/marine-shadow-roar-set-guide'
     | '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news'
     | '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news'
     | '/blog/miracle-journey-card-origins'
@@ -2919,8 +3029,12 @@ export interface FileRouteTypes {
     | '/blog/dynamax-tactics-card-origins'
     | '/blog/dynamax-tactics-release-news'
     | '/blog/dynamax-tactics-set-guide'
+    | '/blog/eevee-badge-set-release-news'
+    | '/blog/eevee-coin-set-release-news'
+    | '/blog/eevee-collection-gift-box-release-news'
     | '/blog/eevee-dream-painting-figures-release-news'
     | '/blog/eevee-gift-box-release-news'
+    | '/blog/eevee-quicksand-pendant-gift-box-release-news'
     | '/blog/espeon-umbreon-deluxe-deck-release-news'
     | '/blog/eternal-birth-card-origins'
     | '/blog/eternal-birth-release-news'
@@ -2972,6 +3086,12 @@ export interface FileRouteTypes {
     | '/blog/journey-gift-boxes-release-news'
     | '/blog/lillie-n-battle-box-release-news'
     | '/blog/lisia-gift-box-release-news'
+    | '/blog/marine-shadow-banish-card-origins'
+    | '/blog/marine-shadow-banish-release-news'
+    | '/blog/marine-shadow-banish-set-guide'
+    | '/blog/marine-shadow-roar-card-origins'
+    | '/blog/marine-shadow-roar-release-news'
+    | '/blog/marine-shadow-roar-set-guide'
     | '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news'
     | '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news'
     | '/blog/miracle-journey-card-origins'
@@ -3184,8 +3304,12 @@ export interface FileRouteTypes {
     | '/blog/dynamax-tactics-card-origins'
     | '/blog/dynamax-tactics-release-news'
     | '/blog/dynamax-tactics-set-guide'
+    | '/blog/eevee-badge-set-release-news'
+    | '/blog/eevee-coin-set-release-news'
+    | '/blog/eevee-collection-gift-box-release-news'
     | '/blog/eevee-dream-painting-figures-release-news'
     | '/blog/eevee-gift-box-release-news'
+    | '/blog/eevee-quicksand-pendant-gift-box-release-news'
     | '/blog/espeon-umbreon-deluxe-deck-release-news'
     | '/blog/eternal-birth-card-origins'
     | '/blog/eternal-birth-release-news'
@@ -3237,6 +3361,12 @@ export interface FileRouteTypes {
     | '/blog/journey-gift-boxes-release-news'
     | '/blog/lillie-n-battle-box-release-news'
     | '/blog/lisia-gift-box-release-news'
+    | '/blog/marine-shadow-banish-card-origins'
+    | '/blog/marine-shadow-banish-release-news'
+    | '/blog/marine-shadow-banish-set-guide'
+    | '/blog/marine-shadow-roar-card-origins'
+    | '/blog/marine-shadow-roar-release-news'
+    | '/blog/marine-shadow-roar-set-guide'
     | '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news'
     | '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news'
     | '/blog/miracle-journey-card-origins'
@@ -3450,8 +3580,12 @@ export interface RootRouteChildren {
   BlogDynamaxTacticsCardOriginsRoute: typeof BlogDynamaxTacticsCardOriginsRoute
   BlogDynamaxTacticsReleaseNewsRoute: typeof BlogDynamaxTacticsReleaseNewsRoute
   BlogDynamaxTacticsSetGuideRoute: typeof BlogDynamaxTacticsSetGuideRoute
+  BlogEeveeBadgeSetReleaseNewsRoute: typeof BlogEeveeBadgeSetReleaseNewsRoute
+  BlogEeveeCoinSetReleaseNewsRoute: typeof BlogEeveeCoinSetReleaseNewsRoute
+  BlogEeveeCollectionGiftBoxReleaseNewsRoute: typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   BlogEeveeDreamPaintingFiguresReleaseNewsRoute: typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
   BlogEeveeGiftBoxReleaseNewsRoute: typeof BlogEeveeGiftBoxReleaseNewsRoute
+  BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute: typeof BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute
   BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute: typeof BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute
   BlogEternalBirthCardOriginsRoute: typeof BlogEternalBirthCardOriginsRoute
   BlogEternalBirthReleaseNewsRoute: typeof BlogEternalBirthReleaseNewsRoute
@@ -3503,6 +3637,12 @@ export interface RootRouteChildren {
   BlogJourneyGiftBoxesReleaseNewsRoute: typeof BlogJourneyGiftBoxesReleaseNewsRoute
   BlogLillieNBattleBoxReleaseNewsRoute: typeof BlogLillieNBattleBoxReleaseNewsRoute
   BlogLisiaGiftBoxReleaseNewsRoute: typeof BlogLisiaGiftBoxReleaseNewsRoute
+  BlogMarineShadowBanishCardOriginsRoute: typeof BlogMarineShadowBanishCardOriginsRoute
+  BlogMarineShadowBanishReleaseNewsRoute: typeof BlogMarineShadowBanishReleaseNewsRoute
+  BlogMarineShadowBanishSetGuideRoute: typeof BlogMarineShadowBanishSetGuideRoute
+  BlogMarineShadowRoarCardOriginsRoute: typeof BlogMarineShadowRoarCardOriginsRoute
+  BlogMarineShadowRoarReleaseNewsRoute: typeof BlogMarineShadowRoarReleaseNewsRoute
+  BlogMarineShadowRoarSetGuideRoute: typeof BlogMarineShadowRoarSetGuideRoute
   BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute: typeof BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute
   BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute: typeof BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute
   BlogMiracleJourneyCardOriginsRoute: typeof BlogMiracleJourneyCardOriginsRoute
@@ -4272,6 +4412,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogDynamaxTacticsSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/eevee-badge-set-release-news': {
+      id: '/blog/eevee-badge-set-release-news'
+      path: '/blog/eevee-badge-set-release-news'
+      fullPath: '/blog/eevee-badge-set-release-news'
+      preLoaderRoute: typeof BlogEeveeBadgeSetReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/eevee-coin-set-release-news': {
+      id: '/blog/eevee-coin-set-release-news'
+      path: '/blog/eevee-coin-set-release-news'
+      fullPath: '/blog/eevee-coin-set-release-news'
+      preLoaderRoute: typeof BlogEeveeCoinSetReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/eevee-collection-gift-box-release-news': {
+      id: '/blog/eevee-collection-gift-box-release-news'
+      path: '/blog/eevee-collection-gift-box-release-news'
+      fullPath: '/blog/eevee-collection-gift-box-release-news'
+      preLoaderRoute: typeof BlogEeveeCollectionGiftBoxReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/eevee-dream-painting-figures-release-news': {
       id: '/blog/eevee-dream-painting-figures-release-news'
       path: '/blog/eevee-dream-painting-figures-release-news'
@@ -4284,6 +4445,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/eevee-gift-box-release-news'
       fullPath: '/blog/eevee-gift-box-release-news'
       preLoaderRoute: typeof BlogEeveeGiftBoxReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/eevee-quicksand-pendant-gift-box-release-news': {
+      id: '/blog/eevee-quicksand-pendant-gift-box-release-news'
+      path: '/blog/eevee-quicksand-pendant-gift-box-release-news'
+      fullPath: '/blog/eevee-quicksand-pendant-gift-box-release-news'
+      preLoaderRoute: typeof BlogEeveeQuicksandPendantGiftBoxReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/espeon-umbreon-deluxe-deck-release-news': {
@@ -4641,6 +4809,48 @@ declare module '@tanstack/react-router' {
       path: '/blog/lisia-gift-box-release-news'
       fullPath: '/blog/lisia-gift-box-release-news'
       preLoaderRoute: typeof BlogLisiaGiftBoxReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/marine-shadow-banish-card-origins': {
+      id: '/blog/marine-shadow-banish-card-origins'
+      path: '/blog/marine-shadow-banish-card-origins'
+      fullPath: '/blog/marine-shadow-banish-card-origins'
+      preLoaderRoute: typeof BlogMarineShadowBanishCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/marine-shadow-banish-release-news': {
+      id: '/blog/marine-shadow-banish-release-news'
+      path: '/blog/marine-shadow-banish-release-news'
+      fullPath: '/blog/marine-shadow-banish-release-news'
+      preLoaderRoute: typeof BlogMarineShadowBanishReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/marine-shadow-banish-set-guide': {
+      id: '/blog/marine-shadow-banish-set-guide'
+      path: '/blog/marine-shadow-banish-set-guide'
+      fullPath: '/blog/marine-shadow-banish-set-guide'
+      preLoaderRoute: typeof BlogMarineShadowBanishSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/marine-shadow-roar-card-origins': {
+      id: '/blog/marine-shadow-roar-card-origins'
+      path: '/blog/marine-shadow-roar-card-origins'
+      fullPath: '/blog/marine-shadow-roar-card-origins'
+      preLoaderRoute: typeof BlogMarineShadowRoarCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/marine-shadow-roar-release-news': {
+      id: '/blog/marine-shadow-roar-release-news'
+      path: '/blog/marine-shadow-roar-release-news'
+      fullPath: '/blog/marine-shadow-roar-release-news'
+      preLoaderRoute: typeof BlogMarineShadowRoarReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/marine-shadow-roar-set-guide': {
+      id: '/blog/marine-shadow-roar-set-guide'
+      path: '/blog/marine-shadow-roar-set-guide'
+      fullPath: '/blog/marine-shadow-roar-set-guide'
+      preLoaderRoute: typeof BlogMarineShadowRoarSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news': {
@@ -5578,9 +5788,15 @@ const rootRouteChildren: RootRouteChildren = {
   BlogDynamaxTacticsCardOriginsRoute: BlogDynamaxTacticsCardOriginsRoute,
   BlogDynamaxTacticsReleaseNewsRoute: BlogDynamaxTacticsReleaseNewsRoute,
   BlogDynamaxTacticsSetGuideRoute: BlogDynamaxTacticsSetGuideRoute,
+  BlogEeveeBadgeSetReleaseNewsRoute: BlogEeveeBadgeSetReleaseNewsRoute,
+  BlogEeveeCoinSetReleaseNewsRoute: BlogEeveeCoinSetReleaseNewsRoute,
+  BlogEeveeCollectionGiftBoxReleaseNewsRoute:
+    BlogEeveeCollectionGiftBoxReleaseNewsRoute,
   BlogEeveeDreamPaintingFiguresReleaseNewsRoute:
     BlogEeveeDreamPaintingFiguresReleaseNewsRoute,
   BlogEeveeGiftBoxReleaseNewsRoute: BlogEeveeGiftBoxReleaseNewsRoute,
+  BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute:
+    BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute,
   BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute:
     BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute,
   BlogEternalBirthCardOriginsRoute: BlogEternalBirthCardOriginsRoute,
@@ -5647,6 +5863,14 @@ const rootRouteChildren: RootRouteChildren = {
   BlogJourneyGiftBoxesReleaseNewsRoute: BlogJourneyGiftBoxesReleaseNewsRoute,
   BlogLillieNBattleBoxReleaseNewsRoute: BlogLillieNBattleBoxReleaseNewsRoute,
   BlogLisiaGiftBoxReleaseNewsRoute: BlogLisiaGiftBoxReleaseNewsRoute,
+  BlogMarineShadowBanishCardOriginsRoute:
+    BlogMarineShadowBanishCardOriginsRoute,
+  BlogMarineShadowBanishReleaseNewsRoute:
+    BlogMarineShadowBanishReleaseNewsRoute,
+  BlogMarineShadowBanishSetGuideRoute: BlogMarineShadowBanishSetGuideRoute,
+  BlogMarineShadowRoarCardOriginsRoute: BlogMarineShadowRoarCardOriginsRoute,
+  BlogMarineShadowRoarReleaseNewsRoute: BlogMarineShadowRoarReleaseNewsRoute,
+  BlogMarineShadowRoarSetGuideRoute: BlogMarineShadowRoarSetGuideRoute,
   BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute:
     BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute,
   BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute:

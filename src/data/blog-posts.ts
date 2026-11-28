@@ -6,7 +6,7 @@
 // the post itself.
 import { SITE_URL, R2_IMAGE_HOST } from '~/lib/gem-sets/constants'
 
-export type BlogPostSlug = 'chinese-pokemon-sets-in-order' | 'how-to-read-chinese-pokemon-cards' | 'chinese-pokemon-card-rarities' | 'chinese-pokemon-slim-vs-jumbo' | 'are-chinese-pokemon-cards-real' | 'simplified-vs-traditional-chinese-pokemon-cards' | 'chinese-vs-english-pokemon-cards' | 'are-chinese-pokemon-cards-tournament-legal' | 'chinese-exclusive-pokemon-cards' | 'what-is-a-gem-pack' | 'chinese-pokemon-set-english-equivalents' | 'gem-vol-7-release-news' | 'gem-vol-7-set-guide' | 'gem-vol-7-card-origins' | 'gem-vol-6-release-news' | 'gem-vol-6-set-guide' | 'gem-vol-6-card-origins' | 'gem-vol-5-release-news' | 'gem-vol-5-set-guide' | 'gem-vol-5-card-origins' | 'gem-vol-4-release-news' | 'gem-vol-4-set-guide' | 'gem-vol-4-card-origins' | 'gem-vol-3-release-news' | 'gem-vol-3-set-guide' | 'gem-vol-3-card-origins' | 'gem-vol-2-release-news' | 'gem-vol-2-set-guide' | 'gem-vol-2-card-origins' | 'gem-vol-1-release-news' | 'gem-vol-1-set-guide' | 'gem-vol-1-card-origins' | '30th-celebration-release-news' | '30th-celebration-set-guide' | '30th-celebration-card-origins' | 'chasing-glory-release-news' | 'chasing-glory-set-guide' | 'chasing-glory-card-origins' | 'terastal-gathering-release-news' | 'terastal-gathering-set-guide' | 'terastal-gathering-card-origins' | 'reward-round-release-news' | 'reward-round-set-guide' | 'reward-round-card-origins' | 'fearless-terastal-release-news' | 'fearless-terastal-set-guide' | 'fearless-terastal-card-origins' | 'eternal-birth-release-news' | 'eternal-birth-set-guide' | 'eternal-birth-card-origins' | 'miracle-journey-release-news' | 'miracle-journey-set-guide' | 'miracle-journey-card-origins' | 'black-crystal-blaze-release-news' | 'black-crystal-blaze-set-guide' | 'black-crystal-blaze-card-origins' | 'black-bolt-white-flare-release-news' | 'black-bolt-set-guide' | 'black-bolt-card-origins' | 'white-flare-set-guide' | 'white-flare-card-origins' | 'true-mystery-release-news' | 'true-mystery-set-guide' | 'true-mystery-card-origins' | 'blade-awakening-release-news' | 'blade-awakening-set-guide' | 'blade-awakening-card-origins' | 'brilliant-fantasy-release-news' | 'brilliant-fantasy-set-guide' | 'brilliant-fantasy-card-origins' | 'stellar-crystal-release-news' | 'stellar-crystal-set-guide' | 'stellar-crystal-card-origins' | 'pikachu-dream-painting-figures-release-news' | 'funism-ditto-palm-size-wonders-release-news' | 'team-rocket-briefcase-release-news' | 'pikachu-gift-box-release-news' | 'day-night-gift-box-release-news' | 'greninja-sylveon-display-set-release-news' | 'charizard-figure-box-release-news' | 'nuzzle-cheeks-plush-card-display-release-news' | 'eevee-gift-box-release-news' | 'gem-badge-set-1-release-news' | 'gem-badge-set-2-release-news' | 'pikachu-30th-plush-keychain-release-news' | 'funism-first-partner-mini-figures-release-news' | 'first-partner-30th-vol-1-release-news' | 'first-partner-30th-vol-2-release-news' | 'first-partner-30th-vol-3-release-news' | 'aura-seeker-release-news' | 'pokemon-30th-shanghai-gold-pikachu-cards-news' | '30th-celebration-pikachu-cards-artists' | 'futuristic-pikachu-box-release-news' | 'lisia-gift-box-release-news' | 'ogerpon-mask-gift-box-release-news' | 'lillie-n-battle-box-release-news' | 'japanese-30th-celebration-release-news' | 'storm-emeralda-release-news' | 'master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news' | 'master-strategy-deck-charizard-gardevoir-miraidon-release-news' | 'espeon-umbreon-deluxe-deck-release-news' | 'journey-gift-boxes-release-news' | 'collect-151-first-partner-display-sets-release-news' | 'eevee-dream-painting-figures-release-news' | 'dream-painting-151-vol-1-release-news' | 'dream-painting-water-vol-2-release-news' | 'chinese-gem-pack-hit-rates' | 'chinese-booster-box-guaranteed-hits' | 'collect-151-journey-release-news' | 'collect-151-hope-release-news' | 'collect-151-surprise-release-news' | 'collect-151-gathering-release-news' | 'collect-151-set-guide' | 'collect-151-card-origins' | 'dynamax-clash-thunder-release-news' | 'dynamax-clash-thunder-card-origins' | 'dynamax-clash-thunder-set-guide' | 'dynamax-clash-flame-release-news' | 'dynamax-clash-flame-card-origins' | 'dynamax-clash-flame-set-guide' | 'dynamax-tactics-release-news' | 'dynamax-tactics-card-origins' | 'dynamax-tactics-set-guide' | 'vivid-portrayals-obsidian-release-news' | 'vivid-portrayals-obsidian-card-origins' | 'vivid-portrayals-obsidian-set-guide' | 'vivid-portrayals-indigo-release-news' | 'vivid-portrayals-indigo-card-origins' | 'vivid-portrayals-indigo-set-guide' | 'brilliant-counterattack-release-news' | 'brilliant-counterattack-card-origins' | 'brilliant-counterattack-set-guide' | 'primordial-arts-overgrow-release-news' | 'primordial-arts-overgrow-card-origins' | 'primordial-arts-overgrow-set-guide' | 'primordial-arts-torrent-release-news' | 'primordial-arts-torrent-card-origins' | 'primordial-arts-torrent-set-guide' | 'scorching-skies-release-news' | 'scorching-skies-card-origins' | 'scorching-skies-set-guide' | 'polychromatic-gathering-friends-release-news' | 'polychromatic-gathering-friends-card-origins' | 'polychromatic-gathering-friends-set-guide' | 'polychromatic-gathering-origin-release-news' | 'polychromatic-gathering-origin-card-origins' | 'polychromatic-gathering-origin-set-guide' | 'flame-dance-of-the-end-release-news' | 'flame-dance-of-the-end-card-origins' | 'flame-dance-of-the-end-set-guide' | 'gallant-galaxy-charm-release-news' | 'gallant-galaxy-charm-card-origins' | 'gallant-galaxy-charm-set-guide' | 'gallant-galaxy-brave-release-news' | 'gallant-galaxy-brave-card-origins' | 'gallant-galaxy-brave-set-guide' | 'overshadowed-radiance-release-news' | 'overshadowed-radiance-card-origins' | 'overshadowed-radiance-set-guide'
+export type BlogPostSlug = 'chinese-pokemon-sets-in-order' | 'how-to-read-chinese-pokemon-cards' | 'chinese-pokemon-card-rarities' | 'chinese-pokemon-slim-vs-jumbo' | 'are-chinese-pokemon-cards-real' | 'simplified-vs-traditional-chinese-pokemon-cards' | 'chinese-vs-english-pokemon-cards' | 'are-chinese-pokemon-cards-tournament-legal' | 'chinese-exclusive-pokemon-cards' | 'what-is-a-gem-pack' | 'chinese-pokemon-set-english-equivalents' | 'gem-vol-7-release-news' | 'gem-vol-7-set-guide' | 'gem-vol-7-card-origins' | 'gem-vol-6-release-news' | 'gem-vol-6-set-guide' | 'gem-vol-6-card-origins' | 'gem-vol-5-release-news' | 'gem-vol-5-set-guide' | 'gem-vol-5-card-origins' | 'gem-vol-4-release-news' | 'gem-vol-4-set-guide' | 'gem-vol-4-card-origins' | 'gem-vol-3-release-news' | 'gem-vol-3-set-guide' | 'gem-vol-3-card-origins' | 'gem-vol-2-release-news' | 'gem-vol-2-set-guide' | 'gem-vol-2-card-origins' | 'gem-vol-1-release-news' | 'gem-vol-1-set-guide' | 'gem-vol-1-card-origins' | '30th-celebration-release-news' | '30th-celebration-set-guide' | '30th-celebration-card-origins' | 'chasing-glory-release-news' | 'chasing-glory-set-guide' | 'chasing-glory-card-origins' | 'terastal-gathering-release-news' | 'terastal-gathering-set-guide' | 'terastal-gathering-card-origins' | 'reward-round-release-news' | 'reward-round-set-guide' | 'reward-round-card-origins' | 'fearless-terastal-release-news' | 'fearless-terastal-set-guide' | 'fearless-terastal-card-origins' | 'eternal-birth-release-news' | 'eternal-birth-set-guide' | 'eternal-birth-card-origins' | 'miracle-journey-release-news' | 'miracle-journey-set-guide' | 'miracle-journey-card-origins' | 'black-crystal-blaze-release-news' | 'black-crystal-blaze-set-guide' | 'black-crystal-blaze-card-origins' | 'black-bolt-white-flare-release-news' | 'black-bolt-set-guide' | 'black-bolt-card-origins' | 'white-flare-set-guide' | 'white-flare-card-origins' | 'true-mystery-release-news' | 'true-mystery-set-guide' | 'true-mystery-card-origins' | 'blade-awakening-release-news' | 'blade-awakening-set-guide' | 'blade-awakening-card-origins' | 'brilliant-fantasy-release-news' | 'brilliant-fantasy-set-guide' | 'brilliant-fantasy-card-origins' | 'stellar-crystal-release-news' | 'stellar-crystal-set-guide' | 'stellar-crystal-card-origins' | 'pikachu-dream-painting-figures-release-news' | 'funism-ditto-palm-size-wonders-release-news' | 'team-rocket-briefcase-release-news' | 'pikachu-gift-box-release-news' | 'day-night-gift-box-release-news' | 'greninja-sylveon-display-set-release-news' | 'charizard-figure-box-release-news' | 'nuzzle-cheeks-plush-card-display-release-news' | 'eevee-gift-box-release-news' | 'gem-badge-set-1-release-news' | 'gem-badge-set-2-release-news' | 'eevee-coin-set-release-news' | 'eevee-collection-gift-box-release-news' | 'eevee-badge-set-release-news' | 'eevee-quicksand-pendant-gift-box-release-news' | 'pikachu-30th-plush-keychain-release-news' | 'funism-first-partner-mini-figures-release-news' | 'first-partner-30th-vol-1-release-news' | 'first-partner-30th-vol-2-release-news' | 'first-partner-30th-vol-3-release-news' | 'aura-seeker-release-news' | 'pokemon-30th-shanghai-gold-pikachu-cards-news' | '30th-celebration-pikachu-cards-artists' | 'futuristic-pikachu-box-release-news' | 'lisia-gift-box-release-news' | 'ogerpon-mask-gift-box-release-news' | 'lillie-n-battle-box-release-news' | 'japanese-30th-celebration-release-news' | 'storm-emeralda-release-news' | 'master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news' | 'master-strategy-deck-charizard-gardevoir-miraidon-release-news' | 'espeon-umbreon-deluxe-deck-release-news' | 'journey-gift-boxes-release-news' | 'collect-151-first-partner-display-sets-release-news' | 'eevee-dream-painting-figures-release-news' | 'dream-painting-151-vol-1-release-news' | 'dream-painting-water-vol-2-release-news' | 'chinese-gem-pack-hit-rates' | 'chinese-booster-box-guaranteed-hits' | 'collect-151-journey-release-news' | 'collect-151-hope-release-news' | 'collect-151-surprise-release-news' | 'collect-151-gathering-release-news' | 'collect-151-set-guide' | 'collect-151-card-origins' | 'dynamax-clash-thunder-release-news' | 'dynamax-clash-thunder-card-origins' | 'dynamax-clash-thunder-set-guide' | 'dynamax-clash-flame-release-news' | 'dynamax-clash-flame-card-origins' | 'dynamax-clash-flame-set-guide' | 'dynamax-tactics-release-news' | 'dynamax-tactics-card-origins' | 'dynamax-tactics-set-guide' | 'vivid-portrayals-obsidian-release-news' | 'vivid-portrayals-obsidian-card-origins' | 'vivid-portrayals-obsidian-set-guide' | 'vivid-portrayals-indigo-release-news' | 'vivid-portrayals-indigo-card-origins' | 'vivid-portrayals-indigo-set-guide' | 'brilliant-counterattack-release-news' | 'brilliant-counterattack-card-origins' | 'brilliant-counterattack-set-guide' | 'primordial-arts-overgrow-release-news' | 'primordial-arts-overgrow-card-origins' | 'primordial-arts-overgrow-set-guide' | 'primordial-arts-torrent-release-news' | 'primordial-arts-torrent-card-origins' | 'primordial-arts-torrent-set-guide' | 'scorching-skies-release-news' | 'scorching-skies-card-origins' | 'scorching-skies-set-guide' | 'polychromatic-gathering-friends-release-news' | 'polychromatic-gathering-friends-card-origins' | 'polychromatic-gathering-friends-set-guide' | 'polychromatic-gathering-origin-release-news' | 'polychromatic-gathering-origin-card-origins' | 'polychromatic-gathering-origin-set-guide' | 'flame-dance-of-the-end-release-news' | 'flame-dance-of-the-end-card-origins' | 'flame-dance-of-the-end-set-guide' | 'gallant-galaxy-charm-release-news' | 'gallant-galaxy-charm-card-origins' | 'gallant-galaxy-charm-set-guide' | 'gallant-galaxy-brave-release-news' | 'gallant-galaxy-brave-card-origins' | 'gallant-galaxy-brave-set-guide' | 'overshadowed-radiance-release-news' | 'overshadowed-radiance-card-origins' | 'overshadowed-radiance-set-guide' | 'marine-shadow-roar-release-news' | 'marine-shadow-roar-card-origins' | 'marine-shadow-roar-set-guide' | 'marine-shadow-banish-release-news' | 'marine-shadow-banish-card-origins' | 'marine-shadow-banish-set-guide'
 
 export interface BlogPostSummary {
   slug: BlogPostSlug
@@ -396,6 +396,70 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     heroAlt: 'The Gem Pack Badge Set 2 pouch with Floragato on the front between the pink Gem Pack logo badge and the hidden Floragato badge',
     glow1: 'rgb(214 160 248 / .28)',
     glow2: 'rgb(130 200 140 / .22)',
+  },
+  {
+    slug: 'eevee-coin-set-release-news',
+    path: '/blog/eevee-coin-set-release-news',
+    title: "Chinese Eevee and Friends Coin Set: A Terastal Gathering Pack, a Holo Card and a Coin, 9 Versions",
+    excerpt:
+      "Pokémon China's Eevee and Friends Coin Set released on June 12, 2026, with Terastal Gathering. This post covers what is in it: one Terastal Gathering pack, a holo card and a coin in nine versions, with the official 1% gold hidden coin rate.",
+    seoTitle: "Chinese Eevee Coin Set: Contents, 9 Versions & Gold Hidden Coin",
+    seoDescription:
+      "The Chinese Eevee and Friends Coin Set: 1 Terastal Gathering pack, a matching holo card and 1 of 10 coins per Pokémon, with the 1% gold coin rate.",
+    tag: 'New release',
+    date: '2026-06-12',
+    heroImage: `${SITE_URL}/assets/blog/eevee-coin-set-release-hero.webp`,
+    heroAlt: "The Eevee version of the Coin Set box between a regular Eevee coin and the gold hidden Eevee coin",
+    glow1: 'rgb(240 196 110 / .28)',
+    glow2: 'rgb(140 190 240 / .22)',
+  },
+  {
+    slug: 'eevee-collection-gift-box-release-news',
+    path: '/blog/eevee-collection-gift-box-release-news',
+    title: "Chinese Eevee and Friends Collection Goods Gift Box: 2 Terastal Gathering Packs, a Damage Counter Box and a Magnet",
+    excerpt:
+      "Pokémon China's Eevee and Friends Collection Goods Gift Box released on June 12, 2026, with Terastal Gathering. This post covers what is in it: two Terastal Gathering packs and a matching damage counter box and metal magnet, in nine versions, with the official hidden and super hidden rates.",
+    seoTitle: "Chinese Eevee Collection Goods Gift Box: Contents & Hidden Odds",
+    seoDescription:
+      "The Chinese Eevee and Friends Collection Goods Gift Box: 2 Terastal Gathering packs, a damage counter box and a magnet, 7.5% hidden and 2.5% super hidden.",
+    tag: 'New release',
+    date: '2026-06-12',
+    heroImage: `${SITE_URL}/assets/blog/eevee-collection-gift-box-release-hero.webp`,
+    heroAlt: "The Eevee version of the Collection Goods Gift Box between the hidden and super hidden Eevee magnet and damage counter box sets",
+    glow1: 'rgb(240 200 120 / .28)',
+    glow2: 'rgb(230 150 120 / .22)',
+  },
+  {
+    slug: 'eevee-badge-set-release-news',
+    path: '/blog/eevee-badge-set-release-news',
+    title: "Chinese Eevee and Friends Badge Set: A Terastal Gathering Pack and 1 of 81 Badges",
+    excerpt:
+      "Pokémon China's Eevee and Friends Badge Set released on June 12, 2026, with Terastal Gathering. This post covers what is in it: one Terastal Gathering pack and one of 81 Eevee family badges, 9 of them hidden, with the official hidden badge rate.",
+    seoTitle: "Chinese Eevee Badge Set: Contents & All 81 Badges",
+    seoDescription:
+      "The Chinese Eevee and Friends Badge Set: 1 Terastal Gathering pack and 1 of 81 badges of Eevee and its evolutions, 9 hidden, with the 1% hidden rate.",
+    tag: 'New release',
+    date: '2026-06-12',
+    heroImage: `${SITE_URL}/assets/blog/eevee-badge-set-release-hero.webp`,
+    heroAlt: "The Eevee and Friends Badge Set box between a regular Eevee badge and the hidden Eevee badge",
+    glow1: 'rgb(236 160 200 / .28)',
+    glow2: 'rgb(150 200 240 / .22)',
+  },
+  {
+    slug: 'eevee-quicksand-pendant-gift-box-release-news',
+    path: '/blog/eevee-quicksand-pendant-gift-box-release-news',
+    title: "Chinese Eevee and Friends Quicksand Card Display Pendant Gift Box: 2 Packs, a Holo Card and 1 of 18 Pendants",
+    excerpt:
+      "Pokémon China's Eevee and Friends Quicksand Card Display Pendant Gift Box released on June 12, 2026, with Terastal Gathering. This post covers what is in it: two Terastal Gathering packs, a holo card and one of 18 glitter sand pendants, and how a hidden pendant comes with a Pokémon ex.",
+    seoTitle: "Chinese Eevee Quicksand Pendant Gift Box: Contents & Hidden Odds",
+    seoDescription:
+      "The Chinese Eevee and Friends quicksand pendant gift box: 2 Terastal Gathering packs, a holo card and 1 of 18 glitter sand pendants, 10% hidden.",
+    tag: 'New release',
+    date: '2026-06-12',
+    heroImage: `${SITE_URL}/assets/blog/eevee-quicksand-pendant-release-hero.webp`,
+    heroAlt: "The Quicksand Card Display Pendant Gift Box between a regular Eevee pendant and the hidden Terastallized Eevee pendant",
+    glow1: 'rgb(150 200 240 / .28)',
+    glow2: 'rgb(240 196 150 / .22)',
   },
   {
     slug: 'pikachu-30th-plush-keychain-release-news',
@@ -2602,6 +2666,102 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     heroAlt: 'The Overshadowed Radiance Hisuian Zoroark VSTAR Special Art Rare in front of the Hisuian Decidueye VSTAR, Hisuian Goodra VSTAR, Grant and Roxanne Hyper Rares',
     glow1: 'rgb(200 60 90 / .26)',
     glow2: 'rgb(70 60 120 / .30)',
+  },
+  {
+    slug: 'marine-shadow-roar-release-news',
+    path: '/blog/marine-shadow-roar-release-news',
+    title: 'Marine Shadow: Roar (CS6a) Set Overview: Lugia V, Packs and Every Rarity',
+    excerpt:
+      'Marine Shadow: Roar (CS6aC) is the Grass, Fire, Lightning and Metal half of Marine Shadow, released in mainland China on September 20, 2024. How it was sold, its 169 cards and every rarity.',
+    seoTitle: 'Pokémon Marine Shadow: Roar (CS6aC) Set Overview',
+    seoDescription:
+      'Simplified Chinese Marine Shadow: Roar (CS6aC), September 20, 2024: 5-card and 25-card packs, 169 cards, every rarity and the English sets its cards come from.',
+    tag: 'Set overview',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/marine-shadow-roar-overview-hero.webp`,
+    heroAlt: 'The Marine Shadow: Roar alternate art Lugia V in front, with the Lugia VSTAR Hyper Rare and gold Ultra Rare behind it',
+    glow1: 'rgb(220 200 230 / .22)',
+    glow2: 'rgb(60 110 180 / .30)',
+  },
+  {
+    slug: 'marine-shadow-roar-card-origins',
+    path: '/blog/marine-shadow-roar-card-origins',
+    title: 'Where Every Marine Shadow: Roar Card Comes From',
+    excerpt:
+      'Where all 169 Marine Shadow: Roar (CS6aC) cards come from: 73 from Silver Tempest, 39 from Crown Zenith, 24 from Lost Origin, 15 from Astral Radiance and 17 from four other sources, plus one Chinese Exclusive.',
+    seoTitle: 'Marine Shadow: Roar (CS6aC) Card Origins: English Matches',
+    seoDescription:
+      'Where all 169 Pokémon TCG Marine Shadow: Roar (CS6aC) cards come from: 73 Silver Tempest, 39 Crown Zenith, 24 Lost Origin, 15 Astral Radiance.',
+    tag: 'Collecting guide',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/marine-shadow-roar-origins-hero.webp`,
+    heroAlt: 'The Marine Shadow: Roar alternate art Lugia V beside tiles for Silver Tempest, Crown Zenith, Lost Origin, Astral Radiance and other sources',
+    glow1: 'rgb(220 200 230 / .22)',
+    glow2: 'rgb(60 110 180 / .30)',
+  },
+  {
+    slug: 'marine-shadow-roar-set-guide',
+    path: '/blog/marine-shadow-roar-set-guide',
+    title: 'Marine Shadow: Roar Set Guide: Every Secret Card and the Master Set',
+    excerpt:
+      'Every secret card in Marine Shadow: Roar (CS6aC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 277-card master set.',
+    seoTitle: 'Marine Shadow: Roar (CS6aC) Set Guide: Secret Cards',
+    seoDescription:
+      'Pokémon TCG Marine Shadow: Roar (CS6aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 277-card master set.',
+    tag: 'Set guide',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/marine-shadow-roar-guide-hero.webp`,
+    heroAlt: 'The Marine Shadow: Roar alternate art Lugia V in front of four Hyper Rares: Lugia VSTAR, Hisuian Lilligant VSTAR, Magnezone VSTAR and Regieleki VMAX',
+    glow1: 'rgb(220 200 230 / .22)',
+    glow2: 'rgb(60 110 180 / .30)',
+  },
+  {
+    slug: 'marine-shadow-banish-release-news',
+    path: '/blog/marine-shadow-banish-release-news',
+    title: 'Marine Shadow: Banish (CS6b) Set Overview: Giratina V, Packs and Every Rarity',
+    excerpt:
+      'Marine Shadow: Banish (CS6bC) is the Water, Psychic, Fighting and Darkness half of Marine Shadow, released in mainland China on September 20, 2024. How it was sold, its 172 cards and every rarity.',
+    seoTitle: 'Pokémon Marine Shadow: Banish (CS6bC) Set Overview',
+    seoDescription:
+      'Simplified Chinese Marine Shadow: Banish (CS6bC), September 20, 2024: 5-card and 25-card packs, 172 cards, every rarity and the English sets its cards come from.',
+    tag: 'Set overview',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/marine-shadow-banish-overview-hero.webp`,
+    heroAlt: 'The Marine Shadow: Banish alternate art Giratina V in front, with the Giratina VSTAR Hyper Rare and gold Ultra Rare behind it',
+    glow1: 'rgb(150 90 200 / .28)',
+    glow2: 'rgb(200 170 70 / .22)',
+  },
+  {
+    slug: 'marine-shadow-banish-card-origins',
+    path: '/blog/marine-shadow-banish-card-origins',
+    title: 'Where Every Marine Shadow: Banish Card Comes From',
+    excerpt:
+      'All 172 Marine Shadow: Banish (CS6bC) cards matched to their English versions: 60 from Silver Tempest, 57 from Lost Origin, 19 from Crown Zenith, 12 from Astral Radiance and 24 from four other sources.',
+    seoTitle: 'Marine Shadow: Banish (CS6bC) Card Origins: English Matches',
+    seoDescription:
+      'All 172 Pokémon TCG Marine Shadow: Banish (CS6bC) cards matched to English: 60 Silver Tempest, 57 Lost Origin, 19 Crown Zenith, 12 Astral Radiance.',
+    tag: 'Collecting guide',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/marine-shadow-banish-origins-hero.webp`,
+    heroAlt: 'The Marine Shadow: Banish alternate art Giratina V beside tiles for Silver Tempest, Lost Origin, Crown Zenith, Astral Radiance and other sources',
+    glow1: 'rgb(150 90 200 / .28)',
+    glow2: 'rgb(200 170 70 / .22)',
+  },
+  {
+    slug: 'marine-shadow-banish-set-guide',
+    path: '/blog/marine-shadow-banish-set-guide',
+    title: 'Marine Shadow: Banish Set Guide: Every Secret Card and the Master Set',
+    excerpt:
+      'Every secret card in Marine Shadow: Banish (CS6bC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 282-card master set.',
+    seoTitle: 'Marine Shadow: Banish (CS6bC) Set Guide: Secret Cards',
+    seoDescription:
+      'Pokémon TCG Marine Shadow: Banish (CS6bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 282-card master set.',
+    tag: 'Set guide',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/marine-shadow-banish-guide-hero.webp`,
+    heroAlt: 'The Marine Shadow: Banish alternate art Giratina V in front of four Hyper Rares: Giratina VSTAR, Dragonite VSTAR, Drapion VSTAR and Aerodactyl VSTAR',
+    glow1: 'rgb(150 90 200 / .28)',
+    glow2: 'rgb(200 170 70 / .22)',
   },
 ]
 

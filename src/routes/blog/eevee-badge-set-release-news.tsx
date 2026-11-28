@@ -1,0 +1,342 @@
+import { Zh, zh } from '~/components/blog/Zh'
+import { createFileRoute, Link } from '@tanstack/react-router'
+import blogCssUrl from '~/styles/blog.css?url'
+import { BLOG_POSTS, BLOG_SITE_URL, blogSeoDescription, blogSeoTitle, blogShareImage } from '~/data/blog-posts'
+import { BlogPostLayout } from '~/components/blog/BlogPostLayout'
+import { getBlogPostStatus } from '~/server/blog-status'
+import { safeJsonLd } from '~/lib/gem-sets/head'
+import { SITE_URL } from '~/lib/gem-sets/constants'
+
+const post = BLOG_POSTS.find((p) => p.slug === 'eevee-badge-set-release-news')!
+
+const img = (name: string) => `${SITE_URL}/assets/blog/eevee-badge-set-${name}.webp`
+
+// Pokémon China's contents list, in its order (pokemon.cn news page 19699,
+// published May 25, 2026, covering four products released June 12, 2026).
+const CONTENTS = [
+  { item: "Terastal Gathering booster pack", qty: "1", note: "Set code CSV9.5C, 10 cards" },
+  { item: "Eevee and Friends badge", qty: "1", note: "One of 81, packed at random: 72 regular, 9 hidden" },
+]
+
+// Pokémon China: hidden 1%; regular designs equal, hidden designs equal. Per-design shares are worked out from that.
+const ODDS = [
+  { tier: "Regular", designs: "72", share: "99%", each: "about 1.4%, or about 1 in 73" },
+  { tier: "Hidden", designs: "9", share: "1%", each: "about 0.11%, or 1 in 900" },
+]
+
+const TOC = [
+  { id: "what-it-is", label: "What is the Eevee and Friends Badge Set?" },
+  { id: "contents", label: "What comes inside?" },
+  { id: "pack", label: "The Terastal Gathering pack" },
+  { id: "badges", label: "The 81 badges" },
+  { id: "odds", label: "Hidden badge odds" },
+  { id: "released-with", label: "What else came out the same day" },
+  { id: "faq", label: "FAQ" },
+]
+
+const FAQ = [
+  {
+    q: "What is the Chinese Eevee and Friends Badge Set?",
+    a: "An official Simplified Chinese Pokémon TCG product from Pokémon China. Its Chinese name is 伊布“们”的徽章套装. Each set holds one Terastal Gathering pack and one random badge of Eevee or one of its eight evolutions.",
+  },
+  {
+    q: "When was the Badge Set released?",
+    a: "June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026. Its suggested retail price in China is 39 yuan.",
+  },
+  {
+    q: "How many badges are there to collect?",
+    a: "81: 72 regular badges, eight for each of the nine Pokémon, and 9 hidden badges, one for each. Every set has one badge, packed at random.",
+  },
+  {
+    q: "What are the odds of a hidden badge?",
+    a: "Pokémon China gives the hidden badge rate as 1%, so about 1 set in 100 has a hidden badge, and any one hidden design is about 1 in 900. It is a rate for the whole print run, not a promise for any one case of sets.",
+  },
+  {
+    q: "Can I choose which Pokémon I get?",
+    a: "No. Unlike the Coin Set and the Collection Goods Gift Box, the Badge Set has one version and the badge is random across all 81 designs.",
+  },
+  {
+    q: "Which pack is in the Badge Set?",
+    a: "One 10-card Terastal Gathering pack (set code CSV9.5C).",
+    links: [{ to: '/sets/chinese/terastal-gathering-csv9-5', label: 'Terastal Gathering' }],
+  },
+]
+// Card list links shown after an FAQ answer, and added to its JSON-LD text.
+type FaqLink = { to: string; label: string }
+const faqLinksText = (links?: readonly FaqLink[]) =>
+  links && links.length
+    ? ` See the card list for ${links.map((l) => l.label).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`
+    : ''
+function FaqLinks({ links }: { links?: readonly FaqLink[] }) {
+  if (!links || !links.length) return null
+  return (
+    <>
+      {' '}See the card list for{' '}
+      {links.map((l, i) => (
+        <span key={l.to}>
+          {i > 0 && (i === links.length - 1 ? ' and ' : ', ')}
+          <Link to={l.to}>{l.label}</Link>
+        </span>
+      ))}
+      .
+    </>
+  )
+}
+
+export const Route = createFileRoute('/blog/eevee-badge-set-release-news')({
+  loader: () => getBlogPostStatus({ data: post.slug }),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: blogSeoTitle(post) },
+      { name: 'robots', content: loaderData?.live ? 'index, follow' : 'noindex, nofollow' },
+      { name: 'description', content: blogSeoDescription(post) },
+      { property: 'og:title', content: post.title },
+      { property: 'og:description', content: post.excerpt },
+      { property: 'og:image', content: blogShareImage(post) },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: post.heroAlt },
+      { name: 'twitter:image', content: blogShareImage(post) },
+      { name: 'twitter:image:alt', content: post.heroAlt },
+      { property: 'article:published_time', content: post.date },
+      ...(loaderData?.liveAt ? [{ property: 'article:modified_time', content: loaderData.liveAt.slice(0, 10) }] : []),
+      { property: 'og:type', content: 'article' },
+      { property: 'og:url', content: `${BLOG_SITE_URL}${post.path}` },
+      { name: 'twitter:card', content: 'summary_large_image' },
+    ],
+    links: [
+      { rel: 'stylesheet', href: blogCssUrl },
+      { rel: 'canonical', href: `${BLOG_SITE_URL}${post.path}` },
+    ],
+  }),
+  component: PostBadge,
+})
+
+function PostBadge() {
+  const status = Route.useLoaderData()
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    dateModified: status.liveAt?.slice(0, 10) ?? post.date,
+    image: post.heroImage,
+    url: `${BLOG_SITE_URL}${post.path}`,
+    mainEntityOfPage: `${BLOG_SITE_URL}${post.path}`,
+    author: { '@type': 'Organization', name: 'EBI Collectibles', url: BLOG_SITE_URL },
+    publisher: {
+      '@type': 'Organization',
+      name: 'EBI Collectibles',
+      url: BLOG_SITE_URL,
+      logo: { '@type': 'ImageObject', url: `${BLOG_SITE_URL}/assets/ebi-logo.jpg`, width: 240, height: 240 },
+    },
+  }
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a + faqLinksText('links' in f ? f.links : undefined) } })),
+  }
+  const contentsJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: "What comes in the Chinese Eevee and Friends Badge Set",
+    numberOfItems: CONTENTS.length,
+    itemListElement: CONTENTS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: `${c.qty} x ${c.item}` })),
+  }
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(articleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(contentsJsonLd) }} />
+      <BlogPostLayout
+        updated={status.liveAt}
+        wide
+        post={post}
+        lede="Pokémon China's Eevee and Friends Badge Set released on June 12, 2026, with Terastal Gathering. This post covers what is in it: one Terastal Gathering pack and one of 81 Eevee family badges, with the official hidden badge rate."
+        cta={{
+          heading: 'Shop Terastal Gathering',
+          body: "Each badge set holds one Terastal Gathering pack. A full booster box holds 10.",
+          links: [
+            { to: '/products/$id', params: { id: 'pokemon-chinese-terastal-gathering-booster-box' }, label: 'Terastal Gathering booster box' },
+            { to: '/products/$id', params: { id: 'pokemon-chinese-eevees-exclusive-premium-box' }, label: 'Eevee and Friends gift box', variant: 'ghost' },
+            { to: '/sets/chinese/terastal-gathering-csv9-5', label: 'See the Terastal Gathering card list', variant: 'ghost' },
+          ],
+        }}
+      >
+        <h2 id="what-it-is">What is the Eevee and Friends Badge Set?</h2>
+        <p>
+          It is an official Simplified Chinese Pokémon TCG product from Pokémon China, released on June 12, 2026. Its Chinese name is <Zh>伊布“们”的徽章套装</Zh>, the Eevee and Friends Badge Set. Its suggested retail price in China is 39 yuan.
+        </p>
+        <p>
+          Each set holds one Terastal Gathering pack and one badge, packed at random from 81 designs of Eevee and its eight evolutions: 72 regular and 9 hidden. Unlike the coin set and the collection goods box, there is only one version, so the Pokémon on your badge is random too.
+        </p>
+
+        <aside className="fact-box" aria-label="Eevee and Friends Badge Set key facts">
+          {/* Same box image as in the contents section below, where it is described, so this copy is decorative */}
+          <img src={img('box')} alt="" loading="lazy" width={604} height={1280} />
+          <div>
+            <p className="fact-box-title">Key facts</p>
+            <dl>
+              <dt>Product</dt>
+              <dd>Eevee and Friends Badge Set (<Zh>伊布“们”的徽章套装</Zh>)</dd>
+              <dt>Released</dt>
+              <dd>June 12, 2026</dd>
+              <dt>Price in China</dt>
+              <dd>39 yuan (suggested retail)</dd>
+              <dt>Pack</dt>
+              <dd>1 Terastal Gathering pack, 10 cards</dd>
+              <dt>Badge</dt>
+              <dd>1 of 81: 72 regular, 9 hidden</dd>
+              <dt>Hidden odds</dt>
+              <dd>1%</dd>
+              <dt>Language</dt>
+              <dd>Simplified Chinese</dd>
+            </dl>
+          </div>
+        </aside>
+
+        <nav className="toc" aria-label="In this guide">
+          <p className="toc-title">In this guide</p>
+          <ol>
+            {TOC.map((t) => (
+              <li key={t.id}>
+                <a href={`#${t.id}`}>{t.label}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <h2 id="contents">What comes inside?</h2>
+        <p>Two items, going by Pokémon China’s own contents list:</p>
+        <div className="table-scroll" role="group" aria-labelledby="tbl-contents" tabIndex={0}>
+          <table className="data-table">
+            <caption id="tbl-contents" className="sr-only">
+              Contents of the Eevee and Friends Badge Set
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CONTENTS.map((c) => (
+                <tr key={c.item}>
+                  <th scope="row">{c.item}</th>
+                  <td>{c.qty}</td>
+                  <td>{c.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figure style={{ margin: '28px auto', maxWidth: 300 }}>
+          <img src={img('box')} alt="The Eevee and Friends Badge Set: a white hanging box with round badges of Sylveon, Vaporeon, Umbreon and Eevee on the front" loading="lazy" width={604} height={1280} style={{ width: '100%', height: 'auto' }} />
+          <figcaption>The Eevee and Friends Badge Set, from Pokémon China’s product image. Pokémon China notes its images are design renders.</figcaption>
+        </figure>
+
+        <h2 id="pack">The Terastal Gathering pack</h2>
+        <p>
+          Every set has one Terastal Gathering pack. Terastal Gathering (<Zh>太晶盛聚</Zh>, set code CSV9.5C) released the same day. Its
+          packs hold 10 cards, three or four of them holo. Our <Link to="/blog/terastal-gathering-release-news">Terastal Gathering release
+          post</Link> covers the set, the <Link to="/blog/terastal-gathering-set-guide">set guide</Link> covers its rarities and chase
+          cards, and the <Link to="/sets/chinese/terastal-gathering-csv9-5">card list</Link> has every card.
+        </p>
+
+        <h2 id="badges">The 81 badges</h2>
+        <p>
+          Every set has one badge, packed at random. Pokémon China says the 72 regular badges are made in equal numbers and each shows the Eevee family in a different moment, some asleep, some running, some tilting their heads. There are eight for each of the nine Pokémon.
+        </p>
+        <figure style={{ margin: '28px auto', maxWidth: 820 }}>
+          <img src={img('badges')} alt="The 72 regular badges in rows of eight, one row each for Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon and Sylveon" loading="lazy" width={1400} height={1577} style={{ width: '100%', height: 'auto' }} />
+          <figcaption>The 72 regular badges.</figcaption>
+        </figure>
+        <p>
+          The 9 hidden badges, also made in equal numbers, are one for each Pokémon.
+        </p>
+        <figure style={{ margin: '28px auto', maxWidth: 820 }}>
+          <img src={img('hidden')} alt="The nine hidden badges in a row, one for each of Eevee and its eight evolutions" loading="lazy" width={1400} height={147} style={{ width: '100%', height: 'auto' }} />
+          <figcaption>The 9 hidden badges.</figcaption>
+        </figure>
+
+        <h2 id="odds">Hidden badge odds</h2>
+        <p>Pokémon China gives the hidden badge rate as 1%, with the 72 regular designs equal and the 9 hidden designs equal. Worked out per set:</p>
+        <div className="table-scroll" role="group" aria-labelledby="tbl-odds" tabIndex={0}>
+          <table className="data-table">
+            <caption id="tbl-odds" className="sr-only">
+              Eevee and Friends Badge Set odds by tier
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Tier</th>
+                <th scope="col">Designs</th>
+                <th scope="col">Chance per set</th>
+                <th scope="col">Chance of one named design</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ODDS.map((o) => (
+                <tr key={o.tier}>
+                  <th scope="row">{o.tier}</th>
+                  <td>{o.designs}</td>
+                  <td>{o.share}</td>
+                  <td>{o.each}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="table-note">
+          Worked out from the printed 1% hidden rate, read as the chance of any hidden badge. It describes the whole print run, so a case of sets can have more or fewer hidden badges.
+        </p>
+
+        <h2 id="released-with">What else came out the same day</h2>
+        <p>Pokémon China announced this badge set on May 25, 2026, alongside three other Eevee products with Terastal Gathering packs. All released on June 12, 2026:</p>
+        <ul>
+          <li>
+            <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon (39 yuan). See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
+          </li>
+          <li>
+            <strong>Eevee and Friends Collection Goods Gift Box.</strong> 2 packs, a damage counter box and a metal magnet (68 yuan). See our <Link to="/blog/eevee-collection-gift-box-release-news">Eevee and Friends Collection Goods Gift Box post</Link>.
+          </li>
+          <li>
+            <strong>Eevee and Friends Quicksand Card Display Pendant Gift Box.</strong> 2 packs, a holo card and one of 18 glitter sand pendants (88 yuan). See our <Link to="/blog/eevee-quicksand-pendant-gift-box-release-news">Eevee and Friends Quicksand Card Display Pendant Gift Box post</Link>.
+          </li>
+          <li>
+            <strong>Eevee and Friends Exclusive Gift Box.</strong> 15 Terastal Gathering packs, Espeon ex and Umbreon ex promos and play
+            accessories. See our <Link to="/blog/eevee-gift-box-release-news">Eevee and Friends gift box post</Link>.
+          </li>
+          <li>
+            <strong>Terastal Gathering.</strong> The booster set itself. See the{' '}
+            <Link to="/blog/terastal-gathering-release-news">Terastal Gathering release post</Link>.
+          </li>
+        </ul>
+        <p>
+          The Eevee family also has its own figure line, covered in our{' '}
+          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link>.
+        </p>
+
+        <h2 id="faq">FAQ</h2>
+        <div className="faq">
+          {FAQ.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>
+                {zh(f.a)}
+                <FaqLinks links={'links' in f ? f.links : undefined} />
+              </p>
+            </details>
+          ))}
+        </div>
+
+        <h2 id="our-take">Our take</h2>
+        <p>
+          The big collecting job of the four: 72 regular badges and 9 hidden, with no way to pick your Pokémon. One set is cheap fun with a pack; a full run of 81 takes a lot of sets.
+        </p>
+      </BlogPostLayout>
+    </>
+  )
+}
