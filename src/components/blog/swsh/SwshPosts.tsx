@@ -611,7 +611,7 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
         {art.length > 0 && (
           <p>
             <strong>Where the Art Rares come from.</strong> The {andList(['AR', 'SAR'].filter((t) => art.some((r) => r.rarity === t)).map((t) => plural(RARITY_NAME[t])))}{' '}
-            match {andList(artBySet.map((c) => `${c.n} from ${srcName(c.s)}`))}.
+            match English cards: {andList(artBySet.map((c) => `${c.n} from ${srcName(c.s)}`))}.
           </p>
         )}
         {later.length > 0 && (

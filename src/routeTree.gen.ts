@@ -161,6 +161,9 @@ import { Route as BlogMiracleJourneyReleaseNewsRouteImport } from './routes/blog
 import { Route as BlogMiracleJourneySetGuideRouteImport } from './routes/blog/miracle-journey-set-guide'
 import { Route as BlogNuzzleCheeksPlushCardDisplayReleaseNewsRouteImport } from './routes/blog/nuzzle-cheeks-plush-card-display-release-news'
 import { Route as BlogOgerponMaskGiftBoxReleaseNewsRouteImport } from './routes/blog/ogerpon-mask-gift-box-release-news'
+import { Route as BlogOvershadowedRadianceCardOriginsRouteImport } from './routes/blog/overshadowed-radiance-card-origins'
+import { Route as BlogOvershadowedRadianceReleaseNewsRouteImport } from './routes/blog/overshadowed-radiance-release-news'
+import { Route as BlogOvershadowedRadianceSetGuideRouteImport } from './routes/blog/overshadowed-radiance-set-guide'
 import { Route as BlogPikachu30thPlushKeychainReleaseNewsRouteImport } from './routes/blog/pikachu-30th-plush-keychain-release-news'
 import { Route as BlogPikachuDreamPaintingFiguresReleaseNewsRouteImport } from './routes/blog/pikachu-dream-painting-figures-release-news'
 import { Route as BlogPikachuGiftBoxReleaseNewsRouteImport } from './routes/blog/pikachu-gift-box-release-news'
@@ -1124,6 +1127,24 @@ const BlogOgerponMaskGiftBoxReleaseNewsRoute =
     path: '/blog/ogerpon-mask-gift-box-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogOvershadowedRadianceCardOriginsRoute =
+  BlogOvershadowedRadianceCardOriginsRouteImport.update({
+    id: '/blog/overshadowed-radiance-card-origins',
+    path: '/blog/overshadowed-radiance-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogOvershadowedRadianceReleaseNewsRoute =
+  BlogOvershadowedRadianceReleaseNewsRouteImport.update({
+    id: '/blog/overshadowed-radiance-release-news',
+    path: '/blog/overshadowed-radiance-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogOvershadowedRadianceSetGuideRoute =
+  BlogOvershadowedRadianceSetGuideRouteImport.update({
+    id: '/blog/overshadowed-radiance-set-guide',
+    path: '/blog/overshadowed-radiance-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogPikachu30thPlushKeychainReleaseNewsRoute =
   BlogPikachu30thPlushKeychainReleaseNewsRouteImport.update({
     id: '/blog/pikachu-30th-plush-keychain-release-news',
@@ -1895,6 +1916,9 @@ export interface FileRoutesByFullPath {
   '/blog/miracle-journey-set-guide': typeof BlogMiracleJourneySetGuideRoute
   '/blog/nuzzle-cheeks-plush-card-display-release-news': typeof BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute
   '/blog/ogerpon-mask-gift-box-release-news': typeof BlogOgerponMaskGiftBoxReleaseNewsRoute
+  '/blog/overshadowed-radiance-card-origins': typeof BlogOvershadowedRadianceCardOriginsRoute
+  '/blog/overshadowed-radiance-release-news': typeof BlogOvershadowedRadianceReleaseNewsRoute
+  '/blog/overshadowed-radiance-set-guide': typeof BlogOvershadowedRadianceSetGuideRoute
   '/blog/pikachu-30th-plush-keychain-release-news': typeof BlogPikachu30thPlushKeychainReleaseNewsRoute
   '/blog/pikachu-dream-painting-figures-release-news': typeof BlogPikachuDreamPaintingFiguresReleaseNewsRoute
   '/blog/pikachu-gift-box-release-news': typeof BlogPikachuGiftBoxReleaseNewsRoute
@@ -2157,6 +2181,9 @@ export interface FileRoutesByTo {
   '/blog/miracle-journey-set-guide': typeof BlogMiracleJourneySetGuideRoute
   '/blog/nuzzle-cheeks-plush-card-display-release-news': typeof BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute
   '/blog/ogerpon-mask-gift-box-release-news': typeof BlogOgerponMaskGiftBoxReleaseNewsRoute
+  '/blog/overshadowed-radiance-card-origins': typeof BlogOvershadowedRadianceCardOriginsRoute
+  '/blog/overshadowed-radiance-release-news': typeof BlogOvershadowedRadianceReleaseNewsRoute
+  '/blog/overshadowed-radiance-set-guide': typeof BlogOvershadowedRadianceSetGuideRoute
   '/blog/pikachu-30th-plush-keychain-release-news': typeof BlogPikachu30thPlushKeychainReleaseNewsRoute
   '/blog/pikachu-dream-painting-figures-release-news': typeof BlogPikachuDreamPaintingFiguresReleaseNewsRoute
   '/blog/pikachu-gift-box-release-news': typeof BlogPikachuGiftBoxReleaseNewsRoute
@@ -2420,6 +2447,9 @@ export interface FileRoutesById {
   '/blog/miracle-journey-set-guide': typeof BlogMiracleJourneySetGuideRoute
   '/blog/nuzzle-cheeks-plush-card-display-release-news': typeof BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute
   '/blog/ogerpon-mask-gift-box-release-news': typeof BlogOgerponMaskGiftBoxReleaseNewsRoute
+  '/blog/overshadowed-radiance-card-origins': typeof BlogOvershadowedRadianceCardOriginsRoute
+  '/blog/overshadowed-radiance-release-news': typeof BlogOvershadowedRadianceReleaseNewsRoute
+  '/blog/overshadowed-radiance-set-guide': typeof BlogOvershadowedRadianceSetGuideRoute
   '/blog/pikachu-30th-plush-keychain-release-news': typeof BlogPikachu30thPlushKeychainReleaseNewsRoute
   '/blog/pikachu-dream-painting-figures-release-news': typeof BlogPikachuDreamPaintingFiguresReleaseNewsRoute
   '/blog/pikachu-gift-box-release-news': typeof BlogPikachuGiftBoxReleaseNewsRoute
@@ -2684,6 +2714,9 @@ export interface FileRouteTypes {
     | '/blog/miracle-journey-set-guide'
     | '/blog/nuzzle-cheeks-plush-card-display-release-news'
     | '/blog/ogerpon-mask-gift-box-release-news'
+    | '/blog/overshadowed-radiance-card-origins'
+    | '/blog/overshadowed-radiance-release-news'
+    | '/blog/overshadowed-radiance-set-guide'
     | '/blog/pikachu-30th-plush-keychain-release-news'
     | '/blog/pikachu-dream-painting-figures-release-news'
     | '/blog/pikachu-gift-box-release-news'
@@ -2946,6 +2979,9 @@ export interface FileRouteTypes {
     | '/blog/miracle-journey-set-guide'
     | '/blog/nuzzle-cheeks-plush-card-display-release-news'
     | '/blog/ogerpon-mask-gift-box-release-news'
+    | '/blog/overshadowed-radiance-card-origins'
+    | '/blog/overshadowed-radiance-release-news'
+    | '/blog/overshadowed-radiance-set-guide'
     | '/blog/pikachu-30th-plush-keychain-release-news'
     | '/blog/pikachu-dream-painting-figures-release-news'
     | '/blog/pikachu-gift-box-release-news'
@@ -3208,6 +3244,9 @@ export interface FileRouteTypes {
     | '/blog/miracle-journey-set-guide'
     | '/blog/nuzzle-cheeks-plush-card-display-release-news'
     | '/blog/ogerpon-mask-gift-box-release-news'
+    | '/blog/overshadowed-radiance-card-origins'
+    | '/blog/overshadowed-radiance-release-news'
+    | '/blog/overshadowed-radiance-set-guide'
     | '/blog/pikachu-30th-plush-keychain-release-news'
     | '/blog/pikachu-dream-painting-figures-release-news'
     | '/blog/pikachu-gift-box-release-news'
@@ -3471,6 +3510,9 @@ export interface RootRouteChildren {
   BlogMiracleJourneySetGuideRoute: typeof BlogMiracleJourneySetGuideRoute
   BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute: typeof BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute
   BlogOgerponMaskGiftBoxReleaseNewsRoute: typeof BlogOgerponMaskGiftBoxReleaseNewsRoute
+  BlogOvershadowedRadianceCardOriginsRoute: typeof BlogOvershadowedRadianceCardOriginsRoute
+  BlogOvershadowedRadianceReleaseNewsRoute: typeof BlogOvershadowedRadianceReleaseNewsRoute
+  BlogOvershadowedRadianceSetGuideRoute: typeof BlogOvershadowedRadianceSetGuideRoute
   BlogPikachu30thPlushKeychainReleaseNewsRoute: typeof BlogPikachu30thPlushKeychainReleaseNewsRoute
   BlogPikachuDreamPaintingFiguresReleaseNewsRoute: typeof BlogPikachuDreamPaintingFiguresReleaseNewsRoute
   BlogPikachuGiftBoxReleaseNewsRoute: typeof BlogPikachuGiftBoxReleaseNewsRoute
@@ -4650,6 +4692,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogOgerponMaskGiftBoxReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/overshadowed-radiance-card-origins': {
+      id: '/blog/overshadowed-radiance-card-origins'
+      path: '/blog/overshadowed-radiance-card-origins'
+      fullPath: '/blog/overshadowed-radiance-card-origins'
+      preLoaderRoute: typeof BlogOvershadowedRadianceCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/overshadowed-radiance-release-news': {
+      id: '/blog/overshadowed-radiance-release-news'
+      path: '/blog/overshadowed-radiance-release-news'
+      fullPath: '/blog/overshadowed-radiance-release-news'
+      preLoaderRoute: typeof BlogOvershadowedRadianceReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/overshadowed-radiance-set-guide': {
+      id: '/blog/overshadowed-radiance-set-guide'
+      path: '/blog/overshadowed-radiance-set-guide'
+      fullPath: '/blog/overshadowed-radiance-set-guide'
+      preLoaderRoute: typeof BlogOvershadowedRadianceSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/pikachu-30th-plush-keychain-release-news': {
       id: '/blog/pikachu-30th-plush-keychain-release-news'
       path: '/blog/pikachu-30th-plush-keychain-release-news'
@@ -5595,6 +5658,11 @@ const rootRouteChildren: RootRouteChildren = {
     BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute,
   BlogOgerponMaskGiftBoxReleaseNewsRoute:
     BlogOgerponMaskGiftBoxReleaseNewsRoute,
+  BlogOvershadowedRadianceCardOriginsRoute:
+    BlogOvershadowedRadianceCardOriginsRoute,
+  BlogOvershadowedRadianceReleaseNewsRoute:
+    BlogOvershadowedRadianceReleaseNewsRoute,
+  BlogOvershadowedRadianceSetGuideRoute: BlogOvershadowedRadianceSetGuideRoute,
   BlogPikachu30thPlushKeychainReleaseNewsRoute:
     BlogPikachu30thPlushKeychainReleaseNewsRoute,
   BlogPikachuDreamPaintingFiguresReleaseNewsRoute:

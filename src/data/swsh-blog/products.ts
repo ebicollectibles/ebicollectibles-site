@@ -152,3 +152,17 @@ export const GALLANT_PRODUCTS = (half: 'Charm' | 'Brave'): SwshProduct[] => [
 
 export const GO_EXCLUSIVE_NOTE =
   'They are the cards that came from the Japanese Pokémon GO set (S10b): the Simplified Chinese printing gives them new illustrations and drops the Pokémon GO logo.'
+
+/** Gift boxes from September and October 2024 with Marine Shadow and Overshadowed Radiance packs. */
+export const ARCEUS_NOVA_BOX: SwshProduct = {
+  name: 'Arceus Nova Gift Box',
+  zh: '阿尔宙斯新星礼盒',
+  released: 'September 20, 2024',
+  contents: `Radiant Energy theme packs, Arceus sleeves and a display frame, with three Roar and three Banish 25-card packs and three Overshadowed Radiance packs`,
+}
+export const VSTAR_SET_BOXES: SwshProduct = {
+  name: 'Charizard VSTAR Collection Set and Mewtwo VSTAR Battle Set Gift Boxes',
+  zh: '喷火龙VSTAR收藏套装礼盒 / 超梦VSTAR对战套装礼盒',
+  released: 'October 26, 2024',
+  contents: `A special illustration VSTAR holo and accessories, with two Roar and two Banish 25-card packs and two Overshadowed Radiance packs`,
+}
