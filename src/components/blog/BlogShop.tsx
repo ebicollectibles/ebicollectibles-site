@@ -101,8 +101,11 @@ export function ShopStrip({ products }: { products: BlogShopProduct[] }) {
 
   const prices = products.map(priceOf).filter(Boolean)
   const min = products.filter((p) => priceOf(p)).reduce((m, p) => Math.min(m, p.price), Infinity)
-  const kinds = products.map((p) => kindLabel(p)?.replace(/ box$/i, '').toLowerCase()).filter(Boolean)
-  const title = splitName(lead).title
+  // Each kind once ("slim or jumbo", never "jumbo or slim or jumbo"), and a
+  // neutral heading when the products come from more than one set.
+  const kinds = [...new Set(products.map((p) => kindLabel(p)?.replace(/ box$/i, '').toLowerCase()).filter(Boolean))]
+  const titles = new Set(products.map((p) => splitName(p).title))
+  const title = titles.size === 1 ? splitName(lead).title : `${products.length} boxes to choose from`
   return (
     <div className="shop-strip">
       {lead.img && <img src={lead.img} srcSet={thumbSrcSet(lead.img)} sizes="64px" alt={productAlt(lead)} width={64} height={64} loading="lazy" />}
