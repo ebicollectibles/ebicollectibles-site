@@ -102,6 +102,7 @@ import { Route as BlogDynamaxTacticsCardOriginsRouteImport } from './routes/blog
 import { Route as BlogDynamaxTacticsReleaseNewsRouteImport } from './routes/blog/dynamax-tactics-release-news'
 import { Route as BlogDynamaxTacticsSetGuideRouteImport } from './routes/blog/dynamax-tactics-set-guide'
 import { Route as BlogEeveeBadgeSetReleaseNewsRouteImport } from './routes/blog/eevee-badge-set-release-news'
+import { Route as BlogEeveeSetGiftBoxReleaseNewsRouteImport } from './routes/blog/eevee-set-gift-box-release-news'
 import { Route as BlogEeveeCoinSetReleaseNewsRouteImport } from './routes/blog/eevee-coin-set-release-news'
 import { Route as BlogEeveeCollectionGiftBoxReleaseNewsRouteImport } from './routes/blog/eevee-collection-gift-box-release-news'
 import { Route as BlogEeveeDreamPaintingFiguresReleaseNewsRouteImport } from './routes/blog/eevee-dream-painting-figures-release-news'
@@ -801,6 +802,12 @@ const BlogEeveeBadgeSetReleaseNewsRoute =
   BlogEeveeBadgeSetReleaseNewsRouteImport.update({
     id: '/blog/eevee-badge-set-release-news',
     path: '/blog/eevee-badge-set-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogEeveeSetGiftBoxReleaseNewsRoute =
+  BlogEeveeSetGiftBoxReleaseNewsRouteImport.update({
+    id: '/blog/eevee-set-gift-box-release-news',
+    path: '/blog/eevee-set-gift-box-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogEeveeCoinSetReleaseNewsRoute =
@@ -1948,6 +1955,7 @@ export interface FileRoutesByFullPath {
   '/blog/dynamax-tactics-release-news': typeof BlogDynamaxTacticsReleaseNewsRoute
   '/blog/dynamax-tactics-set-guide': typeof BlogDynamaxTacticsSetGuideRoute
   '/blog/eevee-badge-set-release-news': typeof BlogEeveeBadgeSetReleaseNewsRoute
+  '/blog/eevee-set-gift-box-release-news': typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   '/blog/eevee-coin-set-release-news': typeof BlogEeveeCoinSetReleaseNewsRoute
   '/blog/eevee-collection-gift-box-release-news': typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   '/blog/eevee-dream-painting-figures-release-news': typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
@@ -2226,6 +2234,7 @@ export interface FileRoutesByTo {
   '/blog/dynamax-tactics-release-news': typeof BlogDynamaxTacticsReleaseNewsRoute
   '/blog/dynamax-tactics-set-guide': typeof BlogDynamaxTacticsSetGuideRoute
   '/blog/eevee-badge-set-release-news': typeof BlogEeveeBadgeSetReleaseNewsRoute
+  '/blog/eevee-set-gift-box-release-news': typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   '/blog/eevee-coin-set-release-news': typeof BlogEeveeCoinSetReleaseNewsRoute
   '/blog/eevee-collection-gift-box-release-news': typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   '/blog/eevee-dream-painting-figures-release-news': typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
@@ -2505,6 +2514,7 @@ export interface FileRoutesById {
   '/blog/dynamax-tactics-release-news': typeof BlogDynamaxTacticsReleaseNewsRoute
   '/blog/dynamax-tactics-set-guide': typeof BlogDynamaxTacticsSetGuideRoute
   '/blog/eevee-badge-set-release-news': typeof BlogEeveeBadgeSetReleaseNewsRoute
+  '/blog/eevee-set-gift-box-release-news': typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   '/blog/eevee-coin-set-release-news': typeof BlogEeveeCoinSetReleaseNewsRoute
   '/blog/eevee-collection-gift-box-release-news': typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   '/blog/eevee-dream-painting-figures-release-news': typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
@@ -2785,6 +2795,7 @@ export interface FileRouteTypes {
     | '/blog/dynamax-tactics-release-news'
     | '/blog/dynamax-tactics-set-guide'
     | '/blog/eevee-badge-set-release-news'
+    | '/blog/eevee-set-gift-box-release-news'
     | '/blog/eevee-coin-set-release-news'
     | '/blog/eevee-collection-gift-box-release-news'
     | '/blog/eevee-dream-painting-figures-release-news'
@@ -3063,6 +3074,7 @@ export interface FileRouteTypes {
     | '/blog/dynamax-tactics-release-news'
     | '/blog/dynamax-tactics-set-guide'
     | '/blog/eevee-badge-set-release-news'
+    | '/blog/eevee-set-gift-box-release-news'
     | '/blog/eevee-coin-set-release-news'
     | '/blog/eevee-collection-gift-box-release-news'
     | '/blog/eevee-dream-painting-figures-release-news'
@@ -3341,6 +3353,7 @@ export interface FileRouteTypes {
     | '/blog/dynamax-tactics-release-news'
     | '/blog/dynamax-tactics-set-guide'
     | '/blog/eevee-badge-set-release-news'
+    | '/blog/eevee-set-gift-box-release-news'
     | '/blog/eevee-coin-set-release-news'
     | '/blog/eevee-collection-gift-box-release-news'
     | '/blog/eevee-dream-painting-figures-release-news'
@@ -3620,6 +3633,7 @@ export interface RootRouteChildren {
   BlogDynamaxTacticsReleaseNewsRoute: typeof BlogDynamaxTacticsReleaseNewsRoute
   BlogDynamaxTacticsSetGuideRoute: typeof BlogDynamaxTacticsSetGuideRoute
   BlogEeveeBadgeSetReleaseNewsRoute: typeof BlogEeveeBadgeSetReleaseNewsRoute
+  BlogEeveeSetGiftBoxReleaseNewsRoute: typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   BlogEeveeCoinSetReleaseNewsRoute: typeof BlogEeveeCoinSetReleaseNewsRoute
   BlogEeveeCollectionGiftBoxReleaseNewsRoute: typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   BlogEeveeDreamPaintingFiguresReleaseNewsRoute: typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
@@ -4459,6 +4473,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/eevee-badge-set-release-news'
       fullPath: '/blog/eevee-badge-set-release-news'
       preLoaderRoute: typeof BlogEeveeBadgeSetReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/eevee-set-gift-box-release-news': {
+      id: '/blog/eevee-set-gift-box-release-news'
+      path: '/blog/eevee-set-gift-box-release-news'
+      fullPath: '/blog/eevee-set-gift-box-release-news'
+      preLoaderRoute: typeof BlogEeveeSetGiftBoxReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/eevee-coin-set-release-news': {
@@ -5852,6 +5873,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogDynamaxTacticsReleaseNewsRoute: BlogDynamaxTacticsReleaseNewsRoute,
   BlogDynamaxTacticsSetGuideRoute: BlogDynamaxTacticsSetGuideRoute,
   BlogEeveeBadgeSetReleaseNewsRoute: BlogEeveeBadgeSetReleaseNewsRoute,
+  BlogEeveeSetGiftBoxReleaseNewsRoute: BlogEeveeSetGiftBoxReleaseNewsRoute,
   BlogEeveeCoinSetReleaseNewsRoute: BlogEeveeCoinSetReleaseNewsRoute,
   BlogEeveeCollectionGiftBoxReleaseNewsRoute:
     BlogEeveeCollectionGiftBoxReleaseNewsRoute,

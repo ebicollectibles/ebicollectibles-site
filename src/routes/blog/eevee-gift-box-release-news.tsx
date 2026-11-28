@@ -378,7 +378,7 @@ function EeveeGiftBoxPost() {
           <li>
             <strong>Eevee set gift boxes.</strong> Nine smaller boxes, one each for Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon,
             Leafeon, Glaceon and Sylveon. Each holds a binder and 64 sleeves for its Pokémon and 8 packs of Terastal Gathering, with no
-            promo card.
+            promo card. See our <Link to="/blog/eevee-set-gift-box-release-news">Eevee and Friends Set Gift Box post</Link>.
           </li>
         </ul>
 
