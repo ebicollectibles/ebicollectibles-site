@@ -208,6 +208,9 @@ import { Route as BlogTerastalGatheringSetGuideRouteImport } from './routes/blog
 import { Route as BlogTrueMysteryCardOriginsRouteImport } from './routes/blog/true-mystery-card-origins'
 import { Route as BlogTrueMysteryReleaseNewsRouteImport } from './routes/blog/true-mystery-release-news'
 import { Route as BlogTrueMysterySetGuideRouteImport } from './routes/blog/true-mystery-set-guide'
+import { Route as BlogVictoryLodestarCardOriginsRouteImport } from './routes/blog/victory-lodestar-card-origins'
+import { Route as BlogVictoryLodestarReleaseNewsRouteImport } from './routes/blog/victory-lodestar-release-news'
+import { Route as BlogVictoryLodestarSetGuideRouteImport } from './routes/blog/victory-lodestar-set-guide'
 import { Route as BlogVividPortrayalsIndigoCardOriginsRouteImport } from './routes/blog/vivid-portrayals-indigo-card-origins'
 import { Route as BlogVividPortrayalsIndigoReleaseNewsRouteImport } from './routes/blog/vivid-portrayals-indigo-release-news'
 import { Route as BlogVividPortrayalsIndigoSetGuideRouteImport } from './routes/blog/vivid-portrayals-indigo-set-guide'
@@ -1417,6 +1420,24 @@ const BlogTrueMysterySetGuideRoute = BlogTrueMysterySetGuideRouteImport.update({
   path: '/blog/true-mystery-set-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogVictoryLodestarCardOriginsRoute =
+  BlogVictoryLodestarCardOriginsRouteImport.update({
+    id: '/blog/victory-lodestar-card-origins',
+    path: '/blog/victory-lodestar-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogVictoryLodestarReleaseNewsRoute =
+  BlogVictoryLodestarReleaseNewsRouteImport.update({
+    id: '/blog/victory-lodestar-release-news',
+    path: '/blog/victory-lodestar-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogVictoryLodestarSetGuideRoute =
+  BlogVictoryLodestarSetGuideRouteImport.update({
+    id: '/blog/victory-lodestar-set-guide',
+    path: '/blog/victory-lodestar-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogVividPortrayalsIndigoCardOriginsRoute =
   BlogVividPortrayalsIndigoCardOriginsRouteImport.update({
     id: '/blog/vivid-portrayals-indigo-card-origins',
@@ -2033,6 +2054,9 @@ export interface FileRoutesByFullPath {
   '/blog/true-mystery-card-origins': typeof BlogTrueMysteryCardOriginsRoute
   '/blog/true-mystery-release-news': typeof BlogTrueMysteryReleaseNewsRoute
   '/blog/true-mystery-set-guide': typeof BlogTrueMysterySetGuideRoute
+  '/blog/victory-lodestar-card-origins': typeof BlogVictoryLodestarCardOriginsRoute
+  '/blog/victory-lodestar-release-news': typeof BlogVictoryLodestarReleaseNewsRoute
+  '/blog/victory-lodestar-set-guide': typeof BlogVictoryLodestarSetGuideRoute
   '/blog/vivid-portrayals-indigo-card-origins': typeof BlogVividPortrayalsIndigoCardOriginsRoute
   '/blog/vivid-portrayals-indigo-release-news': typeof BlogVividPortrayalsIndigoReleaseNewsRoute
   '/blog/vivid-portrayals-indigo-set-guide': typeof BlogVividPortrayalsIndigoSetGuideRoute
@@ -2308,6 +2332,9 @@ export interface FileRoutesByTo {
   '/blog/true-mystery-card-origins': typeof BlogTrueMysteryCardOriginsRoute
   '/blog/true-mystery-release-news': typeof BlogTrueMysteryReleaseNewsRoute
   '/blog/true-mystery-set-guide': typeof BlogTrueMysterySetGuideRoute
+  '/blog/victory-lodestar-card-origins': typeof BlogVictoryLodestarCardOriginsRoute
+  '/blog/victory-lodestar-release-news': typeof BlogVictoryLodestarReleaseNewsRoute
+  '/blog/victory-lodestar-set-guide': typeof BlogVictoryLodestarSetGuideRoute
   '/blog/vivid-portrayals-indigo-card-origins': typeof BlogVividPortrayalsIndigoCardOriginsRoute
   '/blog/vivid-portrayals-indigo-release-news': typeof BlogVividPortrayalsIndigoReleaseNewsRoute
   '/blog/vivid-portrayals-indigo-set-guide': typeof BlogVividPortrayalsIndigoSetGuideRoute
@@ -2584,6 +2611,9 @@ export interface FileRoutesById {
   '/blog/true-mystery-card-origins': typeof BlogTrueMysteryCardOriginsRoute
   '/blog/true-mystery-release-news': typeof BlogTrueMysteryReleaseNewsRoute
   '/blog/true-mystery-set-guide': typeof BlogTrueMysterySetGuideRoute
+  '/blog/victory-lodestar-card-origins': typeof BlogVictoryLodestarCardOriginsRoute
+  '/blog/victory-lodestar-release-news': typeof BlogVictoryLodestarReleaseNewsRoute
+  '/blog/victory-lodestar-set-guide': typeof BlogVictoryLodestarSetGuideRoute
   '/blog/vivid-portrayals-indigo-card-origins': typeof BlogVividPortrayalsIndigoCardOriginsRoute
   '/blog/vivid-portrayals-indigo-release-news': typeof BlogVividPortrayalsIndigoReleaseNewsRoute
   '/blog/vivid-portrayals-indigo-set-guide': typeof BlogVividPortrayalsIndigoSetGuideRoute
@@ -2861,6 +2891,9 @@ export interface FileRouteTypes {
     | '/blog/true-mystery-card-origins'
     | '/blog/true-mystery-release-news'
     | '/blog/true-mystery-set-guide'
+    | '/blog/victory-lodestar-card-origins'
+    | '/blog/victory-lodestar-release-news'
+    | '/blog/victory-lodestar-set-guide'
     | '/blog/vivid-portrayals-indigo-card-origins'
     | '/blog/vivid-portrayals-indigo-release-news'
     | '/blog/vivid-portrayals-indigo-set-guide'
@@ -3136,6 +3169,9 @@ export interface FileRouteTypes {
     | '/blog/true-mystery-card-origins'
     | '/blog/true-mystery-release-news'
     | '/blog/true-mystery-set-guide'
+    | '/blog/victory-lodestar-card-origins'
+    | '/blog/victory-lodestar-release-news'
+    | '/blog/victory-lodestar-set-guide'
     | '/blog/vivid-portrayals-indigo-card-origins'
     | '/blog/vivid-portrayals-indigo-release-news'
     | '/blog/vivid-portrayals-indigo-set-guide'
@@ -3411,6 +3447,9 @@ export interface FileRouteTypes {
     | '/blog/true-mystery-card-origins'
     | '/blog/true-mystery-release-news'
     | '/blog/true-mystery-set-guide'
+    | '/blog/victory-lodestar-card-origins'
+    | '/blog/victory-lodestar-release-news'
+    | '/blog/victory-lodestar-set-guide'
     | '/blog/vivid-portrayals-indigo-card-origins'
     | '/blog/vivid-portrayals-indigo-release-news'
     | '/blog/vivid-portrayals-indigo-set-guide'
@@ -3687,6 +3726,9 @@ export interface RootRouteChildren {
   BlogTrueMysteryCardOriginsRoute: typeof BlogTrueMysteryCardOriginsRoute
   BlogTrueMysteryReleaseNewsRoute: typeof BlogTrueMysteryReleaseNewsRoute
   BlogTrueMysterySetGuideRoute: typeof BlogTrueMysterySetGuideRoute
+  BlogVictoryLodestarCardOriginsRoute: typeof BlogVictoryLodestarCardOriginsRoute
+  BlogVictoryLodestarReleaseNewsRoute: typeof BlogVictoryLodestarReleaseNewsRoute
+  BlogVictoryLodestarSetGuideRoute: typeof BlogVictoryLodestarSetGuideRoute
   BlogVividPortrayalsIndigoCardOriginsRoute: typeof BlogVividPortrayalsIndigoCardOriginsRoute
   BlogVividPortrayalsIndigoReleaseNewsRoute: typeof BlogVividPortrayalsIndigoReleaseNewsRoute
   BlogVividPortrayalsIndigoSetGuideRoute: typeof BlogVividPortrayalsIndigoSetGuideRoute
@@ -5161,6 +5203,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogTrueMysterySetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/victory-lodestar-card-origins': {
+      id: '/blog/victory-lodestar-card-origins'
+      path: '/blog/victory-lodestar-card-origins'
+      fullPath: '/blog/victory-lodestar-card-origins'
+      preLoaderRoute: typeof BlogVictoryLodestarCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/victory-lodestar-release-news': {
+      id: '/blog/victory-lodestar-release-news'
+      path: '/blog/victory-lodestar-release-news'
+      fullPath: '/blog/victory-lodestar-release-news'
+      preLoaderRoute: typeof BlogVictoryLodestarReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/victory-lodestar-set-guide': {
+      id: '/blog/victory-lodestar-set-guide'
+      path: '/blog/victory-lodestar-set-guide'
+      fullPath: '/blog/victory-lodestar-set-guide'
+      preLoaderRoute: typeof BlogVictoryLodestarSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/vivid-portrayals-indigo-card-origins': {
       id: '/blog/vivid-portrayals-indigo-card-origins'
       path: '/blog/vivid-portrayals-indigo-card-origins'
@@ -5938,6 +6001,9 @@ const rootRouteChildren: RootRouteChildren = {
   BlogTrueMysteryCardOriginsRoute: BlogTrueMysteryCardOriginsRoute,
   BlogTrueMysteryReleaseNewsRoute: BlogTrueMysteryReleaseNewsRoute,
   BlogTrueMysterySetGuideRoute: BlogTrueMysterySetGuideRoute,
+  BlogVictoryLodestarCardOriginsRoute: BlogVictoryLodestarCardOriginsRoute,
+  BlogVictoryLodestarReleaseNewsRoute: BlogVictoryLodestarReleaseNewsRoute,
+  BlogVictoryLodestarSetGuideRoute: BlogVictoryLodestarSetGuideRoute,
   BlogVividPortrayalsIndigoCardOriginsRoute:
     BlogVividPortrayalsIndigoCardOriginsRoute,
   BlogVividPortrayalsIndigoReleaseNewsRoute:
