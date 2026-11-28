@@ -420,8 +420,10 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
           <>
             <h2 id="exclusives">The Chinese Exclusives</h2>
             <p>
-              {set.name} has {ex.length} Chinese {ex.length === 1 ? 'Exclusive' : 'Exclusives'}, cards with art printed only in Simplified
-              Chinese. {set.exclusiveNote}
+              {ex.length === 1
+                ? `${set.name} has one Chinese Exclusive, a card with art printed only in Simplified Chinese.`
+                : `${set.name} has ${ex.length} Chinese Exclusives, cards with art printed only in Simplified Chinese.`}{' '}
+              {set.exclusiveNote}
             </p>
             <ExclusiveList set={set} />
           </>
@@ -569,9 +571,7 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
         {ex.length > 0 ? (
           <>
             <p>
-              <strong>
-                {ex.length} Chinese {ex.length === 1 ? 'Exclusive' : 'Exclusives'}.
-              </strong>{' '}
+              <strong>{ex.length === 1 ? 'One Chinese Exclusive.' : `${ex.length} Chinese Exclusives.`}</strong>{' '}
               {andList(ex.map((r) => `${r.name} ${r.cn}`))} {ex.length === 1 ? 'has' : 'have'} art printed only in Simplified Chinese.{' '}
               {set.exclusiveNote}
             </p>
@@ -805,8 +805,10 @@ export function SwshGuidePost({ set, post, status }: { set: SwshBlogSet; post: B
           <>
             <h2 id="exclusives">The Chinese Exclusives</h2>
             <p>
-              {exclusivesOf(set).length} cards in {set.name} have art printed only in Simplified Chinese. They sit in the main set at their usual
-              rarity, so they turn up in packs like any other card of that rarity. {set.exclusiveNote}
+              {exclusivesOf(set).length === 1
+                ? `One card in ${set.name} has art printed only in Simplified Chinese. It sits in the main set at its usual rarity, so it turns up in packs like any other card of that rarity.`
+                : `${exclusivesOf(set).length} cards in ${set.name} have art printed only in Simplified Chinese. They sit in the main set at their usual rarity, so they turn up in packs like any other card of that rarity.`}{' '}
+              {set.exclusiveNote}
             </p>
             <ExclusiveList set={set} />
           </>

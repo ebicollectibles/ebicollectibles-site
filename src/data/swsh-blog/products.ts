@@ -166,3 +166,42 @@ export const VSTAR_SET_BOXES: SwshProduct = {
   released: 'October 26, 2024',
   contents: `A special illustration VSTAR holo and accessories, with two Roar and two Banish 25-card packs and two Overshadowed Radiance packs`,
 }
+
+/** Pokémon China products with Marine Shadow packs (both halves unless noted). */
+export const MARINE_PRODUCTS = (half: 'Roar' | 'Banish'): SwshProduct[] => [
+  {
+    name: 'Radiant Energy Art Sleeves Gift Boxes (Giratina, Palkia and Dialga)',
+    zh: '辉耀能量 宝可梦艺术卡套礼盒',
+    released: 'September 20, 2024',
+    contents: 'Radiant Energy theme packs and sleeves, with 30 random Marine Shadow 5-card packs',
+  },
+  ARCEUS_NOVA_BOX,
+  { name: 'Pokémon Card Display Set Gift Box Vol. 3', zh: '卡牌展示套礼盒 第三弹', released: 'October 26, 2024', contents: 'A display set with one random Marine Shadow 25-card pack' },
+  VSTAR_SET_BOXES,
+  half === 'Roar'
+    ? { name: 'Card Display Set: Lugia', zh: '卡牌展示组合 洛奇亚', released: 'November 15, 2024', contents: 'A Lugia display frame, one Roar 25-card pack and one Victory Lodestar pack' }
+    : { name: 'Card Display Set: Giratina', zh: '卡牌展示组合 骑拉帝纳', released: 'November 15, 2024', contents: 'A Giratina display frame, one Banish 25-card pack and one Victory Lodestar pack' },
+  {
+    name: 'Radiant Energy Collection Binder Gift Boxes (Grass, Lightning and Metal)',
+    zh: '辉耀能量 宝可梦收藏卡册礼盒',
+    released: 'November 15, 2024',
+    contents: 'A binder and Radiant Energy theme packs, with six random Marine Shadow 25-card packs',
+  },
+  {
+    name: 'Pikachu and Eevee Together Quicksand Card Display Pendant Gift Box',
+    zh: '皮在伊起 流沙卡牌展示挂件礼盒',
+    released: 'December 6, 2024',
+    contents: 'A card display pendant with one random Marine Shadow 25-card pack',
+  },
+  {
+    name: 'Pokémon Art Illustration Festival Gather Poké Ball and Level Ball Gift Boxes',
+    zh: '精灵球礼盒 / 等级球礼盒：宝可梦艺术插画庆典 聚',
+    released: 'December 6, 2024',
+    contents: 'A storage ball and holo cards, with one random Marine Shadow 25-card pack',
+  },
+  ...(half === 'Banish'
+    ? [{ name: 'Giratina VSTAR Advanced Deck Building Gift Box', zh: '骑拉帝纳VSTAR卡组构筑进阶礼盒', released: 'December 21, 2024', contents: 'A Giratina VSTAR deck kit with six Banish 25-card packs' }]
+    : []),
+  VARIETY_TREASURE_BOX('Marine Shadow'),
+  PARTNERS_GATHERING_BOX(`two Marine Shadow: ${half} 25-card packs`),
+]

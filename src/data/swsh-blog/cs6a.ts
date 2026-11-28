@@ -1,0 +1,74 @@
+import data from '~/data/swsh-cs6a.json'
+import { ORIGINS } from './cs6a-origins'
+import { MARINE_PRODUCTS } from './products'
+import type { SwshBlogSet, SwshSetData } from './types'
+
+// Marine Shadow: Roar (CS6aC). Release date, prices and pack contents: Pokémon China's
+// product catalogue. Packs per box, types and cover Pokémon: Bulbapedia.
+// Japanese sources and Chinese Exclusives (cards marked 独): 52poke. Other
+// products: Pokémon China's product catalogue.
+export const CS6A: SwshBlogSet = {
+  key: 'marine-shadow-roar',
+  name: 'Marine Shadow: Roar',
+  zh: '碧海暗影 啸',
+  code: 'CS6aC',
+  mark: 'CS6a',
+  released: '2024-09-20',
+  releasedText: 'September 20, 2024',
+  data: data as SwshSetData,
+  mainCount: 131,
+  mainPokemon: 119,
+  cardListPath: '/sets/chinese/marine-shadow-roar-cs6a',
+  origins: ORIGINS,
+  packs: [
+    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+  ],
+  theme:
+    "It is the Grass, Fire, Lightning and Metal half of Marine Shadow, with Lugia on the pack, and its Zapdos is a Chinese Exclusive.",
+  partner: { name: 'Marine Shadow: Banish', key: 'marine-shadow-banish', cardListPath: '/sets/chinese/marine-shadow-banish-cs6b' },
+  japaneseSources:
+    "Most of its cards were first printed in the Japanese Sword & Shield sets Paradigm Trigger (S12), Lost Abyss (S11) and Incandescent Arcana (S11a).",
+  products: MARINE_PRODUCTS('Roar'),
+  headline: ['146', '161', '167', '156', '154', '157'],
+  headlineNote:
+    "Lugia, the Pok\u00e9mon on the pack, has a full art and an alternate art Lugia V and a rainbow and a gold Lugia VSTAR. Entei V, Raikou V and Zamazenta V are Special Art Rares.",
+  ladderNames: [
+    "Lugia V",
+    "Lugia VSTAR",
+    "Hisuian Lilligant V",
+    "Hisuian Lilligant VSTAR",
+    "Magnezone V",
+    "Magnezone VSTAR",
+    "Regieleki V",
+    "Regieleki VMAX",
+    "Beedrill V",
+    "Galarian Perrserker V",
+    "Entei V",
+    "Raikou V",
+    "Zamazenta V",
+    "Simisear VSTAR",
+    "Reshiram V",
+    "Magearna V",
+    "Ho-Oh V",
+    "Magmortar",
+    "Electivire",
+    "Miltank",
+    "Volo",
+    "Serena",
+    "Thorton",
+    "Wallace",
+    "Miss Fortune Sisters",
+  ],
+  exclusiveNote:
+    'It is the card that came from the Japanese Pokémon GO set (S10b): the Simplified Chinese printing gives it a new illustration and drops the Pokémon GO logo.',
+  laterThan: 'swsh12pt5gg',
+  tierMeaning: {
+    RRR: 'Pokémon VMAX and VSTAR',
+    AR: 'Pokémon illustration cards (Galarian Gallery in English)',
+    SAR: 'Illustrated Pokémon V and VSTAR and Supporters',
+    SR: 'Full art and alternate art Pokémon V, and full art Supporters',
+    HR: 'Rainbow Pokémon VSTAR and VMAX, and rainbow Supporters',
+    UR: "Gold Pok\u00e9mon VSTAR and basic Energy",
+  },
+}

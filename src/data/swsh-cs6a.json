@@ -19,7 +19,7 @@
   "Hyper Rare (HR)",
   "Ultra Rare (UR)"
  ],
- "exclusiveCardNumbers": [],
+ "exclusiveCardNumbers": ["057/131"],
  "source": "Official Pokemon China card database via duanxr/PTCG-CHS-Datasets (commit 76c1f52); English names from Bulbapedia",
  "groupByName": true,
  "cards": [
