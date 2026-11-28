@@ -1,0 +1,75 @@
+import data from '~/data/swsh-cs5a.json'
+import { ORIGINS } from './cs5a-origins'
+import { GALLANT_PRODUCTS, GO_EXCLUSIVE_NOTE } from './products'
+import type { SwshBlogSet, SwshSetData } from './types'
+
+// Gallant Galaxy: Charm (CS5aC). Release date, prices and pack contents: Pokémon China's
+// product catalogue. Packs per box, types and cover Pokémon: Bulbapedia.
+// Japanese sources and Chinese Exclusives (cards marked 独): 52poke. Other
+// products: Pokémon China's product catalogue.
+export const CS5A: SwshBlogSet = {
+  key: 'gallant-galaxy-charm',
+  name: 'Gallant Galaxy: Charm',
+  zh: '勇魅群星 魅',
+  code: 'CS5aC',
+  mark: 'CS5a',
+  released: '2024-06-18',
+  releasedText: 'June 18, 2024',
+  data: data as SwshSetData,
+  mainCount: 127,
+  mainPokemon: 111,
+  cardListPath: '/sets/chinese/gallant-galaxy-charm-cs5a',
+  origins: ORIGINS,
+  packs: [
+    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+  ],
+  theme:
+    "It is the Fire, Lightning, Psychic and Darkness half of Gallant Galaxy, with Hisuian Typhlosion on the pack. It has Pok\u00e9mon VSTAR, Radiant Pok\u00e9mon and Art Rares, and seven Chinese Exclusives, among them the Charmander line.",
+  partner: { name: 'Gallant Galaxy: Brave', key: 'gallant-galaxy-brave', cardListPath: '/sets/chinese/gallant-galaxy-brave-cs5b' },
+  japaneseSources:
+    "Most of its cards were first printed in the Japanese Sword & Shield sets Star Birth (S9), Battle Region (S9a), Space Juggler (S10P), Pok\u00e9mon GO (S10b), Time Gazer (S10D) and Dark Phantasma (S10a).",
+  products: GALLANT_PRODUCTS('Charm'),
+  headline: ['161', '152', '158', '157', '172', '003'],
+  headlineNote:
+    "Hisuian Typhlosion, the Pok\u00e9mon on the pack, has a rainbow VSTAR. Charizard V has a full art, an alternate art and a Special Art Rare, and the main set's Charmander, Charmeleon and Charizard are Chinese Exclusives.",
+  ladderNames: [
+    "Charizard V",
+    "Charizard VSTAR",
+    "Hisuian Typhlosion V",
+    "Hisuian Typhlosion VSTAR",
+    "Mewtwo V",
+    "Mewtwo VSTAR",
+    "Arceus V",
+    "Arceus VSTAR",
+    "Hisuian Samurott V",
+    "Hisuian Samurott VSTAR",
+    "Heatran V",
+    "Heatran VMAX",
+    "Zeraora VMAX",
+    "Deoxys VMAX",
+    "Mawile V",
+    "Mawile VSTAR",
+    "Honchkrow V",
+    "Raichu V",
+    "Enamorus V",
+    "Flygon V",
+    "Garchomp V",
+    "Wyrdeer V",
+    "Cynthia's Ambition",
+    "Cyllene",
+    "Kamado",
+    "Arezu",
+    "Zisu",
+  ],
+  exclusiveNote: GO_EXCLUSIVE_NOTE,
+  laterThan: 'swsh12pt5gg',
+  tierMeaning: {
+    RRR: 'Pokémon VMAX and VSTAR',
+    AR: 'Pokémon illustration cards (Galarian Gallery in English)',
+    SAR: 'Illustrated Pokémon V, VSTAR and VMAX and Supporters',
+    SR: 'Full art and alternate art Pokémon V, and full art Supporters',
+    HR: 'Rainbow Pokémon VSTAR and VMAX, and rainbow Supporters',
+    UR: "Gold Pok\u00e9mon VSTAR, Items, Stadiums and Energy",
+  },
+}

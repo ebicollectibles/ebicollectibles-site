@@ -6,7 +6,7 @@
 // the post itself.
 import { SITE_URL, R2_IMAGE_HOST } from '~/lib/gem-sets/constants'
 
-export type BlogPostSlug = 'chinese-pokemon-sets-in-order' | 'how-to-read-chinese-pokemon-cards' | 'chinese-pokemon-card-rarities' | 'chinese-pokemon-slim-vs-jumbo' | 'are-chinese-pokemon-cards-real' | 'simplified-vs-traditional-chinese-pokemon-cards' | 'chinese-vs-english-pokemon-cards' | 'are-chinese-pokemon-cards-tournament-legal' | 'chinese-exclusive-pokemon-cards' | 'what-is-a-gem-pack' | 'chinese-pokemon-set-english-equivalents' | 'gem-vol-7-release-news' | 'gem-vol-7-set-guide' | 'gem-vol-7-card-origins' | 'gem-vol-6-release-news' | 'gem-vol-6-set-guide' | 'gem-vol-6-card-origins' | 'gem-vol-5-release-news' | 'gem-vol-5-set-guide' | 'gem-vol-5-card-origins' | 'gem-vol-4-release-news' | 'gem-vol-4-set-guide' | 'gem-vol-4-card-origins' | 'gem-vol-3-release-news' | 'gem-vol-3-set-guide' | 'gem-vol-3-card-origins' | 'gem-vol-2-release-news' | 'gem-vol-2-set-guide' | 'gem-vol-2-card-origins' | 'gem-vol-1-release-news' | 'gem-vol-1-set-guide' | 'gem-vol-1-card-origins' | '30th-celebration-release-news' | '30th-celebration-set-guide' | '30th-celebration-card-origins' | 'chasing-glory-release-news' | 'chasing-glory-set-guide' | 'chasing-glory-card-origins' | 'terastal-gathering-release-news' | 'terastal-gathering-set-guide' | 'terastal-gathering-card-origins' | 'reward-round-release-news' | 'reward-round-set-guide' | 'reward-round-card-origins' | 'fearless-terastal-release-news' | 'fearless-terastal-set-guide' | 'fearless-terastal-card-origins' | 'eternal-birth-release-news' | 'eternal-birth-set-guide' | 'eternal-birth-card-origins' | 'miracle-journey-release-news' | 'miracle-journey-set-guide' | 'miracle-journey-card-origins' | 'black-crystal-blaze-release-news' | 'black-crystal-blaze-set-guide' | 'black-crystal-blaze-card-origins' | 'black-bolt-white-flare-release-news' | 'black-bolt-set-guide' | 'black-bolt-card-origins' | 'white-flare-set-guide' | 'white-flare-card-origins' | 'true-mystery-release-news' | 'true-mystery-set-guide' | 'true-mystery-card-origins' | 'blade-awakening-release-news' | 'blade-awakening-set-guide' | 'blade-awakening-card-origins' | 'brilliant-fantasy-release-news' | 'brilliant-fantasy-set-guide' | 'brilliant-fantasy-card-origins' | 'stellar-crystal-release-news' | 'stellar-crystal-set-guide' | 'stellar-crystal-card-origins' | 'pikachu-dream-painting-figures-release-news' | 'funism-ditto-palm-size-wonders-release-news' | 'team-rocket-briefcase-release-news' | 'pikachu-gift-box-release-news' | 'day-night-gift-box-release-news' | 'greninja-sylveon-display-set-release-news' | 'charizard-figure-box-release-news' | 'nuzzle-cheeks-plush-card-display-release-news' | 'eevee-gift-box-release-news' | 'gem-badge-set-1-release-news' | 'gem-badge-set-2-release-news' | 'pikachu-30th-plush-keychain-release-news' | 'funism-first-partner-mini-figures-release-news' | 'first-partner-30th-vol-1-release-news' | 'first-partner-30th-vol-2-release-news' | 'first-partner-30th-vol-3-release-news' | 'aura-seeker-release-news' | 'pokemon-30th-shanghai-gold-pikachu-cards-news' | '30th-celebration-pikachu-cards-artists' | 'futuristic-pikachu-box-release-news' | 'lisia-gift-box-release-news' | 'ogerpon-mask-gift-box-release-news' | 'lillie-n-battle-box-release-news' | 'japanese-30th-celebration-release-news' | 'storm-emeralda-release-news' | 'master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news' | 'master-strategy-deck-charizard-gardevoir-miraidon-release-news' | 'espeon-umbreon-deluxe-deck-release-news' | 'journey-gift-boxes-release-news' | 'collect-151-first-partner-display-sets-release-news' | 'eevee-dream-painting-figures-release-news' | 'dream-painting-151-vol-1-release-news' | 'dream-painting-water-vol-2-release-news' | 'chinese-gem-pack-hit-rates' | 'chinese-booster-box-guaranteed-hits' | 'collect-151-journey-release-news' | 'collect-151-hope-release-news' | 'collect-151-surprise-release-news' | 'collect-151-gathering-release-news' | 'collect-151-set-guide' | 'collect-151-card-origins' | 'dynamax-clash-thunder-release-news' | 'dynamax-clash-thunder-card-origins' | 'dynamax-clash-thunder-set-guide' | 'dynamax-clash-flame-release-news' | 'dynamax-clash-flame-card-origins' | 'dynamax-clash-flame-set-guide' | 'dynamax-tactics-release-news' | 'dynamax-tactics-card-origins' | 'dynamax-tactics-set-guide' | 'vivid-portrayals-obsidian-release-news' | 'vivid-portrayals-obsidian-card-origins' | 'vivid-portrayals-obsidian-set-guide' | 'vivid-portrayals-indigo-release-news' | 'vivid-portrayals-indigo-card-origins' | 'vivid-portrayals-indigo-set-guide' | 'brilliant-counterattack-release-news' | 'brilliant-counterattack-card-origins' | 'brilliant-counterattack-set-guide' | 'primordial-arts-overgrow-release-news' | 'primordial-arts-overgrow-card-origins' | 'primordial-arts-overgrow-set-guide' | 'primordial-arts-torrent-release-news' | 'primordial-arts-torrent-card-origins' | 'primordial-arts-torrent-set-guide' | 'scorching-skies-release-news' | 'scorching-skies-card-origins' | 'scorching-skies-set-guide' | 'polychromatic-gathering-friends-release-news' | 'polychromatic-gathering-friends-card-origins' | 'polychromatic-gathering-friends-set-guide' | 'polychromatic-gathering-origin-release-news' | 'polychromatic-gathering-origin-card-origins' | 'polychromatic-gathering-origin-set-guide' | 'flame-dance-of-the-end-release-news' | 'flame-dance-of-the-end-card-origins' | 'flame-dance-of-the-end-set-guide'
+export type BlogPostSlug = 'chinese-pokemon-sets-in-order' | 'how-to-read-chinese-pokemon-cards' | 'chinese-pokemon-card-rarities' | 'chinese-pokemon-slim-vs-jumbo' | 'are-chinese-pokemon-cards-real' | 'simplified-vs-traditional-chinese-pokemon-cards' | 'chinese-vs-english-pokemon-cards' | 'are-chinese-pokemon-cards-tournament-legal' | 'chinese-exclusive-pokemon-cards' | 'what-is-a-gem-pack' | 'chinese-pokemon-set-english-equivalents' | 'gem-vol-7-release-news' | 'gem-vol-7-set-guide' | 'gem-vol-7-card-origins' | 'gem-vol-6-release-news' | 'gem-vol-6-set-guide' | 'gem-vol-6-card-origins' | 'gem-vol-5-release-news' | 'gem-vol-5-set-guide' | 'gem-vol-5-card-origins' | 'gem-vol-4-release-news' | 'gem-vol-4-set-guide' | 'gem-vol-4-card-origins' | 'gem-vol-3-release-news' | 'gem-vol-3-set-guide' | 'gem-vol-3-card-origins' | 'gem-vol-2-release-news' | 'gem-vol-2-set-guide' | 'gem-vol-2-card-origins' | 'gem-vol-1-release-news' | 'gem-vol-1-set-guide' | 'gem-vol-1-card-origins' | '30th-celebration-release-news' | '30th-celebration-set-guide' | '30th-celebration-card-origins' | 'chasing-glory-release-news' | 'chasing-glory-set-guide' | 'chasing-glory-card-origins' | 'terastal-gathering-release-news' | 'terastal-gathering-set-guide' | 'terastal-gathering-card-origins' | 'reward-round-release-news' | 'reward-round-set-guide' | 'reward-round-card-origins' | 'fearless-terastal-release-news' | 'fearless-terastal-set-guide' | 'fearless-terastal-card-origins' | 'eternal-birth-release-news' | 'eternal-birth-set-guide' | 'eternal-birth-card-origins' | 'miracle-journey-release-news' | 'miracle-journey-set-guide' | 'miracle-journey-card-origins' | 'black-crystal-blaze-release-news' | 'black-crystal-blaze-set-guide' | 'black-crystal-blaze-card-origins' | 'black-bolt-white-flare-release-news' | 'black-bolt-set-guide' | 'black-bolt-card-origins' | 'white-flare-set-guide' | 'white-flare-card-origins' | 'true-mystery-release-news' | 'true-mystery-set-guide' | 'true-mystery-card-origins' | 'blade-awakening-release-news' | 'blade-awakening-set-guide' | 'blade-awakening-card-origins' | 'brilliant-fantasy-release-news' | 'brilliant-fantasy-set-guide' | 'brilliant-fantasy-card-origins' | 'stellar-crystal-release-news' | 'stellar-crystal-set-guide' | 'stellar-crystal-card-origins' | 'pikachu-dream-painting-figures-release-news' | 'funism-ditto-palm-size-wonders-release-news' | 'team-rocket-briefcase-release-news' | 'pikachu-gift-box-release-news' | 'day-night-gift-box-release-news' | 'greninja-sylveon-display-set-release-news' | 'charizard-figure-box-release-news' | 'nuzzle-cheeks-plush-card-display-release-news' | 'eevee-gift-box-release-news' | 'gem-badge-set-1-release-news' | 'gem-badge-set-2-release-news' | 'pikachu-30th-plush-keychain-release-news' | 'funism-first-partner-mini-figures-release-news' | 'first-partner-30th-vol-1-release-news' | 'first-partner-30th-vol-2-release-news' | 'first-partner-30th-vol-3-release-news' | 'aura-seeker-release-news' | 'pokemon-30th-shanghai-gold-pikachu-cards-news' | '30th-celebration-pikachu-cards-artists' | 'futuristic-pikachu-box-release-news' | 'lisia-gift-box-release-news' | 'ogerpon-mask-gift-box-release-news' | 'lillie-n-battle-box-release-news' | 'japanese-30th-celebration-release-news' | 'storm-emeralda-release-news' | 'master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news' | 'master-strategy-deck-charizard-gardevoir-miraidon-release-news' | 'espeon-umbreon-deluxe-deck-release-news' | 'journey-gift-boxes-release-news' | 'collect-151-first-partner-display-sets-release-news' | 'eevee-dream-painting-figures-release-news' | 'dream-painting-151-vol-1-release-news' | 'dream-painting-water-vol-2-release-news' | 'chinese-gem-pack-hit-rates' | 'chinese-booster-box-guaranteed-hits' | 'collect-151-journey-release-news' | 'collect-151-hope-release-news' | 'collect-151-surprise-release-news' | 'collect-151-gathering-release-news' | 'collect-151-set-guide' | 'collect-151-card-origins' | 'dynamax-clash-thunder-release-news' | 'dynamax-clash-thunder-card-origins' | 'dynamax-clash-thunder-set-guide' | 'dynamax-clash-flame-release-news' | 'dynamax-clash-flame-card-origins' | 'dynamax-clash-flame-set-guide' | 'dynamax-tactics-release-news' | 'dynamax-tactics-card-origins' | 'dynamax-tactics-set-guide' | 'vivid-portrayals-obsidian-release-news' | 'vivid-portrayals-obsidian-card-origins' | 'vivid-portrayals-obsidian-set-guide' | 'vivid-portrayals-indigo-release-news' | 'vivid-portrayals-indigo-card-origins' | 'vivid-portrayals-indigo-set-guide' | 'brilliant-counterattack-release-news' | 'brilliant-counterattack-card-origins' | 'brilliant-counterattack-set-guide' | 'primordial-arts-overgrow-release-news' | 'primordial-arts-overgrow-card-origins' | 'primordial-arts-overgrow-set-guide' | 'primordial-arts-torrent-release-news' | 'primordial-arts-torrent-card-origins' | 'primordial-arts-torrent-set-guide' | 'scorching-skies-release-news' | 'scorching-skies-card-origins' | 'scorching-skies-set-guide' | 'polychromatic-gathering-friends-release-news' | 'polychromatic-gathering-friends-card-origins' | 'polychromatic-gathering-friends-set-guide' | 'polychromatic-gathering-origin-release-news' | 'polychromatic-gathering-origin-card-origins' | 'polychromatic-gathering-origin-set-guide' | 'flame-dance-of-the-end-release-news' | 'flame-dance-of-the-end-card-origins' | 'flame-dance-of-the-end-set-guide' | 'gallant-galaxy-charm-release-news' | 'gallant-galaxy-charm-card-origins' | 'gallant-galaxy-charm-set-guide' | 'gallant-galaxy-brave-release-news' | 'gallant-galaxy-brave-card-origins' | 'gallant-galaxy-brave-set-guide'
 
 export interface BlogPostSummary {
   slug: BlogPostSlug
@@ -2458,6 +2458,102 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     heroAlt: 'The Flame Dance of the End alternate art Inteleon VMAX in front of the Garbodor VMAX and Aroma Lady Hyper Rares and the Mimikyu V and VMAX Character Super Rares',
     glow1: 'rgb(90 150 230 / .26)',
     glow2: 'rgb(200 90 60 / .26)',
+  },
+  {
+    slug: 'gallant-galaxy-charm-release-news',
+    path: '/blog/gallant-galaxy-charm-release-news',
+    title: 'Gallant Galaxy: Charm (CS5a) Set Overview: Hisuian Typhlosion VSTAR, Packs and Every Rarity',
+    excerpt:
+      'Gallant Galaxy: Charm (CS5aC) is the Fire, Lightning, Psychic and Darkness half of Gallant Galaxy, released in mainland China on June 18, 2024. How it was sold, its 176 cards and every rarity.',
+    seoTitle: 'Pokémon Gallant Galaxy: Charm (CS5aC) Set Overview',
+    seoDescription:
+      'Simplified Chinese Gallant Galaxy: Charm (CS5aC), June 18, 2024: 5-card and 25-card packs, 176 cards, every rarity and the English sets its cards come from.',
+    tag: 'Set overview',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/gallant-galaxy-charm-overview-hero.webp`,
+    heroAlt: 'The Gallant Galaxy: Charm Hisuian Typhlosion VSTAR Hyper Rare in front, with the Charizard V Special Art Rare and the Charizard VSTAR Hyper Rare behind it',
+    glow1: 'rgb(240 110 60 / .26)',
+    glow2: 'rgb(90 70 160 / .30)',
+  },
+  {
+    slug: 'gallant-galaxy-charm-card-origins',
+    path: '/blog/gallant-galaxy-charm-card-origins',
+    title: 'Where Every Gallant Galaxy: Charm Card Comes From',
+    excerpt:
+      'Where all 176 Gallant Galaxy: Charm (CS5aC) cards come from: 66 from Astral Radiance, 51 from Brilliant Stars, 24 from Lost Origin and 28 from five other sources, plus 7 Chinese Exclusives.',
+    seoTitle: 'Gallant Galaxy: Charm (CS5aC) Card Origins: English Matches',
+    seoDescription:
+      'Where all 176 Pokémon TCG Gallant Galaxy: Charm (CS5aC) cards come from: 66 Astral Radiance, 51 Brilliant Stars, 24 Lost Origin, 7 Chinese Exclusives.',
+    tag: 'Collecting guide',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/gallant-galaxy-charm-origins-hero.webp`,
+    heroAlt: 'The Gallant Galaxy: Charm Hisuian Typhlosion VSTAR Hyper Rare beside tiles for Astral Radiance, Brilliant Stars, Lost Origin, the Chinese Exclusives and other sources',
+    glow1: 'rgb(240 110 60 / .26)',
+    glow2: 'rgb(90 70 160 / .30)',
+  },
+  {
+    slug: 'gallant-galaxy-charm-set-guide',
+    path: '/blog/gallant-galaxy-charm-set-guide',
+    title: 'Gallant Galaxy: Charm Set Guide: Every Secret Card and the Master Set',
+    excerpt:
+      'Every secret card in Gallant Galaxy: Charm (CS5aC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 275-card master set.',
+    seoTitle: 'Gallant Galaxy: Charm (CS5aC) Set Guide: Secret Cards',
+    seoDescription:
+      'Pokémon TCG Gallant Galaxy: Charm (CS5aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 275-card master set.',
+    tag: 'Set guide',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/gallant-galaxy-charm-guide-hero.webp`,
+    heroAlt: 'The Gallant Galaxy: Charm Hisuian Typhlosion VSTAR Hyper Rare in front of four more Hyper Rares: Charizard VSTAR, Mewtwo VSTAR, Arceus VSTAR and Cynthia\'s Ambition',
+    glow1: 'rgb(240 110 60 / .26)',
+    glow2: 'rgb(90 70 160 / .30)',
+  },
+  {
+    slug: 'gallant-galaxy-brave-release-news',
+    path: '/blog/gallant-galaxy-brave-release-news',
+    title: 'Gallant Galaxy: Brave (CS5b) Set Overview: Lucario VSTAR, Packs and Every Rarity',
+    excerpt:
+      'Gallant Galaxy: Brave (CS5bC) is the Grass, Water, Fighting and Metal half of Gallant Galaxy, released in mainland China on June 18, 2024. How it was sold, its 178 cards and every rarity.',
+    seoTitle: 'Pokémon Gallant Galaxy: Brave (CS5bC) Set Overview',
+    seoDescription:
+      'Simplified Chinese Gallant Galaxy: Brave (CS5bC), June 18, 2024: 5-card and 25-card packs, 178 cards, every rarity and the English sets its cards come from.',
+    tag: 'Set overview',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/gallant-galaxy-brave-overview-hero.webp`,
+    heroAlt: 'The Gallant Galaxy: Brave Lucario VSTAR Special Art Rare in front, with the Lucario VSTAR Hyper Rare and the Suicune V Special Art Rare behind it',
+    glow1: 'rgb(70 120 220 / .28)',
+    glow2: 'rgb(220 180 70 / .22)',
+  },
+  {
+    slug: 'gallant-galaxy-brave-card-origins',
+    path: '/blog/gallant-galaxy-brave-card-origins',
+    title: 'Where Every Gallant Galaxy: Brave Card Comes From',
+    excerpt:
+      'Where all 178 Gallant Galaxy: Brave (CS5bC) cards come from: 66 from Astral Radiance, 36 from Lost Origin, 34 from Brilliant Stars and 35 from six other sources, plus 7 Chinese Exclusives.',
+    seoTitle: 'Gallant Galaxy: Brave (CS5bC) Card Origins: English Matches',
+    seoDescription:
+      'Where all 178 Pokémon TCG Gallant Galaxy: Brave (CS5bC) cards come from: 66 Astral Radiance, 36 Lost Origin, 34 Brilliant Stars, 7 Chinese Exclusives.',
+    tag: 'Collecting guide',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/gallant-galaxy-brave-origins-hero.webp`,
+    heroAlt: 'The Gallant Galaxy: Brave Lucario VSTAR Special Art Rare beside tiles for Astral Radiance, Lost Origin, Brilliant Stars, the Chinese Exclusives and other sources',
+    glow1: 'rgb(70 120 220 / .28)',
+    glow2: 'rgb(220 180 70 / .22)',
+  },
+  {
+    slug: 'gallant-galaxy-brave-set-guide',
+    path: '/blog/gallant-galaxy-brave-set-guide',
+    title: 'Gallant Galaxy: Brave Set Guide: Every Secret Card and the Master Set',
+    excerpt:
+      'Every secret card in Gallant Galaxy: Brave (CS5bC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 280-card master set.',
+    seoTitle: 'Gallant Galaxy: Brave (CS5bC) Set Guide: Secret Cards',
+    seoDescription:
+      'Pokémon TCG Gallant Galaxy: Brave (CS5bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 280-card master set.',
+    tag: 'Set guide',
+    date: '2026-11-28',
+    heroImage: `${SITE_URL}/assets/blog/gallant-galaxy-brave-guide-hero.webp`,
+    heroAlt: 'The Gallant Galaxy: Brave Lucario VSTAR Special Art Rare in front of four Hyper Rares: Lucario VSTAR, Origin Forme Palkia VSTAR, Origin Forme Dialga VSTAR and Irida',
+    glow1: 'rgb(70 120 220 / .28)',
+    glow2: 'rgb(220 180 70 / .22)',
   },
 ]
 

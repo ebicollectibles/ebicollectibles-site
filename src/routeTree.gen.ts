@@ -119,6 +119,12 @@ import { Route as BlogFlameDanceOfTheEndSetGuideRouteImport } from './routes/blo
 import { Route as BlogFunismDittoPalmSizeWondersReleaseNewsRouteImport } from './routes/blog/funism-ditto-palm-size-wonders-release-news'
 import { Route as BlogFunismFirstPartnerMiniFiguresReleaseNewsRouteImport } from './routes/blog/funism-first-partner-mini-figures-release-news'
 import { Route as BlogFuturisticPikachuBoxReleaseNewsRouteImport } from './routes/blog/futuristic-pikachu-box-release-news'
+import { Route as BlogGallantGalaxyBraveCardOriginsRouteImport } from './routes/blog/gallant-galaxy-brave-card-origins'
+import { Route as BlogGallantGalaxyBraveReleaseNewsRouteImport } from './routes/blog/gallant-galaxy-brave-release-news'
+import { Route as BlogGallantGalaxyBraveSetGuideRouteImport } from './routes/blog/gallant-galaxy-brave-set-guide'
+import { Route as BlogGallantGalaxyCharmCardOriginsRouteImport } from './routes/blog/gallant-galaxy-charm-card-origins'
+import { Route as BlogGallantGalaxyCharmReleaseNewsRouteImport } from './routes/blog/gallant-galaxy-charm-release-news'
+import { Route as BlogGallantGalaxyCharmSetGuideRouteImport } from './routes/blog/gallant-galaxy-charm-set-guide'
 import { Route as BlogGemBadgeSet1ReleaseNewsRouteImport } from './routes/blog/gem-badge-set-1-release-news'
 import { Route as BlogGemBadgeSet2ReleaseNewsRouteImport } from './routes/blog/gem-badge-set-2-release-news'
 import { Route as BlogGemVol1CardOriginsRouteImport } from './routes/blog/gem-vol-1-card-origins'
@@ -881,6 +887,42 @@ const BlogFuturisticPikachuBoxReleaseNewsRoute =
   BlogFuturisticPikachuBoxReleaseNewsRouteImport.update({
     id: '/blog/futuristic-pikachu-box-release-news',
     path: '/blog/futuristic-pikachu-box-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogGallantGalaxyBraveCardOriginsRoute =
+  BlogGallantGalaxyBraveCardOriginsRouteImport.update({
+    id: '/blog/gallant-galaxy-brave-card-origins',
+    path: '/blog/gallant-galaxy-brave-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogGallantGalaxyBraveReleaseNewsRoute =
+  BlogGallantGalaxyBraveReleaseNewsRouteImport.update({
+    id: '/blog/gallant-galaxy-brave-release-news',
+    path: '/blog/gallant-galaxy-brave-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogGallantGalaxyBraveSetGuideRoute =
+  BlogGallantGalaxyBraveSetGuideRouteImport.update({
+    id: '/blog/gallant-galaxy-brave-set-guide',
+    path: '/blog/gallant-galaxy-brave-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogGallantGalaxyCharmCardOriginsRoute =
+  BlogGallantGalaxyCharmCardOriginsRouteImport.update({
+    id: '/blog/gallant-galaxy-charm-card-origins',
+    path: '/blog/gallant-galaxy-charm-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogGallantGalaxyCharmReleaseNewsRoute =
+  BlogGallantGalaxyCharmReleaseNewsRouteImport.update({
+    id: '/blog/gallant-galaxy-charm-release-news',
+    path: '/blog/gallant-galaxy-charm-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogGallantGalaxyCharmSetGuideRoute =
+  BlogGallantGalaxyCharmSetGuideRouteImport.update({
+    id: '/blog/gallant-galaxy-charm-set-guide',
+    path: '/blog/gallant-galaxy-charm-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogGemBadgeSet1ReleaseNewsRoute =
@@ -1811,6 +1853,12 @@ export interface FileRoutesByFullPath {
   '/blog/funism-ditto-palm-size-wonders-release-news': typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   '/blog/funism-first-partner-mini-figures-release-news': typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   '/blog/futuristic-pikachu-box-release-news': typeof BlogFuturisticPikachuBoxReleaseNewsRoute
+  '/blog/gallant-galaxy-brave-card-origins': typeof BlogGallantGalaxyBraveCardOriginsRoute
+  '/blog/gallant-galaxy-brave-release-news': typeof BlogGallantGalaxyBraveReleaseNewsRoute
+  '/blog/gallant-galaxy-brave-set-guide': typeof BlogGallantGalaxyBraveSetGuideRoute
+  '/blog/gallant-galaxy-charm-card-origins': typeof BlogGallantGalaxyCharmCardOriginsRoute
+  '/blog/gallant-galaxy-charm-release-news': typeof BlogGallantGalaxyCharmReleaseNewsRoute
+  '/blog/gallant-galaxy-charm-set-guide': typeof BlogGallantGalaxyCharmSetGuideRoute
   '/blog/gem-badge-set-1-release-news': typeof BlogGemBadgeSet1ReleaseNewsRoute
   '/blog/gem-badge-set-2-release-news': typeof BlogGemBadgeSet2ReleaseNewsRoute
   '/blog/gem-vol-1-card-origins': typeof BlogGemVol1CardOriginsRoute
@@ -2067,6 +2115,12 @@ export interface FileRoutesByTo {
   '/blog/funism-ditto-palm-size-wonders-release-news': typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   '/blog/funism-first-partner-mini-figures-release-news': typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   '/blog/futuristic-pikachu-box-release-news': typeof BlogFuturisticPikachuBoxReleaseNewsRoute
+  '/blog/gallant-galaxy-brave-card-origins': typeof BlogGallantGalaxyBraveCardOriginsRoute
+  '/blog/gallant-galaxy-brave-release-news': typeof BlogGallantGalaxyBraveReleaseNewsRoute
+  '/blog/gallant-galaxy-brave-set-guide': typeof BlogGallantGalaxyBraveSetGuideRoute
+  '/blog/gallant-galaxy-charm-card-origins': typeof BlogGallantGalaxyCharmCardOriginsRoute
+  '/blog/gallant-galaxy-charm-release-news': typeof BlogGallantGalaxyCharmReleaseNewsRoute
+  '/blog/gallant-galaxy-charm-set-guide': typeof BlogGallantGalaxyCharmSetGuideRoute
   '/blog/gem-badge-set-1-release-news': typeof BlogGemBadgeSet1ReleaseNewsRoute
   '/blog/gem-badge-set-2-release-news': typeof BlogGemBadgeSet2ReleaseNewsRoute
   '/blog/gem-vol-1-card-origins': typeof BlogGemVol1CardOriginsRoute
@@ -2324,6 +2378,12 @@ export interface FileRoutesById {
   '/blog/funism-ditto-palm-size-wonders-release-news': typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   '/blog/funism-first-partner-mini-figures-release-news': typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   '/blog/futuristic-pikachu-box-release-news': typeof BlogFuturisticPikachuBoxReleaseNewsRoute
+  '/blog/gallant-galaxy-brave-card-origins': typeof BlogGallantGalaxyBraveCardOriginsRoute
+  '/blog/gallant-galaxy-brave-release-news': typeof BlogGallantGalaxyBraveReleaseNewsRoute
+  '/blog/gallant-galaxy-brave-set-guide': typeof BlogGallantGalaxyBraveSetGuideRoute
+  '/blog/gallant-galaxy-charm-card-origins': typeof BlogGallantGalaxyCharmCardOriginsRoute
+  '/blog/gallant-galaxy-charm-release-news': typeof BlogGallantGalaxyCharmReleaseNewsRoute
+  '/blog/gallant-galaxy-charm-set-guide': typeof BlogGallantGalaxyCharmSetGuideRoute
   '/blog/gem-badge-set-1-release-news': typeof BlogGemBadgeSet1ReleaseNewsRoute
   '/blog/gem-badge-set-2-release-news': typeof BlogGemBadgeSet2ReleaseNewsRoute
   '/blog/gem-vol-1-card-origins': typeof BlogGemVol1CardOriginsRoute
@@ -2582,6 +2642,12 @@ export interface FileRouteTypes {
     | '/blog/funism-ditto-palm-size-wonders-release-news'
     | '/blog/funism-first-partner-mini-figures-release-news'
     | '/blog/futuristic-pikachu-box-release-news'
+    | '/blog/gallant-galaxy-brave-card-origins'
+    | '/blog/gallant-galaxy-brave-release-news'
+    | '/blog/gallant-galaxy-brave-set-guide'
+    | '/blog/gallant-galaxy-charm-card-origins'
+    | '/blog/gallant-galaxy-charm-release-news'
+    | '/blog/gallant-galaxy-charm-set-guide'
     | '/blog/gem-badge-set-1-release-news'
     | '/blog/gem-badge-set-2-release-news'
     | '/blog/gem-vol-1-card-origins'
@@ -2838,6 +2904,12 @@ export interface FileRouteTypes {
     | '/blog/funism-ditto-palm-size-wonders-release-news'
     | '/blog/funism-first-partner-mini-figures-release-news'
     | '/blog/futuristic-pikachu-box-release-news'
+    | '/blog/gallant-galaxy-brave-card-origins'
+    | '/blog/gallant-galaxy-brave-release-news'
+    | '/blog/gallant-galaxy-brave-set-guide'
+    | '/blog/gallant-galaxy-charm-card-origins'
+    | '/blog/gallant-galaxy-charm-release-news'
+    | '/blog/gallant-galaxy-charm-set-guide'
     | '/blog/gem-badge-set-1-release-news'
     | '/blog/gem-badge-set-2-release-news'
     | '/blog/gem-vol-1-card-origins'
@@ -3094,6 +3166,12 @@ export interface FileRouteTypes {
     | '/blog/funism-ditto-palm-size-wonders-release-news'
     | '/blog/funism-first-partner-mini-figures-release-news'
     | '/blog/futuristic-pikachu-box-release-news'
+    | '/blog/gallant-galaxy-brave-card-origins'
+    | '/blog/gallant-galaxy-brave-release-news'
+    | '/blog/gallant-galaxy-brave-set-guide'
+    | '/blog/gallant-galaxy-charm-card-origins'
+    | '/blog/gallant-galaxy-charm-release-news'
+    | '/blog/gallant-galaxy-charm-set-guide'
     | '/blog/gem-badge-set-1-release-news'
     | '/blog/gem-badge-set-2-release-news'
     | '/blog/gem-vol-1-card-origins'
@@ -3351,6 +3429,12 @@ export interface RootRouteChildren {
   BlogFunismDittoPalmSizeWondersReleaseNewsRoute: typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute: typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   BlogFuturisticPikachuBoxReleaseNewsRoute: typeof BlogFuturisticPikachuBoxReleaseNewsRoute
+  BlogGallantGalaxyBraveCardOriginsRoute: typeof BlogGallantGalaxyBraveCardOriginsRoute
+  BlogGallantGalaxyBraveReleaseNewsRoute: typeof BlogGallantGalaxyBraveReleaseNewsRoute
+  BlogGallantGalaxyBraveSetGuideRoute: typeof BlogGallantGalaxyBraveSetGuideRoute
+  BlogGallantGalaxyCharmCardOriginsRoute: typeof BlogGallantGalaxyCharmCardOriginsRoute
+  BlogGallantGalaxyCharmReleaseNewsRoute: typeof BlogGallantGalaxyCharmReleaseNewsRoute
+  BlogGallantGalaxyCharmSetGuideRoute: typeof BlogGallantGalaxyCharmSetGuideRoute
   BlogGemBadgeSet1ReleaseNewsRoute: typeof BlogGemBadgeSet1ReleaseNewsRoute
   BlogGemBadgeSet2ReleaseNewsRoute: typeof BlogGemBadgeSet2ReleaseNewsRoute
   BlogGemVol1CardOriginsRoute: typeof BlogGemVol1CardOriginsRoute
@@ -4270,6 +4354,48 @@ declare module '@tanstack/react-router' {
       path: '/blog/futuristic-pikachu-box-release-news'
       fullPath: '/blog/futuristic-pikachu-box-release-news'
       preLoaderRoute: typeof BlogFuturisticPikachuBoxReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/gallant-galaxy-brave-card-origins': {
+      id: '/blog/gallant-galaxy-brave-card-origins'
+      path: '/blog/gallant-galaxy-brave-card-origins'
+      fullPath: '/blog/gallant-galaxy-brave-card-origins'
+      preLoaderRoute: typeof BlogGallantGalaxyBraveCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/gallant-galaxy-brave-release-news': {
+      id: '/blog/gallant-galaxy-brave-release-news'
+      path: '/blog/gallant-galaxy-brave-release-news'
+      fullPath: '/blog/gallant-galaxy-brave-release-news'
+      preLoaderRoute: typeof BlogGallantGalaxyBraveReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/gallant-galaxy-brave-set-guide': {
+      id: '/blog/gallant-galaxy-brave-set-guide'
+      path: '/blog/gallant-galaxy-brave-set-guide'
+      fullPath: '/blog/gallant-galaxy-brave-set-guide'
+      preLoaderRoute: typeof BlogGallantGalaxyBraveSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/gallant-galaxy-charm-card-origins': {
+      id: '/blog/gallant-galaxy-charm-card-origins'
+      path: '/blog/gallant-galaxy-charm-card-origins'
+      fullPath: '/blog/gallant-galaxy-charm-card-origins'
+      preLoaderRoute: typeof BlogGallantGalaxyCharmCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/gallant-galaxy-charm-release-news': {
+      id: '/blog/gallant-galaxy-charm-release-news'
+      path: '/blog/gallant-galaxy-charm-release-news'
+      fullPath: '/blog/gallant-galaxy-charm-release-news'
+      preLoaderRoute: typeof BlogGallantGalaxyCharmReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/gallant-galaxy-charm-set-guide': {
+      id: '/blog/gallant-galaxy-charm-set-guide'
+      path: '/blog/gallant-galaxy-charm-set-guide'
+      fullPath: '/blog/gallant-galaxy-charm-set-guide'
+      preLoaderRoute: typeof BlogGallantGalaxyCharmSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/gem-badge-set-1-release-news': {
@@ -5417,6 +5543,16 @@ const rootRouteChildren: RootRouteChildren = {
     BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute,
   BlogFuturisticPikachuBoxReleaseNewsRoute:
     BlogFuturisticPikachuBoxReleaseNewsRoute,
+  BlogGallantGalaxyBraveCardOriginsRoute:
+    BlogGallantGalaxyBraveCardOriginsRoute,
+  BlogGallantGalaxyBraveReleaseNewsRoute:
+    BlogGallantGalaxyBraveReleaseNewsRoute,
+  BlogGallantGalaxyBraveSetGuideRoute: BlogGallantGalaxyBraveSetGuideRoute,
+  BlogGallantGalaxyCharmCardOriginsRoute:
+    BlogGallantGalaxyCharmCardOriginsRoute,
+  BlogGallantGalaxyCharmReleaseNewsRoute:
+    BlogGallantGalaxyCharmReleaseNewsRoute,
+  BlogGallantGalaxyCharmSetGuideRoute: BlogGallantGalaxyCharmSetGuideRoute,
   BlogGemBadgeSet1ReleaseNewsRoute: BlogGemBadgeSet1ReleaseNewsRoute,
   BlogGemBadgeSet2ReleaseNewsRoute: BlogGemBadgeSet2ReleaseNewsRoute,
   BlogGemVol1CardOriginsRoute: BlogGemVol1CardOriginsRoute,

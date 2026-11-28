@@ -112,3 +112,43 @@ export const POLYCHROMATIC_PRODUCTS = (half: 'Friends' | 'Origin'): SwshProduct[
   VARIETY_TREASURE_BOX('Polychromatic Gathering'),
   PARTNERS_GATHERING_BOX(`two Polychromatic Gathering: ${half} 25-card packs`),
 ]
+
+/** Pokémon China products with Gallant Galaxy packs (both halves unless noted). */
+export const GALLANT_PRODUCTS = (half: 'Charm' | 'Brave'): SwshProduct[] => [
+  { name: 'Gallant Galaxy V Starter Deck', zh: '勇魅群星 V起始卡组', released: 'June 18, 2024', contents: 'A ready-to-play 60-card deck' },
+  { name: 'Gallant Galaxy Deck Building Gift Box', zh: '勇魅群星 卡组构筑礼盒', released: 'June 18, 2024', contents: 'A random Pokémon V holo, Trainers, Energy and one random Gallant Galaxy 25-card pack' },
+  { name: 'Pokémon Card Display Set Gift Box Vol. 2', zh: '卡牌展示套礼盒 第二弹', released: 'June 18, 2024', contents: 'A display set with one random Gallant Galaxy 25-card pack' },
+  {
+    name: 'Irida and Adaman gift boxes (set box, binder boxes and sleeve boxes)',
+    zh: '珠贝&刚石套装礼盒 / 宝可梦收藏卡册礼盒 / 宝可梦艺术卡套礼盒',
+    released: 'June 18, 2024',
+    contents: 'Irida and Adaman promo cards and accessories, with Charm and Brave packs (three 25-card packs of each in the set box, two 5-card packs of each in the others)',
+  },
+  {
+    name: 'Dragon Resurgence Art Sleeves Gift Boxes (four designs)',
+    zh: '龙之再临宝可梦艺术卡套礼盒',
+    released: 'June 18 and August 2, 2024',
+    contents: 'A Dragon Resurgence theme pack and sleeves, with one Charm and one Brave 5-card pack',
+  },
+  {
+    name: 'Radiant Energy Art Sleeves Gift Boxes (five designs)',
+    zh: '辉耀能量 宝可梦艺术卡套礼盒',
+    released: 'July 12, 2024',
+    contents: 'Radiant Energy theme packs and sleeves, with 30 random Gallant Galaxy 5-card packs',
+  },
+  half === 'Charm'
+    ? { name: 'Card Display Set: Hisuian Typhlosion', zh: '卡牌展示组合 洗翠火暴兽', released: 'August 2, 2024', contents: 'A Hisuian Typhlosion display frame, one Charm 25-card pack and one Overshadowed Radiance pack' }
+    : { name: 'Card Display Set: Lucario', zh: '卡牌展示组合 路卡利欧', released: 'August 2, 2024', contents: 'A Lucario display frame, one Brave 25-card pack and one Overshadowed Radiance pack' },
+  { name: 'Battle Accessory Gift Box: Hisuian Days', zh: '对战周边礼盒 洗翠日常', released: 'August 2, 2024', contents: 'Battle accessories with one random Gallant Galaxy 5-card pack' },
+  {
+    name: 'Radiant Energy Collection Binder Gift Boxes (Fire, Fighting and Darkness)',
+    zh: '辉耀能量 宝可梦收藏卡册礼盒',
+    released: 'August 2, 2024',
+    contents: 'A binder and Radiant Energy theme packs, with six random Gallant Galaxy 25-card packs',
+  },
+  VARIETY_TREASURE_BOX('Gallant Galaxy'),
+  PARTNERS_GATHERING_BOX(`two Gallant Galaxy: ${half} 25-card packs`),
+]
+
+export const GO_EXCLUSIVE_NOTE =
+  'They are the cards that came from the Japanese Pokémon GO set (S10b): the Simplified Chinese printing gives them new illustrations and drops the Pokémon GO logo.'

@@ -5,6 +5,7 @@ import { chunk } from '~/lib/chunk'
 import { Zh } from '~/components/blog/Zh'
 import { RarityAbbr, rarityFullName } from '~/components/blog/RarityAbbr'
 import { RARITY_NAME } from '~/components/blog/rarityNames'
+import { ChineseExclusiveBadge } from '~/components/blog/ChineseExclusive'
 import { BlogPostLayout } from '~/components/blog/BlogPostLayout'
 import { safeJsonLd } from '~/lib/gem-sets/head'
 import { BLOG_SITE_URL, blogSeoDescription, blogSeoTitle, blogShareImage, type BlogPostSummary } from '~/data/blog-posts'
@@ -163,14 +164,62 @@ function DataTable({ caption, head, rows }: { caption: string; head: string[]; r
   )
 }
 
+const isExclusive = (set: SwshBlogSet, c: SwshCard) => (set.data.exclusiveCardNumbers ?? []).includes(c.number)
+
+/** The set's Chinese Exclusives, in number order. */
+const exclusivesOf = (set: SwshBlogSet) => set.data.cards.filter((c) => isExclusive(set, c))
+
+/** Each Chinese Exclusive with its image, badge and the English Pokémon GO card it replaces. */
+function ExclusiveList({ set }: { set: SwshBlogSet }) {
+  const ex = exclusivesOf(set)
+  const replaces = (c: SwshCard) => set.origins.find((o) => o[0] === c.number.slice(0, 3) && o[1] === 'cn')?.[2]
+  return (
+    <ul className={`card-grid cols-${ex.length >= 4 ? 4 : 3}`}>
+      {ex.map((c) => (
+        <li key={c.number}>
+          <figure>
+            <img src={c.image} alt={`${c.name} ${c.number} ${rarityFullName(c.rarity)}, Chinese Exclusive, ${set.name}`} loading="lazy" width={300} height={419} />
+            <figcaption>
+              <ChineseExclusiveBadge />
+              <strong>{c.name}</strong>
+              {c.number} · {rarityFullName(c.rarity)}
+              {replaces(c) ? ` · replaces ${replaces(c)}` : ''}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** The "Does <set> have Chinese Exclusives?" FAQ entry, shared by all three posts. */
+function exclusiveFaq(set: SwshBlogSet, noEnglish: number): Faq {
+  const ex = exclusivesOf(set)
+  return {
+    q: `Does ${set.name} have Chinese Exclusives?`,
+    a: ex.length
+      ? `Yes, ${ex.length}: ${andList(ex.map((c) => `${c.name} ${c.number.slice(0, 3)}`))}. ${set.exclusiveNote ?? ''}`.trim()
+      : noEnglish
+        ? `No. Every card's art was printed outside China too.`
+        : `No. Every card in ${set.name} matches an English card with the same illustration.`,
+  }
+}
+
 function Gallery({ set, cards, cols }: { set: SwshBlogSet; cards: SwshCard[]; cols: number }) {
   return (
     <ul className={`card-grid cols-${cols}`}>
       {cards.map((c) => (
         <li key={c.number}>
           <figure>
-            <img src={c.image} alt={`${c.name} ${c.number} ${rarityFullName(c.rarity)}, ${set.name}`} loading="lazy" width={300} height={419} />
+            <img
+              src={c.image}
+              alt={`${c.name} ${c.number} ${rarityFullName(c.rarity)}${isExclusive(set, c) ? ', Chinese Exclusive' : ''}, ${set.name}`}
+              loading="lazy"
+              width={300}
+              height={419}
+            />
             <figcaption>
+              {isExclusive(set, c) && <ChineseExclusiveBadge />}
               <strong>{c.name}</strong>
               {c.number} · {rarityFullName(c.rarity)}
             </figcaption>
@@ -215,7 +264,8 @@ function originStats(set: SwshBlogSet) {
   const top = counts.slice(0, 3).map((c) => c.s)
   /** Cards whose art has no English print. */
   const noEn = rows.filter((r) => r.src === 'jp')
-  return { f, rows, counts, top, noEn }
+  const ex = rows.filter((r) => r.src === 'cn')
+  return { f, rows, counts, top, noEn, ex }
 }
 
 /** How a main-set rarity reads in a list: "mixes Commons, Uncommons, Rares, Pokémon V, ..." */
@@ -232,7 +282,8 @@ const plural = (name: string) => (name === 'Shiny' ? 'Shiny cards' : `${name}s`)
 
 export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post: BlogPostSummary; status: Status }) {
   const f = facts(set)
-  const { counts, noEn } = originStats(set)
+  const { counts, noEn, ex } = originStats(set)
+  const noTwin = noEn.length + ex.length
   const headline = set.headline.map((n) => f.byNo.get(n)!).filter(Boolean)
   const lead = headline[0]
   const topSecret = f.tiers.filter((t) => t.inSecret)
@@ -251,8 +302,9 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
     },
     {
       q: `Is ${set.name} the same as an English set?`,
-      a: `No. Its cards match several English Sword & Shield sets, mostly ${enList.join(', ')}${others > 0 ? `, plus ${others} more` : ''}. Our card origins guide lists the English twin of every card${noEn.length ? ' that has one' : ''}.`,
+      a: `No. Its cards match several English Sword & Shield sets, mostly ${enList.join(', ')}${others > 0 ? `, plus ${others} more` : ''}. Our card origins guide lists the English twin of every card${noTwin ? ' that has one' : ''}.`,
     },
+    exclusiveFaq(set, noEn.length),
     ...(set.partner
       ? [{ q: `What is the difference between ${set.name} and ${set.partner.name}?`, a: `They are the two halves of one release, out on the same day with separate card lists and their own packs. ${set.theme}` }]
       : []),
@@ -266,6 +318,7 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
     { id: 'packs', label: 'How it was sold' },
     { id: 'rarities', label: 'Set size and rarities' },
     { id: 'headline', label: 'The cards to know' },
+    ...(ex.length ? [{ id: 'exclusives', label: 'The Chinese Exclusives' }] : []),
     { id: 'chinese-only', label: 'What only the Chinese printing has' },
     { id: 'origins', label: 'Where the cards come from' },
     ...(set.products.length ? [{ id: 'products', label: 'Other products with these packs' }] : []),
@@ -319,6 +372,12 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
               <dd>
                 {f.cards.length} cards: {set.mainCount} main set, {f.secret.length} secret
               </dd>
+              {ex.length > 0 && (
+                <>
+                  <dt>Chinese Exclusives</dt>
+                  <dd>{ex.length}</dd>
+                </>
+              )}
               <dt>Top rarities</dt>
               <dd>{topSecret.slice(-2).map((t) => t.name).reverse().join(' and ')}</dd>
               {set.partner && (
@@ -357,6 +416,17 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
         <p>{set.headlineNote}</p>
         <Gallery set={set} cards={headline} cols={3} />
 
+        {ex.length > 0 && (
+          <>
+            <h2 id="exclusives">The Chinese Exclusives</h2>
+            <p>
+              {set.name} has {ex.length} Chinese {ex.length === 1 ? 'Exclusive' : 'Exclusives'}, cards with art printed only in Simplified
+              Chinese. {set.exclusiveNote}
+            </p>
+            <ExclusiveList set={set} />
+          </>
+        )}
+
         <h2 id="chinese-only">What only the Chinese printing has</h2>
         <p>
           Every Common, Uncommon and Rare in {set.name} also comes as a reverse type holo with the same number, a print that only
@@ -366,8 +436,10 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
 
         <h2 id="origins">Where the cards come from</h2>
         <p>
-          {noEn.length
-            ? noEn.length === 1 ? `All but one card in ${set.name} has an English print with the same art` : `All but ${noEn.length} of the cards in ${set.name} have an English print with the same art`
+          {noTwin
+            ? noTwin === 1
+              ? `All but one card in ${set.name} has an English print with the same art`
+              : `All but ${noTwin} of the cards in ${set.name} have an English print with the same art`
             : `Every card in ${set.name} has an English print with the same art`}
           , spread across several Sword & Shield sets. By card count the biggest sources
           are {others > 0 ? `${enList.join(', ')}, with ${others} other English ${others === 1 ? 'source' : 'sources'} supplying the rest` : andList(enList)}. The{' '}
@@ -397,7 +469,8 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
 // ---------- card origins ----------
 
 export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post: BlogPostSummary; status: Status }) {
-  const { f, rows, counts, top, noEn } = originStats(set)
+  const { f, rows, counts, top, noEn, ex } = originStats(set)
+  const noTwin = noEn.length + ex.length
   const main = rows.filter((r) => +r.cn <= set.mainCount)
   const secret = rows.filter((r) => +r.cn > set.mainCount)
   const mainTop = (Object.keys(EN_SET_NAME) as EnSet[])
@@ -416,12 +489,14 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
   const shinyAll = rows.filter((r) => r.rarity === 'S' || r.rarity === 'SSR').length
   const ORDER = Object.keys(EN_SET_NAME) as EnSet[]
   const cutoff = ORDER.indexOf(set.laterThan ?? 'swsh45sv')
-  const isTg = (src: EnSet | 'jp') => src.endsWith('tg') || src.endsWith('gg')
-  const later = rows.filter((r) => r.src !== 'jp' && r.src !== 'swshp' && !isTg(r.src) && ORDER.indexOf(r.src) > cutoff)
+  const isTg = (src: EnSet | 'jp' | 'cn') => src.endsWith('tg') || src.endsWith('gg')
+  const later = rows.filter((r) => r.src !== 'jp' && r.src !== 'cn' && r.src !== 'swshp' && !isTg(r.src) && ORDER.indexOf(r.src) > cutoff)
   // Character Rares and Character Super Rares: Trainer Gallery cards in English.
   const chr = rows.filter((r) => r.rarity === 'CHR' || r.rarity === 'CSR')
-  const chrTg = chr.filter((r) => r.src !== 'jp' && isTg(r.src))
+  const chrTg = chr.filter((r) => r.src !== 'jp' && r.src !== 'cn' && isTg(r.src))
   const chrKinds = andList(['CHR', 'CSR'].filter((t) => chr.some((r) => r.rarity === t)).map((t) => RARITY_NAME[t]))
+  const art = rows.filter((r) => r.rarity === 'AR' || r.rarity === 'SAR')
+  const artBySet = [...ORDER, 'jp' as const, 'cn' as const].map((s) => ({ s, n: art.filter((r) => r.src === s).length })).filter((x) => x.n > 0)
   const chrBySet = ORDER.map((s) => ({ s, n: chrTg.filter((r) => r.src === s).length })).filter((x) => x.n > 0)
   const faq: Faq[] = [
     {
@@ -431,12 +506,7 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
         .map((c) => `${EN_SET_NAME[c.s]} (${c.n})`)
         .join(', ')}.`,
     },
-    {
-      q: `Are there any Chinese Exclusives in ${set.name}?`,
-      a: noEn.length
-        ? `No. Every card's art was printed outside China too. ${noEnText(noEn)}`
-        : `No. Every card in ${set.name} matches an English card with the same illustration.`,
-    },
+    exclusiveFaq(set, noEn.length),
     ...(shiny
       ? [
           {
@@ -467,7 +537,7 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
         updated={status.liveAt}
         wide
         post={post}
-        lede={`${set.name} collects cards from several English Sword & Shield sets. We matched ${noEn.length ? `every card that has one` : `all ${rows.length} cards`} to the English card with the same illustration.`}
+        lede={`${set.name} collects cards from several English Sword & Shield sets. We matched ${noTwin ? `every card that has one` : `all ${rows.length} cards`} to the English card with the same illustration.`}
         cta={{
           heading: `See every ${set.name} card`,
           body: `The full card list shows all ${rows.length} cards with their numbers and rarities.`,
@@ -477,7 +547,7 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
         <p>
           {set.name} (set code {set.code}) released on {set.releasedText}. It does not follow one English set: its {rows.length} cards match{' '}
           {counts.length} English sets and promos
-          {noEn.length ? `, and all but ${noEn.length === 1 ? 'one' : noEn.length} have an English twin with the same illustration` : ', and every card has an English twin with the same illustration'}. This
+          {noTwin ? `, and all but ${noTwin === 1 ? 'one' : noTwin} have an English twin with the same illustration` : ', and every card has an English twin with the same illustration'}. This
           guide maps every card.
         </p>
         <p>
@@ -496,11 +566,24 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
         </p>
 
         <h2 id="patterns">Patterns worth knowing</h2>
-        <p>
-          <strong>No Chinese Exclusives.</strong>{' '}
-          {noEn.length ? "Every card's art was printed outside China too." : 'Every card matches an English card with the same art.'} Unlike the newer
-          Scarlet & Violet sets, {set.name} has no cards drawn for China.
-        </p>
+        {ex.length > 0 ? (
+          <>
+            <p>
+              <strong>
+                {ex.length} Chinese {ex.length === 1 ? 'Exclusive' : 'Exclusives'}.
+              </strong>{' '}
+              {andList(ex.map((r) => `${r.name} ${r.cn}`))} {ex.length === 1 ? 'has' : 'have'} art printed only in Simplified Chinese.{' '}
+              {set.exclusiveNote}
+            </p>
+            <ExclusiveList set={set} />
+          </>
+        ) : (
+          <p>
+            <strong>No Chinese Exclusives.</strong>{' '}
+            {noEn.length ? "Every card's art was printed outside China too." : 'Every card matches an English card with the same art.'} Unlike the newer
+            Scarlet & Violet sets, {set.name} has no cards drawn for China.
+          </p>
+        )}
         {noEn.length > 0 && (
           <p>
             <strong>{noEn.length === 1 ? 'One card has' : `${noEn.length} cards have`} no English print.</strong> {noEnText(noEn)}
@@ -525,6 +608,12 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
               : `${chrTg.length === chr.length ? (chr.length === 2 ? 'Both' : `All ${chr.length}`) : `${chrTg.length} of the ${chr.length}`} ${chrKinds} cards match English Trainer Gallery cards: ${andList(chrBySet.map((c) => `${c.n} from ${EN_SET_NAME[c.s]}`))}.`}
           </p>
         )}
+        {art.length > 0 && (
+          <p>
+            <strong>Where the Art Rares come from.</strong> The {andList(['AR', 'SAR'].filter((t) => art.some((r) => r.rarity === t)).map((t) => plural(RARITY_NAME[t])))}{' '}
+            match {andList(artBySet.map((c) => `${c.n} from ${srcName(c.s)}`))}.
+          </p>
+        )}
         {later.length > 0 && (
           <p>
             <strong>{later.length === 1 ? 'One card comes from a later English set.' : 'Some cards come from later English sets.'}</strong>{' '}
@@ -544,7 +633,7 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
         <DataTable caption="English sources and card counts" head={['English source', 'Cards']} rows={counts.map((c) => [EN_SET_NAME[c.s], c.n])} />
 
         <h2 id="secret">All {secret.length} secret cards</h2>
-        <p>Every card above {set.mainCount}, with its English twin{noEn.length ? ' where there is one' : ''}.</p>
+        <p>Every card above {set.mainCount}, with its English twin{noTwin ? ' where there is one' : ''}.</p>
         <OriginsTable list={secret} caption="Secret cards and the English card each one matches" />
 
         <h2 id="main-set">The {main.length}-card main set</h2>
@@ -561,13 +650,13 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
   )
 }
 
-const srcName = (src: EnSet | 'jp') => (src === 'jp' ? 'Japanese' : EN_SET_NAME[src])
+const srcName = (src: EnSet | 'jp' | 'cn') => (src === 'jp' ? 'Japanese' : src === 'cn' ? 'Chinese Exclusive' : EN_SET_NAME[src])
 
 function noEnText(noEn: { cn: string; en: string; name: string; rarity: string }[]) {
   return `${noEn.map((r) => `${r.name} ${r.cn} (${rarityFullName(r.rarity)})`).join(' and ')} ${noEn.length === 1 ? 'uses' : 'use'} art from ${[...new Set(noEn.map((r) => r.en))].join(' and ')}, which English never printed.`
 }
 
-function OriginsTable({ list, caption }: { list: { cn: string; src: EnSet | 'jp'; en: string; illus: string; name: string; rarity: string }[]; caption: string }) {
+function OriginsTable({ list, caption }: { list: { cn: string; src: EnSet | 'jp' | 'cn'; en: string; illus: string; name: string; rarity: string }[]; caption: string }) {
   const captionId = useId()
   return (
     <div className="table-scroll table-tall" role="group" aria-labelledby={captionId} tabIndex={0}>
@@ -594,8 +683,9 @@ function OriginsTable({ list, caption }: { list: { cn: string; src: EnSet | 'jp'
                   </span>
                 </td>
                 <td>
-                  {r.src === 'jp' ? 'No English print' : `${EN_SET_NAME[r.src]} ${r.en}`}
+                  {r.src === 'cn' ? <ChineseExclusiveBadge /> : r.src === 'jp' ? 'No English print' : `${EN_SET_NAME[r.src]} ${r.en}`}
                   {r.src === 'jp' ? <span className="cell-sub">Source: {r.en}</span> : null}
+                  {r.src === 'cn' ? <span className="cell-sub">Replaces {r.en}</span> : null}
                   {r.illus ? <span className="cell-sub">Illus. {r.illus}</span> : null}
                 </td>
               </tr>
@@ -642,12 +732,14 @@ export function SwshGuidePost({ set, post, status }: { set: SwshBlogSet; post: B
       a: `${f.prints}: the ${f.cards.length} numbered cards plus a reverse type holo of each of the ${f.reverse} Commons, Uncommons and Rares.`,
     },
     { q: `How many secret cards are there?`, a: `${f.secret.length}, numbered ${p3(set.mainCount + 1)} to ${p3(f.cards.length)}: ${secretTiers.slice().reverse().map((t) => `${t.count} ${t.name}`).join(', ')}.` },
+    exclusiveFaq(set, set.origins.filter((o) => o[1] === 'jp').length),
     { q: 'What are the odds of pulling a Hyper Rare or Ultra Rare?', a: 'Pokémon China did not publish an odds chart for this set, so we do not estimate one. Its product pages give only the cards and holos in each pack.' },
   ]
   const toc = [
     { id: 'numbering', label: 'How the numbers work' },
     ...secretTiers.map((t) => ({ id: `tier-${t.tier.toLowerCase()}`, label: allOf(t.count, t.name) })),
     ...(ladder.length ? [{ id: 'ladders', label: 'One card, several rarities' }] : []),
+    ...(exclusivesOf(set).length ? [{ id: 'exclusives', label: 'The Chinese Exclusives' }] : []),
     { id: 'master-set', label: 'Chasing a master set' },
     { id: 'faq', label: 'FAQ' },
   ]
@@ -706,6 +798,17 @@ export function SwshGuidePost({ set, post, status }: { set: SwshBlogSet; post: B
               head={['Card', 'Main set', ...ladderCols.map(({ t }) => t.name)]}
               rows={ladder.map((l) => [l.name, l.main, ...ladderCols.map(({ i }) => l.nos[i])])}
             />
+          </>
+        )}
+
+        {exclusivesOf(set).length > 0 && (
+          <>
+            <h2 id="exclusives">The Chinese Exclusives</h2>
+            <p>
+              {exclusivesOf(set).length} cards in {set.name} have art printed only in Simplified Chinese. They sit in the main set at their usual
+              rarity, so they turn up in packs like any other card of that rarity. {set.exclusiveNote}
+            </p>
+            <ExclusiveList set={set} />
           </>
         )}
 

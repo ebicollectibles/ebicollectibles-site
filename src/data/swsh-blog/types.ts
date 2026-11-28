@@ -58,8 +58,9 @@ export const EN_SET_NAME: Record<EnSet, string> = {
 }
 
 /** [Chinese number, English set, English number, illustrator]. For a card whose art has no English print,
- * the set is 'jp' and the third field names the Japanese product it comes from. */
-export type SwshOrigin = [string, EnSet | 'jp', string, string]
+ * the set is 'jp' and the third field names the Japanese product it comes from. For a Chinese Exclusive,
+ * the set is 'cn' and the third field names the card it replaces, e.g. 'Pokémon GO 8'. */
+export type SwshOrigin = [string, EnSet | 'jp' | 'cn', string, string]
 
 export type SwshCard = { number: string; pokemonIndex: number; name: string; rarity: string; image: string }
 
@@ -70,6 +71,8 @@ export type SwshSetData = {
   releaseDate: string
   cardCount: number
   cards: SwshCard[]
+  /** Chinese Exclusives: cards with art printed only in Simplified Chinese. */
+  exclusiveCardNumbers?: string[]
 }
 
 /** A product from Pokémon China's official catalogue that contains this set. */
@@ -111,6 +114,8 @@ export type SwshBlogSet = {
   ladderNames: string[]
   /** Cards matching English sets released after this one are called out as "from later English sets". Default swsh45sv. */
   laterThan?: EnSet
+  /** Why the set has Chinese Exclusives, in one or two sentences (needed when exclusiveCardNumbers is not empty). */
+  exclusiveNote?: string
   /** Per-set wording for the "What it is" column, where the default does not fit. */
   tierMeaning?: Partial<Record<string, string>>
   /** Cards whose printed Chinese illustrator credit differs from the English print of the same art. */
