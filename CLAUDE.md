@@ -87,11 +87,15 @@ a big release if it is getting close.
   new is worth adding to one post in a series, say so and offer to add it to
   the other posts where it naturally fits, rather than letting one post
   drift.
-- No sources in blog posts. Never name or cite where a fact came from in
-  visible text: no "according to", "TCGdex credits", "X reports", "in an
-  interview with", publication or database names, and no Sources list. State
-  the fact plainly. Research sources only to check facts; they stay out of
-  the post.
+- No third-party sources in blog posts. Never name or cite a fan site,
+  database, news site or retailer in visible text: no "according to",
+  "TCGdex credits", "Bulbapedia lists", "X reports", "launch coverage says",
+  "in an interview with", and no Sources list. State the fact plainly.
+  Research sources only to check facts; they stay out of the post.
+- Official references are welcome: Pokémon, Pokémon China, The Pokémon
+  Company, the official site, official card database, official announcements
+  or official social accounts ("Pokémon China's odds chart", "the official
+  site says") can be named, since they add authority.
 - No promises the owner did not ask for: no "we will update this post", "we
   will email you", "check back" or similar. Only state commitments the owner
   has made, in their words.
