@@ -387,9 +387,9 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     title: 'Chinese Gem Pack Badge Set 2: Gem Pack Vol. 4 to 6 and 52 Badges',
     excerpt:
       "Pokémon China's Gem Pack Badge Set 2 released on November 6, 2026, the same day as Gem Pack Vol. 7. This post covers what is in it: one pack each of Gem Pack Vol. 4, 5 and 6 and one of 52 Gem Pack badges, with the official hidden badge ratio.",
-    seoTitle: 'Chinese Gem Pack Badge Set 2: Contents & All 52 Badges',
+    seoTitle: 'Chinese Gem Pack Badge Set 2: All 52 Badges and Odds',
     seoDescription:
-      'The Chinese Gem Pack Badge Set 2: one pack each of Gem Pack Vol. 4, 5 and 6 and 1 of 52 badges, 6 of them hidden, with the official production ratio.',
+      'Every badge in the Chinese Gem Pack Badge Set 2, the 191:8:1 hidden badge odds, sets needed to finish the run and the Gem Pack Vol. 4, 5 and 6 inside.',
     tag: 'New release',
     date: '2026-11-06',
     heroImage: `${SITE_URL}/assets/blog/gem-badge-set-2-release-hero.webp`,

@@ -22,6 +22,29 @@ const CONTENTS = [
 
 // The six hidden badges, as labelled on Pokémon China's image.
 const HIDDEN = ['Pikachu', 'Floragato', 'Quaxwell', 'Crocalor', 'Applin', 'Ponyta']
+const HIDDEN_FROM = [
+  { what: 'Ponyta', from: 'Gem Pack Vol. 4' },
+  { what: 'Floragato, Crocalor, Quaxwell and Pikachu', from: 'Gem Pack Vol. 5' },
+  { what: 'Applin', from: 'Gem Pack Vol. 5 and Vol. 6' },
+]
+
+// The 45 regular badges, read off Pokémon China's badge sheet (in its order)
+// and matched to the Gem Pack volume each Pokémon appears in. Applin is in
+// both Vol. 5 and Vol. 6; it is listed once, under Vol. 5.
+const CHECKLIST = [
+  {
+    vol: 4,
+    badges: ['Pinsir', 'Deerling', 'Sawsbuck', 'Ponyta', 'Infernape', 'Litten', 'Phione', 'Cramorant', 'Charjabug', 'Flutter Mane', 'Mudsdale', 'Paldean Wooper', 'Meltan', 'Lickitung', 'Chatot'],
+  },
+  {
+    vol: 5,
+    badges: ['Sunflora', 'Applin', 'Floragato', 'Raboot', 'Crocalor', 'Horsea', 'Spheal', 'Quaxwell', 'Pikachu', 'Magneton', 'Joltik', 'Milcery', 'Hisuian Growlithe', 'Skarmory', 'Tatsugiri', 'Chansey'],
+  },
+  {
+    vol: 6,
+    badges: ['Exeggcute', 'Dipplin', 'Poltchageist', 'Castform (Sunny Form)', 'Crabominable', 'Munkidori', 'Fezandipiti', 'Okidogi', 'Gulpin', 'Alolan Dugtrio', 'Flapple', 'Appletun', 'Persian', 'Slakoth'],
+  },
+]
 
 // Production ratio as printed: regular : hidden : super hidden = 191 : 8 : 1,
 // each design equal within its tier. Shares below are that ratio worked out.
@@ -36,7 +59,9 @@ const TOC = [
   { id: 'contents', label: 'What comes inside?' },
   { id: 'packs', label: 'The three Gem Packs' },
   { id: 'badges', label: 'The 52 badges' },
+  { id: 'checklist', label: 'Full badge checklist' },
   { id: 'odds', label: 'Hidden badge odds' },
+  { id: 'complete', label: 'How many sets to finish the badges' },
   { id: 'vs-first', label: 'How it differs from the first badge set' },
   { id: 'released-with', label: 'What else came out the same day' },
   { id: 'faq', label: 'FAQ' },
@@ -58,6 +83,18 @@ const FAQ = [
   {
     q: 'Which Pokémon are on the hidden badges?',
     a: 'Pikachu, Floragato, Quaxwell, Crocalor, Applin and Ponyta, each in a single colour on a faceted metallic background.',
+  },
+  {
+    q: 'Which Pokémon are on the regular badges?',
+    a: 'One Pokémon per badge, 45 in all, picked from Gem Pack Vol. 4 to 6: 15 from Vol. 4 (among them Ponyta, Infernape, Litten, Flutter Mane and Paldean Wooper), 16 from Vol. 5 (among them Floragato, Crocalor, Quaxwell, Pikachu, Applin and Tatsugiri) and 14 from Vol. 6 (among them Dipplin, Poltchageist, Munkidori, Okidogi, Fezandipiti, Flapple and Appletun). The full list is in the badge checklist above.',
+  },
+  {
+    q: 'How many badge sets does it take to get every badge?',
+    a: 'About 207 sets on average to collect all 45 regular badges, worked out from the printed 191 : 8 : 1 ratio with every regular design printed equally. The last few designs take the longest. A hidden badge turns up about once in every 25 sets, all six hidden badges take about 368 sets on average, and the super hidden badge turns up about once in 200. These are averages, not promises.',
+  },
+  {
+    q: 'Is Gem Pack Badge Set 2 a blind bag?',
+    a: 'The badge is. Each set has one of the 52 badges, packed at random, so you cannot pick which one you get. The three Gem Packs are always one each of Vol. 4, 5 and 6.',
   },
   {
     q: 'What are the odds of a hidden badge?',
@@ -160,7 +197,7 @@ function GemBadgeSet2Post() {
   const contentsJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'What comes in the Chinese Gem Pack Badge Set',
+    name: 'What comes in the Chinese Gem Pack Badge Set 2',
     numberOfItems: CONTENTS.length,
     itemListElement: CONTENTS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: `${c.qty} x ${c.item}` })),
   }
@@ -174,7 +211,7 @@ function GemBadgeSet2Post() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Pokémon China's Gem Pack Badge Set 2 released on November 6, 2026, the same day as Gem Pack Vol. 7. This post covers what is in it: one pack each of Gem Pack Vol. 4, 5 and 6 and one of 52 Gem Pack badges, with the official hidden badge ratio."
+        lede="Gem Pack Badge Set 2 is a Simplified Chinese Pokémon product released on November 6, 2026: one pack each of Gem Pack Vol. 4, 5 and 6 and one of 52 badges. Here is every badge, the official hidden badge odds and how many sets it takes to finish the run."
         cta={{
           heading: 'Shop Gem Pack booster boxes',
           body: 'The badge set holds one pack each of Vol. 4, 5 and 6. A full box holds 18 packs.',
@@ -286,7 +323,8 @@ function GemBadgeSet2Post() {
         <h2 id="badges">The 52 badges</h2>
         <p>
           Every set has one badge, packed at random. Pokémon China says the 45 regular badges each show one Pokémon from Gem Pack Vol.
-          4, 5 and 6, a selection of the Pokémon in those volumes, and each regular design is made in equal numbers.
+          4, 5 and 6, and each regular design is made in equal numbers. The three volumes have 28 Pokémon each, so the badges cover 45
+          of those 84.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 820 }}>
           <img src={img('badges')} alt="The 45 regular Gem Pack badges in rows, each a round badge with one Pokémon and its Chinese name, among them Ponyta, Applin, Pikachu and Floragato" loading="lazy" width={1400} height={795} style={{ width: '100%', height: 'auto' }} />
@@ -305,6 +343,66 @@ function GemBadgeSet2Post() {
           <img src={img('super-hidden-badge')} alt="The super hidden badge: the Gem Pack logo in white on a faceted pink background" loading="lazy" width={500} height={503} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The super hidden Gem Pack logo badge.</figcaption>
         </figure>
+
+        <h2 id="checklist">Full badge checklist</h2>
+        <p>
+          All 52 badges. The regular badges are in the order of Pokémon China's badge sheet, grouped by the Gem Pack volume each Pokémon
+          is from:
+        </p>
+        <div className="table-scroll" role="group" aria-labelledby="tbl-checklist" tabIndex={0}>
+          <table className="data-table">
+            <caption id="tbl-checklist" className="sr-only">
+              Every regular badge in Gem Pack Badge Set 2 by volume
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">From</th>
+                <th scope="col">Badges</th>
+                <th scope="col">Regular badges</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CHECKLIST.map((c) => (
+                <tr key={c.vol}>
+                  <th scope="row">
+                    <Link to={`/sets/chinese/gem-vol-${c.vol}` as '/sets/chinese/gem-vol-4'}>Gem Pack Vol. {c.vol}</Link>
+                  </th>
+                  <td>{c.badges.length}</td>
+                  <td>{c.badges.join(', ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="table-note">Applin is in both Vol. 5 and Vol. 6. It has one regular badge, listed under Vol. 5.</p>
+        <div className="table-scroll" role="group" aria-labelledby="tbl-hidden" tabIndex={0}>
+          <table className="data-table">
+            <caption id="tbl-hidden" className="sr-only">
+              Hidden and super hidden badges in Gem Pack Badge Set 2
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Tier</th>
+                <th scope="col">Shows</th>
+                <th scope="col">From</th>
+              </tr>
+            </thead>
+            <tbody>
+              {HIDDEN_FROM.map((h) => (
+                <tr key={h.what}>
+                  <th scope="row">Hidden</th>
+                  <td>{h.what}</td>
+                  <td>{h.from}</td>
+                </tr>
+              ))}
+              <tr>
+                <th scope="row">Super hidden</th>
+                <td>The Gem Pack logo</td>
+                <td>All three volumes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2 id="odds">Hidden badge odds</h2>
         <p>
@@ -338,6 +436,55 @@ function GemBadgeSet2Post() {
         </div>
         <p className="table-note">
           From the printed 191 : 8 : 1 ratio. It describes the whole print run, so a case of sets can have more or fewer hidden badges.
+        </p>
+
+        <h2 id="complete">How many sets to finish the badges</h2>
+        <p>
+          With 45 regular designs printed in equal numbers, finishing the regular badges takes about 207 sets on average, worked out
+          from the printed ratio. The early badges come quickly and the last few take the longest. A hidden badge turns up about once in
+          every 25 sets, all six hidden badges take about 368 sets on average, and the super hidden Gem Pack logo badge turns up about
+          once in 200.
+        </p>
+        <div className="table-scroll" role="group" aria-labelledby="tbl-sets" tabIndex={0}>
+          <table className="data-table">
+            <caption id="tbl-sets" className="sr-only">
+              Chance of a hidden or super hidden badge by number of Gem Pack Badge Set 2 sets opened
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Sets opened</th>
+                <th scope="col">At least one hidden badge</th>
+                <th scope="col">The super hidden badge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>4%</td>
+                <td>0.5%</td>
+              </tr>
+              <tr>
+                <th scope="row">10</th>
+                <td>about 34%</td>
+                <td>about 5%</td>
+              </tr>
+              <tr>
+                <th scope="row">25</th>
+                <td>about 64%</td>
+                <td>about 12%</td>
+              </tr>
+              <tr>
+                <th scope="row">50</th>
+                <td>about 87%</td>
+                <td>about 22%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="table-note">
+          Chance of at least one = 1 − (1 − chance per set) to the power of the sets opened. The 207 sets for all 45 regular designs is
+          45 × (1 + 1/2 + … + 1/45) ÷ 95.5%, and the 368 sets for all six hidden designs is 6 × (1 + 1/2 + … + 1/6) ÷ 4%. All use the
+          printed 191 : 8 : 1 ratio and assume each design is printed equally, as Pokémon China says.
         </p>
 
         <h2 id="vs-first">How it differs from the first badge set</h2>
