@@ -268,4 +268,8 @@ photos of stock and pulls, and sharper card scans if available.
   standard tactics -> attention checklist added, samples revised to v2.
 - (2026-11-29) Goal is engagement and excitement, not information -> hype
   template and v3 samples.
+- (2026-11-29) Shown a 100% crop of the soft 300px card scans; replied "gonna
+  be mobile". Taken as: viewers are on phones, so the current scans are
+  acceptable. Going ahead with them; real photos or sharper scans still
+  welcome later as an upgrade, not a blocker.
 - (none yet on the plan or samples)
