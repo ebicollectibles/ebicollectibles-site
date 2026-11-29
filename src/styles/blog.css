@@ -460,6 +460,10 @@
     background: var(--bg); color: var(--ink); font-size: 13.5px; font-weight: 700; text-decoration: none; transition: border-color .15s ease, background-color .15s ease, color .15s ease;
   }
   .prose .tl-card-link:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  /* Smaller text links under the card list button (the Sword & Shield timeline links each set's own posts). */
+  .prose p.tl-card-more { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 10px 0 0; font-size: 13px; line-height: 1.4; font-weight: 600; }
+  .prose p.tl-card-more a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink-2); text-underline-offset: 3px; }
+  .prose p.tl-card-more a:hover { color: var(--ink); }
 
   @media (max-width: 899px) {
     .tl-spine { left: 14px; }

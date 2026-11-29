@@ -81,6 +81,7 @@ import { Route as BlogChinesePokemonCardRaritiesRouteImport } from './routes/blo
 import { Route as BlogChinesePokemonSetEnglishEquivalentsRouteImport } from './routes/blog/chinese-pokemon-set-english-equivalents'
 import { Route as BlogChinesePokemonSetsInOrderRouteImport } from './routes/blog/chinese-pokemon-sets-in-order'
 import { Route as BlogChinesePokemonSlimVsJumboRouteImport } from './routes/blog/chinese-pokemon-slim-vs-jumbo'
+import { Route as BlogChinesePokemonSwordShieldSetsInOrderRouteImport } from './routes/blog/chinese-pokemon-sword-shield-sets-in-order'
 import { Route as BlogChineseVsEnglishPokemonCardsRouteImport } from './routes/blog/chinese-vs-english-pokemon-cards'
 import { Route as BlogCollect151CardOriginsRouteImport } from './routes/blog/collect-151-card-origins'
 import { Route as BlogCollect151FirstPartnerDisplaySetsReleaseNewsRouteImport } from './routes/blog/collect-151-first-partner-display-sets-release-news'
@@ -102,12 +103,12 @@ import { Route as BlogDynamaxTacticsCardOriginsRouteImport } from './routes/blog
 import { Route as BlogDynamaxTacticsReleaseNewsRouteImport } from './routes/blog/dynamax-tactics-release-news'
 import { Route as BlogDynamaxTacticsSetGuideRouteImport } from './routes/blog/dynamax-tactics-set-guide'
 import { Route as BlogEeveeBadgeSetReleaseNewsRouteImport } from './routes/blog/eevee-badge-set-release-news'
-import { Route as BlogEeveeSetGiftBoxReleaseNewsRouteImport } from './routes/blog/eevee-set-gift-box-release-news'
 import { Route as BlogEeveeCoinSetReleaseNewsRouteImport } from './routes/blog/eevee-coin-set-release-news'
 import { Route as BlogEeveeCollectionGiftBoxReleaseNewsRouteImport } from './routes/blog/eevee-collection-gift-box-release-news'
 import { Route as BlogEeveeDreamPaintingFiguresReleaseNewsRouteImport } from './routes/blog/eevee-dream-painting-figures-release-news'
 import { Route as BlogEeveeGiftBoxReleaseNewsRouteImport } from './routes/blog/eevee-gift-box-release-news'
 import { Route as BlogEeveeQuicksandPendantGiftBoxReleaseNewsRouteImport } from './routes/blog/eevee-quicksand-pendant-gift-box-release-news'
+import { Route as BlogEeveeSetGiftBoxReleaseNewsRouteImport } from './routes/blog/eevee-set-gift-box-release-news'
 import { Route as BlogEspeonUmbreonDeluxeDeckReleaseNewsRouteImport } from './routes/blog/espeon-umbreon-deluxe-deck-release-news'
 import { Route as BlogEternalBirthCardOriginsRouteImport } from './routes/blog/eternal-birth-card-origins'
 import { Route as BlogEternalBirthReleaseNewsRouteImport } from './routes/blog/eternal-birth-release-news'
@@ -679,6 +680,12 @@ const BlogChinesePokemonSlimVsJumboRoute =
     path: '/blog/chinese-pokemon-slim-vs-jumbo',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogChinesePokemonSwordShieldSetsInOrderRoute =
+  BlogChinesePokemonSwordShieldSetsInOrderRouteImport.update({
+    id: '/blog/chinese-pokemon-sword-shield-sets-in-order',
+    path: '/blog/chinese-pokemon-sword-shield-sets-in-order',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogChineseVsEnglishPokemonCardsRoute =
   BlogChineseVsEnglishPokemonCardsRouteImport.update({
     id: '/blog/chinese-vs-english-pokemon-cards',
@@ -804,12 +811,6 @@ const BlogEeveeBadgeSetReleaseNewsRoute =
     path: '/blog/eevee-badge-set-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
-const BlogEeveeSetGiftBoxReleaseNewsRoute =
-  BlogEeveeSetGiftBoxReleaseNewsRouteImport.update({
-    id: '/blog/eevee-set-gift-box-release-news',
-    path: '/blog/eevee-set-gift-box-release-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const BlogEeveeCoinSetReleaseNewsRoute =
   BlogEeveeCoinSetReleaseNewsRouteImport.update({
     id: '/blog/eevee-coin-set-release-news',
@@ -838,6 +839,12 @@ const BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute =
   BlogEeveeQuicksandPendantGiftBoxReleaseNewsRouteImport.update({
     id: '/blog/eevee-quicksand-pendant-gift-box-release-news',
     path: '/blog/eevee-quicksand-pendant-gift-box-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogEeveeSetGiftBoxReleaseNewsRoute =
+  BlogEeveeSetGiftBoxReleaseNewsRouteImport.update({
+    id: '/blog/eevee-set-gift-box-release-news',
+    path: '/blog/eevee-set-gift-box-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute =
@@ -1934,6 +1941,7 @@ export interface FileRoutesByFullPath {
   '/blog/chinese-pokemon-set-english-equivalents': typeof BlogChinesePokemonSetEnglishEquivalentsRoute
   '/blog/chinese-pokemon-sets-in-order': typeof BlogChinesePokemonSetsInOrderRoute
   '/blog/chinese-pokemon-slim-vs-jumbo': typeof BlogChinesePokemonSlimVsJumboRoute
+  '/blog/chinese-pokemon-sword-shield-sets-in-order': typeof BlogChinesePokemonSwordShieldSetsInOrderRoute
   '/blog/chinese-vs-english-pokemon-cards': typeof BlogChineseVsEnglishPokemonCardsRoute
   '/blog/collect-151-card-origins': typeof BlogCollect151CardOriginsRoute
   '/blog/collect-151-first-partner-display-sets-release-news': typeof BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute
@@ -1955,12 +1963,12 @@ export interface FileRoutesByFullPath {
   '/blog/dynamax-tactics-release-news': typeof BlogDynamaxTacticsReleaseNewsRoute
   '/blog/dynamax-tactics-set-guide': typeof BlogDynamaxTacticsSetGuideRoute
   '/blog/eevee-badge-set-release-news': typeof BlogEeveeBadgeSetReleaseNewsRoute
-  '/blog/eevee-set-gift-box-release-news': typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   '/blog/eevee-coin-set-release-news': typeof BlogEeveeCoinSetReleaseNewsRoute
   '/blog/eevee-collection-gift-box-release-news': typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   '/blog/eevee-dream-painting-figures-release-news': typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
   '/blog/eevee-gift-box-release-news': typeof BlogEeveeGiftBoxReleaseNewsRoute
   '/blog/eevee-quicksand-pendant-gift-box-release-news': typeof BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute
+  '/blog/eevee-set-gift-box-release-news': typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   '/blog/espeon-umbreon-deluxe-deck-release-news': typeof BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute
   '/blog/eternal-birth-card-origins': typeof BlogEternalBirthCardOriginsRoute
   '/blog/eternal-birth-release-news': typeof BlogEternalBirthReleaseNewsRoute
@@ -2213,6 +2221,7 @@ export interface FileRoutesByTo {
   '/blog/chinese-pokemon-set-english-equivalents': typeof BlogChinesePokemonSetEnglishEquivalentsRoute
   '/blog/chinese-pokemon-sets-in-order': typeof BlogChinesePokemonSetsInOrderRoute
   '/blog/chinese-pokemon-slim-vs-jumbo': typeof BlogChinesePokemonSlimVsJumboRoute
+  '/blog/chinese-pokemon-sword-shield-sets-in-order': typeof BlogChinesePokemonSwordShieldSetsInOrderRoute
   '/blog/chinese-vs-english-pokemon-cards': typeof BlogChineseVsEnglishPokemonCardsRoute
   '/blog/collect-151-card-origins': typeof BlogCollect151CardOriginsRoute
   '/blog/collect-151-first-partner-display-sets-release-news': typeof BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute
@@ -2234,12 +2243,12 @@ export interface FileRoutesByTo {
   '/blog/dynamax-tactics-release-news': typeof BlogDynamaxTacticsReleaseNewsRoute
   '/blog/dynamax-tactics-set-guide': typeof BlogDynamaxTacticsSetGuideRoute
   '/blog/eevee-badge-set-release-news': typeof BlogEeveeBadgeSetReleaseNewsRoute
-  '/blog/eevee-set-gift-box-release-news': typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   '/blog/eevee-coin-set-release-news': typeof BlogEeveeCoinSetReleaseNewsRoute
   '/blog/eevee-collection-gift-box-release-news': typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   '/blog/eevee-dream-painting-figures-release-news': typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
   '/blog/eevee-gift-box-release-news': typeof BlogEeveeGiftBoxReleaseNewsRoute
   '/blog/eevee-quicksand-pendant-gift-box-release-news': typeof BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute
+  '/blog/eevee-set-gift-box-release-news': typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   '/blog/espeon-umbreon-deluxe-deck-release-news': typeof BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute
   '/blog/eternal-birth-card-origins': typeof BlogEternalBirthCardOriginsRoute
   '/blog/eternal-birth-release-news': typeof BlogEternalBirthReleaseNewsRoute
@@ -2493,6 +2502,7 @@ export interface FileRoutesById {
   '/blog/chinese-pokemon-set-english-equivalents': typeof BlogChinesePokemonSetEnglishEquivalentsRoute
   '/blog/chinese-pokemon-sets-in-order': typeof BlogChinesePokemonSetsInOrderRoute
   '/blog/chinese-pokemon-slim-vs-jumbo': typeof BlogChinesePokemonSlimVsJumboRoute
+  '/blog/chinese-pokemon-sword-shield-sets-in-order': typeof BlogChinesePokemonSwordShieldSetsInOrderRoute
   '/blog/chinese-vs-english-pokemon-cards': typeof BlogChineseVsEnglishPokemonCardsRoute
   '/blog/collect-151-card-origins': typeof BlogCollect151CardOriginsRoute
   '/blog/collect-151-first-partner-display-sets-release-news': typeof BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute
@@ -2514,12 +2524,12 @@ export interface FileRoutesById {
   '/blog/dynamax-tactics-release-news': typeof BlogDynamaxTacticsReleaseNewsRoute
   '/blog/dynamax-tactics-set-guide': typeof BlogDynamaxTacticsSetGuideRoute
   '/blog/eevee-badge-set-release-news': typeof BlogEeveeBadgeSetReleaseNewsRoute
-  '/blog/eevee-set-gift-box-release-news': typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   '/blog/eevee-coin-set-release-news': typeof BlogEeveeCoinSetReleaseNewsRoute
   '/blog/eevee-collection-gift-box-release-news': typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   '/blog/eevee-dream-painting-figures-release-news': typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
   '/blog/eevee-gift-box-release-news': typeof BlogEeveeGiftBoxReleaseNewsRoute
   '/blog/eevee-quicksand-pendant-gift-box-release-news': typeof BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute
+  '/blog/eevee-set-gift-box-release-news': typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   '/blog/espeon-umbreon-deluxe-deck-release-news': typeof BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute
   '/blog/eternal-birth-card-origins': typeof BlogEternalBirthCardOriginsRoute
   '/blog/eternal-birth-release-news': typeof BlogEternalBirthReleaseNewsRoute
@@ -2774,6 +2784,7 @@ export interface FileRouteTypes {
     | '/blog/chinese-pokemon-set-english-equivalents'
     | '/blog/chinese-pokemon-sets-in-order'
     | '/blog/chinese-pokemon-slim-vs-jumbo'
+    | '/blog/chinese-pokemon-sword-shield-sets-in-order'
     | '/blog/chinese-vs-english-pokemon-cards'
     | '/blog/collect-151-card-origins'
     | '/blog/collect-151-first-partner-display-sets-release-news'
@@ -2795,12 +2806,12 @@ export interface FileRouteTypes {
     | '/blog/dynamax-tactics-release-news'
     | '/blog/dynamax-tactics-set-guide'
     | '/blog/eevee-badge-set-release-news'
-    | '/blog/eevee-set-gift-box-release-news'
     | '/blog/eevee-coin-set-release-news'
     | '/blog/eevee-collection-gift-box-release-news'
     | '/blog/eevee-dream-painting-figures-release-news'
     | '/blog/eevee-gift-box-release-news'
     | '/blog/eevee-quicksand-pendant-gift-box-release-news'
+    | '/blog/eevee-set-gift-box-release-news'
     | '/blog/espeon-umbreon-deluxe-deck-release-news'
     | '/blog/eternal-birth-card-origins'
     | '/blog/eternal-birth-release-news'
@@ -3053,6 +3064,7 @@ export interface FileRouteTypes {
     | '/blog/chinese-pokemon-set-english-equivalents'
     | '/blog/chinese-pokemon-sets-in-order'
     | '/blog/chinese-pokemon-slim-vs-jumbo'
+    | '/blog/chinese-pokemon-sword-shield-sets-in-order'
     | '/blog/chinese-vs-english-pokemon-cards'
     | '/blog/collect-151-card-origins'
     | '/blog/collect-151-first-partner-display-sets-release-news'
@@ -3074,12 +3086,12 @@ export interface FileRouteTypes {
     | '/blog/dynamax-tactics-release-news'
     | '/blog/dynamax-tactics-set-guide'
     | '/blog/eevee-badge-set-release-news'
-    | '/blog/eevee-set-gift-box-release-news'
     | '/blog/eevee-coin-set-release-news'
     | '/blog/eevee-collection-gift-box-release-news'
     | '/blog/eevee-dream-painting-figures-release-news'
     | '/blog/eevee-gift-box-release-news'
     | '/blog/eevee-quicksand-pendant-gift-box-release-news'
+    | '/blog/eevee-set-gift-box-release-news'
     | '/blog/espeon-umbreon-deluxe-deck-release-news'
     | '/blog/eternal-birth-card-origins'
     | '/blog/eternal-birth-release-news'
@@ -3332,6 +3344,7 @@ export interface FileRouteTypes {
     | '/blog/chinese-pokemon-set-english-equivalents'
     | '/blog/chinese-pokemon-sets-in-order'
     | '/blog/chinese-pokemon-slim-vs-jumbo'
+    | '/blog/chinese-pokemon-sword-shield-sets-in-order'
     | '/blog/chinese-vs-english-pokemon-cards'
     | '/blog/collect-151-card-origins'
     | '/blog/collect-151-first-partner-display-sets-release-news'
@@ -3353,12 +3366,12 @@ export interface FileRouteTypes {
     | '/blog/dynamax-tactics-release-news'
     | '/blog/dynamax-tactics-set-guide'
     | '/blog/eevee-badge-set-release-news'
-    | '/blog/eevee-set-gift-box-release-news'
     | '/blog/eevee-coin-set-release-news'
     | '/blog/eevee-collection-gift-box-release-news'
     | '/blog/eevee-dream-painting-figures-release-news'
     | '/blog/eevee-gift-box-release-news'
     | '/blog/eevee-quicksand-pendant-gift-box-release-news'
+    | '/blog/eevee-set-gift-box-release-news'
     | '/blog/espeon-umbreon-deluxe-deck-release-news'
     | '/blog/eternal-birth-card-origins'
     | '/blog/eternal-birth-release-news'
@@ -3612,6 +3625,7 @@ export interface RootRouteChildren {
   BlogChinesePokemonSetEnglishEquivalentsRoute: typeof BlogChinesePokemonSetEnglishEquivalentsRoute
   BlogChinesePokemonSetsInOrderRoute: typeof BlogChinesePokemonSetsInOrderRoute
   BlogChinesePokemonSlimVsJumboRoute: typeof BlogChinesePokemonSlimVsJumboRoute
+  BlogChinesePokemonSwordShieldSetsInOrderRoute: typeof BlogChinesePokemonSwordShieldSetsInOrderRoute
   BlogChineseVsEnglishPokemonCardsRoute: typeof BlogChineseVsEnglishPokemonCardsRoute
   BlogCollect151CardOriginsRoute: typeof BlogCollect151CardOriginsRoute
   BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute: typeof BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute
@@ -3633,12 +3647,12 @@ export interface RootRouteChildren {
   BlogDynamaxTacticsReleaseNewsRoute: typeof BlogDynamaxTacticsReleaseNewsRoute
   BlogDynamaxTacticsSetGuideRoute: typeof BlogDynamaxTacticsSetGuideRoute
   BlogEeveeBadgeSetReleaseNewsRoute: typeof BlogEeveeBadgeSetReleaseNewsRoute
-  BlogEeveeSetGiftBoxReleaseNewsRoute: typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   BlogEeveeCoinSetReleaseNewsRoute: typeof BlogEeveeCoinSetReleaseNewsRoute
   BlogEeveeCollectionGiftBoxReleaseNewsRoute: typeof BlogEeveeCollectionGiftBoxReleaseNewsRoute
   BlogEeveeDreamPaintingFiguresReleaseNewsRoute: typeof BlogEeveeDreamPaintingFiguresReleaseNewsRoute
   BlogEeveeGiftBoxReleaseNewsRoute: typeof BlogEeveeGiftBoxReleaseNewsRoute
   BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute: typeof BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute
+  BlogEeveeSetGiftBoxReleaseNewsRoute: typeof BlogEeveeSetGiftBoxReleaseNewsRoute
   BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute: typeof BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute
   BlogEternalBirthCardOriginsRoute: typeof BlogEternalBirthCardOriginsRoute
   BlogEternalBirthReleaseNewsRoute: typeof BlogEternalBirthReleaseNewsRoute
@@ -4328,6 +4342,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogChinesePokemonSlimVsJumboRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/chinese-pokemon-sword-shield-sets-in-order': {
+      id: '/blog/chinese-pokemon-sword-shield-sets-in-order'
+      path: '/blog/chinese-pokemon-sword-shield-sets-in-order'
+      fullPath: '/blog/chinese-pokemon-sword-shield-sets-in-order'
+      preLoaderRoute: typeof BlogChinesePokemonSwordShieldSetsInOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/chinese-vs-english-pokemon-cards': {
       id: '/blog/chinese-vs-english-pokemon-cards'
       path: '/blog/chinese-vs-english-pokemon-cards'
@@ -4475,13 +4496,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogEeveeBadgeSetReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/eevee-set-gift-box-release-news': {
-      id: '/blog/eevee-set-gift-box-release-news'
-      path: '/blog/eevee-set-gift-box-release-news'
-      fullPath: '/blog/eevee-set-gift-box-release-news'
-      preLoaderRoute: typeof BlogEeveeSetGiftBoxReleaseNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/blog/eevee-coin-set-release-news': {
       id: '/blog/eevee-coin-set-release-news'
       path: '/blog/eevee-coin-set-release-news'
@@ -4515,6 +4529,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/eevee-quicksand-pendant-gift-box-release-news'
       fullPath: '/blog/eevee-quicksand-pendant-gift-box-release-news'
       preLoaderRoute: typeof BlogEeveeQuicksandPendantGiftBoxReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/eevee-set-gift-box-release-news': {
+      id: '/blog/eevee-set-gift-box-release-news'
+      path: '/blog/eevee-set-gift-box-release-news'
+      fullPath: '/blog/eevee-set-gift-box-release-news'
+      preLoaderRoute: typeof BlogEeveeSetGiftBoxReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/espeon-umbreon-deluxe-deck-release-news': {
@@ -5845,6 +5866,8 @@ const rootRouteChildren: RootRouteChildren = {
     BlogChinesePokemonSetEnglishEquivalentsRoute,
   BlogChinesePokemonSetsInOrderRoute: BlogChinesePokemonSetsInOrderRoute,
   BlogChinesePokemonSlimVsJumboRoute: BlogChinesePokemonSlimVsJumboRoute,
+  BlogChinesePokemonSwordShieldSetsInOrderRoute:
+    BlogChinesePokemonSwordShieldSetsInOrderRoute,
   BlogChineseVsEnglishPokemonCardsRoute: BlogChineseVsEnglishPokemonCardsRoute,
   BlogCollect151CardOriginsRoute: BlogCollect151CardOriginsRoute,
   BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute:
@@ -5873,7 +5896,6 @@ const rootRouteChildren: RootRouteChildren = {
   BlogDynamaxTacticsReleaseNewsRoute: BlogDynamaxTacticsReleaseNewsRoute,
   BlogDynamaxTacticsSetGuideRoute: BlogDynamaxTacticsSetGuideRoute,
   BlogEeveeBadgeSetReleaseNewsRoute: BlogEeveeBadgeSetReleaseNewsRoute,
-  BlogEeveeSetGiftBoxReleaseNewsRoute: BlogEeveeSetGiftBoxReleaseNewsRoute,
   BlogEeveeCoinSetReleaseNewsRoute: BlogEeveeCoinSetReleaseNewsRoute,
   BlogEeveeCollectionGiftBoxReleaseNewsRoute:
     BlogEeveeCollectionGiftBoxReleaseNewsRoute,
@@ -5882,6 +5904,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogEeveeGiftBoxReleaseNewsRoute: BlogEeveeGiftBoxReleaseNewsRoute,
   BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute:
     BlogEeveeQuicksandPendantGiftBoxReleaseNewsRoute,
+  BlogEeveeSetGiftBoxReleaseNewsRoute: BlogEeveeSetGiftBoxReleaseNewsRoute,
   BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute:
     BlogEspeonUmbreonDeluxeDeckReleaseNewsRoute,
   BlogEternalBirthCardOriginsRoute: BlogEternalBirthCardOriginsRoute,
