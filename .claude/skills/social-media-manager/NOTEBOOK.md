@@ -21,6 +21,14 @@ every session; update it and commit after every piece of work.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-11-29 · Timing barely matters for a new account (owner pushed back:
+  "if theres almost no views because new account"). Best-time data is about
+  followers being online, and we have almost none; TikTok tests every post
+  on a small For You batch whenever it's posted. Volume, consistency and the
+  slide-1 hook matter far more. Don't hold posts for a "best day": post
+  daily at a normal daytime hour (10:00 PT default). Revisit timing once
+  there are a few hundred followers and our own data.
+
 - 2026-11-29 · RULE: never use TikTok random music (owner: "random is not
   ok"). TikTok posts go in "notify me" mode (autoPublish false, autoAddMusic
   false); the owner picks the song in the TikTok app. Suggest a vibe per
@@ -538,4 +546,5 @@ photos of stock and pulls, and sharper card scans if available.
   discretion" -> live from Sun Nov 30, TikTok in notify mode for music.
   Asked for a Pinterest strategy ("image heavy ... aesthetic full frame").
 - (2026-11-29) "random is not ok" (TikTok music).
+- (2026-11-29) Questioned waiting for best posting times on a new account.
 - (none yet on the plan or samples)
