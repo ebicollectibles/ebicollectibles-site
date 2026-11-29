@@ -554,17 +554,49 @@
 .ebi-blog .news-photo figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--slate); text-align: center; }
 
 /* A card beside a short note about it, one per row (the 30 Pikachu and their artists). */
-.ebi-blog .prose ol.artist-list { list-style: none; padding: 0; margin: 24px auto 34px; display: grid; gap: 26px; }
-.ebi-blog .prose .artist-list > li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start; margin: 0; }
-.ebi-blog .artist-list img { display: block; width: 150px; height: auto; aspect-ratio: 400/550; border-radius: 6px; box-shadow: var(--shadow); }
+/* Pikachu artists post: one row per card. The scan sits beside the artist's
+   name, numbers and attacks, and the artist note runs underneath. Rows are
+   divided by a hairline, so long and short entries keep the same rhythm. */
+.ebi-blog .prose ol.artist-list { list-style: none; padding: 0; margin: 24px auto 34px; display: grid; gap: 0; }
+.ebi-blog .prose .artist-list > li {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto 1fr;
+  grid-template-areas: 'img head' 'img bio'; column-gap: 24px; row-gap: 10px; align-items: start;
+  margin: 0; padding: 26px 0; border-top: 1px solid var(--line);
+}
+.ebi-blog .prose .artist-list > li:first-child { border-top: 0; padding-top: 4px; }
+.ebi-blog .artist-list img { grid-area: img; display: block; width: 150px; height: auto; aspect-ratio: 400/550; border-radius: 6px; box-shadow: var(--shadow); }
+.ebi-blog .artist-list .artist-head { grid-area: head; min-width: 0; }
+.ebi-blog .artist-list .artist-bio { grid-area: bio; min-width: 0; }
 .ebi-blog .prose .artist-list h3 { font-family: var(--f-display); font-weight: 800; font-size: 19px; line-height: 1.25; margin: 2px 0 4px; color: var(--ink); }
-.ebi-blog .prose .artist-list .artist-num { font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; color: var(--slate); margin: 0 0 8px; }
-.ebi-blog .prose .artist-list p:last-child { margin-bottom: 0; }
+.ebi-blog .prose .artist-list .artist-num { font-family: var(--f-mono); font-size: 12px; line-height: 1.6; letter-spacing: .04em; color: var(--slate); margin: 0 0 8px; }
+.ebi-blog .artist-list .artist-num span { white-space: nowrap; }
+.ebi-blog .prose .artist-list .artist-moves { margin: 0; }
+.ebi-blog .prose .artist-list .artist-bio p { margin: 0 0 8px; }
+.ebi-blog .prose .artist-list .artist-bio p:last-child { margin-bottom: 0; }
+/* The figure tag keeps its own small size on phones too, so it is more specific than the bio text rules. */
+.ebi-blog .prose .artist-list .artist-bio p.artist-figure {
+  display: inline-block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--slate); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; line-height: 1.3; margin-top: 2px;
+}
+@media (max-width: 560px) {
+  .ebi-blog .prose .artist-list > li {
+    grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto;
+    grid-template-areas: 'img head' 'bio bio'; column-gap: 14px; row-gap: 12px; padding: 22px 0;
+  }
+  .ebi-blog .artist-list img { width: 96px; }
+  .ebi-blog .prose .artist-list h3 { font-size: 17px; margin-top: 0; }
+  .ebi-blog .prose .artist-list .artist-num { font-size: 11px; letter-spacing: .02em; margin-bottom: 6px; }
+  .ebi-blog .prose .artist-list .artist-moves { font-size: 14.5px; line-height: 1.5; }
+  .ebi-blog .prose .artist-list .artist-bio p { font-size: 15.5px; line-height: 1.6; }
+}
+
+/* Five cards in one row, all in the same box so captions line up. On phones the
+   odd card out sits centred under the others instead of alone on the left. */
+.ebi-blog .card-grid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 14px; }
+.ebi-blog .card-grid.cols-5 img { aspect-ratio: 400/559; object-fit: contain; background: transparent; box-shadow: none; }
 @media (max-width: 480px) {
-  .ebi-blog .prose .artist-list > li { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; }
-  .ebi-blog .artist-list img { width: 110px; }
-  .ebi-blog .prose .artist-list h3 { font-size: 17px; }
-  .ebi-blog .prose .artist-list p { font-size: 15.5px; line-height: 1.6; }
+  .ebi-blog .card-grid.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ebi-blog .prose .card-grid.cols-5 > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
 }
 
 /* Gold cards news post: at-a-glance strip under the lead, tinted with the post's own gold glow. */
