@@ -112,6 +112,26 @@ come from what creators in the niche actually post.
 - Gap: card scans are only 300px wide, so they look slightly soft. Ask for
   sharper sources.
 
+## Direction change (2026-11-29): hype first, not informative
+
+Owner, in their words: "the goal isnt to be informative ther goal is to be
+enaging draw attention excitement bait, big chases etc".
+
+- Every deck is now built to excite: big chase cards, tease and reveal,
+  countdowns, stakes ("1 in 387 packs", "~80 boxes. Good luck.").
+  Numbers are hooks, not lessons. Minimal text, one huge card per slide.
+- Lines kept (playbook and CLAUDE.md): every claim true, the hook always pays
+  off, no fake scarcity, no invented prices, no "comment X to get Y". Rankings
+  inside a rarity tier are our pick, not a fact.
+- Hype template: slide 1 blurred mystery card + "?" + odds or "#1 chase"
+  hook + swipe cue; then one card per slide counting down; then the odds as
+  stakes; last slide "Which one are you chasing / ripping for?" + shop link.
+- Samples v3: gem-vol-7-hype and black-bolt-top-5-hype (8 slides each,
+  scratchpad/slides-hype, renderer build/render-hype.js). The v2 informative
+  decks are superseded but kept as a fallback.
+- The checklist below still applies, except point 2: the payoff is now the
+  reveal, which can come at the end.
+
 ## Attention checklist (run on every deck before showing the owner)
 
 Added 2026-11-29 after the owner asked whether the decks used standard
@@ -246,4 +266,6 @@ photos of stock and pulls, and sharper card scans if available.
 - (2026-11-29) Asked "is the cadence too slow" -> raised TikTok to daily.
 - (2026-11-29) Asked whether the decks were engaging and attention-drawing by
   standard tactics -> attention checklist added, samples revised to v2.
+- (2026-11-29) Goal is engagement and excitement, not information -> hype
+  template and v3 samples.
 - (none yet on the plan or samples)
