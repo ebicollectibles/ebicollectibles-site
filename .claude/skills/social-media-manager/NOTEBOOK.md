@@ -5,13 +5,47 @@ every session; update it and commit after every piece of work.
 
 ## Status (2026-11-29)
 
-- Stage: planning. Owner has said: no scheduling, no publishing, nothing to
-  Metricool yet, no Discord.
-- Done so far: format research, Metricool audit, draft content plan, two sample
-  slideshows (not yet reviewed by the owner), "what wins / what flops"
-  research (below).
-- Waiting on: owner approval of the recommended approach below, the two
-  sample decks, bio links and real photos.
+- Stage: first batch built, waiting for the owner's go-ahead to queue it.
+  Nothing scheduled or published, nothing in Metricool, never Discord.
+- Ready (hype style, IG 4:5 + TikTok 9:16): Gem Vol. 7, Black Bolt top 5,
+  Radiant Crystal Pikachu Gift Box. The Pikachu post is time-sensitive: it
+  should go out before the Dec 4 release, while pre-orders are open (check
+  they still are on the day).
+- Next: once approved, send the 3 posts to Metricool's review queue (not
+  live), then pick the next 2 to 3 from the ideas list based on results.
+- Open asks to the owner: bio links (tracked /go/ short links), real photos
+  of pulls when convenient.
+
+## Lessons learned (newest first; read before building anything)
+
+- 2026-11-29 · Fact-check hype lines, not just numbers. I wrote "Only in this
+  box" on the Pikachu ex promo slide; nothing in the blog or from Pokémon
+  China says that. Removed it. Hype copy invites unchecked claims, so check
+  every adjective-claim ("only", "exclusive", "rarest") against the source.
+- 2026-11-29 · Product cut-outs from the site (box, promo, sleeves, packs:
+  600 to 1,500px) are sharp; card scans on the image host are only 300px.
+  Prefer product images and official promo images as hero art; keep 300px
+  scans to about 500px wide or less.
+- 2026-11-29 · Fans of 3 cards crop off the edge on 9:16 if sized the same as
+  on 4:5. Size tall layouts separately, then run the edge check (no bright
+  pixels in the outer 6px).
+- 2026-11-29 · The owner wants excitement, not lessons. My first two drafts
+  were informative and the owner had to push twice (attention, then "the goal
+  isnt to be informative"). Default to hype: mystery hook, one big card per
+  slide, countdown, stakes, a question at the end.
+- 2026-11-29 · The owner prefers flexibility over long plans: build 2 to 3
+  posts at a time and react to results.
+- 2026-11-29 · Viewers are on phones: slight softness is acceptable, text
+  must be large (nothing under about 21px on 1080 wide).
+
+## Working agreement
+
+- Owner, 2026-11-29: "i think i trust you to be autonomous and improve but
+  document so you learn like a real person".
+- So: I choose topics, build, test and improve on my own, and log what I
+  learn here after every piece of work.
+- Unchanged (playbook): nothing goes live without the owner's approval of the
+  previews or in Metricool's review queue; never Discord.
 
 ## Accounts
 
@@ -126,7 +160,8 @@ enaging draw attention excitement bait, big chases etc".
 - Hype template: slide 1 blurred mystery card + "?" + odds or "#1 chase"
   hook + swipe cue; then one card per slide counting down; then the odds as
   stakes; last slide "Which one are you chasing / ripping for?" + shop link.
-- Samples v3: gem-vol-7-hype and black-bolt-top-5-hype (8 slides each,
+- Samples v3: gem-vol-7-hype, black-bolt-top-5-hype and
+  pikachu-gift-box-hype (7 slides, for the Dec 4 release) (8 slides each,
   scratchpad/slides-hype, renderer build/render-hype.js). The v2 informative
   decks are superseded but kept as a fallback.
 - The checklist below still applies, except point 2: the payoff is now the
@@ -271,4 +306,5 @@ photos of stock and pulls, and sharper card scans if available.
   welcome later as an upgrade, not a blocker.
 - (2026-11-29) "do't build a llng term thnbing be flexible" -> dropped the
   2-week calendar; small batches chosen as we go.
+- (2026-11-29) Approved building the Pikachu gift box post ("go for it").
 - (none yet on the plan or samples)
