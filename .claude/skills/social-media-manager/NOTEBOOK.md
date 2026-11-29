@@ -28,6 +28,12 @@ every session; update it and commit after every piece of work.
   the wrong belief), the post proves them wrong, so sending it is a playful
   "told you". Every post needs a line this specific and this fun. Generic
   "share this!" or "tag a friend" lines don't count.
+  Mix in WARM ones too (owner: "Not just negatives though, thoughtful
+  cheerful ones too like send this to a friend who loves pikachu"):
+  gift/fan lines like "Send this to the friend who loves Pikachu",
+  "Send this to your Psyduck friend", "Send this to whoever you're
+  getting a gift for this year". Alternate: playful "told you" lines
+  on myth/odds posts, warm fan/gift lines on cute cards, releases, gift boxes.
 
 - 2026-11-29 · DESIGN FOR SHARES (owner: "make people have the urge or
   incentive to share ... like oh look gem rates i told my friend it was
@@ -571,4 +577,6 @@ photos of stock and pulls, and sharper card scans if available.
 - (2026-11-29) On "Send this to the friend who swears every box has a full
   art": "that is genius keep being creative like that use that as an
   example if you ever forget".
+- (2026-11-29) "Not just negatives though thoughtful cheerful ones too
+  like send this to a friend who loves pikachu".
 - (none yet on the plan or samples)
