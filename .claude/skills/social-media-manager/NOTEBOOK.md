@@ -16,6 +16,9 @@ every session; update it and commit after every piece of work.
   | Gem Vol. 7 hype | TikTok | Tue Dec 2, 10:00 | 446249639 |
   | Black Bolt top 5 | Instagram | Wed Dec 3, 10:00 | 446250034 |
   | Black Bolt top 5 | TikTok | Wed Dec 3, 10:00 | 446250414 |
+  | Pikachu Gift Box (4 images + link reply) | Bluesky | Mon Dec 1, 10:00 | 446254751 |
+  | Gem Vol. 7 (hook, reveal thread) | Bluesky | Tue Dec 2, 10:00 | 446255115 |
+  | Black Bolt top 5 (hook, 2-reply thread) | Bluesky | Wed Dec 3, 10:00 | 446255472 |
 - TikTok drafts: random music on (autoAddMusic), "Your brand" promotional
   disclosure on (commercialContentOwnBrand). Owner can swap random music for
   a Top 100 song in Metricool before scheduling.
@@ -25,6 +28,14 @@ every session; update it and commit after every piece of work.
   pick the next 2 to 3 posts from results. Bluesky: research before using.
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-11-29 · Bluesky shows several images as a grid, so a mystery/reveal
+  deck gives itself away. Post the hook image alone and put the reveal in the
+  reply thread (Metricool "descendants" work for Bluesky, with media).
+  Images in replies are NOT copied into Metricool storage (they stay as the
+  Drive URLs), so never delete or unshare the Drive slide files before
+  those posts are out. Shop links carry ?utm_source=bluesky&utm_medium=social
+  &utm_campaign=<post> so orders are attributed (lib/traffic-source.ts).
 
 - 2026-11-29 · No "1/8" page counter on slides. Instagram shows its own
   counter top right (ours doubled it) and TikTok's search icon sits in that
@@ -100,12 +111,39 @@ every session; update it and commit after every piece of work.
 - Format limits: 300 characters per post; 4 images per post (some sources say
   10 since Sept 2026, unconfirmed); about 2 MB per image. Multi-image posts
   show as a cropped grid in the feed, so slide 1 must read even when cropped.
-- Plan (not started): low-effort test channel. Per hype deck: 4 slides (hook,
+- Status: owner said "handle bluesky for me too" (2026-11-29). First 3
+  posts saved as drafts (see Status). Plan: low-effort test channel. Per hype deck: 4 slides (hook,
   reveal, odds, CTA) with alt text on every image, short caption with
   keywords "Pokemon TCG" / "Chinese Pokemon cards", link in a reply. Reply to
   people in the Pokémon TCG feed. Owner actions: ask to join the TCG shops
   and Pokémon TCG starter packs. Measure in Metricool after 2 weeks; drop it
   if it stays near zero.
+
+## YouTube (plan 2026-11-29, owner: "start planning for youtube")
+
+- Channel today: about 1 subscriber, 3 videos (Nov 16), near-zero views.
+- What the niche does: Shorts of fast pack openings and pull reveals, no
+  intro, chase-card hooks; Chinese-card channels post Gem Pack box openings
+  and live rips. Long-form box openings rank in search for set names.
+- Policy: YouTube's "inauthentic content" rule (monetization) names image
+  slideshows and templated, mass-produced videos. We are not monetizing, but
+  pure slideshow videos are the weakest format there and must never be
+  templated filler. No AI voice.
+- Links: Shorts descriptions are not clickable on mobile; long-form
+  descriptions are. So Shorts = reach and subscribers, long-form = clicks
+  to ebicollectibles.com (UTM links in the description).
+- Recommended plan:
+  1. Now: turn each approved hype deck into a 15 to 25 second vertical Short
+     (slides timed to a beat, real scans, our captions as the title). Cheap
+     test of the channel. Music: add a YouTube Audio Library track in the
+     YouTube app, or post silent from Metricool (weaker).
+  2. Real pack-opening Shorts filmed by the owner on a phone: one Gem Pack
+     per Short (4 cards, about 20 seconds), hit card last. The format that
+     wins in this niche, and the strongest proof we sell the real thing.
+  3. Later: one long-form box opening per new release ("Gem Vol. 7 booster
+     box: did we pull Misty's Psyduck?") with UTM links in the description.
+- Needs owner input: OK to make video (the playbook says slideshows only
+  unless the owner asks) and willing to film pack openings.
 
 ## Working agreement
 
