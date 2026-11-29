@@ -371,9 +371,9 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     title: 'Chinese Gem Pack Badge Set: Gem Pack Vol. 1 to 3, a Starter Promo and 47 Badges',
     excerpt:
       "Pokémon China's Gem Pack Badge Set released on January 16, 2026. This post covers what is in it: one pack each of Gem Pack Vol. 1, 2 and 3, one of three starter promo cards and one of 47 Gem Pack badges, with the official hidden badge ratio.",
-    seoTitle: 'Chinese Gem Pack Badge Set: Contents, Promos & 47 Badges',
+    seoTitle: 'Chinese Gem Pack Badge Set: All 47 Badges, Odds and Promos',
     seoDescription:
-      'The Chinese Gem Pack Badge Set: 3 Gem Packs (Vol. 1 to 3), a Sprigatito, Fuecoco or Quaxly promo and 1 of 47 badges, with the official hidden badge ratio.',
+      'Every badge in the Chinese Gem Pack Badge Set, the 193:6:1 hidden badge odds, the Sprigatito, Fuecoco and Quaxly promos and the 3 Gem Packs inside.',
     tag: 'New release',
     date: '2026-01-16',
     heroImage: `${SITE_URL}/assets/blog/gem-badge-set-1-release-hero.webp`,
