@@ -304,6 +304,65 @@ Samples v2 (2026-11-29): Gem deck now 7 slides (answer on slide 2, "every
 pack" slide folded in); Black Bolt deck is a countdown #16 to #1. Renderer
 and v1 backup are in the scratchpad (build/render.js, build/render.v1.js).
 
+## Long-term goal: hype or education? (set 2026-11-29)
+
+Owner, in their words: "Add a long term goal, find out if hype new releases
+chases etc OR niching down into education blog psosts gem hit rates or where
+do the cards from Gem originate from etc".
+
+Question: which positioning brings more customers to ebicollectibles.com?
+- Hype: new releases, chase cards, mystery reveals, countdowns.
+- Education: the go-to explainer for Chinese Pokémon cards (hit rates, card
+  origins, how to read a card, Chinese Exclusives), built from the blog.
+
+What the evidence says so far (none of it decisive):
+- Education earns saves and return visits; edutainment is rated the most
+  engaging brand content by users (Sprout Social); education/how-to has the
+  highest median engagement of any niche in one 2026 benchmark (SociaVault).
+- TikTok rewards entertainment and virality more than education.
+- Leads and purchases are what matter; no study splits conversions by
+  hype vs education in a niche like ours. Our own test is the only answer.
+- Our data: the one news post beat every product post (228 vs 68 to 145
+  TikTok views). That's 1 post, not proof.
+- Hypothesis: hype wins reach on TikTok; education wins saves, follows and
+  shop clicks (it matches what people search for, and our blog already ranks
+  on it). The likely answer is a mix, so the test sets the ratio.
+
+The test (matched pairs, so the set or product isn't what's being measured):
+- For each topic, one hype post and one education post on the same set,
+  same template, same posting slot (10:00 PT), alternating days.
+  Example pair: "Gem Vol. 7's #1 chase" (hype) vs "Almost every Gem Vol. 7
+  card is art you've already seen in English. Here's where they come from"
+  (education, from the card origins post). Education stays exciting in
+  packaging: big hook, reveal, stakes; the difference is the payload.
+- Size: at least 8 pairs (16 posts) per platform, about 4 weeks.
+- Tag every link by pillar: utm_campaign=hype-<topic> / edu-<topic>.
+- Metrics per post, 3 days after posting, normalised per 1,000 views:
+  1. Shop clicks and orders (primary; use when there are enough clicks)
+  2. Follows and profile views
+  3. Saves + shares
+  4. Views (reach)
+- Decision: a pillar wins if it is 1.5x or better on the primary metric (or
+  on follows + saves per 1,000 views if clicks are too few to read), across
+  at least 6 of 8 pairs. Then shift to 70/30 for the winner and keep 30% of
+  the other. If neither wins clearly, stay 50/50 and re-test with new topics.
+- Confounders to log: release-week posts (hype has an unfair boost around a
+  release), music track, posting day.
+
+Pairs queue (hype / education):
+1. Gem Vol. 7: #1 chase (done) / where Gem Vol. 7 art comes from
+2. Black Bolt: top 5 (done) / Chinese vs English Black Bolt, what's different
+3. Radiant Crystal Pikachu box (done, news) / how to read a Chinese card
+4. Gem Pack hit rates by volume / Gem Vol. 6 chase full arts
+5. Every Chinese Exclusive (education) / White Flare top chases (hype)
+6. Slim vs jumbo (education) / 30th Celebration Pikachus (hype)
+7. Gem Vol. 5 Captain Pikachu (hype) / Chinese rarity symbols (education)
+8. Next new release (hype) / its card origins (education)
+
+Results table (fill in as posts go out):
+| Pair | Pillar | Platform | Date | Views | Saves+shares | Follows | Clicks | Orders |
+|---|---|---|---|---|---|---|---|---|
+
 ## Recommended approach (2026-11-29, awaiting owner approval)
 
 Goal order: link clicks to ebicollectibles.com and orders first; reach and
@@ -418,4 +477,5 @@ photos of stock and pulls, and sharper card scans if available.
 - (2026-11-29) Approved all 3 posts; chose Drive for images, own email as
   reviewer, skip Bluesky for now; chose drafts when the review queue failed.
 - (2026-11-29) Asked whether the slide counter was needed; "Remove".
+- (2026-11-29) Set the long-term goal: test hype vs education niche.
 - (none yet on the plan or samples)
