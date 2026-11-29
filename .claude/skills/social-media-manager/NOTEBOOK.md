@@ -7,14 +7,15 @@ every session; update it and commit after every piece of work.
 
 - First batch approved by the owner and saved as DRAFTS in Metricool
   (nothing publishes until the owner schedules each one):
+  (ids change on every update; uuids stay. v2 slides without page counter.)
   | Post | Network | Date (PT) | Metricool id |
   |---|---|---|---|
-  | Radiant Crystal Pikachu Gift Box | TikTok | Mon Dec 1, 10:00 | 446241760 |
-  | Radiant Crystal Pikachu Gift Box | Instagram | Mon Dec 1, 10:00 | 446242057 |
-  | Gem Vol. 7 hype | Instagram | Tue Dec 2, 10:00 | 446242341 |
-  | Gem Vol. 7 hype | TikTok | Tue Dec 2, 10:00 | 446242627 |
-  | Black Bolt top 5 | Instagram | Wed Dec 3, 10:00 | 446243027 |
-  | Black Bolt top 5 | TikTok | Wed Dec 3, 10:00 | 446243489 |
+  | Radiant Crystal Pikachu Gift Box | TikTok | Mon Dec 1, 10:00 | 446248578 |
+  | Radiant Crystal Pikachu Gift Box | Instagram | Mon Dec 1, 10:00 | 446248873 |
+  | Gem Vol. 7 hype | Instagram | Tue Dec 2, 10:00 | 446249273 |
+  | Gem Vol. 7 hype | TikTok | Tue Dec 2, 10:00 | 446249639 |
+  | Black Bolt top 5 | Instagram | Wed Dec 3, 10:00 | 446250034 |
+  | Black Bolt top 5 | TikTok | Wed Dec 3, 10:00 | 446250414 |
 - TikTok drafts: random music on (autoAddMusic), "Your brand" promotional
   disclosure on (commercialContentOwnBrand). Owner can swap random music for
   a Top 100 song in Metricool before scheduling.
@@ -24,6 +25,10 @@ every session; update it and commit after every piece of work.
   pick the next 2 to 3 posts from results. Bluesky: research before using.
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-11-29 · No "1/8" page counter on slides. Instagram shows its own
+  counter top right (ours doubled it) and TikTok's search icon sits in that
+  corner. The swipe cue on slide 1 is enough. Removed from the renderer.
 
 - 2026-11-29 · Metricool's review queue needs a plan with team management;
   this account doesn't have it. Use draft: true instead and let the owner
@@ -354,4 +359,5 @@ photos of stock and pulls, and sharper card scans if available.
 - (2026-11-29) "its a business account" (TikTok).
 - (2026-11-29) Approved all 3 posts; chose Drive for images, own email as
   reviewer, skip Bluesky for now; chose drafts when the review queue failed.
+- (2026-11-29) Asked whether the slide counter was needed; "Remove".
 - (none yet on the plan or samples)
