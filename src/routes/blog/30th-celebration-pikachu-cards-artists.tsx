@@ -57,8 +57,8 @@ const PIKACHU: PikachuCard[] = [
     moves: [{ name: 'Thunder Shock', damage: '20', text: "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed." }],
     bio: (
       <>
-        Sugimori is one of the founding members of GAME FREAK, and was in charge of the official character design for Pokémon Red
-        and Pokémon Green. He has drawn 1,119 English cards, going back to Base Set (1999). One of them is the Jungle Pikachu, 60/64, from 1999.
+        Pokémon's "Creators of Pikachu" profile calls Sugimori one of the founding members of GAME FREAK, in charge of the
+        official character design for Pokémon Red and Pokémon Green. He has drawn 1,119 English cards, going back to Base Set (1999). One of them is the Jungle Pikachu, 60/64, from 1999.
       </>
     ),
   },
@@ -170,8 +170,9 @@ const PIKACHU: PikachuCard[] = [
     moves: [{ name: 'Gnaw', damage: '10' }],
     bio: (
       <>
-        Furusawa first appeared with a Lapras in Chilling Reign. His Lost Origin Trainer Gallery card, TG05, features a Pikachu
-        napping with its Trainer beneath a tree. He has drawn 55 English cards in all.
+        Pokémon.com's roundup of Sword &amp; Shield artist debuts says Furusawa first appeared with a Lapras in Chilling Reign. It
+        singles out his Lost Origin Trainer Gallery card, TG05, "featuring a Pikachu napping with its Trainer beneath a tree." He
+        has drawn 55 English cards in all.
       </>
     ),
   },
@@ -183,8 +184,9 @@ const PIKACHU: PikachuCard[] = [
     moves: [{ name: 'Scurry About', text: 'Switch this Pokémon with 1 of your Benched Pokémon.' }],
     bio: (
       <>
-        Komiya started working on the Pokémon TCG in 1996, at the age of 25, and has also worked on Pokémon Center merchandise. He
-        was a judge for the Pokémon TCG Illustration Contest 2022. He has drawn 254 English cards, going back to Neo Genesis (2000). This is the only Pikachu among them.
+        In a conversation published for the Pokémon TCG Illustration Contest 2022, where he was a judge, Komiya said he started
+        working on the Pokémon TCG in 1996, at the age of 25. The same page says he has also worked on Pokémon Center merchandise.
+        He has drawn 254 English cards, going back to Neo Genesis (2000). This is the only Pikachu among them.
       </>
     ),
   },
@@ -203,9 +205,9 @@ const PIKACHU: PikachuCard[] = [
     ],
     bio: (
       <>
-        Narumi Sato took second place in the 2019 Pokémon Card Game Illustration Grand Prix, run by Creatures Inc., with an Eevee
-        squeezing beneath a fence, and her debut card came out in Shining Fates. Her art focuses on Pokémon as they go about their
-        daily lives. She has drawn 52 English cards, including a Pikachu in Pokémon GO
+        Pokémon.com says Narumi Sato took second place in the 2019 Pokémon Card Game Illustration Grand Prix, run by Creatures
+        Inc., with "an Eevee squeezing beneath a fence", and that her debut card came out in Shining Fates. It says she focuses on
+        Pokémon "as they go about their daily lives". She has drawn 52 English cards, including a Pikachu in Pokémon GO
         (028, 2022).
       </>
     ),
@@ -224,8 +226,8 @@ const PIKACHU: PikachuCard[] = [
     ],
     bio: (
       <>
-        USGMEN was already known on social media before joining the TCG, with a pair of dots for eyes and a straight line forming
-        the face as their biggest motif. Their first card was the Mew ex Special
+        Pokémon.com's 2023 artist debuts article says USGMEN was already known on social media before joining the TCG, with "a
+        pair of dots for eyes and a straight line forming the face" as their biggest motif. Their first card was the Mew ex Special
         Illustration Rare in Paldean Fates (232). USGMEN has drawn 6 English cards. This is the only Pikachu among them.
       </>
     ),
@@ -250,8 +252,9 @@ const PIKACHU: PikachuCard[] = [
     moves: [{ name: 'Slight Intrusion', damage: '40', text: 'This Pokémon also does 10 damage to itself.' }],
     bio: (
       <>
-        OKACHEKE's first cards came out in Chilling Reign, and he was one of the TCG artists invited to the 2025 Pokémon World
-        Championships. This Pikachu was revealed with the set, together with the ones by Yuu Nishida and Atsuko Nishida. He has
+        Pokémon.com says OKACHEKE's first cards came out in Chilling Reign, and he was one of the TCG artists invited to the 2025
+        Pokémon World Championships. Pokémon's set announcement revealed this Pikachu together with the ones by Yuu Nishida and
+        Atsuko Nishida. He has
         drawn 72 English cards, including Pikachu in Paldea Evolved (062) and Paldean Fates (018).
       </>
     ),
@@ -271,7 +274,7 @@ const PIKACHU: PikachuCard[] = [
     bio: (
       <>
         Yuu Nishida won the grand prize in the 2019 Pokémon Card Game Illustration Grand Prix with a Gardevoir. This Pikachu was
-        one of the three revealed with the set, with the ones by OKACHEKE and Atsuko Nishida. She has drawn 77 English cards, going back to Shining Fates (2021), including a Pikachu in Paldean Fates
+        one of the three shown in Pokémon's set announcement, with the ones by OKACHEKE and Atsuko Nishida. She has drawn 77 English cards, going back to Shining Fates (2021), including a Pikachu in Paldean Fates
         (131).
       </>
     ),
@@ -289,8 +292,8 @@ const PIKACHU: PikachuCard[] = [
     ],
     bio: (
       <>
-        Tetsu Kayama debuted in Obsidian Flames with Lunatone and Solrock, and Kayama's cards share a pointillism-like dotted
-        style. Tetsu Kayama has drawn 29 English cards. This is the only Pikachu among
+        Pokémon.com's 2023 artist debuts article says Tetsu Kayama debuted in Obsidian Flames with Lunatone and Solrock, and
+        describes a "pointillism-like dotted style" across Kayama's cards. Tetsu Kayama has drawn 29 English cards. This is the only Pikachu among
         them.
       </>
     ),
@@ -309,7 +312,7 @@ const PIKACHU: PikachuCard[] = [
     ],
     bio: (
       <>
-        Teeziro debuted in Chilling Reign and drew two Trainer Gallery cards in Silver Tempest. Teeziro has drawn 95 English cards. This is the only Pikachu among them.
+        Pokémon.com says Teeziro debuted in Chilling Reign and drew two Trainer Gallery cards in Silver Tempest. Teeziro has drawn 95 English cards. This is the only Pikachu among them.
       </>
     ),
   },
@@ -327,8 +330,8 @@ const PIKACHU: PikachuCard[] = [
     ],
     bio: (
       <>
-        Shinji Kanda's debut card came out in Brilliant Stars. Each of his pieces is a brilliant cacophony of colors, lines and
-        texture, as his Giratina and Ariados from Lost Origin show. Kanda has drawn 32 English cards. This is the only Pikachu among them.
+        Shinji Kanda's debut card came out in Brilliant Stars. Pokémon.com calls each of his pieces "a brilliant cacophony of
+        colors, lines, and texture" and singles out the Giratina and Ariados from Lost Origin. Kanda has drawn 32 English cards. This is the only Pikachu among them.
       </>
     ),
   },
@@ -424,8 +427,9 @@ const PIKACHU: PikachuCard[] = [
     moves: [{ name: 'Play Rough', damage: '10+', text: 'Flip a coin. If heads, this attack does 20 more damage.' }],
     bio: (
       <>
-        Nishida was a character designer for Pokémon Red and Pokémon Green. She has said, "I designed Pikachu and Raichu," and she
-        also designed Bulbasaur, Charmander and Squirtle. This Pikachu was one of the three revealed with the set. She has drawn
+        Nishida was a character designer for Pokémon Red and Pokémon Green. In Pokémon's "Creators of Pikachu" profile she says, "I
+        designed Pikachu and Raichu," and Sugimori says she also designed Bulbasaur, Charmander and Squirtle. This Pikachu was one
+        of the three shown in Pokémon's set announcement. She has drawn
         419 English cards, going back to Team Rocket (2000),
         including Pikachu in Expedition (124, 2002) and Generations (26, 2016).
       </>
@@ -439,7 +443,8 @@ const PIKACHU: PikachuCard[] = [
     moves: [{ name: 'Store Up', text: 'Put up to 2 Basic Energy cards from your discard pile into your hand.' }],
     bio: (
       <>
-        KIYOTAKA OSHIYAMA debuted in Battle Styles, and his style is quirky and bold, filled with vibrant color. He is also an anime director: he directed the 2024 film Look Back at Studio Durian, the animation studio he
+        Pokémon.com says KIYOTAKA OSHIYAMA debuted in Battle Styles and calls his style "quirky and bold, filled with vibrant
+        color". He is also an anime director: he directed the 2024 film Look Back at Studio Durian, the animation studio he
         co-founded. He has drawn 31 English cards, going back to Rapid Strike Urshifu VMAX in Battle Styles (2021). This is
         the only Pikachu among them.
       </>
@@ -504,8 +509,8 @@ const PIKACHU: PikachuCard[] = [
     ],
     bio: (
       <>
-        Kazuki Minami won the grand prize in the Pokémon TCG Illustration Contest 2024 with a Pikachu unwinding with a yawn and
-        stretch on a bright sunny day. The winning art was released as a promo card, Pikachu SVP 214. Minami has drawn 4 English
+        Kazuki Minami won the grand prize in the Pokémon TCG Illustration Contest 2024 with a Pikachu, which Pokémon describes as
+        "unwinding with a yawn and stretch on a bright sunny day." The winning art was released as a promo card, Pikachu SVP 214. Minami has drawn 4 English
         cards in all.
       </>
     ),
@@ -662,7 +667,7 @@ const FAQ = [
   },
   {
     q: 'Is there a Pikachu in every pack?',
-    a: 'Yes. Every 30th Celebration booster pack has one of the 30 Pikachu cards, and every card in the set is foil.',
+    a: 'Yes. Pokémon says every 30th Celebration booster pack has one of the 30 Pikachu cards, and that every card in the set is foil.',
   },
   {
     q: 'Who drew the 30 Pikachu cards?',
@@ -674,11 +679,11 @@ const FAQ = [
   },
   {
     q: 'Which of the 30 Pikachu is the rarest?',
-    a: "None of them is officially rarer than the others. All 30 share one rarity, Pikachu Rare, and the print odds give a single share for the 30 Pikachu, Commons and basic Energy together, not a rate for each Pikachu. Among all the Pikachu cards in the set, the two Pikachu ex Special Art Rares by kantaro, 126/103 and 127/103, are in the rarest group, which makes up 1.00% of the print run.",
+    a: "None of them is officially rarer than the others. All 30 share one rarity, Pikachu Rare, and Pokémon China's odds chart gives a single print share for the 30 Pikachu, Commons and basic Energy together, not a rate for each Pikachu. Among all the Pikachu cards in the set, the two Pikachu ex Special Art Rares by kantaro, 126/103 and 127/103, are in the chart's rarest group, which makes up 1.00% of the print run.",
   },
   {
     q: 'How many booster boxes does it take to get all 30 Pikachu?',
-    a: 'At least two. A box has 20 packs, so 20 Pikachu, and each pack gets its Pikachu at random. There is no rate for each of the 30, so there is no fixed number of boxes beyond that. If all 30 were equally common, it would take about 120 packs, or six boxes, on average to see every one.',
+    a: 'At least two. A box has 20 packs, so 20 Pikachu, and each pack gets its Pikachu at random. Pokémon does not give a rate for each of the 30, so there is no fixed number of boxes beyond that. If all 30 were equally common, it would take about 120 packs, or six boxes, on average to see every one.',
   },
   {
     q: 'Which Pikachu cards have an Ability?',
@@ -801,8 +806,8 @@ function PikachuArtistsPost() {
         }}
       >
         <p>
-          30th Celebration launched worldwide on September 16, 2026, in 12 languages on the same day. Every card in it is foil and
-          every booster pack has one of 30 Pikachu cards, each with a different illustration, artist and attacks.
+          30th Celebration launched worldwide on September 16, 2026, in 12 languages on the same day. Pokémon says every card in it is
+          foil and every booster pack has one of 30 Pikachu cards, each with a different illustration, artist and attacks.
         </p>
         <p>
           The 30 artists span the whole history of Pokémon. Ken Sugimori and Atsuko Nishida were character designers on Pokémon Red
@@ -902,8 +907,8 @@ function PikachuArtistsPost() {
         <ul>
           <li>
             <strong>Pikachu's designers are in the run.</strong> 01/30 is by Ken Sugimori, who led character design for Pokémon Red
-            and Pokémon Green, and 25/30 by Atsuko Nishida, who designed
-            Pikachu and Raichu.
+            and Pokémon Green, and 25/30 by Atsuko Nishida, who says in Pokémon's "Creators of Pikachu" profile that she "designed
+            Pikachu and Raichu".
           </li>
           <li>
             <strong>Three contest winners.</strong> Yuu Nishida (15/30) won the grand prize in the 2019 Pokémon Card Game Illustration
@@ -981,8 +986,8 @@ function PikachuArtistsPost() {
         <h2 id="other-pikachu">Every other Pikachu in 30th Celebration</h2>
         <p>
           The 30 Pikachu Rares are not the only Pikachu in the set. Pikachu is also on two Double Rares, two Special Art Rares and two
-          of the classic reprints, all found in booster packs, and on two promos from the Futuristic Box. The two Special Art Rares
-          specifically emphasize the day and night aesthetic of the set.
+          of the classic reprints, all found in booster packs, and on two promos from the Futuristic Box. Pokémon says the two Special
+          Art Rares "specifically emphasize the day and night aesthetic" of the set.
         </p>
         <ul className="card-grid cols-4">
           {OTHER_PIKACHU.map((c) => (
@@ -1039,11 +1044,11 @@ function PikachuArtistsPost() {
         <h2 id="collecting">Collecting all 30</h2>
         <p>
           A booster box is 20 packs, so it gives you 20 Pikachu, and each pack's Pikachu is random. That means a full run of 30 takes
-          at least two boxes. The print odds give one share, 89.83%, to the 30 Pikachu, Commons and basic Energy
+          at least two boxes. Pokémon China's odds chart gives one print share, 89.83%, for the 30 Pikachu, Commons and basic Energy
           together, and no rate for each Pikachu, so there is no fixed number of boxes beyond that.
         </p>
         <p>
-          If all 30 were equally common, which is not confirmed, the standard collector's maths puts the average at about 120
+          If all 30 were equally common, which Pokémon does not say, the standard collector's maths puts the average at about 120
           packs, or six boxes, to see every one. The last few take the longest: the first 20 different Pikachu come in about 32 packs,
           and the final one alone takes 30 packs on average. That is why many collectors finish the run with singles.
         </p>

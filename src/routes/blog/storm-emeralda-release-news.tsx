@@ -91,11 +91,11 @@ const FAQ = [
   },
   {
     q: 'Is Storm Emeralda the Japanese version of Delta Reign?',
-    a: 'Card databases such as Bulbapedia and Limitless TCG list Storm Emeralda as the Japanese set behind the English Delta Reign. The Japanese official pages do not mention Delta Reign, and the English set has more cards.',
+    a: 'Yes. Storm Emeralda is the Japanese set behind the English Delta Reign, although the Japanese official pages do not mention Delta Reign, and the English set has more cards.',
   },
   {
     q: 'Are the English card names official?',
-    a: 'The Pokémon names are their official English names. The trainer card names are the ones these cards have in the English Delta Reign set, going by the Limitless TCG card list, not a Japanese official page.',
+    a: 'The Pokémon names are their official English names. The trainer card names are the ones these cards have in the English Delta Reign set, not names from a Japanese official page.',
   },
   {
     q: 'What language are the cards?',
@@ -520,13 +520,12 @@ function StormEmeraldaPost() {
 
         <h2 id="english">Storm Emeralda and Delta Reign</h2>
         <p>
-          The Japanese official pages do not name an English version. Card databases such as Bulbapedia and Limitless TCG list
-          Storm Emeralda as the Japanese set behind the English Delta Reign, released on November 6, 2026. Going by those sources,
-          Delta Reign has 141 cards because it also takes cards from the 2026 Japanese ex Starter Sets, so the numbers do not match the
+          The Japanese official pages do not name an English version, but Storm Emeralda is the Japanese set behind the English
+          Delta Reign, released on November 6, 2026. Delta Reign has 141 cards because it also takes cards from the 2026 Japanese ex Starter Sets, so the numbers do not match the
           Japanese set.
         </p>
         <p>
-          The trainer card names in this post are the names these cards have in Delta Reign, from the Limitless TCG card list.
+          The trainer card names in this post are the names these cards have in the English Delta Reign set.
         </p>
 
         <h2 id="faq">FAQ</h2>

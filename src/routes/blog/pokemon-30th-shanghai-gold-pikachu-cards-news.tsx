@@ -42,7 +42,7 @@ const PIKACHU_CARDS = [
 const FAQ = [
   {
     q: 'What is the 999 Gold Card?',
-    a: "A run of 30 Pikachu cards made of 999 pure gold (99.9%), 30g each, from Pokémon China for Pokémon's 30th anniversary. Each one sits in its own case marked \"999 Gold Card\". TheGamer calls it the 999 Gold Card Collection.",
+    a: "A run of 30 Pikachu cards made of 999 pure gold (99.9%), 30g each, from Pokémon China for Pokémon's 30th anniversary. Each one sits in its own case marked \"999 Gold Card\".",
   },
   {
     q: 'What does each gold card come in?',
@@ -62,7 +62,7 @@ const FAQ = [
   },
   {
     q: 'Can you buy the gold cards?',
-    a: 'No. TheGamer reports they are not available to the public, and there is no sign they will be. Pokémon China is showing them at an exhibition.',
+    a: 'No. Pokémon China is showing them at an exhibition, and there is no sign they will be sold.',
   },
   {
     q: 'Where can I see the gold cards, and do I need a ticket?',
@@ -189,7 +189,7 @@ function ShanghaiGoldCardsPost() {
           the Pokémon 30th Anniversary Shanghai Finale (<Zh>宝可梦30周年上海盛典</Zh>).
         </p>
         <p>
-          They are not for sale. TheGamer reports they are not available to the public, and there is no sign they will be.
+          They are not for sale. Pokémon China is showing them, not selling them, and there is no sign they will be sold.
         </p>
         <p>
           <strong>

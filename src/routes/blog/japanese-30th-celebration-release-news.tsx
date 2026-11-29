@@ -603,8 +603,8 @@ function Japanese30thCelebrationPost() {
           <Link to="/blog/30th-celebration-release-news">post on the Simplified Chinese version</Link> covers it.
         </p>
         <p>
-          There is also an English set called 30th Celebration. It is not on the Japanese official pages, but the English card list on
-          Limitless TCG has 191 cards, so it is put together differently from the Japanese set.
+          There is also an English set called 30th Celebration. It is not on the Japanese official pages, but the English set has 191
+          cards, so it is put together differently from the Japanese set.
         </p>
 
         <h2 id="faq">FAQ</h2>

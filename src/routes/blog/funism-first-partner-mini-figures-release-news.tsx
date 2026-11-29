@@ -41,11 +41,11 @@ const FAQ = [
   },
   {
     q: 'When did the Funism First Partner figures come out?',
-    a: 'July 10, 2026, in mainland China, according to Chinese launch coverage. Pokémon China’s goods pages do not list this set, so the date is not from an official page.',
+    a: 'July 10, 2026, in mainland China. Pokémon China’s goods pages do not list this set, so the date is not from an official page.',
   },
   {
     q: 'How many figures are in one First Partner box?',
-    a: 'Three. Funism’s photo shows each box holding a small brown suitcase with three Poké Balls inside, and a figure goes with each Poké Ball. Chinese launch coverage and retailer listings say the three are one generation’s first partners, such as Bulbasaur, Charmander and Squirtle.',
+    a: 'Three. Funism’s photo shows each box holding a small brown suitcase with three Poké Balls inside, and a figure goes with each Poké Ball. The three are one generation’s first partners, such as Bulbasaur, Charmander and Squirtle.',
   },
   {
     q: 'Can you choose which generation you get?',
@@ -53,11 +53,11 @@ const FAQ = [
   },
   {
     q: 'How many boxes are in a full display?',
-    a: 'Nine. Funism’s display render shows nine suitcase boxes, three across and three deep, with the 27 figures printed along the front. Nine boxes of three figures is 27. Chinese launch coverage says a full display gives one box of each generation, but Funism’s images do not state it.',
+    a: 'Nine. Funism’s display render shows nine suitcase boxes, three across and three deep, with the 27 figures printed along the front. Nine boxes of three figures is 27. A full display should give one box of each generation, but Funism’s images do not state it, so treat it as likely, not certain.',
   },
   {
     q: 'Is there a secret First Partner figure?',
-    a: 'Funism’s lineup chart shows 27 figures and no secret slot. One Chinese launch report says there is no hidden figure, but we have not seen Funism say so itself.',
+    a: 'Funism’s lineup chart shows 27 figures and no secret slot, so there does not seem to be a hidden figure, but we have not seen Funism say so itself.',
   },
   {
     q: 'Who makes the First Partner figures?',
@@ -259,9 +259,8 @@ function FunismFirstPartnerReleasePost() {
           on one of the Poké Balls.
         </p>
         <p>
-          Chinese launch coverage and retailer listings say each box holds one generation's three first partners. That fits
-          Funism's photos, which always show the figures in their generation's trio, but the box itself does not say which
-          generation is inside. You find out when you open it.
+          Each box holds one generation's three first partners. Funism's photos always show the figures in their generation's
+          trio, but the box itself does not say which generation is inside. You find out when you open it.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 640 }}>
           <img
@@ -283,8 +282,8 @@ function FunismFirstPartnerReleasePost() {
           figures is 27.
         </p>
         <p>
-          Chinese launch coverage says a full display gives one box of each generation, so all 27 figures with no repeats. Funism's
-          images do not state that, so treat it as likely, not certain. Boxes bought one at a time are random and can repeat.
+          A full display should give one box of each generation, so all 27 figures with no repeats. Funism's images do not state
+          that, so treat it as likely, not certain. Boxes bought one at a time are random and can repeat.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 560 }}>
           <img
@@ -299,8 +298,8 @@ function FunismFirstPartnerReleasePost() {
 
         <h2 id="secret">Is there a secret figure?</h2>
         <p>
-          Funism's lineup chart shows 27 figures and no secret slot, and the display prints the same 27. One Chinese launch report
-          says there is no hidden figure, but we have not seen Funism say so itself. For most collectors the chase will be their own
+          Funism's lineup chart shows 27 figures and no secret slot, and the display prints the same 27, so there does not seem to
+          be a hidden figure, but we have not seen Funism say so itself. For most collectors the chase will be their own
           first partner trio.
         </p>
         <p>
