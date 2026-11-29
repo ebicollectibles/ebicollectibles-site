@@ -62,9 +62,10 @@ every session; update it and commit after every piece of work.
 - Plan: TikTok, pick an upbeat Top 100 track that fits the hype (no lyrics
   fighting the text); test chosen track vs random music. Instagram, silent via
   Metricool; maybe one hand-posted test with music later.
-- Open: is our TikTok a Business or Personal account? (Owner to check:
-  Profile > menu > Settings and privacy > Account.) Changing type can mute
-  music on old posts, so don't switch without thinking.
+- TikTok is a Business account (owner confirmed 2026-11-29). So: pick a
+  specific Top 100 song per post in Metricool's TikTok presets ("Add music"),
+  with Auto-publish on. Random music and a chosen song can't be combined on
+  a Business account. Don't switch account type (it can mute old posts).
 
 ## Working agreement
 
@@ -335,4 +336,5 @@ photos of stock and pulls, and sharper card scans if available.
 - (2026-11-29) "do't build a llng term thnbing be flexible" -> dropped the
   2-week calendar; small batches chosen as we go.
 - (2026-11-29) Approved building the Pikachu gift box post ("go for it").
+- (2026-11-29) "its a business account" (TikTok).
 - (none yet on the plan or samples)
