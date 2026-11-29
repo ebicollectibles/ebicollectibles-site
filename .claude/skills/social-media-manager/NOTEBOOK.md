@@ -29,6 +29,14 @@ every session; update it and commit after every piece of work.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-11-29 · Video that doesn't read as AI: build it as motion design from
+  real assets, in a strong retro style. "Art Origin Quest" (Gem Vol. 7) is a
+  pixel-arcade game: real scans pixel-resolve, HUD score, boss stage, and an
+  original chiptune composed in code (build/quest.html, build/rv.js frames
+  via Playwright at 30fps, build/music.py, ffmpeg). The pixel effect also
+  hides the soft 300px scans. No generative AI anywhere. Owner's own example
+  that worked: an 8-bit duck-walking arcade video with cute duck music.
+
 - 2026-11-29 · Bluesky shows several images as a grid, so a mystery/reveal
   deck gives itself away. Post the hook image alone and put the reveal in the
   reply thread (Metricool "descendants" work for Bluesky, with media).
@@ -350,7 +358,8 @@ The test (matched pairs, so the set or product isn't what's being measured):
   release), music track, posting day.
 
 Pairs queue (hype / education):
-1. Gem Vol. 7: #1 chase (done) / where Gem Vol. 7 art comes from
+1. Gem Vol. 7: #1 chase (done) / where Gem Vol. 7 art comes from (built:
+   6-slide deck gem-vol-7-origins-edu + 23s Short gem7-art-origin-quest.mp4)
 2. Black Bolt: top 5 (done) / Chinese vs English Black Bolt, what's different
 3. Radiant Crystal Pikachu box (done, news) / how to read a Chinese card
 4. Gem Pack hit rates by volume / Gem Vol. 6 chase full arts
@@ -478,4 +487,7 @@ photos of stock and pulls, and sharper card scans if available.
   reviewer, skip Bluesky for now; chose drafts when the review queue failed.
 - (2026-11-29) Asked whether the slide counter was needed; "Remove".
 - (2026-11-29) Set the long-term goal: test hype vs education niche.
+- (2026-11-29) "the education factor aka bringing blog info to social hasnt
+  been explored yet"; video OK "if its not going to be obviously ai", not
+  bare minimum; get creative with formats (e.g. 8-bit arcade style).
 - (none yet on the plan or samples)
