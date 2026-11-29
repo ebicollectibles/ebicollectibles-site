@@ -21,6 +21,11 @@ every session; update it and commit after every piece of work.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-11-29 · RULE: never use TikTok random music (owner: "random is not
+  ok"). TikTok posts go in "notify me" mode (autoPublish false, autoAddMusic
+  false); the owner picks the song in the TikTok app. Suggest a vibe per
+  post, avoid heavy-vocal tracks.
+
 - 2026-11-29 · Short attention spans (owner: "people attention spans are
   short and tend to swipe"): max 5 slides for education; the payoff sits ON
   the same slide as the setup (myth + FALSE + fact together), so a single
@@ -532,4 +537,5 @@ photos of stock and pulls, and sharper card scans if available.
 - (2026-11-29) "Yeah i need to move sooner but want best results so your
   discretion" -> live from Sun Nov 30, TikTok in notify mode for music.
   Asked for a Pinterest strategy ("image heavy ... aesthetic full frame").
+- (2026-11-29) "random is not ok" (TikTok music).
 - (none yet on the plan or samples)
