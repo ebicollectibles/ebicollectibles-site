@@ -3,33 +3,21 @@
 Running memory for the social media specialist. Read this at the start of
 every session; update it and commit after every piece of work.
 
-## Status (2026-11-29)
+## Status (2026-11-29, evening)
 
-- First batch approved by the owner and saved as DRAFTS in Metricool
-  (nothing publishes until the owner schedules each one):
-  (ids change on every update; uuids stay. v2 slides without page counter.)
-  | Post | Network | Date (PT) | Metricool id |
-  |---|---|---|---|
-  | Radiant Crystal Pikachu Gift Box | TikTok | Mon Dec 1, 10:00 | 446248578 |
-  | Radiant Crystal Pikachu Gift Box | Instagram | Mon Dec 1, 10:00 | 446248873 |
-  | Gem Vol. 7 hype | Instagram | Tue Dec 2, 10:00 | 446249273 |
-  | Gem Vol. 7 hype | TikTok | Tue Dec 2, 10:00 | 446249639 |
-  | Black Bolt top 5 | Instagram | Wed Dec 3, 10:00 | 446250034 |
-  | Black Bolt top 5 | TikTok | Wed Dec 3, 10:00 | 446250414 |
-  | Pikachu Gift Box (4 images + link reply) | Bluesky | Mon Dec 1, 10:00 | 446254751 |
-  | Gem Vol. 7 (hook, reveal thread) | Bluesky | Tue Dec 2, 10:00 | 446255115 |
-  | Black Bolt top 5 (hook, 2-reply thread) | Bluesky | Wed Dec 3, 10:00 | 446255472 |
-  | 3 myths (EDUCATION, first test post) | Instagram | Thu Dec 4, 10:00 | 446267697 |
-  | 3 myths (EDUCATION) | TikTok | Thu Dec 4, 10:00 | 446267752 |
-  | 3 myths (EDUCATION, 4 images + link reply) | Bluesky | Thu Dec 4, 10:00 | 446267831 |
-  Note for the test: Dec 4 is also the Pikachu gift box release day.
-- TikTok drafts: random music on (autoAddMusic), "Your brand" promotional
-  disclosure on (commercialContentOwnBrand). Owner can swap random music for
-  a Top 100 song in Metricool before scheduling.
-- Slides hosted in the owner's Drive folder "EBI Social slides 2026-12"
-  (link-viewable); Metricool copies them into its own storage on save.
-- Next: check the drafts got scheduled; analytics 3 days after each post;
-  pick the next 2 to 3 posts from results. Bluesky: research before using.
+- LIVE SCHEDULE (owner: "Have all start tomorrow", "your discretion").
+  Instagram + Bluesky publish automatically; TikTok is "notify me" mode
+  (autoPublish false) so the owner picks a song in the TikTok app and posts.
+  All 10:00 PT (1pm ET):
+  | Day | Post | IG id | TikTok id | Bluesky id |
+  |---|---|---|---|---|
+  | Sun Nov 30 | Pikachu Gift Box (news) | 446270495 | 446270554 | 446270612 |
+  | Mon Dec 1 | Gem Vol. 7 top chase (hype) | 446270689 | 446270790 | 446270860 |
+  | Tue Dec 2 | Black Bolt top 5 (hype) | 446270961 | 446271016 | 446271132 |
+  | Wed Dec 3 | 3 myths (EDUCATION) | 446271228 | 446271314 | 446271424 |
+  Bluesky reply images still load from Drive: keep the folder shared.
+- Next: check each post's numbers 3 days after it goes out; Pinterest plan
+  waiting on owner (connect account).
 
 ## Lessons learned (newest first; read before building anything)
 
@@ -170,6 +158,33 @@ every session; update it and commit after every piece of work.
      box: did we pull Misty's Psyduck?") with UTM links in the description.
 - Needs owner input: OK to make video (the playbook says slideshows only
   unless the owner asks) and willing to film pack openings.
+
+## Pinterest (plan 2026-11-29, owner asked for a Pinterest strategy)
+
+- Not connected to Metricool yet; needs a Pinterest business account.
+- Why it fits: Pinterest is a visual search engine (most searches are
+  unbranded) and every pin links out, so it is the best channel for clicks
+  to the blog and shop, and pins keep getting found for months. It suits the
+  education side of the test (people search "chinese pokemon cards", "gem
+  pack", card art) as well as aesthetic card art.
+- Format: 1000x1500 (2:3) vertical, readable at thumbnail size, keyword-rich
+  title and description, each pin linking to a matching blog post, card
+  list or product (UTM utm_source=pinterest).
+- Pin types: (1) aesthetic full-frame art pins: one chase card or product
+  styled full frame, minimal text; (2) fact pins: one blog fact as a clean
+  graphic (odds, origins, rarity guide) linking to that post; (3) product
+  pins for releases (gift boxes, booster boxes).
+- Boards (2 to 3 pillars first): Chinese Pokémon card art; Chinese Pokémon
+  card guides and odds; New Chinese Pokémon releases.
+- Image quality: full-frame pins need sharp images. Product cut-outs are
+  sharp; the 300px card scans are NOT good enough to fill a 1000x1500 pin.
+  Use cards smaller on a designed background, or the owner's own photos.
+- AI: Pinterest labels detected AI images "AI modified" and lets users turn
+  AI down. Our pins use real scans and photos only.
+- Cadence: start with about 5 pins a week, batched; review after 4 weeks.
+- Owner actions: create/convert a Pinterest business account, connect it in
+  Metricool, and approve claiming ebicollectibles.com on Pinterest (adds a
+  verification tag to the site, a site change).
 
 ## Working agreement
 
@@ -514,4 +529,7 @@ photos of stock and pulls, and sharper card scans if available.
   grabbing and keeping attention and excitement. Still long term this is an
   investigation into which is better." Found the arcade video "sort of a
   weird concept". "Dont waste tokens render propose to be first".
+- (2026-11-29) "Yeah i need to move sooner but want best results so your
+  discretion" -> live from Sun Nov 30, TikTok in notify mode for music.
+  Asked for a Pinterest strategy ("image heavy ... aesthetic full frame").
 - (none yet on the plan or samples)
