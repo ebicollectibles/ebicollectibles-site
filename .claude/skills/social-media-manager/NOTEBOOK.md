@@ -16,6 +16,12 @@ every session; update it and commit after every piece of work.
   | Tue Dec 2 | Black Bolt top 5 (hype) | 446283195 | 446283258 | 446283376 |
   | Wed Dec 3 | 3 myths (EDUCATION) | 446276450 | 446276494 | 446276541 |
   Bluesky reply images still load from Drive: keep the folder shared.
+- DRAFTS awaiting owner "go" (batch 2, all EDUCATION, share-first, 4 slides):
+  | Day | Post | IG id | TikTok id | Bluesky id |
+  |---|---|---|---|---|
+  | Thu Dec 4 | Psyduck odds ladder (5%/21%/37%) | 446287814 | 446287848 | 446287902 |
+  | Fri Dec 5 | POV: 18 packs, 1 full art | 446287937 | 446287990 | 446288038 |
+  | Sat Dec 6 | Slim or jumbo? | 446288075 | 446288151 | 446288275 |
   Share lines added: Pikachu "Send this to the friend who loves Pikachu",
   Gem 7 "send this to your Psyduck friend", Black Bolt "Send this to the
   friend who's chasing Zekrom", myths "Send this to the friend who swears
@@ -24,6 +30,14 @@ every session; update it and commit after every piece of work.
   waiting on owner (connect account).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-11-29 · Owner: "You drive a bit want to see you thrive". Drive the
+  work end to end (pick, build, fact-check, upload, save drafts, show
+  previews) and ask only for the one-word "go" to schedule live.
+- 2026-11-29 · Check every number before building, including ones in my
+  own pitches: I'd pitched "jumbo gets 4x the hits"; the blog says ~5x per
+  pack (1/5 vs 1/27) and ~2x per box (1.2 vs 0.55). Box odds for a single
+  card: 1-(1-p)^(18*boxes), p = 1/387 for a Gem 7 full art.
 
 - 2026-11-29 · GOLD STANDARD share line (owner: "genius keep being creative
   like that use that as an example if you ever forget"):
@@ -583,4 +597,5 @@ photos of stock and pulls, and sharper card scans if available.
   example if you ever forget".
 - (2026-11-29) "Not just negatives though thoughtful cheerful ones too
   like send this to a friend who loves pikachu".
+- (2026-11-29) "You drive a bit want to see you thrive".
 - (none yet on the plan or samples)
