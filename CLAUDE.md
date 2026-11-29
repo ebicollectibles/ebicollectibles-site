@@ -81,8 +81,11 @@ a big release if it is getting close.
   the structure of the existing posts in that series: same section order,
   headings style, components, tables, FAQ placement, banner style and tone.
   Add the extra depth inside that structure instead of inventing a new
-  layout. If something new is worth adding to one post in a series, say so
-  and offer to add it across the whole series rather than letting one post
+  layout. Only carry a section over where it naturally fits the product:
+  products differ (a badge set has badges, not a card list), so leave out or
+  adapt a section that does not apply rather than forcing it. If something
+  new is worth adding to one post in a series, say so and offer to add it to
+  the other posts where it naturally fits, rather than letting one post
   drift.
 - No promises the owner did not ask for: no "we will update this post", "we
   will email you", "check back" or similar. Only state commitments the owner
