@@ -112,6 +112,36 @@ come from what creators in the niche actually post.
 - Gap: card scans are only 300px wide, so they look slightly soft. Ask for
   sharper sources.
 
+## Attention checklist (run on every deck before showing the owner)
+
+Added 2026-11-29 after the owner asked whether the decks used standard
+attention tactics. The first drafts only got a fact and format check; these
+are the gaps that check missed, now fixed in both samples.
+
+1. Hook: 6 to 10 words, a specific set or card, a number or a question that
+   slide 2 answers. Strongest card or product on slide 1, nothing cropped.
+2. Pay off fast: the answer the hook promises lands on slide 2, then go
+   deeper. (Gem deck v1 made people wait until slide 4.)
+3. Lists build to #1: count down from the bottom so the best card is a
+   reveal near the end. (Black Bolt v1 showed #1 on slide 2.)
+4. Swipe cue on slide 1 ("Swipe for the odds", "Swipe to #1").
+5. Readable on a phone: nothing under about 21px on a 1080-wide slide;
+   footnotes 26px.
+6. One idea per slide, no more than about 3 lines of body text.
+7. Saves: last slide asks for the save. Comments: one honest question
+   ("Which one are you chasing?", "Best Vol. 7 pull so far?"). Never "comment
+   X to get Y".
+8. Caption first line repeats the hook with search words (set name, "hit
+   rates", "chase cards").
+9. TikTok: trending music, no voiceover; key content clear of the bottom
+   quarter and right edge.
+10. Not proven yet: which hook style wins (number claim vs question). Test
+    both in the first 2 weeks.
+
+Samples v2 (2026-11-29): Gem deck now 7 slides (answer on slide 2, "every
+pack" slide folded in); Black Bolt deck is a countdown #16 to #1. Renderer
+and v1 backup are in the scratchpad (build/render.js, build/render.v1.js).
+
 ## Recommended approach (2026-11-29, awaiting owner approval)
 
 Goal order: link clicks to ebicollectibles.com and orders first; reach and
@@ -214,4 +244,6 @@ photos of stock and pulls, and sharper card scans if available.
 - (relayed 2026-11-29) Wants a results-driven manager: traffic and sales, not
   vanity metrics; decisive recommendations, not a menu.
 - (2026-11-29) Asked "is the cadence too slow" -> raised TikTok to daily.
+- (2026-11-29) Asked whether the decks were engaging and attention-drawing by
+  standard tactics -> attention checklist added, samples revised to v2.
 - (none yet on the plan or samples)
