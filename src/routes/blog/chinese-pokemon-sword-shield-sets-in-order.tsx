@@ -178,7 +178,7 @@ const FAQ: { q: string; a: string; link?: FaqLink }[] = [
             EXCLUSIVE_SETS.map((s) => `${s.name} (${num(s.exclusiveCount)})`),
           )}.${
             ALL_EXCLUSIVES_FROM_GO
-              ? ' Each one is a card from the Japanese Pokémon GO set (S10b): the Simplified Chinese printing gives it a new illustration and drops the Pokémon GO logo.'
+              ? ` All ${num(TOTAL_EXCLUSIVES)} are cards from the Japanese Pokémon GO set (S10b): the Simplified Chinese printing gives them new illustrations and drops the Pokémon GO logo.`
               : ''
           }`,
   },
@@ -390,7 +390,7 @@ function SwordShieldTimelinePost() {
                 {l.label} <span className="tl-lines-n">{num(l.sets.length)}</span>
               </strong>
               {l.key === 'main' &&
-                `${plural(FAMILIES.length, 'numbered expansion')}, each in two halves with codes ending in a and b, such as ${l.sets[0].code}.${
+                `The two halves of each of the ${num(FAMILIES.length)} numbered expansions, with codes ending in a and b, such as ${l.sets[0].code}.${
                   MAIN_PACKS ? ` Sold in ${packSentence(MAIN_PACKS)}.` : ''
                 }`}
               {l.key === 'enhanced' &&
