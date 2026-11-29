@@ -21,8 +21,8 @@ export const CS1B: SwshBlogSet = {
   cardListPath: '/sets/chinese/dynamax-clash-flame-cs1b',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
     'It is the Grass, Fire, Darkness and Metal half of Dynamax Clash, with Cinderace on the pack. Zacian V and Zamazenta V, the Legendary Pokémon of Sword and Shield, are in its card list.',

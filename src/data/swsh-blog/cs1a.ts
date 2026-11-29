@@ -21,8 +21,8 @@ export const CS1A: SwshBlogSet = {
   cardListPath: '/sets/chinese/dynamax-clash-thunder-cs1a',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
     'It is the Water, Lightning, Psychic and Fighting half of Dynamax Clash, the set that started the Simplified Chinese Sword & Shield series, with Gigantamax Pikachu on the pack. It brought Pokémon VMAX to Simplified Chinese.',

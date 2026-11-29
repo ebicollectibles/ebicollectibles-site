@@ -19,7 +19,7 @@ export const CS5_5: SwshBlogSet = {
   mainPokemon: 58,
   cardListPath: '/sets/chinese/overshadowed-radiance-cs5-5',
   origins: ORIGINS,
-  packs: [{ label: '6-card enhanced pack', detail: '15 yuan, 2 holos per pack, 20 packs per box (300 yuan a box)' }],
+  packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
     'It is the enhanced pack set that followed Gallant Galaxy, led by Hisuian Zoroark VSTAR, with Radiant Charizard and five Chinese Exclusives, among them the Squirtle line and Radiant Blastoise.',
   japaneseSources:

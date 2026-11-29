@@ -19,7 +19,7 @@ export const CS3_5: SwshBlogSet = {
   mainPokemon: 54,
   cardListPath: '/sets/chinese/scorching-skies-cs3-5',
   origins: ORIGINS,
-  packs: [{ label: '6-card enhanced pack', detail: '15 yuan, 2 holos per pack, 20 packs per box (300 yuan a box)' }],
+  packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
     'It is the enhanced pack set that followed Primordial Arts, with Victini VMAX and Dracozolt VMAX as its rainbow Pokémon and alternate art Super Rares of Empoleon V and Galarian Moltres V.',
   japaneseSources:

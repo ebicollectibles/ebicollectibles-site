@@ -21,8 +21,8 @@ export const CS5B: SwshBlogSet = {
   cardListPath: '/sets/chinese/gallant-galaxy-brave-cs5b',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
     "It is the Grass, Water, Fighting and Metal half of Gallant Galaxy, with Lucario on the pack. It has Pok\u00e9mon VSTAR, Radiant Pok\u00e9mon and Art Rares, and seven Chinese Exclusives, among them the Bulbasaur line and Radiant Venusaur.",

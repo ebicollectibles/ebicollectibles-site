@@ -21,8 +21,8 @@ export const CS5A: SwshBlogSet = {
   cardListPath: '/sets/chinese/gallant-galaxy-charm-cs5a',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
     "It is the Fire, Lightning, Psychic and Darkness half of Gallant Galaxy, with Hisuian Typhlosion on the pack. It has Pok\u00e9mon VSTAR, Radiant Pok\u00e9mon and Art Rares, and seven Chinese Exclusives, among them the Charmander line.",

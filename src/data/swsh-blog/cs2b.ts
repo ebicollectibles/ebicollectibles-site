@@ -21,8 +21,8 @@ export const CS2B: SwshBlogSet = {
   cardListPath: '/sets/chinese/vivid-portrayals-indigo-cs2b',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
     'It is the Water, Lightning, Psychic and Darkness half of Vivid Portrayals, with Eternatus on the pack and three Amazing Rares: Kyogre, Raikou and Zacian.',

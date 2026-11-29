@@ -100,10 +100,6 @@ const FAQ = [
     a: 'Pokémon China gives a production ratio of 143 regular boxes to 1 secret, so about 1 box in 144. The 12 regular figures are made in equal numbers.',
   },
   {
-    q: 'How much does it cost in China?',
-    a: "Pokémon China's suggested retail price in China is ¥88.",
-  },
-  {
     q: 'What language are the cards?',
     a: 'Simplified Chinese. The card in the box and the two Brilliant Fantasy packs are both from the Simplified Chinese release.',
   },
@@ -240,8 +236,6 @@ function DreamPaintingWaterReleasePost() {
               <dd>143 regular to 1 secret, about 1 box in 144</dd>
               <dt>Secret</dt>
               <dd>Wailord, art illustration holo card 241/SV-P, illustrated by Katsunori Sato</dd>
-              <dt>Price in China</dt>
-              <dd>¥88 (Pokémon China's suggested retail price)</dd>
             </dl>
           </div>
         </aside>

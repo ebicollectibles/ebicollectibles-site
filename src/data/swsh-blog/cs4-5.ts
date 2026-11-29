@@ -19,7 +19,7 @@ export const CS4_5: SwshBlogSet = {
   mainPokemon: 47,
   cardListPath: '/sets/chinese/flame-dance-of-the-end-cs4-5',
   origins: ORIGINS,
-  packs: [{ label: '6-card enhanced pack', detail: '15 yuan, 2 holos per pack, 20 packs per box (300 yuan a box)' }],
+  packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
     'It is the enhanced pack set that followed Polychromatic Gathering, with Inteleon VMAX and Garbodor VMAX as its Hyper Rare Pokémon and alternate art Super Rares of Dragonite V and Noivern V.',
   japaneseSources:

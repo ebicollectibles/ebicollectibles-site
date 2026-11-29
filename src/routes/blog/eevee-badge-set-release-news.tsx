@@ -41,7 +41,7 @@ const FAQ = [
   },
   {
     q: "When was the Badge Set released?",
-    a: "June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026. Its suggested retail price in China is 39 yuan.",
+    a: "June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026.",
   },
   {
     q: "How many badges are there to collect?",
@@ -167,7 +167,7 @@ function PostBadge() {
       >
         <h2 id="what-it-is">What is the Eevee and Friends Badge Set?</h2>
         <p>
-          It is an official Simplified Chinese Pokémon TCG product from Pokémon China, released on June 12, 2026. Its Chinese name is <Zh>伊布“们”的徽章套装</Zh>, the Eevee and Friends Badge Set. Its suggested retail price in China is 39 yuan.
+          It is an official Simplified Chinese Pokémon TCG product from Pokémon China, released on June 12, 2026. Its Chinese name is <Zh>伊布“们”的徽章套装</Zh>, the Eevee and Friends Badge Set.
         </p>
         <p>
           Each set holds one Terastal Gathering pack and one badge, packed at random from 81 designs of Eevee and its eight evolutions: 72 regular and 9 hidden. Unlike the coin set and the collection goods box, there is only one version, so the Pokémon on your badge is random too.
@@ -183,8 +183,6 @@ function PostBadge() {
               <dd>Eevee and Friends Badge Set (<Zh>伊布“们”的徽章套装</Zh>)</dd>
               <dt>Released</dt>
               <dd>June 12, 2026</dd>
-              <dt>Price in China</dt>
-              <dd>39 yuan (suggested retail)</dd>
               <dt>Pack</dt>
               <dd>1 Terastal Gathering pack, 10 cards</dd>
               <dt>Badge</dt>
@@ -297,13 +295,13 @@ function PostBadge() {
         <p>Pokémon China announced this badge set on May 25, 2026, alongside three other Eevee products with Terastal Gathering packs. All released on June 12, 2026:</p>
         <ul>
           <li>
-            <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon (39 yuan). See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
+            <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon. See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
           </li>
           <li>
-            <strong>Eevee and Friends Collection Goods Gift Box.</strong> 2 packs, a damage counter box and a metal magnet (68 yuan). See our <Link to="/blog/eevee-collection-gift-box-release-news">Eevee and Friends Collection Goods Gift Box post</Link>.
+            <strong>Eevee and Friends Collection Goods Gift Box.</strong> 2 packs, a damage counter box and a metal magnet. See our <Link to="/blog/eevee-collection-gift-box-release-news">Eevee and Friends Collection Goods Gift Box post</Link>.
           </li>
           <li>
-            <strong>Eevee and Friends Quicksand Card Display Pendant Gift Box.</strong> 2 packs, a holo card and one of 18 glitter sand pendants (88 yuan). See our <Link to="/blog/eevee-quicksand-pendant-gift-box-release-news">Eevee and Friends Quicksand Card Display Pendant Gift Box post</Link>.
+            <strong>Eevee and Friends Quicksand Card Display Pendant Gift Box.</strong> 2 packs, a holo card and one of 18 glitter sand pendants. See our <Link to="/blog/eevee-quicksand-pendant-gift-box-release-news">Eevee and Friends Quicksand Card Display Pendant Gift Box post</Link>.
           </li>
           <li>
             <strong>Eevee and Friends Exclusive Gift Box.</strong> 15 Terastal Gathering packs, Espeon ex and Umbreon ex promos and play

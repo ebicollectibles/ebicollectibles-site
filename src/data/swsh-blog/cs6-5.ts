@@ -19,7 +19,7 @@ export const CS6_5: SwshBlogSet = {
   mainPokemon: 61,
   cardListPath: '/sets/chinese/victory-lodestar-cs6-5',
   origins: ORIGINS,
-  packs: [{ label: '6-card enhanced pack', detail: '15 yuan, 2 holos per pack, 20 packs per box (300 yuan a box)' }],
+  packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
     'It is the enhanced pack set that followed Marine Shadow, with Hatterene VMAX as its Special Art Rare Pokémon, Regidrago, Unown and Alolan Vulpix VSTAR, and one Chinese Exclusive, Articuno.',
   japaneseSources:

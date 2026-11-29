@@ -21,8 +21,8 @@ export const CS3A: SwshBlogSet = {
   cardListPath: '/sets/chinese/primordial-arts-overgrow-cs3a',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
     'It is the Single Strike half of Primordial Arts, with Gigantamax Venusaur on the pack and Character Rare and Character Super Rare cards among its secret cards.',

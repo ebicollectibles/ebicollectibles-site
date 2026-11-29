@@ -44,7 +44,7 @@ const FAQ = [
   },
   {
     q: "When was the Collection Goods Gift Box released?",
-    a: "June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026. Its suggested retail price in China is 68 yuan.",
+    a: "June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026.",
   },
   {
     q: "What are the odds of a hidden or super hidden set?",
@@ -170,7 +170,7 @@ function PostGift() {
       >
         <h2 id="what-it-is">What is the Eevee and Friends Collection Goods Gift Box?</h2>
         <p>
-          It is an official Simplified Chinese Pokémon TCG product from Pokémon China, released on June 12, 2026. Pokémon China lists it as the Scarlet &amp; Violet Collection Goods Gift Box (<Zh>收藏周边礼盒</Zh>) and presents it as <Zh>伊布“们”的收藏周边礼盒</Zh>, the Eevee and Friends Collection Goods Gift Box. Its suggested retail price in China is 68 yuan.
+          It is an official Simplified Chinese Pokémon TCG product from Pokémon China, released on June 12, 2026. Pokémon China lists it as the Scarlet &amp; Violet Collection Goods Gift Box (<Zh>收藏周边礼盒</Zh>) and presents it as <Zh>伊布“们”的收藏周边礼盒</Zh>, the Eevee and Friends Collection Goods Gift Box.
         </p>
         <p>
           There are nine versions, one each for Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon and Sylveon. Each holds two Terastal Gathering packs and a matching damage counter storage box and metal magnet, which come in regular, hidden and super hidden designs.
@@ -186,8 +186,6 @@ function PostGift() {
               <dd>Eevee and Friends Collection Goods Gift Box (<Zh>伊布“们”的收藏周边礼盒</Zh>)</dd>
               <dt>Released</dt>
               <dd>June 12, 2026</dd>
-              <dt>Price in China</dt>
-              <dd>68 yuan (suggested retail)</dd>
               <dt>Versions</dt>
               <dd>9: Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon and Sylveon</dd>
               <dt>Packs</dt>
@@ -311,13 +309,13 @@ function PostGift() {
         <p>Pokémon China announced this gift box on May 25, 2026, alongside three other Eevee products with Terastal Gathering packs. All released on June 12, 2026:</p>
         <ul>
           <li>
-            <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon (39 yuan). See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
+            <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon. See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
           </li>
           <li>
-            <strong>Eevee and Friends Badge Set.</strong> 1 pack and one of 81 badges (39 yuan). See our <Link to="/blog/eevee-badge-set-release-news">Eevee and Friends Badge Set post</Link>.
+            <strong>Eevee and Friends Badge Set.</strong> 1 pack and one of 81 badges. See our <Link to="/blog/eevee-badge-set-release-news">Eevee and Friends Badge Set post</Link>.
           </li>
           <li>
-            <strong>Eevee and Friends Quicksand Card Display Pendant Gift Box.</strong> 2 packs, a holo card and one of 18 glitter sand pendants (88 yuan). See our <Link to="/blog/eevee-quicksand-pendant-gift-box-release-news">Eevee and Friends Quicksand Card Display Pendant Gift Box post</Link>.
+            <strong>Eevee and Friends Quicksand Card Display Pendant Gift Box.</strong> 2 packs, a holo card and one of 18 glitter sand pendants. See our <Link to="/blog/eevee-quicksand-pendant-gift-box-release-news">Eevee and Friends Quicksand Card Display Pendant Gift Box post</Link>.
           </li>
           <li>
             <strong>Eevee and Friends Exclusive Gift Box.</strong> 15 Terastal Gathering packs, Espeon ex and Umbreon ex promos and play

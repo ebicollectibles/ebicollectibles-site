@@ -49,7 +49,7 @@ const FAQ = [
   },
   {
     q: 'When was Gem Pack Badge Set 2 released?',
-    a: 'November 6, 2026, at 10:00 in mainland China, the same day as Gem Pack Vol. 7. Pokémon China announced it on October 16, 2026. Its suggested retail price in China is 39 yuan.',
+    a: 'November 6, 2026, at 10:00 in mainland China, the same day as Gem Pack Vol. 7. Pokémon China announced it on October 16, 2026.',
   },
   {
     q: 'How many badges are there to collect?',
@@ -189,8 +189,7 @@ function GemBadgeSet2Post() {
         <p>
           It is an official Simplified Chinese Pokémon TCG product from Pokémon China, released on November 6, 2026. Its Chinese name is{' '}
           <Zh>宝石包徽章套装第二弹</Zh>, which translates as Gem Pack Badge Set, second release. Each set holds one pack each of Gem
-          Pack Vol. 4, Vol. 5 and Vol. 6 and one random badge. Its suggested retail price in China is 39 yuan, the same as the first
-          badge set.
+          Pack Vol. 4, Vol. 5 and Vol. 6 and one random badge.
         </p>
         <p>
           The badges show Pokémon from Gem Pack Vol. 4 to 6. Unlike the <Link to="/blog/gem-badge-set-1-release-news">first Gem Pack
@@ -209,8 +208,6 @@ function GemBadgeSet2Post() {
               </dd>
               <dt>Released</dt>
               <dd>November 6, 2026</dd>
-              <dt>Price in China</dt>
-              <dd>39 yuan (suggested retail)</dd>
               <dt>Packs</dt>
               <dd>Gem Pack Vol. 4, 5 and 6, one of each, 4 cards per pack</dd>
               <dt>Badge</dt>
@@ -362,7 +359,6 @@ function GemBadgeSet2Post() {
               <tr><th scope="row">Promo card</th><td>1 of 3 starters</td><td>None</td></tr>
               <tr><th scope="row">Badges</th><td>47 (43 / 3 / 1)</td><td>52 (45 / 6 / 1)</td></tr>
               <tr><th scope="row">Ratio</th><td>193 : 6 : 1</td><td>191 : 8 : 1</td></tr>
-              <tr><th scope="row">Price in China</th><td>39 yuan</td><td>39 yuan</td></tr>
             </tbody>
           </table>
         </div>

@@ -21,8 +21,8 @@ export const CS4A: SwshBlogSet = {
   cardListPath: '/sets/chinese/polychromatic-gathering-friends-cs4a',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
     'It is the Eevee half of Polychromatic Gathering, with the Eeveelutions on the pack and all eight Eeveelutions as Pokémon V and VMAX, each Pokémon V with two Super Rares.',

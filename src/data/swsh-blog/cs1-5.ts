@@ -19,7 +19,7 @@ export const CS1_5: SwshBlogSet = {
   mainPokemon: 41,
   cardListPath: '/sets/chinese/dynamax-tactics-cs1-5',
   origins: ORIGINS,
-  packs: [{ label: '6-card enhanced pack', detail: '15 yuan, 2 holos per pack, 20 packs per box (300 yuan a box)' }],
+  packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
     'It is a smaller enhanced pack set that followed Dynamax Clash, with Dragapult VMAX as its top Pokémon and four Special Energy cards: Heat Fire, Speed Lightning, Horror Psychic and Capture Energy.',
   japaneseSources:

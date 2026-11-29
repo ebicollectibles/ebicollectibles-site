@@ -19,7 +19,7 @@ export const CS2_5: SwshBlogSet = {
   mainPokemon: 45,
   cardListPath: '/sets/chinese/brilliant-counterattack-cs2-5',
   origins: ORIGINS,
-  packs: [{ label: '6-card enhanced pack', detail: '15 yuan, 2 holos per pack, 20 packs per box (300 yuan a box)' }],
+  packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
     'It is the enhanced pack set that followed Vivid Portrayals, with Togekiss VMAX and Aegislash VMAX as its rainbow Pokémon and three Amazing Rares: Celebi, Yveltal and Jirachi.',
   japaneseSources:

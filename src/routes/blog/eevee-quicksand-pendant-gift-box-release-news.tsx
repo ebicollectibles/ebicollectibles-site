@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: "When was the pendant gift box released?",
-    a: "June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026. Its suggested retail price in China is 88 yuan.",
+    a: "June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026.",
   },
   {
     q: "How many pendants are there?",
@@ -169,7 +169,7 @@ function PostPendant() {
       >
         <h2 id="what-it-is">What is the Quicksand Card Display Pendant Gift Box?</h2>
         <p>
-          It is an official Simplified Chinese Pokémon TCG product from Pokémon China, released on June 12, 2026. Its Chinese name is <Zh>伊布“们”的流沙卡牌展示挂件礼盒</Zh>, the Eevee and Friends Quicksand Card Display Pendant Gift Box. Its suggested retail price in China is 88 yuan.
+          It is an official Simplified Chinese Pokémon TCG product from Pokémon China, released on June 12, 2026. Its Chinese name is <Zh>伊布“们”的流沙卡牌展示挂件礼盒</Zh>, the Eevee and Friends Quicksand Card Display Pendant Gift Box.
         </p>
         <p>
           Each box holds two Terastal Gathering packs, one holo card and one pendant, a card display frame you can hang, packed at random from 18 designs. One side of the pendant shows Eevee or one of its evolutions, and a layer of glitter sand inside the acrylic moves when you tilt it.
@@ -185,8 +185,6 @@ function PostPendant() {
               <dd>Eevee and Friends Quicksand Card Display Pendant Gift Box (<Zh>伊布“们”的流沙卡牌展示挂件礼盒</Zh>)</dd>
               <dt>Released</dt>
               <dd>June 12, 2026</dd>
-              <dt>Price in China</dt>
-              <dd>88 yuan (suggested retail)</dd>
               <dt>Packs</dt>
               <dd>2 Terastal Gathering packs, 10 cards each</dd>
               <dt>Pendant</dt>
@@ -313,13 +311,13 @@ function PostPendant() {
         <p>Pokémon China announced this gift box on May 25, 2026, alongside three other Eevee products with Terastal Gathering packs. All released on June 12, 2026:</p>
         <ul>
           <li>
-            <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon (39 yuan). See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
+            <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon. See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
           </li>
           <li>
-            <strong>Eevee and Friends Collection Goods Gift Box.</strong> 2 packs, a damage counter box and a metal magnet (68 yuan). See our <Link to="/blog/eevee-collection-gift-box-release-news">Eevee and Friends Collection Goods Gift Box post</Link>.
+            <strong>Eevee and Friends Collection Goods Gift Box.</strong> 2 packs, a damage counter box and a metal magnet. See our <Link to="/blog/eevee-collection-gift-box-release-news">Eevee and Friends Collection Goods Gift Box post</Link>.
           </li>
           <li>
-            <strong>Eevee and Friends Badge Set.</strong> 1 pack and one of 81 badges (39 yuan). See our <Link to="/blog/eevee-badge-set-release-news">Eevee and Friends Badge Set post</Link>.
+            <strong>Eevee and Friends Badge Set.</strong> 1 pack and one of 81 badges. See our <Link to="/blog/eevee-badge-set-release-news">Eevee and Friends Badge Set post</Link>.
           </li>
           <li>
             <strong>Eevee and Friends Exclusive Gift Box.</strong> 15 Terastal Gathering packs, Espeon ex and Umbreon ex promos and play

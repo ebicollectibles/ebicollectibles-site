@@ -21,8 +21,8 @@ export const CS6A: SwshBlogSet = {
   cardListPath: '/sets/chinese/marine-shadow-roar-cs6a',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
     "It is the Grass, Fire, Lightning and Metal half of Marine Shadow, with Lugia on the pack, and its Zapdos is a Chinese Exclusive.",

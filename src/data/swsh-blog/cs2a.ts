@@ -21,8 +21,8 @@ export const CS2A: SwshBlogSet = {
   cardListPath: '/sets/chinese/vivid-portrayals-obsidian-cs2a',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
     'It is the Grass, Fire, Fighting and Metal half of Vivid Portrayals, with Gigantamax Charizard on the pack and three Amazing Rares: Reshiram, Zamazenta and Rayquaza.',

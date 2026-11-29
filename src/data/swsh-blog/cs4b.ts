@@ -21,8 +21,8 @@ export const CS4B: SwshBlogSet = {
   cardListPath: '/sets/chinese/polychromatic-gathering-origin-cs4b',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '10 yuan, 1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '50 yuan, 5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
+    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
     'It is the Fusion Strike half of Polychromatic Gathering, with Mew, Genesect and Dragapult on the pack and Mew VMAX and Rayquaza VMAX as its best-known cards.',

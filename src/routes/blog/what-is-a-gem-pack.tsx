@@ -89,10 +89,6 @@ const FAQ = [
     a: 'A three-star card turns up in about 1 pack in 12 in Vols. 1 and 2 and about 1 pack in 14 in Vols. 3 to 7. The full odds tables are in our Gem Pack hit rates guide.',
   },
   {
-    q: 'How much does a Gem Pack cost in China?',
-    a: "Pokémon China's pages for Vols. 2 to 7 list a pack at 10 yuan.",
-  },
-  {
     q: 'Can you play the game with Gem Pack cards?',
     a: 'Pokémon China says a Gem Pack on its own cannot be used to play, and suggests combining the cards with other products to build a deck.',
   },
@@ -216,8 +212,6 @@ function WhatIsAGemPackPost() {
               <dd>15 (Vols. 1 and 2), 18 (Vols. 3 to 7)</dd>
               <dt>Box guarantee</dt>
               <dd>None stated by Pokémon China</dd>
-              <dt>Price in China</dt>
-              <dd>10 yuan a pack (Vols. 2 to 7)</dd>
               <dt>Volumes</dt>
               <dd>
                 {num(VOLS.length)} ({FIRST.code} to {LATEST.code})
@@ -253,8 +247,7 @@ function WhatIsAGemPackPost() {
           behind them, are in <Link to="/blog/chinese-gem-pack-hit-rates">Gem Pack hit rates</Link>.
         </p>
         <p>
-          Pokémon China introduced the line with Vol. 1 as a new way to collect Pokémon cards. Its pages for Vols. 2 to 7 list a pack at
-          10 yuan.
+          Pokémon China introduced the line with Vol. 1 as a new way to collect Pokémon cards.
         </p>
 
         <h2 id="rarity">The five rarity marks</h2>
