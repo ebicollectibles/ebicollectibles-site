@@ -11,11 +11,15 @@ every session; update it and commit after every piece of work.
   All 10:00 PT (1pm ET):
   | Day | Post | IG id | TikTok id | Bluesky id |
   |---|---|---|---|---|
-  | Sun Nov 30 | Pikachu Gift Box (news) | 446270495 | 446270554 | 446270612 |
-  | Mon Dec 1 | Gem Vol. 7 top chase (hype) | 446270689 | 446270790 | 446270860 |
-  | Tue Dec 2 | Black Bolt top 5 (hype) | 446270961 | 446271016 | 446271132 |
+  | Sun Nov 30 | Pikachu Gift Box (news) | 446282626 | 446282724 | 446282811 |
+  | Mon Dec 1 | Gem Vol. 7 top chase (hype) | 446282942 | 446283019 | 446283102 |
+  | Tue Dec 2 | Black Bolt top 5 (hype) | 446283195 | 446283258 | 446283376 |
   | Wed Dec 3 | 3 myths (EDUCATION) | 446276450 | 446276494 | 446276541 |
   Bluesky reply images still load from Drive: keep the folder shared.
+  Share lines added: Pikachu "Send this to the friend who loves Pikachu",
+  Gem 7 "send this to your Psyduck friend", Black Bolt "Send this to the
+  friend who's chasing Zekrom", myths "Send this to the friend who swears
+  every box has a full art".
 - Next: check each post's numbers 3 days after it goes out; Pinterest plan
   waiting on owner (connect account).
 
