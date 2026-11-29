@@ -60,6 +60,7 @@ import {
 } from './square'
 import { upsertSubscriber } from './subscribers'
 import { trafficSourceKey } from '~/lib/traffic-source'
+import { addressesUsed, computeProfileStats, countLabels, namesUsed, normalizeEmail, phonesUsed, topProducts } from '~/lib/customer-profile'
 
 // Base object (not yet refined) so adminUpdateProduct can still .extend() it
 // with originalId — z.object().refine() returns a ZodEffects, which has no
@@ -1464,6 +1465,123 @@ export const adminGetCustomer = createServerFn({ method: 'GET' })
         shipments: shipmentsByOrder.get(order.id) ?? [],
       })),
       events,
+    }
+  })
+
+// Customer profile keyed by email rather than account, so guest checkouts
+// (no users row) get one too. Read-only. Orders match on lower(email) —
+// orders_email_lower_idx covers it — plus any order placed while signed in
+// to an account whose email is this one (an account order can carry a
+// different contact email). The email is never logged.
+export const adminGetCustomerByEmail = createServerFn({ method: 'GET' })
+  .validator(z.object({ email: z.string().trim().min(3).max(320) }))
+  .handler(async ({ data }) => {
+    await assertAdmin()
+    const db = getDb()
+    const email = normalizeEmail(data.email)
+
+    const accountRows = await db
+      .select({ id: users.id, email: users.email, name: users.name, createdAt: users.createdAt })
+      .from(users)
+      .where(sql`lower(${users.email}) = ${email}`)
+    const accountIds = accountRows.map((u) => u.id)
+
+    const orderRows = await db
+      .select()
+      .from(orders)
+      .where(accountIds.length > 0 ? or(sql`lower(${orders.email}) = ${email}`, inArray(orders.userId, accountIds)) : sql`lower(${orders.email}) = ${email}`)
+      .orderBy(desc(orders.createdAt))
+    const orderIds = orderRows.map((o) => o.id)
+
+    const [itemRows, refundRows] =
+      orderIds.length === 0
+        ? [[], []]
+        : await Promise.all([
+            db
+              .select({ orderId: orderItems.orderId, productId: orderItems.productId, productName: orderItems.productName, unitPrice: orderItems.unitPrice, qty: orderItems.qty, isPreorder: orderItems.isPreorder })
+              .from(orderItems)
+              .where(inArray(orderItems.orderId, orderIds)),
+            db
+              .select({ orderId: refundEvents.orderId, amount: refundEvents.amount })
+              .from(refundEvents)
+              .where(and(inArray(refundEvents.orderId, orderIds), eq(refundEvents.status, 'COMPLETED'))),
+          ])
+
+    // Accounts: the one registered under this email, plus any account an
+    // order by this email was placed from (e.g. the account's email changed).
+    const orderUserIds = [...new Set(orderRows.map((o) => o.userId).filter((id): id is string => !!id && !accountIds.includes(id)))]
+    const linkedAccounts =
+      orderUserIds.length === 0
+        ? []
+        : await db.select({ id: users.id, email: users.email, name: users.name, createdAt: users.createdAt }).from(users).where(inArray(users.id, orderUserIds))
+    const allAccounts = [...accountRows, ...linkedAccounts]
+    const balances =
+      allAccounts.length === 0
+        ? []
+        : await db
+            .select({ userId: storeCreditBalances.userId, balance: storeCreditBalances.balance })
+            .from(storeCreditBalances)
+            .where(inArray(storeCreditBalances.userId, allAccounts.map((a) => a.id)))
+    const balanceByUser = new Map(balances.map((b) => [b.userId, b.balance]))
+
+    const [subscriber] = await db
+      .select({ subscribedAt: subscribers.subscribedAt, unsubscribedAt: subscribers.unsubscribedAt, source: subscribers.source })
+      .from(subscribers)
+      .where(sql`lower(${subscribers.email}) = ${email}`)
+      .limit(1)
+
+    const affiliateIds = [...new Set(orderRows.map((o) => o.affiliateId).filter((id): id is string => !!id))]
+    const affiliateRows =
+      affiliateIds.length === 0 ? [] : await db.select({ id: affiliates.id, code: affiliates.code, name: affiliates.name }).from(affiliates).where(inArray(affiliates.id, affiliateIds))
+    const affiliateById = new Map(affiliateRows.map((a) => [a.id, a]))
+
+    const refundedByOrder = new Map<string, number>()
+    for (const r of refundRows) {
+      if (!r.orderId) continue
+      refundedByOrder.set(r.orderId, (refundedByOrder.get(r.orderId) ?? 0) + (r.amount ?? 0))
+    }
+    const itemsByOrder = groupBy(itemRows, (i) => i.orderId)
+
+    const profileOrders = orderRows.map((o) => ({
+      id: o.id,
+      orderNo: o.orderNo,
+      userId: o.userId,
+      email: o.email,
+      createdAt: o.createdAt,
+      paymentStatus: o.paymentStatus,
+      fulfillmentStatus: o.fulfillmentStatus,
+      hasPreorder: o.hasPreorder,
+      subtotal: o.subtotal,
+      total: o.total,
+      firstName: o.firstName,
+      lastName: o.lastName,
+      phone: o.phone,
+      street: o.street,
+      apartment: o.apartment,
+      city: o.city,
+      state: o.state,
+      zip: o.zip,
+      utmSource: o.utmSource,
+      utmMedium: o.utmMedium,
+      utmCampaign: o.utmCampaign,
+      affiliateCode: o.affiliateId ? (affiliateById.get(o.affiliateId)?.code ?? null) : null,
+      refunded: refundedByOrder.get(o.id) ?? 0,
+      items: (itemsByOrder.get(o.id) ?? []).map(({ orderId: _orderId, ...item }) => item),
+    }))
+
+    return {
+      email,
+      accounts: allAccounts.map((a) => ({ ...a, creditBalance: balanceByUser.get(a.id) ?? 0, emailMatches: normalizeEmail(a.email) === email })),
+      subscriber: subscriber ?? null,
+      orders: profileOrders,
+      stats: computeProfileStats(profileOrders, refundedByOrder),
+      names: namesUsed(profileOrders),
+      phones: phonesUsed(profileOrders),
+      addresses: addressesUsed(profileOrders),
+      otherEmails: countLabels(profileOrders.map((o) => (normalizeEmail(o.email) !== email ? normalizeEmail(o.email) : null))),
+      sources: countLabels(profileOrders.filter((o) => o.paymentStatus === 'paid').map((o) => (o.utmSource ? [o.utmSource, o.utmMedium, o.utmCampaign].filter(Boolean).join(' / ') : null))),
+      affiliateCodes: countLabels(profileOrders.filter((o) => o.paymentStatus === 'paid').map((o) => o.affiliateCode)),
+      topProducts: topProducts(profileOrders, 6),
     }
   })
 

@@ -233,6 +233,7 @@ import { Route as AccountOrdersIndexRouteImport } from './routes/account/orders/
 import { Route as AccountOrdersIdRouteImport } from './routes/account/orders/$id'
 import { Route as AdminCustomersIndexRouteImport } from './routes/admin/customers/index'
 import { Route as AdminCustomersIdRouteImport } from './routes/admin/customers/$id'
+import { Route as AdminCustomersByEmailRouteImport } from './routes/admin/customers/by-email'
 import { Route as AdminOrderCustomerViewIdRouteImport } from './routes/admin/order-customer-view.$id'
 import { Route as AdminOrdersIndexRouteImport } from './routes/admin/orders/index'
 import { Route as AdminOrdersIdRouteImport } from './routes/admin/orders/$id'
@@ -1559,6 +1560,11 @@ const AdminCustomersIdRoute = AdminCustomersIdRouteImport.update({
   path: '/admin/customers/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminCustomersByEmailRoute = AdminCustomersByEmailRouteImport.update({
+  id: '/admin/customers/by-email',
+  path: '/admin/customers/by-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminOrderCustomerViewIdRoute =
   AdminOrderCustomerViewIdRouteImport.update({
     id: '/admin/order-customer-view/$id',
@@ -2094,6 +2100,7 @@ export interface FileRoutesByFullPath {
   '/sets/': typeof SetsIndexRoute
   '/account/orders/$id': typeof AccountOrdersIdRoute
   '/admin/customers/$id': typeof AdminCustomersIdRoute
+  '/admin/customers/by-email': typeof AdminCustomersByEmailRoute
   '/admin/order-customer-view/$id': typeof AdminOrderCustomerViewIdRoute
   '/admin/orders/$id': typeof AdminOrdersIdRoute
   '/admin/products/$id': typeof AdminProductsIdRoute
@@ -2374,6 +2381,7 @@ export interface FileRoutesByTo {
   '/sets': typeof SetsIndexRoute
   '/account/orders/$id': typeof AccountOrdersIdRoute
   '/admin/customers/$id': typeof AdminCustomersIdRoute
+  '/admin/customers/by-email': typeof AdminCustomersByEmailRoute
   '/admin/order-customer-view/$id': typeof AdminOrderCustomerViewIdRoute
   '/admin/orders/$id': typeof AdminOrdersIdRoute
   '/admin/products/$id': typeof AdminProductsIdRoute
@@ -2655,6 +2663,7 @@ export interface FileRoutesById {
   '/sets/': typeof SetsIndexRoute
   '/account/orders/$id': typeof AccountOrdersIdRoute
   '/admin/customers/$id': typeof AdminCustomersIdRoute
+  '/admin/customers/by-email': typeof AdminCustomersByEmailRoute
   '/admin/order-customer-view/$id': typeof AdminOrderCustomerViewIdRoute
   '/admin/orders/$id': typeof AdminOrdersIdRoute
   '/admin/products/$id': typeof AdminProductsIdRoute
@@ -2937,6 +2946,7 @@ export interface FileRouteTypes {
     | '/sets/'
     | '/account/orders/$id'
     | '/admin/customers/$id'
+    | '/admin/customers/by-email'
     | '/admin/order-customer-view/$id'
     | '/admin/orders/$id'
     | '/admin/products/$id'
@@ -3217,6 +3227,7 @@ export interface FileRouteTypes {
     | '/sets'
     | '/account/orders/$id'
     | '/admin/customers/$id'
+    | '/admin/customers/by-email'
     | '/admin/order-customer-view/$id'
     | '/admin/orders/$id'
     | '/admin/products/$id'
@@ -3497,6 +3508,7 @@ export interface FileRouteTypes {
     | '/sets/'
     | '/account/orders/$id'
     | '/admin/customers/$id'
+    | '/admin/customers/by-email'
     | '/admin/order-customer-view/$id'
     | '/admin/orders/$id'
     | '/admin/products/$id'
@@ -3778,6 +3790,7 @@ export interface RootRouteChildren {
   SetsIndexRoute: typeof SetsIndexRoute
   AccountOrdersIdRoute: typeof AccountOrdersIdRoute
   AdminCustomersIdRoute: typeof AdminCustomersIdRoute
+  AdminCustomersByEmailRoute: typeof AdminCustomersByEmailRoute
   AdminOrderCustomerViewIdRoute: typeof AdminOrderCustomerViewIdRoute
   AdminOrdersIdRoute: typeof AdminOrdersIdRoute
   AdminProductsIdRoute: typeof AdminProductsIdRoute
@@ -5406,6 +5419,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCustomersIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/customers/by-email': {
+      id: '/admin/customers/by-email'
+      path: '/admin/customers/by-email'
+      fullPath: '/admin/customers/by-email'
+      preLoaderRoute: typeof AdminCustomersByEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/order-customer-view/$id': {
       id: '/admin/order-customer-view/$id'
       path: '/admin/order-customer-view/$id'
@@ -6076,6 +6096,7 @@ const rootRouteChildren: RootRouteChildren = {
   SetsIndexRoute: SetsIndexRoute,
   AccountOrdersIdRoute: AccountOrdersIdRoute,
   AdminCustomersIdRoute: AdminCustomersIdRoute,
+  AdminCustomersByEmailRoute: AdminCustomersByEmailRoute,
   AdminOrderCustomerViewIdRoute: AdminOrderCustomerViewIdRoute,
   AdminOrdersIdRoute: AdminOrdersIdRoute,
   AdminProductsIdRoute: AdminProductsIdRoute,

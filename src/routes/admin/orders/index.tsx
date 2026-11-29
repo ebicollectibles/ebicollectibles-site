@@ -541,10 +541,18 @@ function AdminOrdersPage() {
                     )}
                   </td>
                   <td style={td}>
-                    <div>
-                      {order.firstName} {order.lastName}
-                    </div>
-                    <div style={{ fontSize: 11.5, color: '#5a6875' }}>{order.email}</div>
+                    {order.email ? (
+                      <Link to="/admin/customers/by-email" search={{ email: order.email }} title="View customer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                        <div>
+                          {order.firstName} {order.lastName}
+                        </div>
+                        <div style={{ fontSize: 11.5, color: '#3f7a63' }}>{order.email}</div>
+                      </Link>
+                    ) : (
+                      <div>
+                        {order.firstName} {order.lastName}
+                      </div>
+                    )}
                   </td>
                   <td style={{ ...td, fontSize: 12, color: '#5a6875', maxWidth: 180 }}>{order.itemNames.join(', ')}</td>
                   <td style={{ ...td, fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, textTransform: 'uppercase', color: paymentColor[order.paymentStatus] ?? '#5a6875' }}>

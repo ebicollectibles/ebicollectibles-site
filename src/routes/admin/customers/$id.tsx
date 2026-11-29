@@ -235,6 +235,10 @@ function AdminCustomerDetailPage() {
         <span>{orders.length} order{orders.length === 1 ? '' : 's'}</span>
         <span>·</span>
         <span>Last login {customer.lastLoginAt ? new Date(customer.lastLoginAt).toLocaleString() : 'never'}</span>
+        <span>·</span>
+        <Link to="/admin/customers/by-email" search={{ email: customer.email }} style={{ color: '#3f7a63', fontWeight: 600 }}>
+          All orders by this email, incl. guest ›
+        </Link>
       </div>
 
       <StoreCreditPanel userId={customer.id} credit={credit} />

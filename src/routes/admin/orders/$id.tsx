@@ -802,6 +802,14 @@ function AdminOrderDetail() {
       <div style={{ marginTop: 6, fontSize: 13.5, color: '#131b28' }}>
         {order.firstName} {order.lastName} · {order.email}
         {order.phone ? ` · ${order.phone}` : ''}
+        {order.email && (
+          <>
+            {' · '}
+            <Link to="/admin/customers/by-email" search={{ email: order.email }} style={{ color: '#3f7a63', fontWeight: 600, textDecoration: 'none' }}>
+              Customer profile ›
+            </Link>
+          </>
+        )}
       </div>
       {order.email && <IssueCreditPanel email={order.email} orderId={order.id} hasAccount={!!order.userId} />}
 
