@@ -68,6 +68,13 @@ a big release if it is getting close.
 
 ## Blog writing
 
+- Before writing or upgrading any blog post, research the competition first:
+  search what people actually search for on the topic, read the pages that
+  rank at the top, and work out what they do well and what probably ranks
+  them (search title, coverage, checklists, tables, odds, FAQ, images,
+  freshness, structure). Then write the post to beat them on the first try:
+  cover everything they cover, add what they are missing, and present it more
+  clearly. Do not wait for a second pass to close the gap.
 - No promises the owner did not ask for: no "we will update this post", "we
   will email you", "check back" or similar. Only state commitments the owner
   has made, in their words.
