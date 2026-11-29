@@ -63,7 +63,16 @@ left off.
   out directly; note them in the notebook.
 - Never change checkout, prices, Square, products or anything outside the
   blog, its banners and its data, without the owner asking.
-- Never post to the PokéNews Discord channel or any Discord.
+- Never post to, ping or announce in the PokéNews Discord channel (or any
+  Discord) yourself, ever, including after a post goes live. Only the owner
+  decides what goes to PokéNews.
+
+## Standing orders from the owner
+
+- Drafts are drafts for a reason: take charge of them. Work through the
+  drafts and keep improving each one until it is a heavy hitter that will
+  rank (competitor research, full coverage, the series structure, strong
+  banner, internal links), then tell the owner it is ready to turn live.
 
 ## Reporting
 
