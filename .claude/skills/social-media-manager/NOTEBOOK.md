@@ -14,12 +14,23 @@ every session; update it and commit after every piece of work.
   | Sun Nov 30 | Pikachu Gift Box (news) | 446270495 | 446270554 | 446270612 |
   | Mon Dec 1 | Gem Vol. 7 top chase (hype) | 446270689 | 446270790 | 446270860 |
   | Tue Dec 2 | Black Bolt top 5 (hype) | 446270961 | 446271016 | 446271132 |
-  | Wed Dec 3 | 3 myths (EDUCATION) | 446271228 | 446271314 | 446271424 |
+  | Wed Dec 3 | 3 myths (EDUCATION) | 446276450 | 446276494 | 446276541 |
   Bluesky reply images still load from Drive: keep the folder shared.
 - Next: check each post's numbers 3 days after it goes out; Pinterest plan
   waiting on owner (connect account).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-11-29 · DESIGN FOR SHARES (owner: "make people have the urge or
+  incentive to share ... like oh look gem rates i told my friend it was
+  guaranteed"). Share triggers: being proven right (argument-settling
+  verdict slide), warning a friend (before-you-buy mistake + fix),
+  relatable pain ("POV: 18 packs, 1 full art"), helping a friend decide
+  (odds in plain English: 1 box 5%, 10 boxes 37%), debate (slim vs jumbo).
+  Every post gets one screenshot-able "share slide" (key fact alone + logo)
+  and one specific caption line giving a reason to send it ("Send this to
+  the friend who swears every box has a full art"). Never "tag 3 friends"
+  style bait. Added to the myths post captions.
 
 - 2026-11-29 · Timing barely matters for a new account (owner pushed back:
   "if theres almost no views because new account"). Best-time data is about
@@ -547,4 +558,6 @@ photos of stock and pulls, and sharper card scans if available.
   Asked for a Pinterest strategy ("image heavy ... aesthetic full frame").
 - (2026-11-29) "random is not ok" (TikTok music).
 - (2026-11-29) Questioned waiting for best posting times on a new account.
+- (2026-11-29) Wants posts that give people the urge to share ("i told my
+  friend it was guaranteed").
 - (none yet on the plan or samples)
