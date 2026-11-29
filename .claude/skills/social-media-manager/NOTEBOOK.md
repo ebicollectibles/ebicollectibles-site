@@ -29,6 +29,13 @@ every session; update it and commit after every piece of work.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-11-29 · PROPOSE BEFORE RENDERING. Owner: "Dont waste tokens render
+  propose to be first". Pitch new concepts in a few lines and get a yes
+  before building slides or video. The arcade "Art Origin Quest" video was
+  "sort of a weird concept" to the owner: don't reuse that theme unasked.
+- 2026-11-29 · Education posts must still grab and hold attention: hook,
+  stakes, a reveal. Blog facts are the payload, not the packaging.
+
 - 2026-11-29 · Video that doesn't read as AI: build it as motion design from
   real assets, in a strong retro style. "Art Origin Quest" (Gem Vol. 7) is a
   pixel-arcade game: real scans pixel-resolve, HUD score, boss stage, and an
@@ -490,4 +497,8 @@ photos of stock and pulls, and sharper card scans if available.
 - (2026-11-29) "the education factor aka bringing blog info to social hasnt
   been explored yet"; video OK "if its not going to be obviously ai", not
   bare minimum; get creative with formats (e.g. 8-bit arcade style).
+- (2026-11-29) "In terms of blog on social it still needs to focus on
+  grabbing and keeping attention and excitement. Still long term this is an
+  investigation into which is better." Found the arcade video "sort of a
+  weird concept". "Dont waste tokens render propose to be first".
 - (none yet on the plan or samples)
