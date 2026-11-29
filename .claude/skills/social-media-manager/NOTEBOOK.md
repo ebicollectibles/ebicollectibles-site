@@ -232,20 +232,17 @@ a goal on its own.
   beats the median by 3x, make a follow-up in the same format within a week.
   Test two hook styles (number claim vs question) and keep the winner.
 
-### 6. First 2 weeks (TT = TikTok, IG = Instagram)
+### 6. Work in small batches, not a long calendar (owner, 2026-11-29: "do't build a llng term thnbing be flexible")
 
-| Day | Post | Where | Blog link |
-|---|---|---|---|
-| Mon Dec 1 | Gem Vol. 7 hit rates (built) | TT + IG | /blog/chinese-gem-pack-hit-rates |
-| Tue Dec 2 | Black Bolt's 16 biggest pulls (built) | TT | /blog/black-bolt-set-guide |
-| Wed Dec 3 | Radiant Crystal Pikachu Gift Box: what's inside (out Dec 4) | TT + IG | /blog/pikachu-gift-box-release-news |
-| Thu Dec 4 | White Flare's biggest pulls | TT | /blog/white-flare-set-guide |
-| Fri Dec 5 | Every Chinese Exclusive in Gem Vol. 1 to 7 | TT + IG | /blog/chinese-exclusive-pokemon-cards |
-| Mon Dec 8 | Slim or jumbo: which box for chase cards | TT + IG | /blog/chinese-pokemon-slim-vs-jumbo |
-| Tue Dec 9 | Gem Vol. 6 hit rates (series part 2) | TT | /blog/chinese-gem-pack-hit-rates |
-| Wed Dec 10 | How to read a Chinese Pokémon card | TT + IG | /blog/how-to-read-chinese-pokemon-cards |
-| Thu Dec 11 | 30th Celebration: one Pikachu in every pack | TT | /blog/30th-celebration-set-guide |
-| Fri Dec 12 | Real pulls from a box (needs owner photos), else Gem Vol. 5 hit rates | TT + IG | matching guide |
+- No fixed 2-week calendar. Build 2 to 3 posts at a time, show the owner,
+  then decide the next ones from what just performed and what is new
+  (releases, restocks the owner flags, news).
+- Keep a short ideas list below to pick from, not a schedule.
+- Ideas: Gem Vol. 7 hype (built), Black Bolt top 5 hype (built), Radiant
+  Crystal Pikachu Gift Box (out Dec 4), White Flare top chases, every Chinese
+  Exclusive in Gem Vol. 1 to 7, slim vs jumbo, Gem Vol. 4 to 6 top chases,
+  30th Celebration Pikachus.
+- Targets and the cadence above are guides; adjust them as results come in.
 
 Owner actions needed: approve the plan, set the two bio links, send real
 photos of stock and pulls, and sharper card scans if available.
@@ -272,4 +269,6 @@ photos of stock and pulls, and sharper card scans if available.
   be mobile". Taken as: viewers are on phones, so the current scans are
   acceptable. Going ahead with them; real photos or sharper scans still
   welcome later as an upgrade, not a blocker.
+- (2026-11-29) "do't build a llng term thnbing be flexible" -> dropped the
+  2-week calendar; small batches chosen as we go.
 - (none yet on the plan or samples)
