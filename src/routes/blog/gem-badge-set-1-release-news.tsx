@@ -76,7 +76,7 @@ const FAQ = [
   },
   {
     q: 'When was the Gem Pack Badge Set released?',
-    a: 'January 16, 2026, at 10:00 in mainland China. Pokémon China announced it on December 26, 2025. Its suggested retail price in China is 39 yuan.',
+    a: 'January 16, 2026, at 10:00 in mainland China. Pokémon China announced it on December 26, 2025.',
   },
   {
     q: 'What promo cards come in the Gem Pack Badge Set?',
@@ -213,7 +213,7 @@ function GemBadgeSetPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="The Gem Pack Badge Set is a 39 yuan Simplified Chinese Pokémon product released on January 16, 2026: one pack each of Gem Pack Vol. 1, 2 and 3, one of three starter promo cards and one of 47 badges. Here is every badge, the official hidden badge odds and how many sets it takes to finish the run."
+        lede="The Gem Pack Badge Set is a Simplified Chinese Pokémon product released on January 16, 2026: one pack each of Gem Pack Vol. 1, 2 and 3, one of three starter promo cards and one of 47 badges. Here is every badge, the official hidden badge odds and how many sets it takes to finish the run."
         cta={{
           heading: 'Shop Gem Pack booster boxes',
           body: 'The badge set holds one pack from each of the first three volumes. Full boxes hold 15 or 18 packs.',
@@ -228,7 +228,7 @@ function GemBadgeSetPost() {
         <p>
           It is an official Simplified Chinese Pokémon TCG product from Pokémon China, released on January 16, 2026. Its Chinese name is{' '}
           <Zh>宝石包徽章套装</Zh>, which translates as Gem Pack Badge Set. Each set holds one pack each of Gem Pack Vol. 1, Vol. 2 and
-          Vol. 3, a holo promo card with the Gem Pack logo and one random badge. Its suggested retail price in China is 39 yuan.
+          Vol. 3, a holo promo card with the Gem Pack logo and one random badge.
         </p>
         <p>
           The badges cover every Pokémon that appeared in the first three Gem Pack volumes, and the promo is one of the three Paldea
@@ -247,8 +247,6 @@ function GemBadgeSetPost() {
               </dd>
               <dt>Released</dt>
               <dd>January 16, 2026</dd>
-              <dt>Price in China</dt>
-              <dd>39 yuan (suggested retail)</dd>
               <dt>Packs</dt>
               <dd>Gem Pack Vol. 1, 2 and 3, one of each, 4 cards per pack</dd>
               <dt>Promo card</dt>
