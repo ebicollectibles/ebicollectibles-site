@@ -72,3 +72,52 @@ export function buildShipmentsByOrder(
   }))
   return groupBy(shipmentsWithItems, (s) => s.orderId)
 }
+
+// Staged ("label ready, not sent") shipments — see stagedShipments in
+// schema.ts. Each staged item row carries its own orderId, since one staged
+// label can also cover held "ship together" orders.
+export interface StagedItemLike {
+  stagedShipmentId: string
+  orderId: string
+  orderItemId: string
+  qty: number
+}
+
+// Quantities of one order already set aside in staged labels, optionally
+// ignoring one staged label (the one being edited), so a new or edited
+// label can't claim items another staged label already covers.
+export function stagedQtyForOrder(stagedItems: StagedItemLike[], orderId: string, excludeStagedShipmentId?: string | null): ShippedItem[] {
+  return stagedItems
+    .filter((s) => s.orderId === orderId && s.stagedShipmentId !== excludeStagedShipmentId)
+    .map((s) => ({ orderItemId: s.orderItemId, qty: s.qty }))
+}
+
+// Same checks shipOneOrder makes before recording a real shipment (every
+// line belongs to the order, no more than what's left), with whatever is
+// already shipped or staged counted as taken. Returns the first problem
+// as a message, or null when the lines are fine.
+export function shipmentLinesError(
+  items: Array<OrderItemLike & { productName: string }>,
+  taken: ShippedItem[],
+  lines: ShippedItem[],
+): string | null {
+  if (lines.length === 0) return 'Pick at least one item for this label.'
+  const itemById = new Map(items.map((i) => [i.id, i]))
+  const remaining = remainingQtyByItem(items, taken)
+  const requested = shippedQtyByItem(lines)
+  for (const [orderItemId, qty] of requested) {
+    const item = itemById.get(orderItemId)
+    if (!item) return 'One of the selected items does not belong to this order.'
+    if (qty <= 0) return `Quantity for "${item.productName}" must be at least 1.`
+    const available = remaining.get(orderItemId) ?? 0
+    if (qty > available) return `Only ${available} of "${item.productName}" remain to be shipped.`
+  }
+  return null
+}
+
+// Every order with something sitting in a staged label — the orders list
+// badge. Includes the order the label was saved on even if (somehow) all
+// its own lines were removed, since that's where the label is shown.
+export function ordersWithStagedLabels(stagedShipmentRows: Array<{ orderId: string }>, stagedItems: Array<{ orderId: string }>): Set<string> {
+  return new Set([...stagedShipmentRows.map((s) => s.orderId), ...stagedItems.map((s) => s.orderId)])
+}

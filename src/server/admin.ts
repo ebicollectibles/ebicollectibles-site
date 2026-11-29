@@ -26,6 +26,8 @@ import {
   shipmentItems,
   shipments,
   shortLinks,
+  stagedShipmentItems,
+  stagedShipments,
   storeCreditBalances,
   storeCreditEvents,
   subscriberEvents,
@@ -34,7 +36,7 @@ import {
 } from '~/lib/db/schema'
 import { CARRIERS } from '~/lib/carriers'
 import { PRODUCT_CATEGORIES, SUBCATEGORIES_BY_CATEGORY, ALL_SUBCATEGORIES, isValidGtin13, GOOGLE_CONDITIONS } from '~/lib/products'
-import { buildShipmentsByOrder, computeFulfillmentStatus, groupBy, remainingQtyByItem } from '~/lib/shipments'
+import { buildShipmentsByOrder, computeFulfillmentStatus, groupBy, ordersWithStagedLabels, remainingQtyByItem, shipmentLinesError, stagedQtyForOrder } from '~/lib/shipments'
 import { computeRefundable, customerRefundReason, isCancellationRefund, REFUND_REASON_MAX_LENGTH, validatePartialRefund } from '~/lib/refunds'
 import { assertAdmin } from './admin-auth'
 import { buildAffiliateDashboard } from './affiliate-dashboard'
@@ -415,11 +417,17 @@ export const adminListOrders = createServerFn({ method: 'GET' }).handler(async (
     refundedByOrder.set(r.orderId, (refundedByOrder.get(r.orderId) ?? 0) + (r.amount ?? 0))
   }
   const itemNamesByOrder = groupBy(itemRows, (i) => i.orderId)
+  // Orders packed with a label saved but not yet sent (see stagedShipments
+  // in schema.ts) — the "Label ready" badge and filter.
+  const stagedRows = await db.select({ orderId: stagedShipments.orderId }).from(stagedShipments)
+  const stagedItemRows = await db.select({ orderId: stagedShipmentItems.orderId }).from(stagedShipmentItems)
+  const stagedOrderIds = ordersWithStagedLabels(stagedRows, stagedItemRows)
 
   return orderRows.map((order) => ({
     ...order,
     totalRefunded: refundedByOrder.get(order.id) ?? 0,
     itemNames: (itemNamesByOrder.get(order.id) ?? []).map((i) => i.productName),
+    hasStagedLabel: stagedOrderIds.has(order.id),
   }))
 })
 
@@ -584,8 +592,67 @@ export const adminGetOrder = createServerFn({ method: 'GET' })
       }),
     )
 
-    return { ...order, items, statusHistory, refunds, emails, shipments: orderShipments, affiliate, combineWithOrder, waitingOnThis }
+    const { stagedShipments: orderStagedShipments, stagedElsewhere } = await loadStagedShipmentsForOrder(db, data.id)
+
+    return {
+      ...order,
+      items,
+      statusHistory,
+      refunds,
+      emails,
+      shipments: orderShipments,
+      stagedShipments: orderStagedShipments,
+      stagedElsewhere,
+      affiliate,
+      combineWithOrder,
+      waitingOnThis,
+    }
   })
+
+// Staged labels saved on this order's page (with every line they cover,
+// including combined orders'), plus any saved on another order's page that
+// also cover some of this order's items — shown as a pointer to that order.
+async function loadStagedShipmentsForOrder(db: ReturnType<typeof getDb>, orderId: string) {
+  const ownRows = await db.select().from(stagedShipments).where(eq(stagedShipments.orderId, orderId)).orderBy(asc(stagedShipments.createdAt))
+  const coveringItemRows = await db.select().from(stagedShipmentItems).where(eq(stagedShipmentItems.orderId, orderId))
+  const ownIds = ownRows.map((r) => r.id)
+  const otherIds = [...new Set(coveringItemRows.map((r) => r.stagedShipmentId))].filter((id) => !ownIds.includes(id))
+  const otherRows = otherIds.length === 0 ? [] : await db.select().from(stagedShipments).where(inArray(stagedShipments.id, otherIds))
+  const ownItemRows = ownIds.length === 0 ? [] : await db.select().from(stagedShipmentItems).where(inArray(stagedShipmentItems.stagedShipmentId, ownIds))
+
+  const orderIds = [...new Set([...ownItemRows.map((r) => r.orderId), ...otherRows.map((r) => r.orderId)])]
+  const orderNoRows = orderIds.length === 0 ? [] : await db.select({ id: orders.id, orderNo: orders.orderNo }).from(orders).where(inArray(orders.id, orderIds))
+  const orderNoById = new Map(orderNoRows.map((o) => [o.id, o.orderNo]))
+  const itemIds = [...new Set(ownItemRows.map((r) => r.orderItemId))]
+  const itemRows = itemIds.length === 0 ? [] : await db.select({ id: orderItems.id, productName: orderItems.productName }).from(orderItems).where(inArray(orderItems.id, itemIds))
+  const nameById = new Map(itemRows.map((i) => [i.id, i.productName]))
+  const itemsByStaged = groupBy(ownItemRows, (r) => r.stagedShipmentId)
+
+  return {
+    stagedShipments: ownRows.map((r) => ({
+      id: r.id,
+      carrier: r.carrier,
+      trackingNumber: r.trackingNumber,
+      createdAt: r.createdAt,
+      updatedAt: r.updatedAt,
+      items: (itemsByStaged.get(r.id) ?? []).map((i) => ({
+        orderId: i.orderId,
+        orderNo: orderNoById.get(i.orderId) ?? null,
+        orderItemId: i.orderItemId,
+        qty: i.qty,
+        productName: nameById.get(i.orderItemId) ?? 'Unknown item',
+      })),
+    })),
+    stagedElsewhere: otherRows.map((r) => ({
+      id: r.id,
+      orderId: r.orderId,
+      orderNo: orderNoById.get(r.orderId) ?? null,
+      carrier: r.carrier,
+      trackingNumber: r.trackingNumber,
+      items: coveringItemRows.filter((i) => i.stagedShipmentId === r.id).map((i) => ({ orderItemId: i.orderItemId, qty: i.qty })),
+    })),
+  }
+}
 
 // Manually sets combineWithOrderId (see schema.ts) for any case the
 // checkout-time flow doesn't cover — e.g. two pending orders where
@@ -1064,18 +1131,162 @@ export const adminCreateShipment = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     await assertAdmin()
     const db = getDb()
-    const carrier = data.carrier || null
-    const trackingNumber = data.trackingNumber || null
+    return shipOrders(db, {
+      orderId: data.orderId,
+      carrier: data.carrier || null,
+      trackingNumber: data.trackingNumber || null,
+      items: data.items,
+      combined: data.combined ?? [],
+    })
+  })
 
-    const newStatus = await shipOneOrder(db, data.orderId, carrier, trackingNumber, data.items)
+// The body of adminCreateShipment — the primary order, then each combined
+// "ship together" order — shared with adminSendStagedShipment so a staged
+// label goes out through exactly the same steps (shipment record, status,
+// shipped email, Square sync).
+async function shipOrders(
+  db: ReturnType<typeof getDb>,
+  data: {
+    orderId: string
+    carrier: string | null
+    trackingNumber: string | null
+    items: Array<{ orderItemId: string; qty: number }>
+    combined: Array<{ orderId: string; items: Array<{ orderItemId: string; qty: number }> }>
+  },
+) {
+  const newStatus = await shipOneOrder(db, data.orderId, data.carrier, data.trackingNumber, data.items)
 
-    const combinedStatuses: Array<{ orderId: string; status: 'pending' | 'partially_shipped' | 'shipped' }> = []
-    for (const c of data.combined ?? []) {
-      const status = await shipOneOrder(db, c.orderId, carrier, trackingNumber, c.items)
-      combinedStatuses.push({ orderId: c.orderId, status })
+  const combinedStatuses: Array<{ orderId: string; status: 'pending' | 'partially_shipped' | 'shipped' }> = []
+  for (const c of data.combined) {
+    const status = await shipOneOrder(db, c.orderId, data.carrier, data.trackingNumber, c.items)
+    combinedStatuses.push({ orderId: c.orderId, status })
+  }
+
+  return { ok: true, status: newStatus, combinedStatuses }
+}
+
+// ---- Staged shipments ("label ready, not sent") ----
+// See stagedShipments in schema.ts. Saving one never touches the order's
+// fulfillment status, never writes a shipments row and never emails anyone;
+// only adminSendStagedShipment does, by handing the saved label to the
+// same shipOrders flow the ship form's "Confirm shipment" uses.
+
+const shipmentLinesSchema = z.array(z.object({ orderItemId: z.string(), qty: z.number().int().positive() }))
+
+// Shipped (and, when countStaged, other staged) quantities for one order,
+// for validating new lines.
+async function takenQtyForOrder(db: ReturnType<typeof getDb>, orderId: string, excludeStagedShipmentId: string, countStaged: boolean) {
+  const shipmentRows = await db.select({ id: shipments.id }).from(shipments).where(eq(shipments.orderId, orderId))
+  const shipmentIds = shipmentRows.map((s) => s.id)
+  const shippedRows = shipmentIds.length === 0 ? [] : await db.select().from(shipmentItems).where(inArray(shipmentItems.shipmentId, shipmentIds))
+  const stagedRows = countStaged ? await db.select().from(stagedShipmentItems).where(eq(stagedShipmentItems.orderId, orderId)) : []
+  return [
+    ...shippedRows.map((si) => ({ orderItemId: si.orderItemId, qty: si.qty })),
+    ...stagedQtyForOrder(stagedRows, orderId, excludeStagedShipmentId),
+  ]
+}
+
+async function assertShipmentLines(
+  db: ReturnType<typeof getDb>,
+  orderId: string,
+  lines: Array<{ orderItemId: string; qty: number }>,
+  opts: { excludeStagedShipmentId: string | null; countStaged: boolean },
+) {
+  const [order] = await db.select({ orderNo: orders.orderNo, fulfillmentStatus: orders.fulfillmentStatus }).from(orders).where(eq(orders.id, orderId)).limit(1)
+  if (!order) throw new Error('Order not found.')
+  if (order.fulfillmentStatus === 'cancelled') throw new Error(`#EBI-${order.orderNo} is cancelled.`)
+  const allItems = await db.select({ id: orderItems.id, qty: orderItems.qty, productName: orderItems.productName }).from(orderItems).where(eq(orderItems.orderId, orderId))
+  const taken = await takenQtyForOrder(db, orderId, opts.excludeStagedShipmentId ?? '', opts.countStaged)
+  const error = shipmentLinesError(allItems, taken, lines)
+  if (error) throw new Error(`#EBI-${order.orderNo}: ${error}`)
+}
+
+export const adminSaveStagedShipment = createServerFn({ method: 'POST' })
+  .validator(
+    z.object({
+      // Set when editing an existing staged label; omitted to save a new one.
+      stagedShipmentId: z.string().uuid().nullable().optional(),
+      orderId: z.string(),
+      carrier: z.enum(CARRIERS).nullable().optional(),
+      trackingNumber: z.string().trim().max(100).nullable().optional(),
+      items: shipmentLinesSchema.min(1),
+      combined: z.array(z.object({ orderId: z.string(), items: shipmentLinesSchema.min(1) })).optional(),
+    }),
+  )
+  .handler(async ({ data }) => {
+    await assertAdmin()
+    const db = getDb()
+    const editingId = data.stagedShipmentId ?? null
+
+    if (editingId) {
+      const [existing] = await db.select().from(stagedShipments).where(eq(stagedShipments.id, editingId)).limit(1)
+      if (!existing) throw new Error('That saved label no longer exists — it may have been sent or deleted already.')
+      if (existing.orderId !== data.orderId) throw new Error('That saved label belongs to a different order.')
     }
 
-    return { ok: true, status: newStatus, combinedStatuses }
+    const combined = (data.combined ?? []).filter((c) => c.orderId !== data.orderId)
+    const checkOpts = { excludeStagedShipmentId: editingId, countStaged: true }
+    await assertShipmentLines(db, data.orderId, data.items, checkOpts)
+    for (const c of combined) await assertShipmentLines(db, c.orderId, c.items, checkOpts)
+
+    const values = { carrier: data.carrier || null, trackingNumber: data.trackingNumber?.trim() || null }
+    let id: string
+    if (editingId) {
+      await db.update(stagedShipments).set({ ...values, updatedAt: new Date() }).where(eq(stagedShipments.id, editingId))
+      await db.delete(stagedShipmentItems).where(eq(stagedShipmentItems.stagedShipmentId, editingId))
+      id = editingId
+    } else {
+      const [row] = await db.insert(stagedShipments).values({ orderId: data.orderId, ...values }).returning({ id: stagedShipments.id })
+      id = row.id
+    }
+    await db.insert(stagedShipmentItems).values([
+      ...data.items.map((l) => ({ stagedShipmentId: id, orderId: data.orderId, orderItemId: l.orderItemId, qty: l.qty })),
+      ...combined.flatMap((c) => c.items.map((l) => ({ stagedShipmentId: id, orderId: c.orderId, orderItemId: l.orderItemId, qty: l.qty }))),
+    ])
+    return { ok: true, id }
+  })
+
+export const adminDeleteStagedShipment = createServerFn({ method: 'POST' })
+  .validator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ data }) => {
+    await assertAdmin()
+    const db = getDb()
+    await db.delete(stagedShipments).where(eq(stagedShipments.id, data.id))
+    return { ok: true }
+  })
+
+// The one place a staged label actually goes out: runs the normal ship
+// flow (shipOrders — shipment record, fulfillment status, the customer's
+// "your order has shipped" email, Square sync) with the saved carrier,
+// tracking and items, then the staged row is gone.
+export const adminSendStagedShipment = createServerFn({ method: 'POST' })
+  .validator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ data }) => {
+    await assertAdmin()
+    const db = getDb()
+    const [staged] = await db.select().from(stagedShipments).where(eq(stagedShipments.id, data.id)).limit(1)
+    if (!staged) throw new Error('That saved label no longer exists — it may have been sent or deleted already.')
+    const stagedItems = await db.select().from(stagedShipmentItems).where(eq(stagedShipmentItems.stagedShipmentId, staged.id))
+
+    const linesFor = (orderId: string) => stagedItems.filter((s) => s.orderId === orderId).map((s) => ({ orderItemId: s.orderItemId, qty: s.qty }))
+    const items = linesFor(staged.orderId)
+    const combinedOrderIds = [...new Set(stagedItems.map((s) => s.orderId))].filter((id) => id !== staged.orderId)
+    const combined = combinedOrderIds.map((orderId) => ({ orderId, items: linesFor(orderId) }))
+
+    // Check everything up front against what's actually shipped (other
+    // staged labels don't block a send) so a problem stops the send before
+    // any order is marked shipped or emailed, leaving the label in place.
+    const checkOpts = { excludeStagedShipmentId: staged.id, countStaged: false }
+    await assertShipmentLines(db, staged.orderId, items, checkOpts)
+    for (const c of combined) await assertShipmentLines(db, c.orderId, c.items, checkOpts)
+
+    // Claim the row before shipping so a double click (or two tabs) can't
+    // send the same label twice — only the request whose delete actually
+    // removed it goes on.
+    const claimed = await db.delete(stagedShipments).where(eq(stagedShipments.id, staged.id)).returning({ id: stagedShipments.id })
+    if (claimed.length === 0) throw new Error('That label was already sent.')
+
+    return shipOrders(db, { orderId: staged.orderId, carrier: staged.carrier, trackingNumber: staged.trackingNumber, items, combined })
   })
 
 // Shared by adminSendShipmentTest for both the primary order and, when

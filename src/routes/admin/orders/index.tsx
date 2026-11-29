@@ -185,7 +185,7 @@ function AdminOrdersPage() {
   const { orders, paymentFailures, checkoutIssueFollowups } = Route.useLoaderData()
   const [page, setPage] = React.useState(1)
   const [itemFilter, setItemFilter] = React.useState('')
-  const [statusFilter, setStatusFilter] = React.useState<'not_shipped' | 'pending' | 'partially_shipped' | 'all'>('not_shipped')
+  const [statusFilter, setStatusFilter] = React.useState<'not_shipped' | 'pending' | 'partially_shipped' | 'label_ready' | 'all'>('not_shipped')
   const [orderTypeFilter, setOrderTypeFilter] = React.useState<'all' | 'normal' | 'preorder'>('all')
   const [selectedIds, setSelectedIds] = React.useState<Set<string>>(new Set())
   const [composing, setComposing] = React.useState(false)
@@ -206,7 +206,7 @@ function AdminOrdersPage() {
       if (raw) {
         const saved = JSON.parse(raw) as Partial<{ page: number; itemFilter: string; statusFilter: typeof statusFilter; orderTypeFilter: typeof orderTypeFilter }>
         if (typeof saved.itemFilter === 'string') setItemFilter(saved.itemFilter)
-        if (saved.statusFilter && ['not_shipped', 'pending', 'partially_shipped', 'all'].includes(saved.statusFilter)) setStatusFilter(saved.statusFilter)
+        if (saved.statusFilter && ['not_shipped', 'pending', 'partially_shipped', 'label_ready', 'all'].includes(saved.statusFilter)) setStatusFilter(saved.statusFilter)
         if (saved.orderTypeFilter && ['all', 'normal', 'preorder'].includes(saved.orderTypeFilter)) setOrderTypeFilter(saved.orderTypeFilter)
         if (typeof saved.page === 'number' && saved.page >= 1) setPage(saved.page)
       }
@@ -230,6 +230,7 @@ function AdminOrdersPage() {
       if (statusFilter === 'not_shipped' && !NOT_SHIPPED_STATUSES.has(order.fulfillmentStatus)) return false
       if (statusFilter === 'pending' && order.fulfillmentStatus !== 'pending') return false
       if (statusFilter === 'partially_shipped' && order.fulfillmentStatus !== 'partially_shipped') return false
+      if (statusFilter === 'label_ready' && !order.hasStagedLabel) return false
       if (orderTypeFilter === 'normal' && order.hasPreorder) return false
       if (orderTypeFilter === 'preorder' && !order.hasPreorder) return false
       if (query && !order.itemNames.some((name) => name.toLowerCase().includes(query))) return false
@@ -382,6 +383,7 @@ function AdminOrdersPage() {
                 <option value="not_shipped">Hasn't arrived (pending + partially shipped)</option>
                 <option value="pending">Pending only</option>
                 <option value="partially_shipped">Partially shipped only</option>
+                <option value="label_ready">Label ready, not sent</option>
                 <option value="all">All</option>
               </select>
             </div>
@@ -579,6 +581,16 @@ function AdminOrdersPage() {
                   </td>
                   <td style={{ ...td, fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, textTransform: 'uppercase', color: fulfillmentColor[order.fulfillmentStatus] ?? '#5a6875' }}>
                     {fulfillmentLabel[order.fulfillmentStatus] ?? order.fulfillmentStatus}
+                    {order.hasStagedLabel && (
+                      <div
+                        title="Packed with a label saved, but not marked shipped and the customer hasn't been emailed yet"
+                        style={{ marginTop: 3 }}
+                      >
+                        <span style={{ fontSize: 9.5, fontWeight: 700, color: '#8a6a1f', border: '1px solid #d9c48f', background: '#fbf7ea', borderRadius: 2, padding: '1px 4px', whiteSpace: 'nowrap' }}>
+                          Label ready
+                        </span>
+                      </div>
+                    )}
                   </td>
                   <td style={{ ...td, fontFamily: "'IBM Plex Mono', monospace", fontWeight: 500 }}>{formatMoney(order.total)}</td>
                   <td style={{ ...td, fontSize: 12, color: '#5a6875' }}>{new Date(order.createdAt).toLocaleDateString()}</td>

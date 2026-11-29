@@ -5,13 +5,16 @@ import { requireAdmin } from '~/server/admin-auth'
 import {
   adminCancelAndRefundOrder,
   adminCreateShipment,
+  adminDeleteStagedShipment,
   adminGetOrder,
   adminLinkCombineOrder,
   adminPartialRefundOrder,
   adminSendCancellationEmailTest,
   adminSendPartialRefundEmail,
   adminSendPartialRefundEmailTest,
+  adminSaveStagedShipment,
   adminSendShipmentTest,
+  adminSendStagedShipment,
   adminUnlinkCombineOrder,
   adminUpdateOrderStatus,
 } from '~/server/admin'
@@ -524,6 +527,11 @@ function AdminOrderDetail() {
   const [carrierInput, setCarrierInput] = React.useState('')
   const [trackingInput, setTrackingInput] = React.useState('')
   const [shipQtyByItem, setShipQtyByItem] = React.useState<Record<string, number>>({})
+  // Set while the ship form is editing a saved "label ready, not sent"
+  // label (see stagedShipments in schema.ts) instead of starting a new one.
+  const [editingStagedId, setEditingStagedId] = React.useState<string | null>(null)
+  const [stagedBusyId, setStagedBusyId] = React.useState<string | null>(null)
+  const [stagedMessage, setStagedMessage] = React.useState<string | null>(null)
   // Orders waiting on this one (see combineWithOrderId in schema.ts) that
   // admin has chosen to also ship in this same action — keyed by that
   // order's id, each value its own itemId -> qty map (same shape as
@@ -556,8 +564,20 @@ function AdminOrderDetail() {
       order.billingCity === order.city &&
       order.billingState === order.state &&
       order.billingZip === order.zip)
-  const remaining = remainingQtyByItem(order.items, order.shipments.flatMap((s) => s.items))
-  const hasRemaining = [...remaining.values()].some((qty) => qty > 0)
+  // Lines of a given order already set aside in saved labels (both ones
+  // saved here and ones saved on another order's page that cover this
+  // order), optionally leaving out the label being edited — so the ship
+  // form only offers what isn't already packed under another label.
+  const stagedLinesFor = (orderId: string, excludeStagedId: string | null) => [
+    ...order.stagedShipments.filter((s) => s.id !== excludeStagedId).flatMap((s) => s.items.filter((i) => i.orderId === orderId)),
+    ...(orderId === order.id ? order.stagedElsewhere.filter((s) => s.id !== excludeStagedId).flatMap((s) => s.items) : []),
+  ]
+  const remainingFor = (excludeStagedId: string | null) =>
+    remainingQtyByItem(order.items, [...order.shipments.flatMap((s) => s.items), ...stagedLinesFor(order.id, excludeStagedId)])
+  const waitingRemainingFor = (waiting: (typeof order.waitingOnThis)[number], excludeStagedId: string | null) =>
+    remainingQtyByItem(waiting.items, [...waiting.shipments.flatMap((s) => s.items), ...stagedLinesFor(waiting.id, excludeStagedId)])
+  const remaining = remainingFor(editingStagedId)
+  const hasRemaining = [...remainingFor(null).values()].some((qty) => qty > 0)
   const totalToShip = Object.values(shipQtyByItem).reduce((t, qty) => t + qty, 0)
 
   const changeStatus = async (status: 'pending' | 'cancelled') => {
@@ -622,16 +642,43 @@ function AdminOrderDetail() {
 
   const openShipForm = () => {
     setShipFormOpen(true)
+    setEditingStagedId(null)
+    setStagedMessage(null)
     setCarrierInput('')
     setTrackingInput('')
     setTestMessage(null)
     setCombinedQtyByOrder({})
     const initial: Record<string, number> = {}
+    const left = remainingFor(null)
     for (const item of order.items) {
-      const left = remaining.get(item.id) ?? 0
-      if (left > 0) initial[item.id] = left
+      const n = left.get(item.id) ?? 0
+      if (n > 0) initial[item.id] = n
     }
     setShipQtyByItem(initial)
+  }
+
+  // Opens the same ship form pre-filled with a saved label, so its
+  // carrier/tracking/items can be changed before it's sent.
+  const editStaged = (staged: (typeof order.stagedShipments)[number]) => {
+    setShipFormOpen(true)
+    setEditingStagedId(staged.id)
+    setStagedMessage(null)
+    setCarrierInput(staged.carrier ?? '')
+    setTrackingInput(staged.trackingNumber ?? '')
+    setTestMessage(null)
+    const own: Record<string, number> = {}
+    const combined: Record<string, Record<string, number>> = {}
+    for (const line of staged.items) {
+      if (line.orderId === order.id) own[line.orderItemId] = (own[line.orderItemId] ?? 0) + line.qty
+      else combined[line.orderId] = { ...combined[line.orderId], [line.orderItemId]: (combined[line.orderId]?.[line.orderItemId] ?? 0) + line.qty }
+    }
+    setShipQtyByItem(own)
+    setCombinedQtyByOrder(combined)
+  }
+
+  const closeShipForm = () => {
+    setShipFormOpen(false)
+    setEditingStagedId(null)
   }
 
   const toggleCombined = (waiting: (typeof order.waitingOnThis)[number]) => {
@@ -641,7 +688,7 @@ function AdminOrderDetail() {
         delete next[waiting.id]
         return next
       }
-      const waitingRemaining = remainingQtyByItem(waiting.items, waiting.shipments.flatMap((s) => s.items))
+      const waitingRemaining = waitingRemainingFor(waiting, editingStagedId)
       const initial: Record<string, number> = {}
       for (const item of waiting.items) {
         const left = waitingRemaining.get(item.id) ?? 0
@@ -687,10 +734,79 @@ function AdminOrderDetail() {
           combined: combined.length > 0 ? combined : undefined,
         },
       })
-      setShipFormOpen(false)
+      closeShipForm()
       await router.invalidate()
     } finally {
       setUpdating(false)
+    }
+  }
+
+  // Saves what's in the ship form as a "label ready, not sent" label —
+  // no status change, no shipment record, no email. The customer only
+  // hears about it once sendStaged below is pressed.
+  const saveStaged = async () => {
+    const thisOrderItemIds = new Set(order.items.map((i) => i.id))
+    const items = Object.entries(shipQtyByItem)
+      .filter(([orderItemId, qty]) => qty > 0 && thisOrderItemIds.has(orderItemId))
+      .map(([orderItemId, qty]) => ({ orderItemId, qty }))
+    if (items.length === 0) return
+    const combined = stagedCombined()
+    setUpdating(true)
+    setStagedMessage(null)
+    try {
+      await adminSaveStagedShipment({
+        data: {
+          stagedShipmentId: editingStagedId,
+          orderId: order.id,
+          carrier: (carrierInput || null) as (typeof CARRIERS)[number] | null,
+          trackingNumber: trackingInput.trim() || null,
+          items,
+          combined: combined.length > 0 ? combined : undefined,
+        },
+      })
+      closeShipForm()
+      setStagedMessage(editingStagedId ? 'Label updated. Nothing was sent.' : 'Label saved. The customer has not been told — press "Mark shipped & send email" once it is dropped off.')
+      await router.invalidate()
+    } catch (err) {
+      setStagedMessage(err instanceof Error ? err.message : 'Could not save the label.')
+    } finally {
+      setUpdating(false)
+    }
+  }
+
+  const describeStaged = (staged: (typeof order.stagedShipments)[number]) => {
+    const orderNos = [...new Set(staged.items.map((i) => i.orderNo))].filter((n) => n !== null)
+    const tracking = staged.trackingNumber ? `${staged.carrier ?? ''} ${staged.trackingNumber}`.trim() : 'no tracking number'
+    return orderNos.length > 1 ? `orders ${orderNos.map((n) => `#EBI-${n}`).join(', ')} (${tracking})` : `order #EBI-${order.orderNo} (${tracking})`
+  }
+
+  const sendStaged = async (staged: (typeof order.stagedShipments)[number]) => {
+    if (!confirm(`Mark ${describeStaged(staged)} as shipped and email the customer now? This sends the real "your order has shipped" email and can't be undone.`)) return
+    setStagedBusyId(staged.id)
+    setStagedMessage(null)
+    try {
+      await adminSendStagedShipment({ data: { id: staged.id } })
+      setStagedMessage('Marked shipped and the shipped email was sent (see the email log below).')
+      await router.invalidate()
+    } catch (err) {
+      setStagedMessage(err instanceof Error ? err.message : 'Could not send.')
+    } finally {
+      setStagedBusyId(null)
+    }
+  }
+
+  const deleteStaged = async (staged: (typeof order.stagedShipments)[number]) => {
+    if (!confirm(`Delete the saved label for ${describeStaged(staged)}? Nothing is sent to the customer, and the label in Shippo is not affected.`)) return
+    setStagedBusyId(staged.id)
+    setStagedMessage(null)
+    try {
+      await adminDeleteStagedShipment({ data: { id: staged.id } })
+      if (editingStagedId === staged.id) closeShipForm()
+      await router.invalidate()
+    } catch (err) {
+      setStagedMessage(err instanceof Error ? err.message : 'Could not delete.')
+    } finally {
+      setStagedBusyId(null)
     }
   }
 
@@ -1191,6 +1307,9 @@ function AdminOrderDetail() {
 
         {shipFormOpen && (
           <div style={{ marginTop: 10, padding: 12, background: '#f6f7f8', borderRadius: 2 }}>
+            {editingStagedId && (
+              <div style={{ fontSize: 11.5, fontWeight: 600, color: '#8a6a1f', marginBottom: 8 }}>Editing a saved label. Saving changes sends nothing.</div>
+            )}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 10 }}>
               {order.items.map((item) => {
                 const left = remaining.get(item.id) ?? 0
@@ -1228,7 +1347,7 @@ function AdminOrderDetail() {
                       {isStaged && (
                         <div style={{ marginTop: 6, marginLeft: 22, display: 'flex', flexDirection: 'column', gap: 6 }}>
                           {waiting.items.map((item) => {
-                            const waitingRemaining = remainingQtyByItem(waiting.items, waiting.shipments.flatMap((s) => s.items))
+                            const waitingRemaining = waitingRemainingFor(waiting, editingStagedId)
                             const left = waitingRemaining.get(item.id) ?? 0
                             if (left <= 0) return null
                             return (
@@ -1276,13 +1395,33 @@ function AdminOrderDetail() {
                 placeholder="Tracking number (optional)"
                 style={{ flex: 1, minWidth: 160, border: '1px solid #cfd4da', borderRadius: 2, padding: '5px 8px', fontSize: 12 }}
               />
+              {!editingStagedId && (
+                <button
+                  disabled={updating || totalToShip === 0}
+                  onClick={confirmShipment}
+                  style={{
+                    background: '#131b28',
+                    color: '#ffffff',
+                    border: 0,
+                    borderRadius: 2,
+                    padding: '6px 12px',
+                    fontSize: 11,
+                    fontWeight: 600,
+                    cursor: updating || totalToShip === 0 ? 'default' : 'pointer',
+                    opacity: updating || totalToShip === 0 ? 0.5 : 1,
+                  }}
+                >
+                  Confirm shipment
+                </button>
+              )}
               <button
                 disabled={updating || totalToShip === 0}
-                onClick={confirmShipment}
+                onClick={saveStaged}
+                title="Saves the carrier, tracking number and items to this order without marking it shipped or emailing the customer"
                 style={{
-                  background: '#131b28',
-                  color: '#ffffff',
-                  border: 0,
+                  background: editingStagedId ? '#131b28' : 'none',
+                  color: editingStagedId ? '#ffffff' : '#8a6a1f',
+                  border: editingStagedId ? 0 : '1px solid #d9c48f',
                   borderRadius: 2,
                   padding: '6px 12px',
                   fontSize: 11,
@@ -1291,11 +1430,11 @@ function AdminOrderDetail() {
                   opacity: updating || totalToShip === 0 ? 0.5 : 1,
                 }}
               >
-                Confirm shipment
+                {editingStagedId ? 'Save changes' : 'Save label, send later'}
               </button>
               <button
                 disabled={updating}
-                onClick={() => setShipFormOpen(false)}
+                onClick={closeShipForm}
                 style={{ background: 'none', border: 0, fontSize: 11, color: '#5a6875', cursor: 'pointer', padding: '6px 10px' }}
               >
                 Cancel
@@ -1328,6 +1467,89 @@ function AdminOrderDetail() {
             {testMessage && (
               <div style={{ color: testMessage.startsWith('Sent') ? '#3f7a63' : '#a85b2c', fontSize: 11, marginTop: 6 }}>{testMessage}</div>
             )}
+          </div>
+        )}
+
+        {stagedMessage && (
+          <p style={{ fontSize: 11.5, color: /^(Label|Marked)/.test(stagedMessage) ? '#3f7a63' : '#a85b2c', marginTop: 8 }}>{stagedMessage}</p>
+        )}
+
+        {order.stagedShipments.length > 0 && (
+          <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {order.stagedShipments.map((s) => {
+              const url = carrierTrackingUrl(s.carrier, s.trackingNumber)
+              const busy = stagedBusyId === s.id || updating
+              const hasOtherOrders = s.items.some((i) => i.orderId !== order.id)
+              return (
+                <div key={s.id} style={{ border: '1px solid #d9c48f', background: '#fbf7ea', borderRadius: 2, padding: 10, fontSize: 11.5, color: '#5a6875' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <span style={{ ...tagStyle, color: '#8a6a1f', border: '1px solid #d9c48f', fontWeight: 600 }}>Label ready, not sent</span>
+                    <span style={{ fontWeight: 600, color: '#131b28' }}>{s.carrier || 'No carrier'}</span>
+                    {s.trackingNumber ? (
+                      url ? (
+                        <a href={url} target="_blank" rel="noreferrer" style={{ color: '#3f7a63', fontWeight: 600 }}>
+                          {s.trackingNumber}
+                        </a>
+                      ) : (
+                        <span style={{ color: '#131b28' }}>{s.trackingNumber}</span>
+                      )
+                    ) : (
+                      <span>No tracking number</span>
+                    )}
+                  </div>
+                  <div style={{ marginTop: 6 }}>
+                    {s.items
+                      .map((i) => `${i.qty}× ${i.productName}${hasOtherOrders && i.orderNo !== null ? ` (#EBI-${i.orderNo})` : ''}`)
+                      .join(', ')}
+                  </div>
+                  <div style={{ marginTop: 4 }}>
+                    Saved {new Date(s.createdAt).toLocaleString()}
+                    {new Date(s.updatedAt).getTime() - new Date(s.createdAt).getTime() > 1000 && ` · edited ${new Date(s.updatedAt).toLocaleString()}`}
+                    {' · '}the customer has not been emailed
+                  </div>
+                  <div style={{ marginTop: 8, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    <button
+                      disabled={busy}
+                      onClick={() => sendStaged(s)}
+                      style={{
+                        background: '#131b28',
+                        color: '#ffffff',
+                        border: 0,
+                        borderRadius: 2,
+                        padding: '7px 12px',
+                        fontSize: 11,
+                        fontWeight: 600,
+                        cursor: busy ? 'default' : 'pointer',
+                        opacity: busy ? 0.5 : 1,
+                      }}
+                    >
+                      {stagedBusyId === s.id ? 'Working…' : 'Mark shipped & send email'}
+                    </button>
+                    <button disabled={busy} onClick={() => editStaged(s)} style={smallButton(busy)}>
+                      Edit
+                    </button>
+                    <button disabled={busy} onClick={() => deleteStaged(s)} style={smallButton(busy, 'danger')}>
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )}
+
+        {order.stagedElsewhere.length > 0 && (
+          <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
+            {order.stagedElsewhere.map((s) => (
+              <div key={s.id} style={{ fontSize: 11.5, color: '#8a6a1f' }}>
+                <span style={{ ...tagStyle, color: '#8a6a1f', border: '1px solid #d9c48f' }}>Label ready, not sent</span>{' '}
+                Packed under a label saved on{' '}
+                <Link to="/admin/orders/$id" params={{ id: s.orderId }} style={{ color: '#3f7a63', fontWeight: 600 }}>
+                  #EBI-{s.orderNo ?? '?'}
+                </Link>
+                {s.trackingNumber ? ` (${s.carrier ?? ''} ${s.trackingNumber})`.replace('( ', '(') : ''} — send it from that order.
+              </div>
+            ))}
           </div>
         )}
 

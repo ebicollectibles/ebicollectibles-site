@@ -652,6 +652,43 @@ export const shipmentItems = pgTable('shipment_items', {
   qty: integer('qty').notNull(),
 }, (table) => [index('shipment_items_shipment_id_idx').on(table.shipmentId)])
 
+// A label bought and the package packed, but not yet dropped off — admin
+// saves carrier/tracking/items here ahead of time and presses "Mark shipped
+// & send email" later, which runs the normal ship flow (shipOneOrder in
+// server/admin.ts) and deletes the row. Kept in its own table rather than
+// as unsent rows in shipments, so nothing that reads shipments (fulfillment
+// status, the customer's order page, the shipped email) can ever pick up a
+// staged tracking number by accident. orderId is the order whose page it
+// was saved from; each item row carries its own orderId so a staged label
+// can also cover held "ship together" orders (see combineWithOrderId).
+export const stagedShipments = pgTable('staged_shipments', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  orderId: uuid('order_id')
+    .notNull()
+    .references(() => orders.id, { onDelete: 'cascade' }),
+  carrier: text('carrier'),
+  trackingNumber: text('tracking_number'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [index('staged_shipments_order_id_idx').on(table.orderId)])
+
+export const stagedShipmentItems = pgTable('staged_shipment_items', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  stagedShipmentId: uuid('staged_shipment_id')
+    .notNull()
+    .references(() => stagedShipments.id, { onDelete: 'cascade' }),
+  orderId: uuid('order_id')
+    .notNull()
+    .references(() => orders.id, { onDelete: 'cascade' }),
+  orderItemId: uuid('order_item_id')
+    .notNull()
+    .references(() => orderItems.id, { onDelete: 'cascade' }),
+  qty: integer('qty').notNull(),
+}, (table) => [
+  index('staged_shipment_items_staged_shipment_id_idx').on(table.stagedShipmentId),
+  index('staged_shipment_items_order_id_idx').on(table.orderId),
+])
+
 export const orderCounters = pgTable('order_counters', {
   id: text('id').primaryKey(),
   nextOrderNo: integer('next_order_no').notNull(),
