@@ -75,6 +75,15 @@ a big release if it is getting close.
   freshness, structure). Then write the post to beat them on the first try:
   cover everything they cover, add what they are missing, and present it more
   clearly. Do not wait for a second pass to close the gap.
+- Beating competitors never overrides consistency. Keep the blog's unified
+  look, voice and theme. When a post belongs to a series (release news, card
+  origins, set guide, sets in order, or any other repeating post type), copy
+  the structure of the existing posts in that series: same section order,
+  headings style, components, tables, FAQ placement, banner style and tone.
+  Add the extra depth inside that structure instead of inventing a new
+  layout. If something new is worth adding to one post in a series, say so
+  and offer to add it across the whole series rather than letting one post
+  drift.
 - No promises the owner did not ask for: no "we will update this post", "we
   will email you", "check back" or similar. Only state commitments the owner
   has made, in their words.
