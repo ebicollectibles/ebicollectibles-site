@@ -5,18 +5,33 @@ every session; update it and commit after every piece of work.
 
 ## Status (2026-11-29)
 
-- Stage: first batch built, waiting for the owner's go-ahead to queue it.
-  Nothing scheduled or published, nothing in Metricool, never Discord.
-- Ready (hype style, IG 4:5 + TikTok 9:16): Gem Vol. 7, Black Bolt top 5,
-  Radiant Crystal Pikachu Gift Box. The Pikachu post is time-sensitive: it
-  should go out before the Dec 4 release, while pre-orders are open (check
-  they still are on the day).
-- Next: once approved, send the 3 posts to Metricool's review queue (not
-  live), then pick the next 2 to 3 from the ideas list based on results.
-- Open asks to the owner: bio links (tracked /go/ short links), real photos
-  of pulls when convenient.
+- First batch approved by the owner and saved as DRAFTS in Metricool
+  (nothing publishes until the owner schedules each one):
+  | Post | Network | Date (PT) | Metricool id |
+  |---|---|---|---|
+  | Radiant Crystal Pikachu Gift Box | TikTok | Mon Dec 1, 10:00 | 446241760 |
+  | Radiant Crystal Pikachu Gift Box | Instagram | Mon Dec 1, 10:00 | 446242057 |
+  | Gem Vol. 7 hype | Instagram | Tue Dec 2, 10:00 | 446242341 |
+  | Gem Vol. 7 hype | TikTok | Tue Dec 2, 10:00 | 446242627 |
+  | Black Bolt top 5 | Instagram | Wed Dec 3, 10:00 | 446243027 |
+  | Black Bolt top 5 | TikTok | Wed Dec 3, 10:00 | 446243489 |
+- TikTok drafts: random music on (autoAddMusic), "Your brand" promotional
+  disclosure on (commercialContentOwnBrand). Owner can swap random music for
+  a Top 100 song in Metricool before scheduling.
+- Slides hosted in the owner's Drive folder "EBI Social slides 2026-12"
+  (link-viewable); Metricool copies them into its own storage on save.
+- Next: check the drafts got scheduled; analytics 3 days after each post;
+  pick the next 2 to 3 posts from results. Bluesky: research before using.
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-11-29 · Metricool's review queue needs a plan with team management;
+  this account doesn't have it. Use draft: true instead and let the owner
+  schedule. The API can only set random TikTok music (autoAddMusic), not a
+  chosen song. Instagram and TikTok need separate posts (4:5 vs 9:16 media).
+- 2026-11-29 · Image hosting that works: upload JPGs to a link-viewable
+  Drive folder, pass https://drive.google.com/uc?export=download&id=<id>;
+  Metricool copies them. Test one post end to end before uploading the rest.
 
 - 2026-11-29 · Export slides as JPG (or WebP), not PNG: TikTok via
   Metricool does not accept PNG, images max 20 MB, up to 35 per carousel.
@@ -337,4 +352,6 @@ photos of stock and pulls, and sharper card scans if available.
   2-week calendar; small batches chosen as we go.
 - (2026-11-29) Approved building the Pikachu gift box post ("go for it").
 - (2026-11-29) "its a business account" (TikTok).
+- (2026-11-29) Approved all 3 posts; chose Drive for images, own email as
+  reviewer, skip Bluesky for now; chose drafts when the review queue failed.
 - (none yet on the plan or samples)
