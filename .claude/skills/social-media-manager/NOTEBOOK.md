@@ -18,6 +18,11 @@ every session; update it and commit after every piece of work.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-11-29 · Export slides as JPG (or WebP), not PNG: TikTok via
+  Metricool does not accept PNG, images max 20 MB, up to 35 per carousel.
+  The TikTok API also drops line breaks in captions, so write TikTok captions
+  as one paragraph.
+
 - 2026-11-29 · Fact-check hype lines, not just numbers. I wrote "Only in this
   box" on the Pikachu ex promo slide; nothing in the blog or from Pokémon
   China says that. Removed it. Hype copy invites unchecked claims, so check
@@ -37,6 +42,29 @@ every session; update it and commit after every piece of work.
   posts at a time and react to results.
 - 2026-11-29 · Viewers are on phones: slight softness is acceptable, text
   must be large (nothing under about 21px on 1080 wide).
+
+## Sound (research 2026-11-29)
+
+- TikTok photo posts: always add music. Every guide flags silent carousels as
+  a mistake and says a trending sound helps reach; the specific uplift
+  figures (25 to 40%, "10x") are unsourced, so treat it as likely, not proven.
+  Never a voiceover (AI-slop risk, owner's veto).
+- Business accounts on TikTok can only use the Commercial Music Library, so
+  most viral chart songs are off limits. Through Metricool: a Business account
+  can pick one of TikTok's Top 100 trending songs (filter by country and
+  genre) for photo posts; a Personal account only gets "Add random music".
+  Music from Metricool only works with Auto-publish on; songs outside the
+  Top 100 need manual publishing in the TikTok app.
+- Instagram carousels: Meta's API can only attach audio to Reels, not
+  carousels, so carousels sent from Metricool go out silent. Music can only be
+  added by posting by hand in the app. No evidence found that music lifts
+  carousel reach on Instagram; people swipe at their own pace.
+- Plan: TikTok, pick an upbeat Top 100 track that fits the hype (no lyrics
+  fighting the text); test chosen track vs random music. Instagram, silent via
+  Metricool; maybe one hand-posted test with music later.
+- Open: is our TikTok a Business or Personal account? (Owner to check:
+  Profile > menu > Settings and privacy > Account.) Changing type can mute
+  music on old posts, so don't switch without thinking.
 
 ## Working agreement
 
