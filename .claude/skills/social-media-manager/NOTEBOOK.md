@@ -19,6 +19,10 @@ every session; update it and commit after every piece of work.
   | Pikachu Gift Box (4 images + link reply) | Bluesky | Mon Dec 1, 10:00 | 446254751 |
   | Gem Vol. 7 (hook, reveal thread) | Bluesky | Tue Dec 2, 10:00 | 446255115 |
   | Black Bolt top 5 (hook, 2-reply thread) | Bluesky | Wed Dec 3, 10:00 | 446255472 |
+  | 3 myths (EDUCATION, first test post) | Instagram | Thu Dec 4, 10:00 | 446267697 |
+  | 3 myths (EDUCATION) | TikTok | Thu Dec 4, 10:00 | 446267752 |
+  | 3 myths (EDUCATION, 4 images + link reply) | Bluesky | Thu Dec 4, 10:00 | 446267831 |
+  Note for the test: Dec 4 is also the Pikachu gift box release day.
 - TikTok drafts: random music on (autoAddMusic), "Your brand" promotional
   disclosure on (commercialContentOwnBrand). Owner can swap random music for
   a Top 100 song in Metricool before scheduling.
