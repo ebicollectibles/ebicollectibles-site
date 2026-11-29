@@ -21,6 +21,14 @@ every session; update it and commit after every piece of work.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-11-29 · GOLD STANDARD share line (owner: "genius keep being creative
+  like that use that as an example if you ever forget"):
+  "Send this to the friend who swears every box has a full art."
+  Why it works: it names a specific, recognisable person (the friend with
+  the wrong belief), the post proves them wrong, so sending it is a playful
+  "told you". Every post needs a line this specific and this fun. Generic
+  "share this!" or "tag a friend" lines don't count.
+
 - 2026-11-29 · DESIGN FOR SHARES (owner: "make people have the urge or
   incentive to share ... like oh look gem rates i told my friend it was
   guaranteed"). Share triggers: being proven right (argument-settling
@@ -560,4 +568,7 @@ photos of stock and pulls, and sharper card scans if available.
 - (2026-11-29) Questioned waiting for best posting times on a new account.
 - (2026-11-29) Wants posts that give people the urge to share ("i told my
   friend it was guaranteed").
+- (2026-11-29) On "Send this to the friend who swears every box has a full
+  art": "that is genius keep being creative like that use that as an
+  example if you ever forget".
 - (none yet on the plan or samples)
