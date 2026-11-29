@@ -87,6 +87,26 @@ every session; update it and commit after every piece of work.
   with Auto-publish on. Random music and a chosen song can't be combined on
   a Business account. Don't switch account type (it can mute old posts).
 
+## Bluesky (research 2026-11-29, connected to Metricool by the owner)
+
+- Audience: small but real Pokémon TCG community (a "Pokemon TCG" custom
+  feed of pulls, sets and restocks; Pokémon TCG starter packs; a TCG shops
+  starter-pack directory). No ads, no TikTok-style For You push: reach comes
+  from custom feeds, starter packs, reposts and replies.
+- Community norms: strongly anti-AI (Adobe was driven off the platform in
+  2025, Bluesky's own AI features got mass-blocked). Alt text is expected and
+  people call out accounts that skip it. Broadcast-only brand accounts do
+  poorly; replies and conversation matter.
+- Format limits: 300 characters per post; 4 images per post (some sources say
+  10 since Sept 2026, unconfirmed); about 2 MB per image. Multi-image posts
+  show as a cropped grid in the feed, so slide 1 must read even when cropped.
+- Plan (not started): low-effort test channel. Per hype deck: 4 slides (hook,
+  reveal, odds, CTA) with alt text on every image, short caption with
+  keywords "Pokemon TCG" / "Chinese Pokemon cards", link in a reply. Reply to
+  people in the Pokémon TCG feed. Owner actions: ask to join the TCG shops
+  and Pokémon TCG starter packs. Measure in Metricool after 2 weeks; drop it
+  if it stays near zero.
+
 ## Working agreement
 
 - Owner, 2026-11-29: "i think i trust you to be autonomous and improve but
