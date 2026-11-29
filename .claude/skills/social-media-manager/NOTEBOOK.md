@@ -139,13 +139,23 @@ a goal on its own.
   saves.
 - Add real photos of our boxes and pulls as soon as the owner sends some.
 
-### 3. How often
+### 3. How often (revised 2026-11-29 after the owner asked "is the cadence too slow")
 
-- TikTok: 5 a week, Monday to Friday at 10:00 PT (the best slot on both
-  platforms in Metricool).
-- Instagram: 3 a week, Monday, Wednesday and Friday at 10:00 PT, using the
-  strongest decks.
-- Weekends off (about half the activity).
+- TikTok: 7 a week (daily) at 10:00 PT, weekends included. Buffer's study of
+  11.4M TikTok posts: compared with posting once a week, accounts posting
+  6 to 10 times a week got about 29% more views per post (2 to 5 times: about
+  17%, 11+: about 34%). The gain is mostly in the top posts (90th percentile
+  3,722 views at 1 a week vs 14,401 at 11+), so more posts means more chances
+  of a breakout. Weekend activity is about half, but so is the competition.
+- Step up to 10 to 14 a week (two a day) once the format proves itself (median
+  300+ views), not before: more weak posts would not help.
+- Instagram: stay at 3 a week (Mon, Wed, Fri). At 18 followers, extra feed
+  posts mostly reach the same few people; grow it through the best TikTok
+  decks and saves first.
+- Limit: every post needs real numbers and a fact check. The blog has 180+
+  posts to draw from, so topics are not the bottleneck; owner approval is.
+  Batch a week of posts into Metricool's review queue in one go.
+- Superseded: 5 a week on TikTok (original draft).
 
 ### 4. Links and measurement
 
@@ -203,4 +213,5 @@ photos of stock and pulls, and sharper card scans if available.
   with AI voiceovers."
 - (relayed 2026-11-29) Wants a results-driven manager: traffic and sales, not
   vanity metrics; decisive recommendations, not a menu.
+- (2026-11-29) Asked "is the cadence too slow" -> raised TikTok to daily.
 - (none yet on the plan or samples)
