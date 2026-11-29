@@ -29,6 +29,13 @@ every session; update it and commit after every piece of work.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-11-29 · Short attention spans (owner: "people attention spans are
+  short and tend to swipe"): max 5 slides for education; the payoff sits ON
+  the same slide as the setup (myth + FALSE + fact together), so a single
+  glance gets something. Every slide must stand alone.
+- 2026-11-29 · Hype lines need proof too: cut "#1 costs people money"
+  (unprovable) for "#3 changes which box you buy" (true: jumbo odds).
+
 - 2026-11-29 · PROPOSE BEFORE RENDERING. Owner: "Dont waste tokens render
   propose to be first". Pitch new concepts in a few lines and get a yes
   before building slides or video. The arcade "Art Origin Quest" video was
@@ -365,6 +372,8 @@ The test (matched pairs, so the set or product isn't what's being measured):
   release), music track, posting day.
 
 Pairs queue (hype / education):
+0. First education post built: "3 myths about Chinese Pokemon cards"
+   (chinese-pokemon-myths, 5 slides): Gem box full art, fakes, slim vs jumbo.
 1. Gem Vol. 7: #1 chase (done) / where Gem Vol. 7 art comes from (built:
    6-slide deck gem-vol-7-origins-edu + 23s Short gem7-art-origin-quest.mp4)
 2. Black Bolt: top 5 (done) / Chinese vs English Black Bolt, what's different
