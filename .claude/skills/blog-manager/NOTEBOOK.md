@@ -218,6 +218,28 @@ in GEM_SETS. Each pack's printed code was checked against its file name.
 - Source files stay outside the repo (scratchpad `cn/raw/<article id>/`). The scratchpad is not durable,
   so re-download from the article IDs above if needed.
 
+## Sword & Shield banners rebuilt with packs (2026-11-30, drafts only)
+
+Owner asked why SwSh banners had no packs like the Gem/CSV ones, then: "Do what u can also social banners
+update then". The SwSh banners were made on Nov 28, before any SwSh pack images existed.
+
+- Rebuilt 34 banners for 17 sets: release news ("overview") and card origins, as `<key>-overview-hero-v2` /
+  `<key>-origins-hero-v2` (.webp 1600x900, -800.webp, share/blog-*.jpg). Old v1 files removed.
+- Layout copies the S&V series. Release news: 25-card pack behind, 5-card pack in front, lead card in front
+  right. Card origins: the packs beside the unchanged source-list tiles. Set guides are unchanged, because
+  S&V guides show no pack either.
+- Single-pack sets: one pack plus the lead card. These are the enhanced .5 sets, CS2b (no official 25-card
+  shot) and CS3a/CS3b (no official 5-card shot).
+- The left column (logo, tag, title, subtitle, meta) is the original pixels. Old artwork dissolved into a
+  soft wash, new artwork composited on top. Script: scratchpad `compose.py`, `finalize.py` (outside the repo).
+- Lead card images are 300x419 (R2), used at native size or smaller, never enlarged.
+- Social images now scale the whole banner to 1200 wide and trim 22px top and bottom, so the title is no
+  longer cut off as it was on the v1 SwSh share images.
+- Not done: Dynamax Tactics (CS1.5): no usable pack image, so its banners are unchanged.
+- Checks: logo-position and banner-size tests pass on every banner; tsc, vitest and build are green. The
+  local preview cannot run in this container (Clerk secret key missing), so the rendered check was done on
+  the image files.
+
 ## Posts in progress
 
 - (none; this run was audit only)
