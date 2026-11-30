@@ -18,7 +18,7 @@ every session; update it and commit after every piece of work.
   | Sun 11/29 19:35 PT | Black Friday "last chance" | 447127453 | 447127518 | 447127586 | 447127654 |
   | Mon 11/30 03:00 | Black Friday "final day" (deck bff) | 447490933 | 447491045 | 447491153 | 447491232 |
   | Mon 11/30 09:00 | Pikachu Gift Box (+ "pre-orders today still get free packs") | 447491517 | 447491658 | 447491787 | 447491969 |
-  | Mon 11/30 3rd | decide at 12:30 PT (default: final-hours sale push) | | | | |
+  | Mon 11/30 18:00 | BF "6 hours left" (deck bfh) | 448393209 | 448393390 | 448393498 | 448393558 |
   | Tue 12/1 03:00 | Gem Vol. 7 top chase (hype) | 447492990 | 447493133 | 447493312 | 447493427 |
   | Tue 12/1 09:00 | Black Bolt top 5 (hype) | 447493527 | 447493635 | 447493889 | 447494028 |
 - Still drafts, the pool for later slots: Myths 447053791/447053835/447053906;
@@ -45,18 +45,33 @@ every session; update it and commit after every piece of work.
   With almost no followers, read early results as "did anyone see it", not
   as which post is better.
 
-### Scoreboard (newest first)
-| Posted (PT) | Post | IG views/reach/saves/shares | TikTok views | Bluesky likes/reposts | YouTube views | Notes |
+### Scoreboard (newest first; checked 11/30 12:23 PT)
+| Posted (PT) | Post | IG views/reach/saves/shares | TikTok views | Bluesky likes/reposts | YouTube views | Orders (utm) |
 |---|---|---|---|---|---|---|
-| 11/30 03:00 | BF "final day" | not synced at 09:15 | ? | 1 / 1 | not synced | |
-| 11/29 19:35 | BF "last chance" | 5 / 1 / 0 / 0 | not synced (owner must post from the notification) | 3 / 1 | 0 at 09:15 | Bluesky leads early |
+| 11/30 18:00 | BF "6 hours left" (deck bfh) | scheduled | scheduled | scheduled | scheduled | |
+| 11/30 09:00 | Pikachu Gift Box | not synced | not synced | 1 / 1 | not synced | 0 |
+| 11/30 03:00 | BF "final day" | not synced | not synced | 1 / 1 | not synced | 0 |
+| 11/29 19:35 | BF "last chance" | 5 / 1 / 0 / 0 | not synced | 3 / 1 | not synced | 0 |
+Baseline before this specialist (owner's own Bluesky posts Nov 21-27): 0, 0, 0,
+2, 1 likes and 0 reposts. Orders in the last 3 days: 30 paid; by utm: discord
+4, email 3, reddit 1, none from social yet (22 had no utm). Metricool's TikTok
+and YouTube stats lag about a day.
 
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 12/1 | Bluesky mystery hook (blurred card, reveal in the reply) vs plain sale posts | replies, likes, reposts on the Gem 7 and Black Bolt threads vs the sale posts' 1 to 3 likes | 12/2 review | |
+| 11/30 | Countdown hook ("6 hours left") vs "last day" hook, same deck | Bluesky likes/reposts, IG views, sale clicks | 12/1 review | |
 | 11/30 | YouTube Shorts (silent slideshow) as a 4th channel | does it get any views vs IG | 3 days | |
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-11-30 · First 17 hours: only Bluesky shows any engagement (1 to 3 likes
+  plus a repost on every post, against 0 to 2 likes and no reposts on the
+  owner's earlier posts). IG reached 1 person, so the problem is distribution,
+  not the creative yet. Social has not driven an order yet, and discord, email
+  and reddit links have. Keep the utm on every link so the first social sale
+  shows up.
 
 - 2026-11-30 · ERA RULE (owner, relayed by the blog manager session): "don't
   run socials for these eras only scarlet and violet modern". No social posts
