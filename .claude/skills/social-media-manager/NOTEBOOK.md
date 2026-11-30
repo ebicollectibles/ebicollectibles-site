@@ -25,12 +25,25 @@ every session; update it and commit after every piece of work.
   | Fri Dec 5 | POV: 18 packs, 1 full art (edu) | 446287937 | 446287990 | 446288038 |
   | Sat Dec 6 | Slim or jumbo? (edu) | 446288075 | 446288151 | 446288275 |
   Bluesky reply images still load from Drive: keep the folder shared.
+- LIVE exception, Sun Nov 29 19:35 PT. The owner said "i really need a bsky and
+  yt, ig, tiktok content about my sale rn ... make it happen". These are the
+  "Last chance" Black Friday posts (deck bfl in render-hype.js; YouTube video
+  bf-last-short.mp4, 14s, silent):
+  IG 447127453, TikTok 447127518 (notify mode, the owner picks the song),
+  Bluesky 447127586 (thread, utm black-friday-last), YouTube Short 447127654
+  (utm_source=youtube). Owner's worries: "shitty music or posts missing the
+  mark", so no music was picked by me anywhere.
 - To resume: updateScheduledPost with draft:false, sending the full content
   again. Move any post whose date has passed to a new date first.
 - Open owner decisions: footer/email links (TikTok, YouTube, Bluesky), QR
   insert card, connecting Pinterest, YouTube filming.
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-11-29 · Drive uploads through the connector are capped at about 3 MB
+  per file: encode Shorts at about 1.4 Mbps (14s is about 2 MB). YouTube is
+  connected in Metricool (type "short"). Video slideshows: zoom 3% at most,
+  or the logo and text get cropped at the edges.
 
 - 2026-11-30 · "Hold" means set every post to draft:true (not delete), then
   check with getScheduledPosts. Hold Bluesky threads with their replies sent
