@@ -31,7 +31,7 @@ sales. So we guard against both risks:
    best-selling sets' posts first (Gem Vol. 7, Black Bolt / White Flare, 30th Celebration, Gem Vol. 4 to 6,
    hit rates, Aura Seeker), then the rest, and fix errors as small factual corrections.
 3. **Steady pace, not bursts.** At most 3 posts turned live per week, at least a day apart, each one
-   finished and fact-checked. No batch of template pages goes live together: the 45 Sword & Shield drafts
+   finished and fact-checked. No batch of template pages goes live together: the 54 Sword & Shield drafts
    go live only once each set has something of its own to say, and then a few a week.
 4. **Every page earns its place.** Before a post is reported ready it must answer the search better than the
    pages ranking now. A page that would mostly repeat another of our posts gets merged instead.
@@ -105,10 +105,10 @@ japanese-30th-celebration-release-news. No matching JP products in the store.
 **D. Eevee 30th sub-products (5), finished-looking.** coin set, collection gift box, badge set, set gift
 box, quicksand pendant gift box (dated 2026-06-12). No matching products in the store.
 
-**E. Sword & Shield era (45 = 15 sets x 3).** Template posts built Nov 28 from
+**E. Sword & Shield era (54 = 18 sets x 3; corrected from 45 on 2026-11-30).** Template posts built Nov 28 from
 `src/components/blog/swsh/SwshPosts` + `src/data/swsh-blog/*`. Route files are ~70 words; the rendered page
 is long because the template fills it with card data. Not close to done in the sense of the CLAUDE.md
-competitor rule: 45 template-driven pages going live at once risks reading as thin or duplicate content.
+competitor rule: 54 template-driven pages going live at once risks reading as thin or duplicate content.
 Also their release news posts are tagged "Set overview" while every other release news post is "New release"
 (series consistency). No SwSh products in the store.
 
@@ -181,7 +181,7 @@ guardrails: live posts at most 3 per week, fact-check first.
 8. **Owner decides on groups B, C, D drafts** (Collect 151, JP release news, Eevee sub-products): finished,
    but no matching stock. Recommend turning live C and B (search value, links to set pages), within the 3-a-week cap after group A; D only if those
    products return to stock.
-9. **SwSh drafts (group E): hold.** Highest scaled-content risk on the site (45 pages from one template).
+9. **SwSh drafts (group E): hold.** Highest scaled-content risk on the site (54 pages from one template).
    Review the template against top-ranking pages, fix the "Set overview" tag, make each set's posts say
    something specific to that set, merge any that cannot, then roll out a few a week with the SwSh
    sets-in-order hub first. Not before Dec 14.
