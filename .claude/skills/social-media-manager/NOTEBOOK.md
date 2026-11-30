@@ -11,6 +11,7 @@ every session; update it and commit after every piece of work.
   All 10:00 PT (1pm ET):
   | Day | Post | IG id | TikTok id | Bluesky id |
   |---|---|---|---|---|
+  | Sat Nov 29 18:00 | BLACK FRIDAY PROMO (owner: "make brand new ones about my sale happening and post") | 447029110 | 447029165 | 447029218 |
   | Sun Nov 30 | Pikachu Gift Box (news) | 446282626 | 446282724 | 446282811 |
   | Mon Dec 1 | Gem Vol. 7 top chase (hype) | 446282942 | 446283019 | 446283102 |
   | Tue Dec 2 | Black Bolt top 5 (hype) | 446283195 | 446283258 | 446283376 |
@@ -30,6 +31,14 @@ every session; update it and commit after every piece of work.
   waiting on owner (connect account).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-11-29 · Sale posts: take terms from the site code (src/lib/contest.ts,
+  src/lib/promotions.ts, routes/black-friday.tsx), never invent. The free
+  pack is "a free Chinese pack" (type unspecified), so show a mix of packs,
+  not one set. Link to /black-friday with UTM. Prize images are on white:
+  shown as deliberate white prize tiles.
+- 2026-11-29 · Server time is UTC; check Pacific time (TZ=America/Los_Angeles)
+  before saying what posts "today".
 
 - 2026-11-29 · Owner: "You drive a bit want to see you thrive". Drive the
   work end to end (pick, build, fact-check, upload, save drafts, show
@@ -598,4 +607,6 @@ photos of stock and pulls, and sharper card scans if available.
 - (2026-11-29) "Not just negatives though thoughtful cheerful ones too
   like send this to a friend who loves pikachu".
 - (2026-11-29) "You drive a bit want to see you thrive".
+- (2026-11-29) "make brand new ones about my sale happening and post" ->
+  Black Friday post built and scheduled for 6pm PST same day.
 - (none yet on the plan or samples)
