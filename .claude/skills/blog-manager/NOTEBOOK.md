@@ -240,7 +240,42 @@ update then". The SwSh banners were made on Nov 28, before any SwSh pack images 
   local preview cannot run in this container (Clerk secret key missing), so the rendered check was done on
   the image files.
 
+## Set names buyers search (research 2026-11-30, owner asked to check competitor and eBay names)
+
+These are research notes only; competitor names never appear in posts. Method: a retailer's full Simplified Chinese
+catalogue (168 items), about 10 indexed eBay listing titles per set, a second set-list site, and US Google autocomplete.
+Pokémon China publishes no English set names, so our current names (from a fan wiki) are no more official
+than the names buyers use.
+
+- **Clear mismatches (buyers and autocomplete use another name; ours gets no autocomplete):**
+  CS4a/b Nine Colors Gathering (ours: Polychromatic Gathering), CS4.5 Final Flame Dance (Flame Dance of the
+  End), CS5a/b Brave Stars, "Charming Stars" for 5a (Gallant Galaxy), CS5.5 Shadow of Glory (Overshadowed
+  Radiance), CS6a/b Shadow of the Blue Sea (Marine Shadow), CS6.5 Victory Stars (Victory Lodestar),
+  CSV1 Eternal Beginnings (Eternal Birth).
+- **Keep ours, add the alternate buyers also use:** CSV4 Awards Round; CSV5 "Chinese Obsidian Flames" (about half of
+  listings); CSV6 Paradox Veil / Mystic & Void (True Mystery is weak); CSV8 Brilliant Illusions; CSV9.5 Terastal
+  Festival / Prismatic Evolutions; CSV10 Chasing Glory Together / Glory of Team Rocket / Destined Rivals;
+  30th Anniversary; Gem Pack = "Gemstone" + CBB codes; CS4a "Evolving Skies".
+- **Keep ours:** Dynamax Clash, Vivid Portrayals (add Charizard/Eternatus), Brilliant Counterattack, Primordial Arts
+  (add Venusaur/Blastoise), Scorching Skies, Miracle Journey, Fearless Terastal, Stellar Crystal, Black Bolt /
+  White Flare (the one retailer's own names get no searches), Collect 151.
+- **Sun & Moon:** CSM1 Storming Emergence, CSM1.5 Battle Elite (Lisia), CSM2 Shining Synergy, CSM2.5 Striking
+  Competition (Rosa). Our pack files are named by printed code: csm2a is 沐, csm2b 魁, csm2c 唤 (checked on the packs).
+- Many eBay sellers use the code plus pinyin (LEI/YAN, LI/DIAN, MAO/JI): keep codes visible.
+- **Decision pending (owner):** rename the SwSh drafts to the buyer names before they go live (cheap now:
+  titles, slugs, banner text), and add alternates to live S&V posts' search titles/descriptions (needs approval,
+  as these are live).
+
 ## Posts in progress
+
+- Week-1 evergreen guides polished and pushed 2026-11-30: how-to-read, rarities, slim-vs-jumbo (facts rechecked
+  against set data and card images; Collect 151 links point at live card lists; switch them back to the Collect
+  151 posts when those go live). Ready for the owner to turn live, a day or more apart.
+- Week 2 order: booster-box guaranteed hits first (rarities and slim-vs-jumbo link to it), then are-they-real,
+  Chinese vs English.
+- Rarities guide: add a Sword & Shield rarity section once the SwSh set pages are live.
+- Unverified, ask owner: whether Simplified Chinese holos carry an embossed English Pokémon logo bottom left
+  (fan wiki claim; can't be checked from scans).
 
 - (none; this run was audit only)
 
