@@ -213,6 +213,8 @@ in GEM_SETS. Each pack's printed code was checked against its file name.
   CSM1b and CSM1c (横空出世 苍/泽): only inside a 650x488 promo banner.
 - Box shots: the official articles have a few transparent box and display shots (e.g. CS5 display box group,
   article 15831), but not one for every set. Not cut out yet.
+- Owner, 2026-11-30: no social posts for the Sword & Shield or Sun & Moon eras; socials stay on Scarlet &
+  Violet and modern products. Relayed to the social manager session the same day.
 - Source files stay outside the repo (scratchpad `cn/raw/<article id>/`). The scratchpad is not durable,
   so re-download from the article IDs above if needed.
 
