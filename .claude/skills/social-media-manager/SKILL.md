@@ -42,6 +42,28 @@ plainly in the notebook.
 - Use sharp official card scans and the site's product cut-outs
   (public/assets/...). Never crop a card or product off the edge.
 
+## Content pillars (the site is the source)
+
+Owner, Nov 30: "Use existing information as a pillar so theres consistency,
+like my blog or site or set lists". Every post belongs to one pillar, takes
+its facts only from the site, and links back to the page it came from (with
+UTM). Each pillar keeps one fixed template, the same way the blog series do.
+Scarlet & Violet and modern only: never the Sword & Shield (cs*) or Sun &
+Moon (csm*) files.
+
+| Pillar | Source on the site | Template |
+|---|---|---|
+| Set spotlight | /sets/chinese/<set>, src/data/csv*.json, gem-vol-*.json, black-bolt.json, 30th-celebration.json, collect-151.json; the <set>-set-guide post | Top 5 chase countdown, blurred #1 hook |
+| Card origins | the <set>-card-origins posts | "Which English card is this art from?" mystery and reveal |
+| Chinese Exclusives | src/data/chinese-exclusives.ts (41 cards) and /blog/chinese-exclusive-pokemon-cards | One exclusive per post: "Not in any English set" |
+| Odds and myths | chinese-gem-pack-hit-rates, chinese-pokemon-slim-vs-jumbo, chinese-booster-box-guaranteed-hits, chinese-pokemon-card-rarities, are-chinese-pokemon-cards-real | Odds ladder, POV, myth stamped FALSE |
+| Release news | the <product>-release-news posts and the product page | What's in the box, drop date, pre-order |
+| Shop moments | src/lib/contest.ts, src/lib/promotions.ts and the live pages | Sale or promo terms exactly as the code has them |
+
+Numbers, card names, card numbers, rarities and dates are copied from these
+files, never from memory or outside sites. If the site does not have a fact,
+the post does not use it.
+
 ## What to post
 
 Things collectors actually want to know:

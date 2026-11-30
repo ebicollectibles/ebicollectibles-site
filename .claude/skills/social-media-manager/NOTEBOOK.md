@@ -66,6 +66,14 @@ and YouTube stats lag about a day.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-11-30 · PILLARS (owner: "Use existing information as a pillar so theres
+  consistency, like my blog or site or set lists"). See the SKILL.md "Content
+  pillars" table. Current posts by pillar: Gem 7 top chase and Black Bolt top
+  5 = Set spotlight; myths, Psyduck ladder, POV, slim or jumbo = Odds and
+  myths; Pikachu Gift Box = Release news; sale posts = Shop moments. New
+  pillars still to pitch: Card origins and Chinese Exclusives (41 cards in
+  chinese-exclusives.ts). Tag each Scoreboard row with its pillar.
+
 - 2026-11-30 · First 17 hours: only Bluesky shows any engagement (1 to 3 likes
   plus a repost on every post, against 0 to 2 likes and no reposts on the
   owner's earlier posts). IG reached 1 person, so the problem is distribution,
