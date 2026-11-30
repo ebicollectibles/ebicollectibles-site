@@ -27,6 +27,9 @@ every session; update it and commit after every piece of work.
   447052090/447052129/447052210 are past their date: leave them.
 - At 3 a day the pool runs out around Thu 12/3. Propose new concepts to the
   owner before rendering (Pikachu release day Dec 4 is the obvious one).
+- Sale posts are mine to run (owner, Nov 30: "For the sale let me call the
+  shots / Actually you take it on"). Stick to the site's terms
+  (src/lib/contest.ts, promotions.ts); the sale ends Mon 11/30 at midnight PT.
 - Open owner decisions: footer/email links, QR insert, Pinterest, YouTube filming.
 
 ## Lessons learned (newest first; read before building anything)
