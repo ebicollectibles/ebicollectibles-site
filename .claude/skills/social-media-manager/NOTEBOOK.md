@@ -3,40 +3,31 @@
 Running memory for the social media specialist. Read this at the start of
 every session; update it and commit after every piece of work.
 
-## Status (2026-11-30): EVERYTHING ON HOLD
+## Status (2026-11-30, 02:40 PT): 3 POSTS A DAY
 
-- Owner (Nov 29, evening): "Hold all for now". Every post in Metricool is a
-  DRAFT (draft:true), nothing publishes. Verified with getScheduledPosts
-  Nov 29 to Dec 31: 24 posts, all draft. Resume only on the owner's "go".
-- The Black Friday post never went out (it was set for Nov 29 18:00, which has
-  now passed). The sale ends Mon 11/30, so if the owner wants it, it needs a
-  new date and "last day" wording.
-- TikTok posts stay in "notify me" mode (autoPublish false) so the owner can
-  pick the song when they post.
-  Current ids (the id changes on every update; the uuid stays the same):
-  | Day | Post | IG id | TikTok id | Bluesky id |
-  |---|---|---|---|---|
-  | Sat Nov 29 18:00 (past) | Black Friday promo | 447052090 | 447052129 | 447052210 |
-  | Sun Nov 30 | Pikachu Gift Box (news) | 447052320 | 447052387 | 447052451 |
-  | Mon Dec 1 | Gem Vol. 7 top chase (hype) | 447053424 | 447053501 | 447053562 |
-  | Tue Dec 2 | Black Bolt top 5 (hype) | 447053614 | 447053660 | 447053742 |
-  | Wed Dec 3 | 3 myths (EDUCATION) | 447053791 | 447053835 | 447053906 |
-  | Thu Dec 4 | Psyduck odds ladder (edu) | 446287814 | 446287848 | 446287902 |
-  | Fri Dec 5 | POV: 18 packs, 1 full art (edu) | 446287937 | 446287990 | 446288038 |
-  | Sat Dec 6 | Slim or jumbo? (edu) | 446288075 | 446288151 | 446288275 |
-  Bluesky reply images still load from Drive: keep the folder shared.
-- LIVE exception, Sun Nov 29 19:35 PT. The owner said "i really need a bsky and
-  yt, ig, tiktok content about my sale rn ... make it happen". These are the
-  "Last chance" Black Friday posts (deck bfl in render-hype.js; YouTube video
-  bf-last-short.mp4, 14s, silent):
-  IG 447127453, TikTok 447127518 (notify mode, the owner picks the song),
-  Bluesky 447127586 (thread, utm black-friday-last), YouTube Short 447127654
-  (utm_source=youtube). Owner's worries: "shitty music or posts missing the
-  mark", so no music was picked by me anywhere.
-- To resume: updateScheduledPost with draft:false, sending the full content
-  again. Move any post whose date has passed to a new date first.
-- Open owner decisions: footer/email links (TikTok, YouTube, Bluesky), QR
-  insert card, connecting Pinterest, YouTube filming.
+- Owner (Nov 30): "Up the cadence to posting 3x a day. Once at 6am est, one
+  at noon est, one at your discression based on how the first two do."
+  Slots: 03:00 PT (6am ET), 09:00 PT (noon ET), plus a third chosen at the
+  12:30 PT check-in (send_later trigger trig_01LD7wG2yQJyEv9ibX6wKV7a; set the
+  next day's at each check-in). Every slot goes to IG + TikTok (notify mode,
+  owner picks the song) + Bluesky + a YouTube Short (silent slideshow,
+  build/make-short.sh, under 3 MB).
+  TikTok at 03:00 PT means the owner posts it when they wake up.
+  | Slot | Post | IG | TikTok | Bluesky | YouTube |
+  |---|---|---|---|---|---|
+  | Sun 11/29 19:35 PT | Black Friday "last chance" | 447127453 | 447127518 | 447127586 | 447127654 |
+  | Mon 11/30 03:00 | Black Friday "final day" (deck bff) | 447490933 | 447491045 | 447491153 | 447491232 |
+  | Mon 11/30 09:00 | Pikachu Gift Box (+ "pre-orders today still get free packs") | 447491517 | 447491658 | 447491787 | 447491969 |
+  | Mon 11/30 3rd | decide at 12:30 PT (default: final-hours sale push) | | | | |
+  | Tue 12/1 03:00 | Gem Vol. 7 top chase (hype) | 447492990 | 447493133 | 447493312 | 447493427 |
+  | Tue 12/1 09:00 | Black Bolt top 5 (hype) | 447493527 | 447493635 | 447493889 | 447494028 |
+- Still drafts, the pool for later slots: Myths 447053791/447053835/447053906;
+  Psyduck ladder 446287814/446287848/446287902; POV 446287937/446287990/446288038;
+  Slim or jumbo 446288075/446288151/446288275. Old Black Friday drafts
+  447052090/447052129/447052210 are past their date: leave them.
+- At 3 a day the pool runs out around Thu 12/3. Propose new concepts to the
+  owner before rendering (Pikachu release day Dec 4 is the obvious one).
+- Open owner decisions: footer/email links, QR insert, Pinterest, YouTube filming.
 
 ## Lessons learned (newest first; read before building anything)
 
