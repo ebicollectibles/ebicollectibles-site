@@ -34,6 +34,13 @@ every session; update it and commit after every piece of work.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-11-30 · ERA RULE (owner, relayed by the blog manager session): "don't
+  run socials for these eras only scarlet and violet modern". No social posts
+  for Simplified Chinese Sword & Shield (CS1a to CS6.5) or Sun & Moon (CSM1a to
+  CSM2.5) sets, even though their pack images are now in
+  public/assets/sets/packs/. Social content covers Scarlet & Violet (CSV) and
+  modern products only.
+
 - 2026-11-29 · Drive uploads through the connector are capped at about 3 MB
   per file: encode Shorts at about 1.4 Mbps (14s is about 2 MB). YouTube is
   connected in Metricool (type "short"). Video slideshows: zoom 3% at most,
