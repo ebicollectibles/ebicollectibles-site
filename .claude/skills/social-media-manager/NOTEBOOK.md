@@ -32,6 +32,30 @@ every session; update it and commit after every piece of work.
   (src/lib/contest.ts, promotions.ts); the sale ends Mon 11/30 at midnight PT.
 - Open owner decisions: footer/email links, QR insert, Pinterest, YouTube filming.
 
+## Growth loop (owner, Nov 30: "You will self improve like a prodigal social media manager in the days before a brand blows up")
+
+- Daily at 12:23 PT (scheduled task trig_01UkMP1EtTD4biyZTEFszQGy): pull
+  numbers, run a retro, pick the 3rd post, fill tomorrow, set one experiment,
+  commit, and send the owner one short message.
+- Sundays at 15:37 PT (trig_01MU3a3DmVEetFuN6wKfYZgy): research trends, retire
+  tactics that lose, and pitch 3 concepts. Pitches only: render nothing new
+  until the owner approves.
+- Rules of the loop: change one variable at a time. Scale a winner's angle
+  the next day. Kill a tactic after 3 flops. Log numbers, not feelings.
+  With almost no followers, read early results as "did anyone see it", not
+  as which post is better.
+
+### Scoreboard (newest first)
+| Posted (PT) | Post | IG views/reach/saves/shares | TikTok views | Bluesky likes/reposts | YouTube views | Notes |
+|---|---|---|---|---|---|---|
+| 11/30 03:00 | BF "final day" | not synced at 09:15 | ? | 1 / 1 | not synced | |
+| 11/29 19:35 | BF "last chance" | 5 / 1 / 0 / 0 | not synced (owner must post from the notification) | 3 / 1 | 0 at 09:15 | Bluesky leads early |
+
+### Experiments
+| Start | Variable | A vs B | Read after | Result |
+|---|---|---|---|---|
+| 11/30 | YouTube Shorts (silent slideshow) as a 4th channel | does it get any views vs IG | 3 days | |
+
 ## Lessons learned (newest first; read before building anything)
 
 - 2026-11-30 · ERA RULE (owner, relayed by the blog manager session): "don't
