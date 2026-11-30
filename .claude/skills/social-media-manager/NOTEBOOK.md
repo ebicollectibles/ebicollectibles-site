@@ -3,34 +3,38 @@
 Running memory for the social media specialist. Read this at the start of
 every session; update it and commit after every piece of work.
 
-## Status (2026-11-29, evening)
+## Status (2026-11-30): EVERYTHING ON HOLD
 
-- LIVE SCHEDULE (owner: "Have all start tomorrow", "your discretion").
-  Instagram + Bluesky publish automatically; TikTok is "notify me" mode
-  (autoPublish false) so the owner picks a song in the TikTok app and posts.
-  All 10:00 PT (1pm ET):
+- Owner (Nov 29, evening): "Hold all for now". Every post in Metricool is a
+  DRAFT (draft:true), nothing publishes. Verified with getScheduledPosts
+  Nov 29 to Dec 31: 24 posts, all draft. Resume only on the owner's "go".
+- The Black Friday post never went out (it was set for Nov 29 18:00, which has
+  now passed). The sale ends Mon 11/30, so if the owner wants it, it needs a
+  new date and "last day" wording.
+- TikTok posts stay in "notify me" mode (autoPublish false) so the owner can
+  pick the song when they post.
+  Current ids (the id changes on every update; the uuid stays the same):
   | Day | Post | IG id | TikTok id | Bluesky id |
   |---|---|---|---|---|
-  | Sat Nov 29 18:00 | BLACK FRIDAY PROMO (owner: "make brand new ones about my sale happening and post") | 447029110 | 447029165 | 447029218 |
-  | Sun Nov 30 | Pikachu Gift Box (news) | 446282626 | 446282724 | 446282811 |
-  | Mon Dec 1 | Gem Vol. 7 top chase (hype) | 446282942 | 446283019 | 446283102 |
-  | Tue Dec 2 | Black Bolt top 5 (hype) | 446283195 | 446283258 | 446283376 |
-  | Wed Dec 3 | 3 myths (EDUCATION) | 446276450 | 446276494 | 446276541 |
+  | Sat Nov 29 18:00 (past) | Black Friday promo | 447052090 | 447052129 | 447052210 |
+  | Sun Nov 30 | Pikachu Gift Box (news) | 447052320 | 447052387 | 447052451 |
+  | Mon Dec 1 | Gem Vol. 7 top chase (hype) | 447053424 | 447053501 | 447053562 |
+  | Tue Dec 2 | Black Bolt top 5 (hype) | 447053614 | 447053660 | 447053742 |
+  | Wed Dec 3 | 3 myths (EDUCATION) | 447053791 | 447053835 | 447053906 |
+  | Thu Dec 4 | Psyduck odds ladder (edu) | 446287814 | 446287848 | 446287902 |
+  | Fri Dec 5 | POV: 18 packs, 1 full art (edu) | 446287937 | 446287990 | 446288038 |
+  | Sat Dec 6 | Slim or jumbo? (edu) | 446288075 | 446288151 | 446288275 |
   Bluesky reply images still load from Drive: keep the folder shared.
-- DRAFTS awaiting owner "go" (batch 2, all EDUCATION, share-first, 4 slides):
-  | Day | Post | IG id | TikTok id | Bluesky id |
-  |---|---|---|---|---|
-  | Thu Dec 4 | Psyduck odds ladder (5%/21%/37%) | 446287814 | 446287848 | 446287902 |
-  | Fri Dec 5 | POV: 18 packs, 1 full art | 446287937 | 446287990 | 446288038 |
-  | Sat Dec 6 | Slim or jumbo? | 446288075 | 446288151 | 446288275 |
-  Share lines added: Pikachu "Send this to the friend who loves Pikachu",
-  Gem 7 "send this to your Psyduck friend", Black Bolt "Send this to the
-  friend who's chasing Zekrom", myths "Send this to the friend who swears
-  every box has a full art".
-- Next: check each post's numbers 3 days after it goes out; Pinterest plan
-  waiting on owner (connect account).
+- To resume: updateScheduledPost with draft:false, sending the full content
+  again. Move any post whose date has passed to a new date first.
+- Open owner decisions: footer/email links (TikTok, YouTube, Bluesky), QR
+  insert card, connecting Pinterest, YouTube filming.
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-11-30 · "Hold" means set every post to draft:true (not delete), then
+  check with getScheduledPosts. Hold Bluesky threads with their replies sent
+  as a flat descendants list: the API chains them again.
 
 - 2026-11-29 · Sale posts: take terms from the site code (src/lib/contest.ts,
   src/lib/promotions.ts, routes/black-friday.tsx), never invent. The free
