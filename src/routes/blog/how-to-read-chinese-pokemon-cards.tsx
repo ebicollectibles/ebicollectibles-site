@@ -76,6 +76,10 @@ const FAQ = [
     a: 'Just above the set code, after "Illus.", in English letters. Kirlia 054/128 reads Illus. kawayoo.',
   },
   {
+    q: 'How can I tell if a card is Simplified or Traditional Chinese?',
+    a: 'Look at how Pokémon is written on the card. Simplified Chinese cards, made for mainland China, print 宝可梦. Traditional Chinese cards, made for Taiwan, Hong Kong and Macau, print 寶可夢. They are two separate versions of the game with different sets.',
+  },
+  {
     q: 'Do Chinese cards use the same art as English cards?',
     a: 'Many do. Kirlia 054/128 uses the same illustration as the English Kirlia 085/198 from Scarlet & Violet. Each of our card origins posts matches a set card by card, including the Chinese Exclusives that have no English version.',
   },
@@ -174,6 +178,12 @@ function HowToReadChineseCardsPost() {
           every part of it. {MJ.name} released on {formatDate(MJ.releaseDate)}. Kirlia is a Common, so it shows the basics without
           any special frame. Further down we cover what changes on a Pokémon ex, how Gem Pack and promo numbers work, and the Chinese
           words you will meet most often.
+        </p>
+        <p>
+          This guide is for Simplified Chinese cards, the version made for mainland China. If your card spells Pokémon{' '}
+          <span lang="zh-Hant">寶可夢</span> rather than <Zh>宝可梦</Zh>, it is a Traditional Chinese card from a separate version of
+          the game. Our <Link to="/blog/simplified-vs-traditional-chinese-pokemon-cards">Simplified vs Traditional guide</Link> shows
+          how to tell them apart.
         </p>
 
         <nav className="toc" aria-label="In this article">
@@ -399,6 +409,10 @@ function HowToReadChineseCardsPost() {
         <p>
           The Pokémon name itself is the word that changes most. Each of our <Link to="/sets/chinese">Chinese set lists</Link> gives
           every card with its English name, number and rarity, so you can look a card up by the number in its bottom corner.
+        </p>
+        <p>
+          For a longer attack or Ability text, a phone camera translation app gives a rough reading. The numbers, Energy symbols and
+          damage are the same as on English cards, so the cost and damage of an attack can be read without any Chinese.
         </p>
 
         <h2 id="faq">FAQ</h2>

@@ -34,7 +34,7 @@ const setName = (s: SetRarityCounts) => (s.code === '151C' ? 'Collect 151' : (se
 const setNameByFile = (file: string) => setName(SET_RARITY_COUNTS.find((s) => s.file === file)!)
 
 function SetLink({ s }: { s: SetRarityCounts }) {
-  if (s.code === '151C') return <Link to="/blog/collect-151-set-guide">Collect 151</Link>
+  if (s.code === '151C') return <Link to="/sets/chinese/collect-151-journey">Collect 151</Link>
   const g = setOf(s)
   return g ? <Link to={g.path}>{g.name}</Link> : <>{s.code}</>
 }
@@ -488,8 +488,8 @@ function ChineseCardRaritiesPost() {
         <p>
           Collect 151 is the only set on our card lists with these two rarities. It has {plural(cardsAt(c151, 'S'), 'Shiny card')}:{' '}
           {ABOUT.S.what.charAt(0).toLowerCase() + ABOUT.S.what.slice(1)} Its {plural(cardsAt(c151, 'SSR'), 'Shiny Super Rare')} are
-          shiny full arts of Wigglytuff ex, Alakazam ex and Mew ex. The marks read S and SSR. More in our{' '}
-          <Link to="/blog/collect-151-set-guide">Collect 151 set guide</Link>.
+          shiny full arts of Wigglytuff ex, Alakazam ex and Mew ex. The marks read S and SSR. See every card on the{' '}
+          <Link to="/sets/chinese/collect-151-journey">Collect 151 card list</Link>.
         </p>
         <Examples group="S" />
         <Examples group="SSR" />

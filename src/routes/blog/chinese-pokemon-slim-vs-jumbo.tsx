@@ -202,11 +202,11 @@ function SlimVsJumboPost() {
         post={post}
         lede="Simplified Chinese Pokémon expansions come in two pack sizes with the same card list. A slim pack has 5 cards with 1 holo. A jumbo pack has 20 cards with 6 holos, or 7 in Black Bolt and White Flare, and better published odds for every holo group."
         cta={{
-          heading: 'Shop slim and jumbo boxes',
-          body: 'Sealed Simplified Chinese slim and jumbo booster boxes.',
+          heading: 'Shop Chinese booster boxes',
+          body: 'Sealed Simplified Chinese booster boxes, including Black Bolt and White Flare jumbo boxes.',
           links: [
             { to: '/products/$id', params: { id: 'pokemon-chinese-black-bolt-jumbo-booster-box' }, label: 'Black Bolt jumbo box' },
-            { to: '/products/$id', params: { id: 'pokemon-chinese-black-bolt-slim-booster-box' }, label: 'Black Bolt slim box', variant: 'ghost' },
+            { to: '/products/$id', params: { id: 'pokemon-chinese-white-flare-jumbo-booster-box' }, label: 'White Flare jumbo box', variant: 'ghost' },
             { to: '/shop', label: 'Visit the shop', variant: 'ghost' },
           ],
         }}
@@ -370,13 +370,13 @@ function SlimVsJumboPost() {
               })}
               <tr>
                 <th scope="row">
-                  <Link to="/blog/collect-151-set-guide">Collect 151: Hope, Surprise, Gathering</Link>
+                  <Link to="/sets/chinese/collect-151-hope">Collect 151: Hope, Surprise, Gathering</Link>
                 </th>
                 <td>151C</td>
                 <td>5 cards, 1 holo</td>
                 <td>20 cards, 7 holo</td>
                 <td>
-                  <Link to="/blog/collect-151-set-guide">Set guide</Link>
+                  <Link to="/sets/chinese/collect-151-hope">Card list</Link>
                 </td>
               </tr>
               <tr>
@@ -387,7 +387,7 @@ function SlimVsJumboPost() {
                 <td>5 cards, 1 holo</td>
                 <td>None announced</td>
                 <td>
-                  <Link to="/blog/collect-151-journey-release-news">Release post</Link>
+                  <Link to="/sets/chinese/collect-151-journey">Card list</Link>
                 </td>
               </tr>
             </tbody>
