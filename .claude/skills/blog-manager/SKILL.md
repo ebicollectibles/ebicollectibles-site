@@ -73,6 +73,13 @@ left off.
   drafts and keep improving each one until it is a heavy hitter that will
   rank (competitor research, full coverage, the series structure, strong
   banner, internal links), then tell the owner it is ready to turn live.
+- Quality over volume (2026-11-30): never let a wrong fact or a burst of
+  thin pages put the site at risk with Google, and keep growing. Every fact
+  is checked against repo data or an official source before a post is
+  reported ready; nothing seen only on fan or retailer sites is stated as
+  fact. At most 3 posts turned live per week, at least a day apart. Template
+  pages never go live in a batch. Details: "Quality guardrails" in the
+  notebook.
 
 ## Reporting
 

@@ -9,7 +9,34 @@ Read this first every session. Update and commit it after every piece of work.
 
 ## Owner feedback (in their words)
 
-- (none received directly yet)
+- 2026-11-30, Search Console export: "maybe not for now until it limits you." Do not ask again until
+  missing data actually blocks a decision.
+- 2026-11-30, quality over volume: "be weary and absolutely prevent that from happening but still i need to
+  grow" (about Google penalising AI blog content for hallucinations and too much published at once).
+  Rules this sets are under "Quality guardrails" below.
+
+## Quality guardrails (owner order, 2026-11-30)
+
+What Google actually says: it does not penalise content for being AI-written. What it acts on is
+"scaled content abuse" (many pages made mainly to rank, with little value of their own, whoever or whatever
+wrote them) and unhelpful or inaccurate content. Wrong facts also lose collectors' trust, and that costs
+sales. So we guard against both risks:
+
+1. **No unverified facts.** Every card name, number, rarity, odds figure, date, box count and artist is
+   checked against repo data (`src/data/*`), the printed product, or an official Pokémon / Pokémon China /
+   pokemon-card.com source before a post is reported ready. Anything only on fan or retailer sites is left out
+   or marked unconfirmed in the notebook, never stated as fact. Each post gets a fact-check line in the
+   published log: what was checked and against what.
+2. **Spot-check the live posts.** 96 posts went live between Nov 16 and Nov 29. Fact-check the
+   best-selling sets' posts first (Gem Vol. 7, Black Bolt / White Flare, 30th Celebration, Gem Vol. 4 to 6,
+   hit rates, Aura Seeker), then the rest, and fix errors as small factual corrections.
+3. **Steady pace, not bursts.** At most 3 posts turned live per week, at least a day apart, each one
+   finished and fact-checked. No batch of template pages goes live together: the 45 Sword & Shield drafts
+   go live only once each set has something of its own to say, and then a few a week.
+4. **Every page earns its place.** Before a post is reported ready it must answer the search better than the
+   pages ranking now. A page that would mostly repeat another of our posts gets merged instead.
+5. **Grow through quality.** New pages target real searches tied to what we sell, and live pages improve
+   through better titles, snippets and internal links. Growth comes from those, not from page count.
 
 ## Orders relayed by another session (2026-11-29, read 2026-11-30)
 
@@ -132,28 +159,33 @@ Also their release news posts are tagged "Set overview" while every other releas
 
 ## Plan: Dec 1 to Dec 14, 2026
 
-Priority order. New posts are drafts until the owner turns them live.
+Priority order. New posts are drafts until the owner turns them live. Revised 2026-11-30 for the quality
+guardrails: live posts at most 3 per week, fact-check first.
 
-1. **Owner turns live the 9 evergreen guides (group A)** after a quick read. Biggest search upside per
-   minute of work; every Chinese box sale benefits. I do a final pre-live pass first (render check desktop
-   + phone, internal links between them and to /blog/chinese-gem-pack-hit-rates, shop links, the one
-   wording nit). Dec 1 to 2.
+1. **Fact-check the live best-seller posts** (guardrail 2) and fix any errors. Dec 1 to 4, then ongoing.
 2. **Fix the live Shanghai gold Pikachu post** (small fix, allowed directly): remove the em dash, swap ¥ for
    USD only, drop "widely shared post" wording, drop CNY from structured data. Dec 1.
-3. **Aura Seeker (JP) set guide**, new draft: chase cards, rarities, pull rates, box contents, shop link to the
+3. **Evergreen guides (group A), 3 a week, staggered.** Full fact-check and pre-live pass on each (render
+   check desktop + phone, internal links, shop links), then report it ready. Week 1 (Dec 1 to 7): how to read
+   Chinese cards, rarities, slim vs jumbo. Week 2 (Dec 8 to 14): are they real, Chinese vs English, booster
+   box guaranteed hits. Then tournament legal, Chinese Exclusives, English equivalents.
+   The holiday gift guide (item 5 below) counts toward week 1 or 2's three if it goes live.
+4. **Aura Seeker (JP) set guide**, new draft: chase cards, rarities, pull rates, box contents, shop link to the
    in-stock box. Competitor research first. Needs owner OK on adding a JP set guide format. Dec 2 to 5.
-4. **Holiday gift guide** draft for Chinese and Japanese products in stock (Gem Vol. 7, Black Bolt / White
+5. **Holiday gift guide** draft for Chinese and Japanese products in stock (Gem Vol. 7, Black Bolt / White
    Flare, 30th Celebration, Radiant Crystal Pikachu, figures, Aura Seeker). Must be live by ~Dec 8 to be useful.
    Needs owner's shipping cutoff wording. Dec 3 to 6.
-5. **Search title and description pass on live set guides and Gem posts** to target "pull rates", "chase
+6. **Search title and description pass on live set guides and Gem posts** to target "pull rates", "chase
    cards", "card list" phrasing people search. Small edits. Dec 8 to 9.
-6. **Japanese Pokémon sets in order** draft, copying the Chinese sets-in-order structure. Dec 9 to 12.
-7. **Owner decides on groups B, C, D drafts** (Collect 151, JP release news, Eevee sub-products): finished,
-   but no matching stock. Recommend turning live C and B (search value, links to set pages); D only if those
+7. **Japanese Pokémon sets in order** draft, copying the Chinese sets-in-order structure. Dec 9 to 12.
+8. **Owner decides on groups B, C, D drafts** (Collect 151, JP release news, Eevee sub-products): finished,
+   but no matching stock. Recommend turning live C and B (search value, links to set pages), within the 3-a-week cap after group A; D only if those
    products return to stock.
-8. **SwSh drafts (group E): hold.** Review the template against top-ranking pages, fix the "Set overview"
-   tag, then roll out in batches with the SwSh sets-in-order hub first. Not before Dec 14.
-9. **MEGA x MEGA Parade release news** as soon as Pokémon Japan confirms it.
+9. **SwSh drafts (group E): hold.** Highest scaled-content risk on the site (45 pages from one template).
+   Review the template against top-ranking pages, fix the "Set overview" tag, make each set's posts say
+   something specific to that set, merge any that cannot, then roll out a few a week with the SwSh
+   sets-in-order hub first. Not before Dec 14.
+10. **MEGA x MEGA Parade release news** as soon as Pokémon Japan confirms it.
 
 ## Posts in progress
 
