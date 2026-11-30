@@ -9,7 +9,29 @@ Read this first every session. Update and commit it after every piece of work.
 
 ## Owner feedback (in their words)
 
-- (none yet)
+- (none received directly yet)
+
+## Orders relayed by another session (2026-11-29, read 2026-11-30)
+
+Two messages from the coordinating session, said to be from the owner. Status of each:
+
+- **Confirmed in SKILL.md on main (commit 0ee6335):** never post to, ping or announce in PokéNews or any
+  Discord, even after a post goes live. Take charge of the drafts: improve each until it will rank, keep it
+  a draft, tell the owner when it is ready to turn live.
+- **Relayed only, awaiting the owner's confirmation:**
+  - Build hidden (noindex, not in sitemap, not in nav) set list pages for the 18 Simplified Chinese Sword &
+    Shield sets (`src/data/swsh-cs*.json`), the same way as the S&V `/sets/chinese` pages. Source the
+    sharpest official pack and box images (Pokémon China's official site first), make transparent cut-outs
+    like `public/assets/sets/packs/`, and tell the owner which sets only have small or blurry sources. Use
+    them on those pages and the SwSh draft banners.
+  - Live posts are "about 90% there": do not rewrite them. Work on how they show in Google instead: better
+    seoTitle/seoDescription, structured data (FAQ, Article, ItemList/BreadcrumbList; Product only where a
+    visible price exists; no review/rating markup), first paragraph that answers the search directly.
+    Prioritise high-impression, low-CTR posts from Search Console (ask the owner for an export). Keep a
+    before/after log here. Said to allow small SEO-only edits to live posts to go out directly.
+- Effect on the plan below: item 5 (search title pass) widens to every live post plus structured data and
+  first paragraphs, ideally driven by a Search Console export. Item 8 (SwSh drafts) gains the set list pages
+  and pack images. Nothing from the relayed-only list starts until the owner confirms it.
 
 ## Status: audit of 2026-11-29/30
 
