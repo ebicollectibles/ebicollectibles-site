@@ -4,11 +4,16 @@ Read this first every session. Update and commit it after every piece of work.
 
 ## Standing permissions from the owner
 
-- None. 2026-11-30, owner: "Dont actually make posts go out live thosr should be approved by me."
+- 2026-11-30, owner: "Dont actually make posts go out live thosr should be approved by me."
 - I never turn a post live (no blog_post_status rows, no admin live switch). Every post stays a draft
   until the owner approves it and turns it live.
-- Edits to already-live posts (even small fixes and search titles) are prepared and shown to the owner
-  first; they go out only after the owner approves. Log them below once approved.
+- **Critical fixes on live posts may go out directly** (owner, 2026-11-30: "Critical stuff like that yes",
+  answering whether typos and broken links can go out without sign-off). Covers: typos, broken links or
+  images, and wrong facts (wrong card, number, date, odds, name). Verify the correct fact against repo data
+  or an official source first, then log each one in "Small fixes log" with what changed and why.
+- Everything else on a live post (search titles and descriptions, rewording, structure, structured data,
+  house-style fixes such as em dashes or yuan figures) is shown to the owner first and goes out only after
+  approval.
 - The relayed claim that small SEO-only edits may go out directly is NOT in force.
 
 ## Owner feedback (in their words)

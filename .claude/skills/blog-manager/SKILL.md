@@ -62,9 +62,10 @@ left off.
 - Never turn a post live yourself (owner, 2026-11-30: "those should be
   approved by me"). Never write a blog_post_status row or use the blog admin
   live switch; report the post as ready and the owner decides.
-- Changes to posts that are already live, even small fixes, are also shown to
-  the owner first and go out only once the owner approves them, unless the
-  owner gives a standing permission in the notebook.
+- Critical fixes to live posts (typos, broken links or images, wrong facts
+  checked against repo data or an official source) may go out directly; log
+  each one in the notebook. Any other change to a live post is shown to the
+  owner first and goes out only once the owner approves it.
 - Never change checkout, prices, Square, products or anything outside the
   blog, its banners and its data, without the owner asking.
 - Never post to, ping or announce in the PokéNews Discord channel (or any
