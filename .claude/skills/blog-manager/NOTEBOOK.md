@@ -196,6 +196,26 @@ guardrails: live posts at most 3 per week, fact-check first.
    sets-in-order hub first. Not before Dec 14.
 10. **MEGA x MEGA Parade release news** as soon as Pokémon Japan confirms it.
 
+## Pack and box images for older eras (owner, 2026-11-30: "those need to exist")
+
+Source: official Pokémon China product articles on www.pokemon.cn (/tcg/product/<id>.html, found via
+post-sitemap.xml). Their pack shots are already transparent PNGs, mostly about 1312x2464. Cut-outs are cropped
+to the pack edge, scaled to 760 tall and saved as WebP, the same as the S&V packs. They're in
+`public/assets/sets/packs/` and registered in `src/data/set-pack-images.ts`, which only shows them once a set is
+in GEM_SETS. Each pack's printed code was checked against its file name.
+
+- Sword & Shield, done (17 of 18): CS1a, CS1b, CS2a, CS2b, CS2.5, CS3a, CS3b, CS3.5, CS4a, CS4b, CS4.5, CS5a,
+  CS5b, CS5.5, CS6a, CS6b, CS6.5. All 5-card packs, except CS3a/CS3b, which are 25-card packs because no
+  5-card shot is in the official articles.
+- Sun & Moon, done (6 of 8): CSM1a, CSM1.5, CSM2a, CSM2b, CSM2c, CSM2.5. Files are named by code until English
+  names are confirmed from an official source.
+- **Small sources only (not used, owner to decide):** CS1.5 Dynamax Tactics: only a 751x614 JPG on white;
+  CSM1b and CSM1c (横空出世 苍/泽): only inside a 650x488 promo banner.
+- Box shots: the official articles have a few transparent box and display shots (e.g. CS5 display box group,
+  article 15831), but not one for every set. Not cut out yet.
+- Source files stay outside the repo (scratchpad `cn/raw/<article id>/`). The scratchpad is not durable,
+  so re-download from the article IDs above if needed.
+
 ## Posts in progress
 
 - (none; this run was audit only)
