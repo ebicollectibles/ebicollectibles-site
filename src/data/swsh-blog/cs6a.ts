@@ -3,13 +3,13 @@ import { ORIGINS } from './cs6a-origins'
 import { MARINE_PRODUCTS } from './products'
 import type { SwshBlogSet, SwshSetData } from './types'
 
-// Marine Shadow: Roar (CS6aC). Release date, prices and pack contents: Pokémon China's
+// Shadow of the Blue Sea: Roar (CS6aC). Release date, prices and pack contents: Pokémon China's
 // product catalogue. Packs per box, types and cover Pokémon: Bulbapedia.
 // Japanese sources and Chinese Exclusives (cards marked 独): 52poke. Other
 // products: Pokémon China's product catalogue.
 export const CS6A: SwshBlogSet = {
-  key: 'marine-shadow-roar',
-  name: 'Marine Shadow: Roar',
+  key: 'shadow-of-the-blue-sea-roar',
+  name: 'Shadow of the Blue Sea: Roar',
   zh: '碧海暗影 啸',
   code: 'CS6aC',
   mark: 'CS6a',
@@ -18,15 +18,15 @@ export const CS6A: SwshBlogSet = {
   data: data as SwshSetData,
   mainCount: 131,
   mainPokemon: 119,
-  cardListPath: '/sets/chinese/marine-shadow-roar-cs6a',
+  cardListPath: '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a',
   origins: ORIGINS,
   packs: [
     { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
     { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
-    "It is the Grass, Fire, Lightning and Metal half of Marine Shadow, with Lugia on the pack, and its Zapdos is a Chinese Exclusive.",
-  partner: { name: 'Marine Shadow: Banish', key: 'marine-shadow-banish', cardListPath: '/sets/chinese/marine-shadow-banish-cs6b' },
+    "It is the Grass, Fire, Lightning and Metal half of Shadow of the Blue Sea, with Lugia on the pack, and its Zapdos is a Chinese Exclusive.",
+  partner: { name: 'Shadow of the Blue Sea: Banish', key: 'shadow-of-the-blue-sea-banish', cardListPath: '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b' },
   japaneseSources:
     "Most of its cards were first printed in the Japanese Sword & Shield sets Paradigm Trigger (S12), Lost Abyss (S11) and Incandescent Arcana (S11a).",
   products: MARINE_PRODUCTS('Roar'),

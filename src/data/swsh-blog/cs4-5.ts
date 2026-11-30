@@ -3,12 +3,12 @@ import { ORIGINS } from './cs4-5-origins'
 import { PARTNERS_GATHERING_BOX, VARIETY_TREASURE_BOX } from './products'
 import type { SwshBlogSet, SwshSetData } from './types'
 
-// Flame Dance of the End (CS4.5C). Release date, prices and pack contents:
+// Final Flame Dance (CS4.5C). Release date, prices and pack contents:
 // Pokémon China's product catalogue. Japanese sources: 52poke. Other
 // products: Pokémon China's product catalogue.
 export const CS4_5: SwshBlogSet = {
-  key: 'flame-dance-of-the-end',
-  name: 'Flame Dance of the End',
+  key: 'final-flame-dance',
+  name: 'Final Flame Dance',
   zh: '终末炎舞',
   code: 'CS4.5C',
   mark: 'CS4.5',
@@ -17,20 +17,20 @@ export const CS4_5: SwshBlogSet = {
   data: data as SwshSetData,
   mainCount: 63,
   mainPokemon: 47,
-  cardListPath: '/sets/chinese/flame-dance-of-the-end-cs4-5',
+  cardListPath: '/sets/chinese/final-flame-dance-cs4-5',
   origins: ORIGINS,
   packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
-    'It is the enhanced pack set that followed Polychromatic Gathering, with Inteleon VMAX and Garbodor VMAX as its Hyper Rare Pokémon and alternate art Super Rares of Dragonite V and Noivern V.',
+    'It is the enhanced pack set that followed Nine Colors Gathering, with Inteleon VMAX and Garbodor VMAX as its Hyper Rare Pokémon and alternate art Super Rares of Dragonite V and Noivern V.',
   japaneseSources:
     'Most of its cards were first printed in the Japanese Sword & Shield sets Skyscraping Perfection (S7D) and Blue Sky Stream (S7R).',
   products: [
-    { name: 'Pokémon Card Display Sets: Umbreon and Mew', zh: '宝可梦卡牌展示组合 月亮伊布 / 梦幻', released: 'April 26, 2024', contents: 'A display frame, one Polychromatic Gathering 25-card pack and one Flame Dance of the End pack' },
-    { name: 'Eevee Advanced Gift Boxes (Vaporeon, Jolteon and Flareon)', zh: '伊布进阶礼盒', released: 'April 26, 2024', contents: 'Eevee promo cards and accessories, Polychromatic Gathering packs and two Flame Dance of the End packs' },
-    { name: 'Trainer Collection Gift Box', zh: '训练家收藏礼盒', released: 'May 17, 2024', contents: 'Trainer promo cards, two Polychromatic Gathering 5-card packs and one Flame Dance of the End pack' },
-    { name: 'Irida and Adaman Set Gift Box', zh: '珠贝&刚石套装礼盒', released: 'June 18, 2024', contents: 'Irida and Adaman special illustration holos and accessories, three each of the Gallant Galaxy Charm and Brave 25-card packs, and three Flame Dance of the End packs' },
-    VARIETY_TREASURE_BOX('Flame Dance of the End'),
-    PARTNERS_GATHERING_BOX('two Flame Dance of the End packs'),
+    { name: 'Pokémon Card Display Sets: Umbreon and Mew', zh: '宝可梦卡牌展示组合 月亮伊布 / 梦幻', released: 'April 26, 2024', contents: 'A display frame, one Nine Colors Gathering 25-card pack and one Final Flame Dance pack' },
+    { name: 'Eevee Advanced Gift Boxes (Vaporeon, Jolteon and Flareon)', zh: '伊布进阶礼盒', released: 'April 26, 2024', contents: 'Eevee promo cards and accessories, Nine Colors Gathering packs and two Final Flame Dance packs' },
+    { name: 'Trainer Collection Gift Box', zh: '训练家收藏礼盒', released: 'May 17, 2024', contents: 'Trainer promo cards, two Nine Colors Gathering 5-card packs and one Final Flame Dance pack' },
+    { name: 'Irida and Adaman Set Gift Box', zh: '珠贝&刚石套装礼盒', released: 'June 18, 2024', contents: 'Irida and Adaman special illustration holos and accessories, three each of the Brave Stars Charm and Brave 25-card packs, and three Final Flame Dance packs' },
+    VARIETY_TREASURE_BOX('Final Flame Dance'),
+    PARTNERS_GATHERING_BOX('two Final Flame Dance packs'),
   ],
   headline: ['079', '069', '071', '078', '080', '076'],
   headlineNote:

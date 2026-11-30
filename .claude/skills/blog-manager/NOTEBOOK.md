@@ -262,9 +262,17 @@ than the names buyers use.
 - **Sun & Moon:** CSM1 Storming Emergence, CSM1.5 Battle Elite (Lisia), CSM2 Shining Synergy, CSM2.5 Striking
   Competition (Rosa). Our pack files are named by printed code: csm2a is 沐, csm2b 魁, csm2c 唤 (checked on the packs).
 - Many eBay sellers use the code plus pinyin (LEI/YAN, LI/DIAN, MAO/JI): keep codes visible.
-- **Decision pending (owner):** rename the SwSh drafts to the buyer names before they go live (cheap now:
-  titles, slugs, banner text), and add alternates to live S&V posts' search titles/descriptions (needs approval,
-  as these are live).
+- **Owner decision 2026-11-30: "Sword and shield sun moon change, s&v keep".** Done the same day:
+  - SwSh renamed everywhere (data, posts, slugs, set pages, pack images, banners): Nine Colors Gathering:
+    Friends/Origin, Final Flame Dance, Brave Stars: Charm/Brave, Shadow of Glory, Shadow of the Blue Sea:
+    Roar/Banish, Victory Stars. The halves keep our names (Roar, Charm...). The others (Dynamax Clash, Vivid
+    Portrayals, Brilliant Counterattack, Primordial Arts, Scorching Skies, Dynamax Tactics) already matched.
+  - 27 banner titles redrawn in the original title font (Archivo 800 at 112% width, 76px, narrowed for long
+    lines so titles end by x=750 on the 1600 file). Script: scratchpad `retitle.py`. The SwSh sets-in-order
+    timeline labels were redrawn too (IBM Plex Mono 400, 14.5px), saved as -v2.
+  - Sun & Moon pack files renamed: storming-emergence-csm1a, battle-elite-csm1-5, shining-synergy-csm2a/b/c,
+    striking-competition-csm2-5.
+  - S&V names unchanged, with no alternates added (owner: keep).
 
 ## Posts in progress
 

@@ -3,13 +3,13 @@ import { ORIGINS } from './cs4b-origins'
 import { POLYCHROMATIC_PRODUCTS } from './products'
 import type { SwshBlogSet, SwshSetData } from './types'
 
-// Polychromatic Gathering: Origin (CS4bC). Release date, prices and pack contents: Pokémon China's
+// Nine Colors Gathering: Origin (CS4bC). Release date, prices and pack contents: Pokémon China's
 // product catalogue. Packs per box, battle styles and cover Pokémon:
 // Bulbapedia. Japanese sources: 52poke. Other products: Pokémon China's
 // product catalogue.
 export const CS4B: SwshBlogSet = {
-  key: 'polychromatic-gathering-origin',
-  name: 'Polychromatic Gathering: Origin',
+  key: 'nine-colors-gathering-origin',
+  name: 'Nine Colors Gathering: Origin',
   zh: '九彩汇聚 源',
   code: 'CS4bC',
   mark: 'CS4b',
@@ -18,15 +18,15 @@ export const CS4B: SwshBlogSet = {
   data: data as SwshSetData,
   mainCount: 132,
   mainPokemon: 115,
-  cardListPath: '/sets/chinese/polychromatic-gathering-origin-cs4b',
+  cardListPath: '/sets/chinese/nine-colors-gathering-origin-cs4b',
   origins: ORIGINS,
   packs: [
     { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
     { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
-    'It is the Fusion Strike half of Polychromatic Gathering, with Mew, Genesect and Dragapult on the pack and Mew VMAX and Rayquaza VMAX as its best-known cards.',
-  partner: { name: 'Polychromatic Gathering: Friends', key: 'polychromatic-gathering-friends', cardListPath: '/sets/chinese/polychromatic-gathering-friends-cs4a' },
+    'It is the Fusion Strike half of Nine Colors Gathering, with Mew, Genesect and Dragapult on the pack and Mew VMAX and Rayquaza VMAX as its best-known cards.',
+  partner: { name: 'Nine Colors Gathering: Friends', key: 'nine-colors-gathering-friends', cardListPath: '/sets/chinese/nine-colors-gathering-friends-cs4a' },
   japaneseSources:
     'Most of its cards were first printed in the Japanese Sword & Shield sets Fusion Arts (S8), Blue Sky Stream (S7R), Skyscraping Perfection (S7D) and Eevee Heroes (S6a).',
   products: POLYCHROMATIC_PRODUCTS('Origin'),

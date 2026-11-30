@@ -64,6 +64,12 @@ import { Route as BlogBlackCrystalBlazeSetGuideRouteImport } from './routes/blog
 import { Route as BlogBladeAwakeningCardOriginsRouteImport } from './routes/blog/blade-awakening-card-origins'
 import { Route as BlogBladeAwakeningReleaseNewsRouteImport } from './routes/blog/blade-awakening-release-news'
 import { Route as BlogBladeAwakeningSetGuideRouteImport } from './routes/blog/blade-awakening-set-guide'
+import { Route as BlogBraveStarsBraveCardOriginsRouteImport } from './routes/blog/brave-stars-brave-card-origins'
+import { Route as BlogBraveStarsBraveReleaseNewsRouteImport } from './routes/blog/brave-stars-brave-release-news'
+import { Route as BlogBraveStarsBraveSetGuideRouteImport } from './routes/blog/brave-stars-brave-set-guide'
+import { Route as BlogBraveStarsCharmCardOriginsRouteImport } from './routes/blog/brave-stars-charm-card-origins'
+import { Route as BlogBraveStarsCharmReleaseNewsRouteImport } from './routes/blog/brave-stars-charm-release-news'
+import { Route as BlogBraveStarsCharmSetGuideRouteImport } from './routes/blog/brave-stars-charm-set-guide'
 import { Route as BlogBrilliantCounterattackCardOriginsRouteImport } from './routes/blog/brilliant-counterattack-card-origins'
 import { Route as BlogBrilliantCounterattackReleaseNewsRouteImport } from './routes/blog/brilliant-counterattack-release-news'
 import { Route as BlogBrilliantCounterattackSetGuideRouteImport } from './routes/blog/brilliant-counterattack-set-guide'
@@ -116,21 +122,15 @@ import { Route as BlogEternalBirthSetGuideRouteImport } from './routes/blog/eter
 import { Route as BlogFearlessTerastalCardOriginsRouteImport } from './routes/blog/fearless-terastal-card-origins'
 import { Route as BlogFearlessTerastalReleaseNewsRouteImport } from './routes/blog/fearless-terastal-release-news'
 import { Route as BlogFearlessTerastalSetGuideRouteImport } from './routes/blog/fearless-terastal-set-guide'
+import { Route as BlogFinalFlameDanceCardOriginsRouteImport } from './routes/blog/final-flame-dance-card-origins'
+import { Route as BlogFinalFlameDanceReleaseNewsRouteImport } from './routes/blog/final-flame-dance-release-news'
+import { Route as BlogFinalFlameDanceSetGuideRouteImport } from './routes/blog/final-flame-dance-set-guide'
 import { Route as BlogFirstPartner30thVol1ReleaseNewsRouteImport } from './routes/blog/first-partner-30th-vol-1-release-news'
 import { Route as BlogFirstPartner30thVol2ReleaseNewsRouteImport } from './routes/blog/first-partner-30th-vol-2-release-news'
 import { Route as BlogFirstPartner30thVol3ReleaseNewsRouteImport } from './routes/blog/first-partner-30th-vol-3-release-news'
-import { Route as BlogFlameDanceOfTheEndCardOriginsRouteImport } from './routes/blog/flame-dance-of-the-end-card-origins'
-import { Route as BlogFlameDanceOfTheEndReleaseNewsRouteImport } from './routes/blog/flame-dance-of-the-end-release-news'
-import { Route as BlogFlameDanceOfTheEndSetGuideRouteImport } from './routes/blog/flame-dance-of-the-end-set-guide'
 import { Route as BlogFunismDittoPalmSizeWondersReleaseNewsRouteImport } from './routes/blog/funism-ditto-palm-size-wonders-release-news'
 import { Route as BlogFunismFirstPartnerMiniFiguresReleaseNewsRouteImport } from './routes/blog/funism-first-partner-mini-figures-release-news'
 import { Route as BlogFuturisticPikachuBoxReleaseNewsRouteImport } from './routes/blog/futuristic-pikachu-box-release-news'
-import { Route as BlogGallantGalaxyBraveCardOriginsRouteImport } from './routes/blog/gallant-galaxy-brave-card-origins'
-import { Route as BlogGallantGalaxyBraveReleaseNewsRouteImport } from './routes/blog/gallant-galaxy-brave-release-news'
-import { Route as BlogGallantGalaxyBraveSetGuideRouteImport } from './routes/blog/gallant-galaxy-brave-set-guide'
-import { Route as BlogGallantGalaxyCharmCardOriginsRouteImport } from './routes/blog/gallant-galaxy-charm-card-origins'
-import { Route as BlogGallantGalaxyCharmReleaseNewsRouteImport } from './routes/blog/gallant-galaxy-charm-release-news'
-import { Route as BlogGallantGalaxyCharmSetGuideRouteImport } from './routes/blog/gallant-galaxy-charm-set-guide'
 import { Route as BlogGemBadgeSet1ReleaseNewsRouteImport } from './routes/blog/gem-badge-set-1-release-news'
 import { Route as BlogGemBadgeSet2ReleaseNewsRouteImport } from './routes/blog/gem-badge-set-2-release-news'
 import { Route as BlogGemVol1CardOriginsRouteImport } from './routes/blog/gem-vol-1-card-origins'
@@ -160,32 +160,23 @@ import { Route as BlogJapanese30thCelebrationReleaseNewsRouteImport } from './ro
 import { Route as BlogJourneyGiftBoxesReleaseNewsRouteImport } from './routes/blog/journey-gift-boxes-release-news'
 import { Route as BlogLillieNBattleBoxReleaseNewsRouteImport } from './routes/blog/lillie-n-battle-box-release-news'
 import { Route as BlogLisiaGiftBoxReleaseNewsRouteImport } from './routes/blog/lisia-gift-box-release-news'
-import { Route as BlogMarineShadowBanishCardOriginsRouteImport } from './routes/blog/marine-shadow-banish-card-origins'
-import { Route as BlogMarineShadowBanishReleaseNewsRouteImport } from './routes/blog/marine-shadow-banish-release-news'
-import { Route as BlogMarineShadowBanishSetGuideRouteImport } from './routes/blog/marine-shadow-banish-set-guide'
-import { Route as BlogMarineShadowRoarCardOriginsRouteImport } from './routes/blog/marine-shadow-roar-card-origins'
-import { Route as BlogMarineShadowRoarReleaseNewsRouteImport } from './routes/blog/marine-shadow-roar-release-news'
-import { Route as BlogMarineShadowRoarSetGuideRouteImport } from './routes/blog/marine-shadow-roar-set-guide'
 import { Route as BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRouteImport } from './routes/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news'
 import { Route as BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRouteImport } from './routes/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news'
 import { Route as BlogMiracleJourneyCardOriginsRouteImport } from './routes/blog/miracle-journey-card-origins'
 import { Route as BlogMiracleJourneyReleaseNewsRouteImport } from './routes/blog/miracle-journey-release-news'
 import { Route as BlogMiracleJourneySetGuideRouteImport } from './routes/blog/miracle-journey-set-guide'
+import { Route as BlogNineColorsGatheringFriendsCardOriginsRouteImport } from './routes/blog/nine-colors-gathering-friends-card-origins'
+import { Route as BlogNineColorsGatheringFriendsReleaseNewsRouteImport } from './routes/blog/nine-colors-gathering-friends-release-news'
+import { Route as BlogNineColorsGatheringFriendsSetGuideRouteImport } from './routes/blog/nine-colors-gathering-friends-set-guide'
+import { Route as BlogNineColorsGatheringOriginCardOriginsRouteImport } from './routes/blog/nine-colors-gathering-origin-card-origins'
+import { Route as BlogNineColorsGatheringOriginReleaseNewsRouteImport } from './routes/blog/nine-colors-gathering-origin-release-news'
+import { Route as BlogNineColorsGatheringOriginSetGuideRouteImport } from './routes/blog/nine-colors-gathering-origin-set-guide'
 import { Route as BlogNuzzleCheeksPlushCardDisplayReleaseNewsRouteImport } from './routes/blog/nuzzle-cheeks-plush-card-display-release-news'
 import { Route as BlogOgerponMaskGiftBoxReleaseNewsRouteImport } from './routes/blog/ogerpon-mask-gift-box-release-news'
-import { Route as BlogOvershadowedRadianceCardOriginsRouteImport } from './routes/blog/overshadowed-radiance-card-origins'
-import { Route as BlogOvershadowedRadianceReleaseNewsRouteImport } from './routes/blog/overshadowed-radiance-release-news'
-import { Route as BlogOvershadowedRadianceSetGuideRouteImport } from './routes/blog/overshadowed-radiance-set-guide'
 import { Route as BlogPikachu30thPlushKeychainReleaseNewsRouteImport } from './routes/blog/pikachu-30th-plush-keychain-release-news'
 import { Route as BlogPikachuDreamPaintingFiguresReleaseNewsRouteImport } from './routes/blog/pikachu-dream-painting-figures-release-news'
 import { Route as BlogPikachuGiftBoxReleaseNewsRouteImport } from './routes/blog/pikachu-gift-box-release-news'
 import { Route as BlogPokemon30thShanghaiGoldPikachuCardsNewsRouteImport } from './routes/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
-import { Route as BlogPolychromaticGatheringFriendsCardOriginsRouteImport } from './routes/blog/polychromatic-gathering-friends-card-origins'
-import { Route as BlogPolychromaticGatheringFriendsReleaseNewsRouteImport } from './routes/blog/polychromatic-gathering-friends-release-news'
-import { Route as BlogPolychromaticGatheringFriendsSetGuideRouteImport } from './routes/blog/polychromatic-gathering-friends-set-guide'
-import { Route as BlogPolychromaticGatheringOriginCardOriginsRouteImport } from './routes/blog/polychromatic-gathering-origin-card-origins'
-import { Route as BlogPolychromaticGatheringOriginReleaseNewsRouteImport } from './routes/blog/polychromatic-gathering-origin-release-news'
-import { Route as BlogPolychromaticGatheringOriginSetGuideRouteImport } from './routes/blog/polychromatic-gathering-origin-set-guide'
 import { Route as BlogPrimordialArtsOvergrowCardOriginsRouteImport } from './routes/blog/primordial-arts-overgrow-card-origins'
 import { Route as BlogPrimordialArtsOvergrowReleaseNewsRouteImport } from './routes/blog/primordial-arts-overgrow-release-news'
 import { Route as BlogPrimordialArtsOvergrowSetGuideRouteImport } from './routes/blog/primordial-arts-overgrow-set-guide'
@@ -198,6 +189,15 @@ import { Route as BlogRewardRoundSetGuideRouteImport } from './routes/blog/rewar
 import { Route as BlogScorchingSkiesCardOriginsRouteImport } from './routes/blog/scorching-skies-card-origins'
 import { Route as BlogScorchingSkiesReleaseNewsRouteImport } from './routes/blog/scorching-skies-release-news'
 import { Route as BlogScorchingSkiesSetGuideRouteImport } from './routes/blog/scorching-skies-set-guide'
+import { Route as BlogShadowOfGloryCardOriginsRouteImport } from './routes/blog/shadow-of-glory-card-origins'
+import { Route as BlogShadowOfGloryReleaseNewsRouteImport } from './routes/blog/shadow-of-glory-release-news'
+import { Route as BlogShadowOfGlorySetGuideRouteImport } from './routes/blog/shadow-of-glory-set-guide'
+import { Route as BlogShadowOfTheBlueSeaBanishCardOriginsRouteImport } from './routes/blog/shadow-of-the-blue-sea-banish-card-origins'
+import { Route as BlogShadowOfTheBlueSeaBanishReleaseNewsRouteImport } from './routes/blog/shadow-of-the-blue-sea-banish-release-news'
+import { Route as BlogShadowOfTheBlueSeaBanishSetGuideRouteImport } from './routes/blog/shadow-of-the-blue-sea-banish-set-guide'
+import { Route as BlogShadowOfTheBlueSeaRoarCardOriginsRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-card-origins'
+import { Route as BlogShadowOfTheBlueSeaRoarReleaseNewsRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-release-news'
+import { Route as BlogShadowOfTheBlueSeaRoarSetGuideRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-set-guide'
 import { Route as BlogSimplifiedVsTraditionalChinesePokemonCardsRouteImport } from './routes/blog/simplified-vs-traditional-chinese-pokemon-cards'
 import { Route as BlogStellarCrystalCardOriginsRouteImport } from './routes/blog/stellar-crystal-card-origins'
 import { Route as BlogStellarCrystalReleaseNewsRouteImport } from './routes/blog/stellar-crystal-release-news'
@@ -210,9 +210,9 @@ import { Route as BlogTerastalGatheringSetGuideRouteImport } from './routes/blog
 import { Route as BlogTrueMysteryCardOriginsRouteImport } from './routes/blog/true-mystery-card-origins'
 import { Route as BlogTrueMysteryReleaseNewsRouteImport } from './routes/blog/true-mystery-release-news'
 import { Route as BlogTrueMysterySetGuideRouteImport } from './routes/blog/true-mystery-set-guide'
-import { Route as BlogVictoryLodestarCardOriginsRouteImport } from './routes/blog/victory-lodestar-card-origins'
-import { Route as BlogVictoryLodestarReleaseNewsRouteImport } from './routes/blog/victory-lodestar-release-news'
-import { Route as BlogVictoryLodestarSetGuideRouteImport } from './routes/blog/victory-lodestar-set-guide'
+import { Route as BlogVictoryStarsCardOriginsRouteImport } from './routes/blog/victory-stars-card-origins'
+import { Route as BlogVictoryStarsReleaseNewsRouteImport } from './routes/blog/victory-stars-release-news'
+import { Route as BlogVictoryStarsSetGuideRouteImport } from './routes/blog/victory-stars-set-guide'
 import { Route as BlogVividPortrayalsIndigoCardOriginsRouteImport } from './routes/blog/vivid-portrayals-indigo-card-origins'
 import { Route as BlogVividPortrayalsIndigoReleaseNewsRouteImport } from './routes/blog/vivid-portrayals-indigo-release-news'
 import { Route as BlogVividPortrayalsIndigoSetGuideRouteImport } from './routes/blog/vivid-portrayals-indigo-set-guide'
@@ -244,6 +244,8 @@ import { Route as SetsChinese30thCelebrationRouteImport } from './routes/sets/ch
 import { Route as SetsChineseBlackBoltCsv105RouteImport } from './routes/sets/chinese/black-bolt-csv10-5'
 import { Route as SetsChineseBlackCrystalBlazeCsv5RouteImport } from './routes/sets/chinese/black-crystal-blaze-csv5'
 import { Route as SetsChineseBladeAwakeningCsv7RouteImport } from './routes/sets/chinese/blade-awakening-csv7'
+import { Route as SetsChineseBraveStarsBraveCs5bRouteImport } from './routes/sets/chinese/brave-stars-brave-cs5b'
+import { Route as SetsChineseBraveStarsCharmCs5aRouteImport } from './routes/sets/chinese/brave-stars-charm-cs5a'
 import { Route as SetsChineseBrilliantCounterattackCs25RouteImport } from './routes/sets/chinese/brilliant-counterattack-cs2-5'
 import { Route as SetsChineseBrilliantFantasyCsv8RouteImport } from './routes/sets/chinese/brilliant-fantasy-csv8'
 import { Route as SetsChineseChasingGloryCsv10RouteImport } from './routes/sets/chinese/chasing-glory-csv10'
@@ -256,9 +258,7 @@ import { Route as SetsChineseDynamaxClashThunderCs1aRouteImport } from './routes
 import { Route as SetsChineseDynamaxTacticsCs15RouteImport } from './routes/sets/chinese/dynamax-tactics-cs1-5'
 import { Route as SetsChineseEternalBirthCsv1RouteImport } from './routes/sets/chinese/eternal-birth-csv1'
 import { Route as SetsChineseFearlessTerastalCsv3RouteImport } from './routes/sets/chinese/fearless-terastal-csv3'
-import { Route as SetsChineseFlameDanceOfTheEndCs45RouteImport } from './routes/sets/chinese/flame-dance-of-the-end-cs4-5'
-import { Route as SetsChineseGallantGalaxyBraveCs5bRouteImport } from './routes/sets/chinese/gallant-galaxy-brave-cs5b'
-import { Route as SetsChineseGallantGalaxyCharmCs5aRouteImport } from './routes/sets/chinese/gallant-galaxy-charm-cs5a'
+import { Route as SetsChineseFinalFlameDanceCs45RouteImport } from './routes/sets/chinese/final-flame-dance-cs4-5'
 import { Route as SetsChineseGemVol1RouteImport } from './routes/sets/chinese/gem-vol-1'
 import { Route as SetsChineseGemVol2RouteImport } from './routes/sets/chinese/gem-vol-2'
 import { Route as SetsChineseGemVol3RouteImport } from './routes/sets/chinese/gem-vol-3'
@@ -266,20 +266,20 @@ import { Route as SetsChineseGemVol4RouteImport } from './routes/sets/chinese/ge
 import { Route as SetsChineseGemVol5RouteImport } from './routes/sets/chinese/gem-vol-5'
 import { Route as SetsChineseGemVol6RouteImport } from './routes/sets/chinese/gem-vol-6'
 import { Route as SetsChineseGemVol7RouteImport } from './routes/sets/chinese/gem-vol-7'
-import { Route as SetsChineseMarineShadowBanishCs6bRouteImport } from './routes/sets/chinese/marine-shadow-banish-cs6b'
-import { Route as SetsChineseMarineShadowRoarCs6aRouteImport } from './routes/sets/chinese/marine-shadow-roar-cs6a'
 import { Route as SetsChineseMiracleJourneyCsv2RouteImport } from './routes/sets/chinese/miracle-journey-csv2'
-import { Route as SetsChineseOvershadowedRadianceCs55RouteImport } from './routes/sets/chinese/overshadowed-radiance-cs5-5'
-import { Route as SetsChinesePolychromaticGatheringFriendsCs4aRouteImport } from './routes/sets/chinese/polychromatic-gathering-friends-cs4a'
-import { Route as SetsChinesePolychromaticGatheringOriginCs4bRouteImport } from './routes/sets/chinese/polychromatic-gathering-origin-cs4b'
+import { Route as SetsChineseNineColorsGatheringFriendsCs4aRouteImport } from './routes/sets/chinese/nine-colors-gathering-friends-cs4a'
+import { Route as SetsChineseNineColorsGatheringOriginCs4bRouteImport } from './routes/sets/chinese/nine-colors-gathering-origin-cs4b'
 import { Route as SetsChinesePrimordialArtsOvergrowCs3aRouteImport } from './routes/sets/chinese/primordial-arts-overgrow-cs3a'
 import { Route as SetsChinesePrimordialArtsTorrentCs3bRouteImport } from './routes/sets/chinese/primordial-arts-torrent-cs3b'
 import { Route as SetsChineseRewardRoundCsv4RouteImport } from './routes/sets/chinese/reward-round-csv4'
 import { Route as SetsChineseScorchingSkiesCs35RouteImport } from './routes/sets/chinese/scorching-skies-cs3-5'
+import { Route as SetsChineseShadowOfGloryCs55RouteImport } from './routes/sets/chinese/shadow-of-glory-cs5-5'
+import { Route as SetsChineseShadowOfTheBlueSeaBanishCs6bRouteImport } from './routes/sets/chinese/shadow-of-the-blue-sea-banish-cs6b'
+import { Route as SetsChineseShadowOfTheBlueSeaRoarCs6aRouteImport } from './routes/sets/chinese/shadow-of-the-blue-sea-roar-cs6a'
 import { Route as SetsChineseStellarCrystalCsv9RouteImport } from './routes/sets/chinese/stellar-crystal-csv9'
 import { Route as SetsChineseTerastalGatheringCsv95RouteImport } from './routes/sets/chinese/terastal-gathering-csv9-5'
 import { Route as SetsChineseTrueMysteryCsv6RouteImport } from './routes/sets/chinese/true-mystery-csv6'
-import { Route as SetsChineseVictoryLodestarCs65RouteImport } from './routes/sets/chinese/victory-lodestar-cs6-5'
+import { Route as SetsChineseVictoryStarsCs65RouteImport } from './routes/sets/chinese/victory-stars-cs6-5'
 import { Route as SetsChineseVividPortrayalsIndigoCs2bRouteImport } from './routes/sets/chinese/vivid-portrayals-indigo-cs2b'
 import { Route as SetsChineseVividPortrayalsObsidianCs2aRouteImport } from './routes/sets/chinese/vivid-portrayals-obsidian-cs2a'
 import { Route as SetsChineseWhiteFlareCsv106RouteImport } from './routes/sets/chinese/white-flare-csv10-6'
@@ -577,6 +577,42 @@ const BlogBladeAwakeningSetGuideRoute =
   BlogBladeAwakeningSetGuideRouteImport.update({
     id: '/blog/blade-awakening-set-guide',
     path: '/blog/blade-awakening-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogBraveStarsBraveCardOriginsRoute =
+  BlogBraveStarsBraveCardOriginsRouteImport.update({
+    id: '/blog/brave-stars-brave-card-origins',
+    path: '/blog/brave-stars-brave-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogBraveStarsBraveReleaseNewsRoute =
+  BlogBraveStarsBraveReleaseNewsRouteImport.update({
+    id: '/blog/brave-stars-brave-release-news',
+    path: '/blog/brave-stars-brave-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogBraveStarsBraveSetGuideRoute =
+  BlogBraveStarsBraveSetGuideRouteImport.update({
+    id: '/blog/brave-stars-brave-set-guide',
+    path: '/blog/brave-stars-brave-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogBraveStarsCharmCardOriginsRoute =
+  BlogBraveStarsCharmCardOriginsRouteImport.update({
+    id: '/blog/brave-stars-charm-card-origins',
+    path: '/blog/brave-stars-charm-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogBraveStarsCharmReleaseNewsRoute =
+  BlogBraveStarsCharmReleaseNewsRouteImport.update({
+    id: '/blog/brave-stars-charm-release-news',
+    path: '/blog/brave-stars-charm-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogBraveStarsCharmSetGuideRoute =
+  BlogBraveStarsCharmSetGuideRouteImport.update({
+    id: '/blog/brave-stars-charm-set-guide',
+    path: '/blog/brave-stars-charm-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogBrilliantCounterattackCardOriginsRoute =
@@ -890,6 +926,24 @@ const BlogFearlessTerastalSetGuideRoute =
     path: '/blog/fearless-terastal-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogFinalFlameDanceCardOriginsRoute =
+  BlogFinalFlameDanceCardOriginsRouteImport.update({
+    id: '/blog/final-flame-dance-card-origins',
+    path: '/blog/final-flame-dance-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogFinalFlameDanceReleaseNewsRoute =
+  BlogFinalFlameDanceReleaseNewsRouteImport.update({
+    id: '/blog/final-flame-dance-release-news',
+    path: '/blog/final-flame-dance-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogFinalFlameDanceSetGuideRoute =
+  BlogFinalFlameDanceSetGuideRouteImport.update({
+    id: '/blog/final-flame-dance-set-guide',
+    path: '/blog/final-flame-dance-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogFirstPartner30thVol1ReleaseNewsRoute =
   BlogFirstPartner30thVol1ReleaseNewsRouteImport.update({
     id: '/blog/first-partner-30th-vol-1-release-news',
@@ -908,24 +962,6 @@ const BlogFirstPartner30thVol3ReleaseNewsRoute =
     path: '/blog/first-partner-30th-vol-3-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
-const BlogFlameDanceOfTheEndCardOriginsRoute =
-  BlogFlameDanceOfTheEndCardOriginsRouteImport.update({
-    id: '/blog/flame-dance-of-the-end-card-origins',
-    path: '/blog/flame-dance-of-the-end-card-origins',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogFlameDanceOfTheEndReleaseNewsRoute =
-  BlogFlameDanceOfTheEndReleaseNewsRouteImport.update({
-    id: '/blog/flame-dance-of-the-end-release-news',
-    path: '/blog/flame-dance-of-the-end-release-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogFlameDanceOfTheEndSetGuideRoute =
-  BlogFlameDanceOfTheEndSetGuideRouteImport.update({
-    id: '/blog/flame-dance-of-the-end-set-guide',
-    path: '/blog/flame-dance-of-the-end-set-guide',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const BlogFunismDittoPalmSizeWondersReleaseNewsRoute =
   BlogFunismDittoPalmSizeWondersReleaseNewsRouteImport.update({
     id: '/blog/funism-ditto-palm-size-wonders-release-news',
@@ -942,42 +978,6 @@ const BlogFuturisticPikachuBoxReleaseNewsRoute =
   BlogFuturisticPikachuBoxReleaseNewsRouteImport.update({
     id: '/blog/futuristic-pikachu-box-release-news',
     path: '/blog/futuristic-pikachu-box-release-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogGallantGalaxyBraveCardOriginsRoute =
-  BlogGallantGalaxyBraveCardOriginsRouteImport.update({
-    id: '/blog/gallant-galaxy-brave-card-origins',
-    path: '/blog/gallant-galaxy-brave-card-origins',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogGallantGalaxyBraveReleaseNewsRoute =
-  BlogGallantGalaxyBraveReleaseNewsRouteImport.update({
-    id: '/blog/gallant-galaxy-brave-release-news',
-    path: '/blog/gallant-galaxy-brave-release-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogGallantGalaxyBraveSetGuideRoute =
-  BlogGallantGalaxyBraveSetGuideRouteImport.update({
-    id: '/blog/gallant-galaxy-brave-set-guide',
-    path: '/blog/gallant-galaxy-brave-set-guide',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogGallantGalaxyCharmCardOriginsRoute =
-  BlogGallantGalaxyCharmCardOriginsRouteImport.update({
-    id: '/blog/gallant-galaxy-charm-card-origins',
-    path: '/blog/gallant-galaxy-charm-card-origins',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogGallantGalaxyCharmReleaseNewsRoute =
-  BlogGallantGalaxyCharmReleaseNewsRouteImport.update({
-    id: '/blog/gallant-galaxy-charm-release-news',
-    path: '/blog/gallant-galaxy-charm-release-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogGallantGalaxyCharmSetGuideRoute =
-  BlogGallantGalaxyCharmSetGuideRouteImport.update({
-    id: '/blog/gallant-galaxy-charm-set-guide',
-    path: '/blog/gallant-galaxy-charm-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogGemBadgeSet1ReleaseNewsRoute =
@@ -1133,42 +1133,6 @@ const BlogLisiaGiftBoxReleaseNewsRoute =
     path: '/blog/lisia-gift-box-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
-const BlogMarineShadowBanishCardOriginsRoute =
-  BlogMarineShadowBanishCardOriginsRouteImport.update({
-    id: '/blog/marine-shadow-banish-card-origins',
-    path: '/blog/marine-shadow-banish-card-origins',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogMarineShadowBanishReleaseNewsRoute =
-  BlogMarineShadowBanishReleaseNewsRouteImport.update({
-    id: '/blog/marine-shadow-banish-release-news',
-    path: '/blog/marine-shadow-banish-release-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogMarineShadowBanishSetGuideRoute =
-  BlogMarineShadowBanishSetGuideRouteImport.update({
-    id: '/blog/marine-shadow-banish-set-guide',
-    path: '/blog/marine-shadow-banish-set-guide',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogMarineShadowRoarCardOriginsRoute =
-  BlogMarineShadowRoarCardOriginsRouteImport.update({
-    id: '/blog/marine-shadow-roar-card-origins',
-    path: '/blog/marine-shadow-roar-card-origins',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogMarineShadowRoarReleaseNewsRoute =
-  BlogMarineShadowRoarReleaseNewsRouteImport.update({
-    id: '/blog/marine-shadow-roar-release-news',
-    path: '/blog/marine-shadow-roar-release-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogMarineShadowRoarSetGuideRoute =
-  BlogMarineShadowRoarSetGuideRouteImport.update({
-    id: '/blog/marine-shadow-roar-set-guide',
-    path: '/blog/marine-shadow-roar-set-guide',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute =
   BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRouteImport.update(
     {
@@ -1203,6 +1167,42 @@ const BlogMiracleJourneySetGuideRoute =
     path: '/blog/miracle-journey-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogNineColorsGatheringFriendsCardOriginsRoute =
+  BlogNineColorsGatheringFriendsCardOriginsRouteImport.update({
+    id: '/blog/nine-colors-gathering-friends-card-origins',
+    path: '/blog/nine-colors-gathering-friends-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogNineColorsGatheringFriendsReleaseNewsRoute =
+  BlogNineColorsGatheringFriendsReleaseNewsRouteImport.update({
+    id: '/blog/nine-colors-gathering-friends-release-news',
+    path: '/blog/nine-colors-gathering-friends-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogNineColorsGatheringFriendsSetGuideRoute =
+  BlogNineColorsGatheringFriendsSetGuideRouteImport.update({
+    id: '/blog/nine-colors-gathering-friends-set-guide',
+    path: '/blog/nine-colors-gathering-friends-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogNineColorsGatheringOriginCardOriginsRoute =
+  BlogNineColorsGatheringOriginCardOriginsRouteImport.update({
+    id: '/blog/nine-colors-gathering-origin-card-origins',
+    path: '/blog/nine-colors-gathering-origin-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogNineColorsGatheringOriginReleaseNewsRoute =
+  BlogNineColorsGatheringOriginReleaseNewsRouteImport.update({
+    id: '/blog/nine-colors-gathering-origin-release-news',
+    path: '/blog/nine-colors-gathering-origin-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogNineColorsGatheringOriginSetGuideRoute =
+  BlogNineColorsGatheringOriginSetGuideRouteImport.update({
+    id: '/blog/nine-colors-gathering-origin-set-guide',
+    path: '/blog/nine-colors-gathering-origin-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute =
   BlogNuzzleCheeksPlushCardDisplayReleaseNewsRouteImport.update({
     id: '/blog/nuzzle-cheeks-plush-card-display-release-news',
@@ -1213,24 +1213,6 @@ const BlogOgerponMaskGiftBoxReleaseNewsRoute =
   BlogOgerponMaskGiftBoxReleaseNewsRouteImport.update({
     id: '/blog/ogerpon-mask-gift-box-release-news',
     path: '/blog/ogerpon-mask-gift-box-release-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogOvershadowedRadianceCardOriginsRoute =
-  BlogOvershadowedRadianceCardOriginsRouteImport.update({
-    id: '/blog/overshadowed-radiance-card-origins',
-    path: '/blog/overshadowed-radiance-card-origins',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogOvershadowedRadianceReleaseNewsRoute =
-  BlogOvershadowedRadianceReleaseNewsRouteImport.update({
-    id: '/blog/overshadowed-radiance-release-news',
-    path: '/blog/overshadowed-radiance-release-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogOvershadowedRadianceSetGuideRoute =
-  BlogOvershadowedRadianceSetGuideRouteImport.update({
-    id: '/blog/overshadowed-radiance-set-guide',
-    path: '/blog/overshadowed-radiance-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogPikachu30thPlushKeychainReleaseNewsRoute =
@@ -1255,42 +1237,6 @@ const BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute =
   BlogPokemon30thShanghaiGoldPikachuCardsNewsRouteImport.update({
     id: '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news',
     path: '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogPolychromaticGatheringFriendsCardOriginsRoute =
-  BlogPolychromaticGatheringFriendsCardOriginsRouteImport.update({
-    id: '/blog/polychromatic-gathering-friends-card-origins',
-    path: '/blog/polychromatic-gathering-friends-card-origins',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogPolychromaticGatheringFriendsReleaseNewsRoute =
-  BlogPolychromaticGatheringFriendsReleaseNewsRouteImport.update({
-    id: '/blog/polychromatic-gathering-friends-release-news',
-    path: '/blog/polychromatic-gathering-friends-release-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogPolychromaticGatheringFriendsSetGuideRoute =
-  BlogPolychromaticGatheringFriendsSetGuideRouteImport.update({
-    id: '/blog/polychromatic-gathering-friends-set-guide',
-    path: '/blog/polychromatic-gathering-friends-set-guide',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogPolychromaticGatheringOriginCardOriginsRoute =
-  BlogPolychromaticGatheringOriginCardOriginsRouteImport.update({
-    id: '/blog/polychromatic-gathering-origin-card-origins',
-    path: '/blog/polychromatic-gathering-origin-card-origins',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogPolychromaticGatheringOriginReleaseNewsRoute =
-  BlogPolychromaticGatheringOriginReleaseNewsRouteImport.update({
-    id: '/blog/polychromatic-gathering-origin-release-news',
-    path: '/blog/polychromatic-gathering-origin-release-news',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogPolychromaticGatheringOriginSetGuideRoute =
-  BlogPolychromaticGatheringOriginSetGuideRouteImport.update({
-    id: '/blog/polychromatic-gathering-origin-set-guide',
-    path: '/blog/polychromatic-gathering-origin-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogPrimordialArtsOvergrowCardOriginsRoute =
@@ -1364,6 +1310,60 @@ const BlogScorchingSkiesSetGuideRoute =
     path: '/blog/scorching-skies-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogShadowOfGloryCardOriginsRoute =
+  BlogShadowOfGloryCardOriginsRouteImport.update({
+    id: '/blog/shadow-of-glory-card-origins',
+    path: '/blog/shadow-of-glory-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogShadowOfGloryReleaseNewsRoute =
+  BlogShadowOfGloryReleaseNewsRouteImport.update({
+    id: '/blog/shadow-of-glory-release-news',
+    path: '/blog/shadow-of-glory-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogShadowOfGlorySetGuideRoute =
+  BlogShadowOfGlorySetGuideRouteImport.update({
+    id: '/blog/shadow-of-glory-set-guide',
+    path: '/blog/shadow-of-glory-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogShadowOfTheBlueSeaBanishCardOriginsRoute =
+  BlogShadowOfTheBlueSeaBanishCardOriginsRouteImport.update({
+    id: '/blog/shadow-of-the-blue-sea-banish-card-origins',
+    path: '/blog/shadow-of-the-blue-sea-banish-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogShadowOfTheBlueSeaBanishReleaseNewsRoute =
+  BlogShadowOfTheBlueSeaBanishReleaseNewsRouteImport.update({
+    id: '/blog/shadow-of-the-blue-sea-banish-release-news',
+    path: '/blog/shadow-of-the-blue-sea-banish-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogShadowOfTheBlueSeaBanishSetGuideRoute =
+  BlogShadowOfTheBlueSeaBanishSetGuideRouteImport.update({
+    id: '/blog/shadow-of-the-blue-sea-banish-set-guide',
+    path: '/blog/shadow-of-the-blue-sea-banish-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogShadowOfTheBlueSeaRoarCardOriginsRoute =
+  BlogShadowOfTheBlueSeaRoarCardOriginsRouteImport.update({
+    id: '/blog/shadow-of-the-blue-sea-roar-card-origins',
+    path: '/blog/shadow-of-the-blue-sea-roar-card-origins',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogShadowOfTheBlueSeaRoarReleaseNewsRoute =
+  BlogShadowOfTheBlueSeaRoarReleaseNewsRouteImport.update({
+    id: '/blog/shadow-of-the-blue-sea-roar-release-news',
+    path: '/blog/shadow-of-the-blue-sea-roar-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogShadowOfTheBlueSeaRoarSetGuideRoute =
+  BlogShadowOfTheBlueSeaRoarSetGuideRouteImport.update({
+    id: '/blog/shadow-of-the-blue-sea-roar-set-guide',
+    path: '/blog/shadow-of-the-blue-sea-roar-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogSimplifiedVsTraditionalChinesePokemonCardsRoute =
   BlogSimplifiedVsTraditionalChinesePokemonCardsRouteImport.update({
     id: '/blog/simplified-vs-traditional-chinese-pokemon-cards',
@@ -1435,22 +1435,22 @@ const BlogTrueMysterySetGuideRoute = BlogTrueMysterySetGuideRouteImport.update({
   path: '/blog/true-mystery-set-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogVictoryLodestarCardOriginsRoute =
-  BlogVictoryLodestarCardOriginsRouteImport.update({
-    id: '/blog/victory-lodestar-card-origins',
-    path: '/blog/victory-lodestar-card-origins',
+const BlogVictoryStarsCardOriginsRoute =
+  BlogVictoryStarsCardOriginsRouteImport.update({
+    id: '/blog/victory-stars-card-origins',
+    path: '/blog/victory-stars-card-origins',
     getParentRoute: () => rootRouteImport,
   } as any)
-const BlogVictoryLodestarReleaseNewsRoute =
-  BlogVictoryLodestarReleaseNewsRouteImport.update({
-    id: '/blog/victory-lodestar-release-news',
-    path: '/blog/victory-lodestar-release-news',
+const BlogVictoryStarsReleaseNewsRoute =
+  BlogVictoryStarsReleaseNewsRouteImport.update({
+    id: '/blog/victory-stars-release-news',
+    path: '/blog/victory-stars-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
-const BlogVictoryLodestarSetGuideRoute =
-  BlogVictoryLodestarSetGuideRouteImport.update({
-    id: '/blog/victory-lodestar-set-guide',
-    path: '/blog/victory-lodestar-set-guide',
+const BlogVictoryStarsSetGuideRoute =
+  BlogVictoryStarsSetGuideRouteImport.update({
+    id: '/blog/victory-stars-set-guide',
+    path: '/blog/victory-stars-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogVividPortrayalsIndigoCardOriginsRoute =
@@ -1620,6 +1620,18 @@ const SetsChineseBladeAwakeningCsv7Route =
     path: '/sets/chinese/blade-awakening-csv7',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SetsChineseBraveStarsBraveCs5bRoute =
+  SetsChineseBraveStarsBraveCs5bRouteImport.update({
+    id: '/sets/chinese/brave-stars-brave-cs5b',
+    path: '/sets/chinese/brave-stars-brave-cs5b',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SetsChineseBraveStarsCharmCs5aRoute =
+  SetsChineseBraveStarsCharmCs5aRouteImport.update({
+    id: '/sets/chinese/brave-stars-charm-cs5a',
+    path: '/sets/chinese/brave-stars-charm-cs5a',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SetsChineseBrilliantCounterattackCs25Route =
   SetsChineseBrilliantCounterattackCs25RouteImport.update({
     id: '/sets/chinese/brilliant-counterattack-cs2-5',
@@ -1692,22 +1704,10 @@ const SetsChineseFearlessTerastalCsv3Route =
     path: '/sets/chinese/fearless-terastal-csv3',
     getParentRoute: () => rootRouteImport,
   } as any)
-const SetsChineseFlameDanceOfTheEndCs45Route =
-  SetsChineseFlameDanceOfTheEndCs45RouteImport.update({
-    id: '/sets/chinese/flame-dance-of-the-end-cs4-5',
-    path: '/sets/chinese/flame-dance-of-the-end-cs4-5',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SetsChineseGallantGalaxyBraveCs5bRoute =
-  SetsChineseGallantGalaxyBraveCs5bRouteImport.update({
-    id: '/sets/chinese/gallant-galaxy-brave-cs5b',
-    path: '/sets/chinese/gallant-galaxy-brave-cs5b',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SetsChineseGallantGalaxyCharmCs5aRoute =
-  SetsChineseGallantGalaxyCharmCs5aRouteImport.update({
-    id: '/sets/chinese/gallant-galaxy-charm-cs5a',
-    path: '/sets/chinese/gallant-galaxy-charm-cs5a',
+const SetsChineseFinalFlameDanceCs45Route =
+  SetsChineseFinalFlameDanceCs45RouteImport.update({
+    id: '/sets/chinese/final-flame-dance-cs4-5',
+    path: '/sets/chinese/final-flame-dance-cs4-5',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SetsChineseGemVol1Route = SetsChineseGemVol1RouteImport.update({
@@ -1745,40 +1745,22 @@ const SetsChineseGemVol7Route = SetsChineseGemVol7RouteImport.update({
   path: '/sets/chinese/gem-vol-7',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SetsChineseMarineShadowBanishCs6bRoute =
-  SetsChineseMarineShadowBanishCs6bRouteImport.update({
-    id: '/sets/chinese/marine-shadow-banish-cs6b',
-    path: '/sets/chinese/marine-shadow-banish-cs6b',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SetsChineseMarineShadowRoarCs6aRoute =
-  SetsChineseMarineShadowRoarCs6aRouteImport.update({
-    id: '/sets/chinese/marine-shadow-roar-cs6a',
-    path: '/sets/chinese/marine-shadow-roar-cs6a',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const SetsChineseMiracleJourneyCsv2Route =
   SetsChineseMiracleJourneyCsv2RouteImport.update({
     id: '/sets/chinese/miracle-journey-csv2',
     path: '/sets/chinese/miracle-journey-csv2',
     getParentRoute: () => rootRouteImport,
   } as any)
-const SetsChineseOvershadowedRadianceCs55Route =
-  SetsChineseOvershadowedRadianceCs55RouteImport.update({
-    id: '/sets/chinese/overshadowed-radiance-cs5-5',
-    path: '/sets/chinese/overshadowed-radiance-cs5-5',
+const SetsChineseNineColorsGatheringFriendsCs4aRoute =
+  SetsChineseNineColorsGatheringFriendsCs4aRouteImport.update({
+    id: '/sets/chinese/nine-colors-gathering-friends-cs4a',
+    path: '/sets/chinese/nine-colors-gathering-friends-cs4a',
     getParentRoute: () => rootRouteImport,
   } as any)
-const SetsChinesePolychromaticGatheringFriendsCs4aRoute =
-  SetsChinesePolychromaticGatheringFriendsCs4aRouteImport.update({
-    id: '/sets/chinese/polychromatic-gathering-friends-cs4a',
-    path: '/sets/chinese/polychromatic-gathering-friends-cs4a',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SetsChinesePolychromaticGatheringOriginCs4bRoute =
-  SetsChinesePolychromaticGatheringOriginCs4bRouteImport.update({
-    id: '/sets/chinese/polychromatic-gathering-origin-cs4b',
-    path: '/sets/chinese/polychromatic-gathering-origin-cs4b',
+const SetsChineseNineColorsGatheringOriginCs4bRoute =
+  SetsChineseNineColorsGatheringOriginCs4bRouteImport.update({
+    id: '/sets/chinese/nine-colors-gathering-origin-cs4b',
+    path: '/sets/chinese/nine-colors-gathering-origin-cs4b',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SetsChinesePrimordialArtsOvergrowCs3aRoute =
@@ -1805,6 +1787,24 @@ const SetsChineseScorchingSkiesCs35Route =
     path: '/sets/chinese/scorching-skies-cs3-5',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SetsChineseShadowOfGloryCs55Route =
+  SetsChineseShadowOfGloryCs55RouteImport.update({
+    id: '/sets/chinese/shadow-of-glory-cs5-5',
+    path: '/sets/chinese/shadow-of-glory-cs5-5',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SetsChineseShadowOfTheBlueSeaBanishCs6bRoute =
+  SetsChineseShadowOfTheBlueSeaBanishCs6bRouteImport.update({
+    id: '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b',
+    path: '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SetsChineseShadowOfTheBlueSeaRoarCs6aRoute =
+  SetsChineseShadowOfTheBlueSeaRoarCs6aRouteImport.update({
+    id: '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a',
+    path: '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SetsChineseStellarCrystalCsv9Route =
   SetsChineseStellarCrystalCsv9RouteImport.update({
     id: '/sets/chinese/stellar-crystal-csv9',
@@ -1823,10 +1823,10 @@ const SetsChineseTrueMysteryCsv6Route =
     path: '/sets/chinese/true-mystery-csv6',
     getParentRoute: () => rootRouteImport,
   } as any)
-const SetsChineseVictoryLodestarCs65Route =
-  SetsChineseVictoryLodestarCs65RouteImport.update({
-    id: '/sets/chinese/victory-lodestar-cs6-5',
-    path: '/sets/chinese/victory-lodestar-cs6-5',
+const SetsChineseVictoryStarsCs65Route =
+  SetsChineseVictoryStarsCs65RouteImport.update({
+    id: '/sets/chinese/victory-stars-cs6-5',
+    path: '/sets/chinese/victory-stars-cs6-5',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SetsChineseVividPortrayalsIndigoCs2bRoute =
@@ -1930,6 +1930,12 @@ export interface FileRoutesByFullPath {
   '/blog/blade-awakening-card-origins': typeof BlogBladeAwakeningCardOriginsRoute
   '/blog/blade-awakening-release-news': typeof BlogBladeAwakeningReleaseNewsRoute
   '/blog/blade-awakening-set-guide': typeof BlogBladeAwakeningSetGuideRoute
+  '/blog/brave-stars-brave-card-origins': typeof BlogBraveStarsBraveCardOriginsRoute
+  '/blog/brave-stars-brave-release-news': typeof BlogBraveStarsBraveReleaseNewsRoute
+  '/blog/brave-stars-brave-set-guide': typeof BlogBraveStarsBraveSetGuideRoute
+  '/blog/brave-stars-charm-card-origins': typeof BlogBraveStarsCharmCardOriginsRoute
+  '/blog/brave-stars-charm-release-news': typeof BlogBraveStarsCharmReleaseNewsRoute
+  '/blog/brave-stars-charm-set-guide': typeof BlogBraveStarsCharmSetGuideRoute
   '/blog/brilliant-counterattack-card-origins': typeof BlogBrilliantCounterattackCardOriginsRoute
   '/blog/brilliant-counterattack-release-news': typeof BlogBrilliantCounterattackReleaseNewsRoute
   '/blog/brilliant-counterattack-set-guide': typeof BlogBrilliantCounterattackSetGuideRoute
@@ -1982,21 +1988,15 @@ export interface FileRoutesByFullPath {
   '/blog/fearless-terastal-card-origins': typeof BlogFearlessTerastalCardOriginsRoute
   '/blog/fearless-terastal-release-news': typeof BlogFearlessTerastalReleaseNewsRoute
   '/blog/fearless-terastal-set-guide': typeof BlogFearlessTerastalSetGuideRoute
+  '/blog/final-flame-dance-card-origins': typeof BlogFinalFlameDanceCardOriginsRoute
+  '/blog/final-flame-dance-release-news': typeof BlogFinalFlameDanceReleaseNewsRoute
+  '/blog/final-flame-dance-set-guide': typeof BlogFinalFlameDanceSetGuideRoute
   '/blog/first-partner-30th-vol-1-release-news': typeof BlogFirstPartner30thVol1ReleaseNewsRoute
   '/blog/first-partner-30th-vol-2-release-news': typeof BlogFirstPartner30thVol2ReleaseNewsRoute
   '/blog/first-partner-30th-vol-3-release-news': typeof BlogFirstPartner30thVol3ReleaseNewsRoute
-  '/blog/flame-dance-of-the-end-card-origins': typeof BlogFlameDanceOfTheEndCardOriginsRoute
-  '/blog/flame-dance-of-the-end-release-news': typeof BlogFlameDanceOfTheEndReleaseNewsRoute
-  '/blog/flame-dance-of-the-end-set-guide': typeof BlogFlameDanceOfTheEndSetGuideRoute
   '/blog/funism-ditto-palm-size-wonders-release-news': typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   '/blog/funism-first-partner-mini-figures-release-news': typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   '/blog/futuristic-pikachu-box-release-news': typeof BlogFuturisticPikachuBoxReleaseNewsRoute
-  '/blog/gallant-galaxy-brave-card-origins': typeof BlogGallantGalaxyBraveCardOriginsRoute
-  '/blog/gallant-galaxy-brave-release-news': typeof BlogGallantGalaxyBraveReleaseNewsRoute
-  '/blog/gallant-galaxy-brave-set-guide': typeof BlogGallantGalaxyBraveSetGuideRoute
-  '/blog/gallant-galaxy-charm-card-origins': typeof BlogGallantGalaxyCharmCardOriginsRoute
-  '/blog/gallant-galaxy-charm-release-news': typeof BlogGallantGalaxyCharmReleaseNewsRoute
-  '/blog/gallant-galaxy-charm-set-guide': typeof BlogGallantGalaxyCharmSetGuideRoute
   '/blog/gem-badge-set-1-release-news': typeof BlogGemBadgeSet1ReleaseNewsRoute
   '/blog/gem-badge-set-2-release-news': typeof BlogGemBadgeSet2ReleaseNewsRoute
   '/blog/gem-vol-1-card-origins': typeof BlogGemVol1CardOriginsRoute
@@ -2026,32 +2026,23 @@ export interface FileRoutesByFullPath {
   '/blog/journey-gift-boxes-release-news': typeof BlogJourneyGiftBoxesReleaseNewsRoute
   '/blog/lillie-n-battle-box-release-news': typeof BlogLillieNBattleBoxReleaseNewsRoute
   '/blog/lisia-gift-box-release-news': typeof BlogLisiaGiftBoxReleaseNewsRoute
-  '/blog/marine-shadow-banish-card-origins': typeof BlogMarineShadowBanishCardOriginsRoute
-  '/blog/marine-shadow-banish-release-news': typeof BlogMarineShadowBanishReleaseNewsRoute
-  '/blog/marine-shadow-banish-set-guide': typeof BlogMarineShadowBanishSetGuideRoute
-  '/blog/marine-shadow-roar-card-origins': typeof BlogMarineShadowRoarCardOriginsRoute
-  '/blog/marine-shadow-roar-release-news': typeof BlogMarineShadowRoarReleaseNewsRoute
-  '/blog/marine-shadow-roar-set-guide': typeof BlogMarineShadowRoarSetGuideRoute
   '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news': typeof BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute
   '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news': typeof BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute
   '/blog/miracle-journey-card-origins': typeof BlogMiracleJourneyCardOriginsRoute
   '/blog/miracle-journey-release-news': typeof BlogMiracleJourneyReleaseNewsRoute
   '/blog/miracle-journey-set-guide': typeof BlogMiracleJourneySetGuideRoute
+  '/blog/nine-colors-gathering-friends-card-origins': typeof BlogNineColorsGatheringFriendsCardOriginsRoute
+  '/blog/nine-colors-gathering-friends-release-news': typeof BlogNineColorsGatheringFriendsReleaseNewsRoute
+  '/blog/nine-colors-gathering-friends-set-guide': typeof BlogNineColorsGatheringFriendsSetGuideRoute
+  '/blog/nine-colors-gathering-origin-card-origins': typeof BlogNineColorsGatheringOriginCardOriginsRoute
+  '/blog/nine-colors-gathering-origin-release-news': typeof BlogNineColorsGatheringOriginReleaseNewsRoute
+  '/blog/nine-colors-gathering-origin-set-guide': typeof BlogNineColorsGatheringOriginSetGuideRoute
   '/blog/nuzzle-cheeks-plush-card-display-release-news': typeof BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute
   '/blog/ogerpon-mask-gift-box-release-news': typeof BlogOgerponMaskGiftBoxReleaseNewsRoute
-  '/blog/overshadowed-radiance-card-origins': typeof BlogOvershadowedRadianceCardOriginsRoute
-  '/blog/overshadowed-radiance-release-news': typeof BlogOvershadowedRadianceReleaseNewsRoute
-  '/blog/overshadowed-radiance-set-guide': typeof BlogOvershadowedRadianceSetGuideRoute
   '/blog/pikachu-30th-plush-keychain-release-news': typeof BlogPikachu30thPlushKeychainReleaseNewsRoute
   '/blog/pikachu-dream-painting-figures-release-news': typeof BlogPikachuDreamPaintingFiguresReleaseNewsRoute
   '/blog/pikachu-gift-box-release-news': typeof BlogPikachuGiftBoxReleaseNewsRoute
   '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news': typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
-  '/blog/polychromatic-gathering-friends-card-origins': typeof BlogPolychromaticGatheringFriendsCardOriginsRoute
-  '/blog/polychromatic-gathering-friends-release-news': typeof BlogPolychromaticGatheringFriendsReleaseNewsRoute
-  '/blog/polychromatic-gathering-friends-set-guide': typeof BlogPolychromaticGatheringFriendsSetGuideRoute
-  '/blog/polychromatic-gathering-origin-card-origins': typeof BlogPolychromaticGatheringOriginCardOriginsRoute
-  '/blog/polychromatic-gathering-origin-release-news': typeof BlogPolychromaticGatheringOriginReleaseNewsRoute
-  '/blog/polychromatic-gathering-origin-set-guide': typeof BlogPolychromaticGatheringOriginSetGuideRoute
   '/blog/primordial-arts-overgrow-card-origins': typeof BlogPrimordialArtsOvergrowCardOriginsRoute
   '/blog/primordial-arts-overgrow-release-news': typeof BlogPrimordialArtsOvergrowReleaseNewsRoute
   '/blog/primordial-arts-overgrow-set-guide': typeof BlogPrimordialArtsOvergrowSetGuideRoute
@@ -2064,6 +2055,15 @@ export interface FileRoutesByFullPath {
   '/blog/scorching-skies-card-origins': typeof BlogScorchingSkiesCardOriginsRoute
   '/blog/scorching-skies-release-news': typeof BlogScorchingSkiesReleaseNewsRoute
   '/blog/scorching-skies-set-guide': typeof BlogScorchingSkiesSetGuideRoute
+  '/blog/shadow-of-glory-card-origins': typeof BlogShadowOfGloryCardOriginsRoute
+  '/blog/shadow-of-glory-release-news': typeof BlogShadowOfGloryReleaseNewsRoute
+  '/blog/shadow-of-glory-set-guide': typeof BlogShadowOfGlorySetGuideRoute
+  '/blog/shadow-of-the-blue-sea-banish-card-origins': typeof BlogShadowOfTheBlueSeaBanishCardOriginsRoute
+  '/blog/shadow-of-the-blue-sea-banish-release-news': typeof BlogShadowOfTheBlueSeaBanishReleaseNewsRoute
+  '/blog/shadow-of-the-blue-sea-banish-set-guide': typeof BlogShadowOfTheBlueSeaBanishSetGuideRoute
+  '/blog/shadow-of-the-blue-sea-roar-card-origins': typeof BlogShadowOfTheBlueSeaRoarCardOriginsRoute
+  '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
+  '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -2076,9 +2076,9 @@ export interface FileRoutesByFullPath {
   '/blog/true-mystery-card-origins': typeof BlogTrueMysteryCardOriginsRoute
   '/blog/true-mystery-release-news': typeof BlogTrueMysteryReleaseNewsRoute
   '/blog/true-mystery-set-guide': typeof BlogTrueMysterySetGuideRoute
-  '/blog/victory-lodestar-card-origins': typeof BlogVictoryLodestarCardOriginsRoute
-  '/blog/victory-lodestar-release-news': typeof BlogVictoryLodestarReleaseNewsRoute
-  '/blog/victory-lodestar-set-guide': typeof BlogVictoryLodestarSetGuideRoute
+  '/blog/victory-stars-card-origins': typeof BlogVictoryStarsCardOriginsRoute
+  '/blog/victory-stars-release-news': typeof BlogVictoryStarsReleaseNewsRoute
+  '/blog/victory-stars-set-guide': typeof BlogVictoryStarsSetGuideRoute
   '/blog/vivid-portrayals-indigo-card-origins': typeof BlogVividPortrayalsIndigoCardOriginsRoute
   '/blog/vivid-portrayals-indigo-release-news': typeof BlogVividPortrayalsIndigoReleaseNewsRoute
   '/blog/vivid-portrayals-indigo-set-guide': typeof BlogVividPortrayalsIndigoSetGuideRoute
@@ -2109,6 +2109,8 @@ export interface FileRoutesByFullPath {
   '/sets/chinese/black-bolt-csv10-5': typeof SetsChineseBlackBoltCsv105Route
   '/sets/chinese/black-crystal-blaze-csv5': typeof SetsChineseBlackCrystalBlazeCsv5Route
   '/sets/chinese/blade-awakening-csv7': typeof SetsChineseBladeAwakeningCsv7Route
+  '/sets/chinese/brave-stars-brave-cs5b': typeof SetsChineseBraveStarsBraveCs5bRoute
+  '/sets/chinese/brave-stars-charm-cs5a': typeof SetsChineseBraveStarsCharmCs5aRoute
   '/sets/chinese/brilliant-counterattack-cs2-5': typeof SetsChineseBrilliantCounterattackCs25Route
   '/sets/chinese/brilliant-fantasy-csv8': typeof SetsChineseBrilliantFantasyCsv8Route
   '/sets/chinese/chasing-glory-csv10': typeof SetsChineseChasingGloryCsv10Route
@@ -2121,9 +2123,7 @@ export interface FileRoutesByFullPath {
   '/sets/chinese/dynamax-tactics-cs1-5': typeof SetsChineseDynamaxTacticsCs15Route
   '/sets/chinese/eternal-birth-csv1': typeof SetsChineseEternalBirthCsv1Route
   '/sets/chinese/fearless-terastal-csv3': typeof SetsChineseFearlessTerastalCsv3Route
-  '/sets/chinese/flame-dance-of-the-end-cs4-5': typeof SetsChineseFlameDanceOfTheEndCs45Route
-  '/sets/chinese/gallant-galaxy-brave-cs5b': typeof SetsChineseGallantGalaxyBraveCs5bRoute
-  '/sets/chinese/gallant-galaxy-charm-cs5a': typeof SetsChineseGallantGalaxyCharmCs5aRoute
+  '/sets/chinese/final-flame-dance-cs4-5': typeof SetsChineseFinalFlameDanceCs45Route
   '/sets/chinese/gem-vol-1': typeof SetsChineseGemVol1Route
   '/sets/chinese/gem-vol-2': typeof SetsChineseGemVol2Route
   '/sets/chinese/gem-vol-3': typeof SetsChineseGemVol3Route
@@ -2131,20 +2131,20 @@ export interface FileRoutesByFullPath {
   '/sets/chinese/gem-vol-5': typeof SetsChineseGemVol5Route
   '/sets/chinese/gem-vol-6': typeof SetsChineseGemVol6Route
   '/sets/chinese/gem-vol-7': typeof SetsChineseGemVol7Route
-  '/sets/chinese/marine-shadow-banish-cs6b': typeof SetsChineseMarineShadowBanishCs6bRoute
-  '/sets/chinese/marine-shadow-roar-cs6a': typeof SetsChineseMarineShadowRoarCs6aRoute
   '/sets/chinese/miracle-journey-csv2': typeof SetsChineseMiracleJourneyCsv2Route
-  '/sets/chinese/overshadowed-radiance-cs5-5': typeof SetsChineseOvershadowedRadianceCs55Route
-  '/sets/chinese/polychromatic-gathering-friends-cs4a': typeof SetsChinesePolychromaticGatheringFriendsCs4aRoute
-  '/sets/chinese/polychromatic-gathering-origin-cs4b': typeof SetsChinesePolychromaticGatheringOriginCs4bRoute
+  '/sets/chinese/nine-colors-gathering-friends-cs4a': typeof SetsChineseNineColorsGatheringFriendsCs4aRoute
+  '/sets/chinese/nine-colors-gathering-origin-cs4b': typeof SetsChineseNineColorsGatheringOriginCs4bRoute
   '/sets/chinese/primordial-arts-overgrow-cs3a': typeof SetsChinesePrimordialArtsOvergrowCs3aRoute
   '/sets/chinese/primordial-arts-torrent-cs3b': typeof SetsChinesePrimordialArtsTorrentCs3bRoute
   '/sets/chinese/reward-round-csv4': typeof SetsChineseRewardRoundCsv4Route
   '/sets/chinese/scorching-skies-cs3-5': typeof SetsChineseScorchingSkiesCs35Route
+  '/sets/chinese/shadow-of-glory-cs5-5': typeof SetsChineseShadowOfGloryCs55Route
+  '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b': typeof SetsChineseShadowOfTheBlueSeaBanishCs6bRoute
+  '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a': typeof SetsChineseShadowOfTheBlueSeaRoarCs6aRoute
   '/sets/chinese/stellar-crystal-csv9': typeof SetsChineseStellarCrystalCsv9Route
   '/sets/chinese/terastal-gathering-csv9-5': typeof SetsChineseTerastalGatheringCsv95Route
   '/sets/chinese/true-mystery-csv6': typeof SetsChineseTrueMysteryCsv6Route
-  '/sets/chinese/victory-lodestar-cs6-5': typeof SetsChineseVictoryLodestarCs65Route
+  '/sets/chinese/victory-stars-cs6-5': typeof SetsChineseVictoryStarsCs65Route
   '/sets/chinese/vivid-portrayals-indigo-cs2b': typeof SetsChineseVividPortrayalsIndigoCs2bRoute
   '/sets/chinese/vivid-portrayals-obsidian-cs2a': typeof SetsChineseVividPortrayalsObsidianCs2aRoute
   '/sets/chinese/white-flare-csv10-6': typeof SetsChineseWhiteFlareCsv106Route
@@ -2211,6 +2211,12 @@ export interface FileRoutesByTo {
   '/blog/blade-awakening-card-origins': typeof BlogBladeAwakeningCardOriginsRoute
   '/blog/blade-awakening-release-news': typeof BlogBladeAwakeningReleaseNewsRoute
   '/blog/blade-awakening-set-guide': typeof BlogBladeAwakeningSetGuideRoute
+  '/blog/brave-stars-brave-card-origins': typeof BlogBraveStarsBraveCardOriginsRoute
+  '/blog/brave-stars-brave-release-news': typeof BlogBraveStarsBraveReleaseNewsRoute
+  '/blog/brave-stars-brave-set-guide': typeof BlogBraveStarsBraveSetGuideRoute
+  '/blog/brave-stars-charm-card-origins': typeof BlogBraveStarsCharmCardOriginsRoute
+  '/blog/brave-stars-charm-release-news': typeof BlogBraveStarsCharmReleaseNewsRoute
+  '/blog/brave-stars-charm-set-guide': typeof BlogBraveStarsCharmSetGuideRoute
   '/blog/brilliant-counterattack-card-origins': typeof BlogBrilliantCounterattackCardOriginsRoute
   '/blog/brilliant-counterattack-release-news': typeof BlogBrilliantCounterattackReleaseNewsRoute
   '/blog/brilliant-counterattack-set-guide': typeof BlogBrilliantCounterattackSetGuideRoute
@@ -2263,21 +2269,15 @@ export interface FileRoutesByTo {
   '/blog/fearless-terastal-card-origins': typeof BlogFearlessTerastalCardOriginsRoute
   '/blog/fearless-terastal-release-news': typeof BlogFearlessTerastalReleaseNewsRoute
   '/blog/fearless-terastal-set-guide': typeof BlogFearlessTerastalSetGuideRoute
+  '/blog/final-flame-dance-card-origins': typeof BlogFinalFlameDanceCardOriginsRoute
+  '/blog/final-flame-dance-release-news': typeof BlogFinalFlameDanceReleaseNewsRoute
+  '/blog/final-flame-dance-set-guide': typeof BlogFinalFlameDanceSetGuideRoute
   '/blog/first-partner-30th-vol-1-release-news': typeof BlogFirstPartner30thVol1ReleaseNewsRoute
   '/blog/first-partner-30th-vol-2-release-news': typeof BlogFirstPartner30thVol2ReleaseNewsRoute
   '/blog/first-partner-30th-vol-3-release-news': typeof BlogFirstPartner30thVol3ReleaseNewsRoute
-  '/blog/flame-dance-of-the-end-card-origins': typeof BlogFlameDanceOfTheEndCardOriginsRoute
-  '/blog/flame-dance-of-the-end-release-news': typeof BlogFlameDanceOfTheEndReleaseNewsRoute
-  '/blog/flame-dance-of-the-end-set-guide': typeof BlogFlameDanceOfTheEndSetGuideRoute
   '/blog/funism-ditto-palm-size-wonders-release-news': typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   '/blog/funism-first-partner-mini-figures-release-news': typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   '/blog/futuristic-pikachu-box-release-news': typeof BlogFuturisticPikachuBoxReleaseNewsRoute
-  '/blog/gallant-galaxy-brave-card-origins': typeof BlogGallantGalaxyBraveCardOriginsRoute
-  '/blog/gallant-galaxy-brave-release-news': typeof BlogGallantGalaxyBraveReleaseNewsRoute
-  '/blog/gallant-galaxy-brave-set-guide': typeof BlogGallantGalaxyBraveSetGuideRoute
-  '/blog/gallant-galaxy-charm-card-origins': typeof BlogGallantGalaxyCharmCardOriginsRoute
-  '/blog/gallant-galaxy-charm-release-news': typeof BlogGallantGalaxyCharmReleaseNewsRoute
-  '/blog/gallant-galaxy-charm-set-guide': typeof BlogGallantGalaxyCharmSetGuideRoute
   '/blog/gem-badge-set-1-release-news': typeof BlogGemBadgeSet1ReleaseNewsRoute
   '/blog/gem-badge-set-2-release-news': typeof BlogGemBadgeSet2ReleaseNewsRoute
   '/blog/gem-vol-1-card-origins': typeof BlogGemVol1CardOriginsRoute
@@ -2307,32 +2307,23 @@ export interface FileRoutesByTo {
   '/blog/journey-gift-boxes-release-news': typeof BlogJourneyGiftBoxesReleaseNewsRoute
   '/blog/lillie-n-battle-box-release-news': typeof BlogLillieNBattleBoxReleaseNewsRoute
   '/blog/lisia-gift-box-release-news': typeof BlogLisiaGiftBoxReleaseNewsRoute
-  '/blog/marine-shadow-banish-card-origins': typeof BlogMarineShadowBanishCardOriginsRoute
-  '/blog/marine-shadow-banish-release-news': typeof BlogMarineShadowBanishReleaseNewsRoute
-  '/blog/marine-shadow-banish-set-guide': typeof BlogMarineShadowBanishSetGuideRoute
-  '/blog/marine-shadow-roar-card-origins': typeof BlogMarineShadowRoarCardOriginsRoute
-  '/blog/marine-shadow-roar-release-news': typeof BlogMarineShadowRoarReleaseNewsRoute
-  '/blog/marine-shadow-roar-set-guide': typeof BlogMarineShadowRoarSetGuideRoute
   '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news': typeof BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute
   '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news': typeof BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute
   '/blog/miracle-journey-card-origins': typeof BlogMiracleJourneyCardOriginsRoute
   '/blog/miracle-journey-release-news': typeof BlogMiracleJourneyReleaseNewsRoute
   '/blog/miracle-journey-set-guide': typeof BlogMiracleJourneySetGuideRoute
+  '/blog/nine-colors-gathering-friends-card-origins': typeof BlogNineColorsGatheringFriendsCardOriginsRoute
+  '/blog/nine-colors-gathering-friends-release-news': typeof BlogNineColorsGatheringFriendsReleaseNewsRoute
+  '/blog/nine-colors-gathering-friends-set-guide': typeof BlogNineColorsGatheringFriendsSetGuideRoute
+  '/blog/nine-colors-gathering-origin-card-origins': typeof BlogNineColorsGatheringOriginCardOriginsRoute
+  '/blog/nine-colors-gathering-origin-release-news': typeof BlogNineColorsGatheringOriginReleaseNewsRoute
+  '/blog/nine-colors-gathering-origin-set-guide': typeof BlogNineColorsGatheringOriginSetGuideRoute
   '/blog/nuzzle-cheeks-plush-card-display-release-news': typeof BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute
   '/blog/ogerpon-mask-gift-box-release-news': typeof BlogOgerponMaskGiftBoxReleaseNewsRoute
-  '/blog/overshadowed-radiance-card-origins': typeof BlogOvershadowedRadianceCardOriginsRoute
-  '/blog/overshadowed-radiance-release-news': typeof BlogOvershadowedRadianceReleaseNewsRoute
-  '/blog/overshadowed-radiance-set-guide': typeof BlogOvershadowedRadianceSetGuideRoute
   '/blog/pikachu-30th-plush-keychain-release-news': typeof BlogPikachu30thPlushKeychainReleaseNewsRoute
   '/blog/pikachu-dream-painting-figures-release-news': typeof BlogPikachuDreamPaintingFiguresReleaseNewsRoute
   '/blog/pikachu-gift-box-release-news': typeof BlogPikachuGiftBoxReleaseNewsRoute
   '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news': typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
-  '/blog/polychromatic-gathering-friends-card-origins': typeof BlogPolychromaticGatheringFriendsCardOriginsRoute
-  '/blog/polychromatic-gathering-friends-release-news': typeof BlogPolychromaticGatheringFriendsReleaseNewsRoute
-  '/blog/polychromatic-gathering-friends-set-guide': typeof BlogPolychromaticGatheringFriendsSetGuideRoute
-  '/blog/polychromatic-gathering-origin-card-origins': typeof BlogPolychromaticGatheringOriginCardOriginsRoute
-  '/blog/polychromatic-gathering-origin-release-news': typeof BlogPolychromaticGatheringOriginReleaseNewsRoute
-  '/blog/polychromatic-gathering-origin-set-guide': typeof BlogPolychromaticGatheringOriginSetGuideRoute
   '/blog/primordial-arts-overgrow-card-origins': typeof BlogPrimordialArtsOvergrowCardOriginsRoute
   '/blog/primordial-arts-overgrow-release-news': typeof BlogPrimordialArtsOvergrowReleaseNewsRoute
   '/blog/primordial-arts-overgrow-set-guide': typeof BlogPrimordialArtsOvergrowSetGuideRoute
@@ -2345,6 +2336,15 @@ export interface FileRoutesByTo {
   '/blog/scorching-skies-card-origins': typeof BlogScorchingSkiesCardOriginsRoute
   '/blog/scorching-skies-release-news': typeof BlogScorchingSkiesReleaseNewsRoute
   '/blog/scorching-skies-set-guide': typeof BlogScorchingSkiesSetGuideRoute
+  '/blog/shadow-of-glory-card-origins': typeof BlogShadowOfGloryCardOriginsRoute
+  '/blog/shadow-of-glory-release-news': typeof BlogShadowOfGloryReleaseNewsRoute
+  '/blog/shadow-of-glory-set-guide': typeof BlogShadowOfGlorySetGuideRoute
+  '/blog/shadow-of-the-blue-sea-banish-card-origins': typeof BlogShadowOfTheBlueSeaBanishCardOriginsRoute
+  '/blog/shadow-of-the-blue-sea-banish-release-news': typeof BlogShadowOfTheBlueSeaBanishReleaseNewsRoute
+  '/blog/shadow-of-the-blue-sea-banish-set-guide': typeof BlogShadowOfTheBlueSeaBanishSetGuideRoute
+  '/blog/shadow-of-the-blue-sea-roar-card-origins': typeof BlogShadowOfTheBlueSeaRoarCardOriginsRoute
+  '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
+  '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -2357,9 +2357,9 @@ export interface FileRoutesByTo {
   '/blog/true-mystery-card-origins': typeof BlogTrueMysteryCardOriginsRoute
   '/blog/true-mystery-release-news': typeof BlogTrueMysteryReleaseNewsRoute
   '/blog/true-mystery-set-guide': typeof BlogTrueMysterySetGuideRoute
-  '/blog/victory-lodestar-card-origins': typeof BlogVictoryLodestarCardOriginsRoute
-  '/blog/victory-lodestar-release-news': typeof BlogVictoryLodestarReleaseNewsRoute
-  '/blog/victory-lodestar-set-guide': typeof BlogVictoryLodestarSetGuideRoute
+  '/blog/victory-stars-card-origins': typeof BlogVictoryStarsCardOriginsRoute
+  '/blog/victory-stars-release-news': typeof BlogVictoryStarsReleaseNewsRoute
+  '/blog/victory-stars-set-guide': typeof BlogVictoryStarsSetGuideRoute
   '/blog/vivid-portrayals-indigo-card-origins': typeof BlogVividPortrayalsIndigoCardOriginsRoute
   '/blog/vivid-portrayals-indigo-release-news': typeof BlogVividPortrayalsIndigoReleaseNewsRoute
   '/blog/vivid-portrayals-indigo-set-guide': typeof BlogVividPortrayalsIndigoSetGuideRoute
@@ -2390,6 +2390,8 @@ export interface FileRoutesByTo {
   '/sets/chinese/black-bolt-csv10-5': typeof SetsChineseBlackBoltCsv105Route
   '/sets/chinese/black-crystal-blaze-csv5': typeof SetsChineseBlackCrystalBlazeCsv5Route
   '/sets/chinese/blade-awakening-csv7': typeof SetsChineseBladeAwakeningCsv7Route
+  '/sets/chinese/brave-stars-brave-cs5b': typeof SetsChineseBraveStarsBraveCs5bRoute
+  '/sets/chinese/brave-stars-charm-cs5a': typeof SetsChineseBraveStarsCharmCs5aRoute
   '/sets/chinese/brilliant-counterattack-cs2-5': typeof SetsChineseBrilliantCounterattackCs25Route
   '/sets/chinese/brilliant-fantasy-csv8': typeof SetsChineseBrilliantFantasyCsv8Route
   '/sets/chinese/chasing-glory-csv10': typeof SetsChineseChasingGloryCsv10Route
@@ -2402,9 +2404,7 @@ export interface FileRoutesByTo {
   '/sets/chinese/dynamax-tactics-cs1-5': typeof SetsChineseDynamaxTacticsCs15Route
   '/sets/chinese/eternal-birth-csv1': typeof SetsChineseEternalBirthCsv1Route
   '/sets/chinese/fearless-terastal-csv3': typeof SetsChineseFearlessTerastalCsv3Route
-  '/sets/chinese/flame-dance-of-the-end-cs4-5': typeof SetsChineseFlameDanceOfTheEndCs45Route
-  '/sets/chinese/gallant-galaxy-brave-cs5b': typeof SetsChineseGallantGalaxyBraveCs5bRoute
-  '/sets/chinese/gallant-galaxy-charm-cs5a': typeof SetsChineseGallantGalaxyCharmCs5aRoute
+  '/sets/chinese/final-flame-dance-cs4-5': typeof SetsChineseFinalFlameDanceCs45Route
   '/sets/chinese/gem-vol-1': typeof SetsChineseGemVol1Route
   '/sets/chinese/gem-vol-2': typeof SetsChineseGemVol2Route
   '/sets/chinese/gem-vol-3': typeof SetsChineseGemVol3Route
@@ -2412,20 +2412,20 @@ export interface FileRoutesByTo {
   '/sets/chinese/gem-vol-5': typeof SetsChineseGemVol5Route
   '/sets/chinese/gem-vol-6': typeof SetsChineseGemVol6Route
   '/sets/chinese/gem-vol-7': typeof SetsChineseGemVol7Route
-  '/sets/chinese/marine-shadow-banish-cs6b': typeof SetsChineseMarineShadowBanishCs6bRoute
-  '/sets/chinese/marine-shadow-roar-cs6a': typeof SetsChineseMarineShadowRoarCs6aRoute
   '/sets/chinese/miracle-journey-csv2': typeof SetsChineseMiracleJourneyCsv2Route
-  '/sets/chinese/overshadowed-radiance-cs5-5': typeof SetsChineseOvershadowedRadianceCs55Route
-  '/sets/chinese/polychromatic-gathering-friends-cs4a': typeof SetsChinesePolychromaticGatheringFriendsCs4aRoute
-  '/sets/chinese/polychromatic-gathering-origin-cs4b': typeof SetsChinesePolychromaticGatheringOriginCs4bRoute
+  '/sets/chinese/nine-colors-gathering-friends-cs4a': typeof SetsChineseNineColorsGatheringFriendsCs4aRoute
+  '/sets/chinese/nine-colors-gathering-origin-cs4b': typeof SetsChineseNineColorsGatheringOriginCs4bRoute
   '/sets/chinese/primordial-arts-overgrow-cs3a': typeof SetsChinesePrimordialArtsOvergrowCs3aRoute
   '/sets/chinese/primordial-arts-torrent-cs3b': typeof SetsChinesePrimordialArtsTorrentCs3bRoute
   '/sets/chinese/reward-round-csv4': typeof SetsChineseRewardRoundCsv4Route
   '/sets/chinese/scorching-skies-cs3-5': typeof SetsChineseScorchingSkiesCs35Route
+  '/sets/chinese/shadow-of-glory-cs5-5': typeof SetsChineseShadowOfGloryCs55Route
+  '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b': typeof SetsChineseShadowOfTheBlueSeaBanishCs6bRoute
+  '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a': typeof SetsChineseShadowOfTheBlueSeaRoarCs6aRoute
   '/sets/chinese/stellar-crystal-csv9': typeof SetsChineseStellarCrystalCsv9Route
   '/sets/chinese/terastal-gathering-csv9-5': typeof SetsChineseTerastalGatheringCsv95Route
   '/sets/chinese/true-mystery-csv6': typeof SetsChineseTrueMysteryCsv6Route
-  '/sets/chinese/victory-lodestar-cs6-5': typeof SetsChineseVictoryLodestarCs65Route
+  '/sets/chinese/victory-stars-cs6-5': typeof SetsChineseVictoryStarsCs65Route
   '/sets/chinese/vivid-portrayals-indigo-cs2b': typeof SetsChineseVividPortrayalsIndigoCs2bRoute
   '/sets/chinese/vivid-portrayals-obsidian-cs2a': typeof SetsChineseVividPortrayalsObsidianCs2aRoute
   '/sets/chinese/white-flare-csv10-6': typeof SetsChineseWhiteFlareCsv106Route
@@ -2493,6 +2493,12 @@ export interface FileRoutesById {
   '/blog/blade-awakening-card-origins': typeof BlogBladeAwakeningCardOriginsRoute
   '/blog/blade-awakening-release-news': typeof BlogBladeAwakeningReleaseNewsRoute
   '/blog/blade-awakening-set-guide': typeof BlogBladeAwakeningSetGuideRoute
+  '/blog/brave-stars-brave-card-origins': typeof BlogBraveStarsBraveCardOriginsRoute
+  '/blog/brave-stars-brave-release-news': typeof BlogBraveStarsBraveReleaseNewsRoute
+  '/blog/brave-stars-brave-set-guide': typeof BlogBraveStarsBraveSetGuideRoute
+  '/blog/brave-stars-charm-card-origins': typeof BlogBraveStarsCharmCardOriginsRoute
+  '/blog/brave-stars-charm-release-news': typeof BlogBraveStarsCharmReleaseNewsRoute
+  '/blog/brave-stars-charm-set-guide': typeof BlogBraveStarsCharmSetGuideRoute
   '/blog/brilliant-counterattack-card-origins': typeof BlogBrilliantCounterattackCardOriginsRoute
   '/blog/brilliant-counterattack-release-news': typeof BlogBrilliantCounterattackReleaseNewsRoute
   '/blog/brilliant-counterattack-set-guide': typeof BlogBrilliantCounterattackSetGuideRoute
@@ -2545,21 +2551,15 @@ export interface FileRoutesById {
   '/blog/fearless-terastal-card-origins': typeof BlogFearlessTerastalCardOriginsRoute
   '/blog/fearless-terastal-release-news': typeof BlogFearlessTerastalReleaseNewsRoute
   '/blog/fearless-terastal-set-guide': typeof BlogFearlessTerastalSetGuideRoute
+  '/blog/final-flame-dance-card-origins': typeof BlogFinalFlameDanceCardOriginsRoute
+  '/blog/final-flame-dance-release-news': typeof BlogFinalFlameDanceReleaseNewsRoute
+  '/blog/final-flame-dance-set-guide': typeof BlogFinalFlameDanceSetGuideRoute
   '/blog/first-partner-30th-vol-1-release-news': typeof BlogFirstPartner30thVol1ReleaseNewsRoute
   '/blog/first-partner-30th-vol-2-release-news': typeof BlogFirstPartner30thVol2ReleaseNewsRoute
   '/blog/first-partner-30th-vol-3-release-news': typeof BlogFirstPartner30thVol3ReleaseNewsRoute
-  '/blog/flame-dance-of-the-end-card-origins': typeof BlogFlameDanceOfTheEndCardOriginsRoute
-  '/blog/flame-dance-of-the-end-release-news': typeof BlogFlameDanceOfTheEndReleaseNewsRoute
-  '/blog/flame-dance-of-the-end-set-guide': typeof BlogFlameDanceOfTheEndSetGuideRoute
   '/blog/funism-ditto-palm-size-wonders-release-news': typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   '/blog/funism-first-partner-mini-figures-release-news': typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   '/blog/futuristic-pikachu-box-release-news': typeof BlogFuturisticPikachuBoxReleaseNewsRoute
-  '/blog/gallant-galaxy-brave-card-origins': typeof BlogGallantGalaxyBraveCardOriginsRoute
-  '/blog/gallant-galaxy-brave-release-news': typeof BlogGallantGalaxyBraveReleaseNewsRoute
-  '/blog/gallant-galaxy-brave-set-guide': typeof BlogGallantGalaxyBraveSetGuideRoute
-  '/blog/gallant-galaxy-charm-card-origins': typeof BlogGallantGalaxyCharmCardOriginsRoute
-  '/blog/gallant-galaxy-charm-release-news': typeof BlogGallantGalaxyCharmReleaseNewsRoute
-  '/blog/gallant-galaxy-charm-set-guide': typeof BlogGallantGalaxyCharmSetGuideRoute
   '/blog/gem-badge-set-1-release-news': typeof BlogGemBadgeSet1ReleaseNewsRoute
   '/blog/gem-badge-set-2-release-news': typeof BlogGemBadgeSet2ReleaseNewsRoute
   '/blog/gem-vol-1-card-origins': typeof BlogGemVol1CardOriginsRoute
@@ -2589,32 +2589,23 @@ export interface FileRoutesById {
   '/blog/journey-gift-boxes-release-news': typeof BlogJourneyGiftBoxesReleaseNewsRoute
   '/blog/lillie-n-battle-box-release-news': typeof BlogLillieNBattleBoxReleaseNewsRoute
   '/blog/lisia-gift-box-release-news': typeof BlogLisiaGiftBoxReleaseNewsRoute
-  '/blog/marine-shadow-banish-card-origins': typeof BlogMarineShadowBanishCardOriginsRoute
-  '/blog/marine-shadow-banish-release-news': typeof BlogMarineShadowBanishReleaseNewsRoute
-  '/blog/marine-shadow-banish-set-guide': typeof BlogMarineShadowBanishSetGuideRoute
-  '/blog/marine-shadow-roar-card-origins': typeof BlogMarineShadowRoarCardOriginsRoute
-  '/blog/marine-shadow-roar-release-news': typeof BlogMarineShadowRoarReleaseNewsRoute
-  '/blog/marine-shadow-roar-set-guide': typeof BlogMarineShadowRoarSetGuideRoute
   '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news': typeof BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute
   '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news': typeof BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute
   '/blog/miracle-journey-card-origins': typeof BlogMiracleJourneyCardOriginsRoute
   '/blog/miracle-journey-release-news': typeof BlogMiracleJourneyReleaseNewsRoute
   '/blog/miracle-journey-set-guide': typeof BlogMiracleJourneySetGuideRoute
+  '/blog/nine-colors-gathering-friends-card-origins': typeof BlogNineColorsGatheringFriendsCardOriginsRoute
+  '/blog/nine-colors-gathering-friends-release-news': typeof BlogNineColorsGatheringFriendsReleaseNewsRoute
+  '/blog/nine-colors-gathering-friends-set-guide': typeof BlogNineColorsGatheringFriendsSetGuideRoute
+  '/blog/nine-colors-gathering-origin-card-origins': typeof BlogNineColorsGatheringOriginCardOriginsRoute
+  '/blog/nine-colors-gathering-origin-release-news': typeof BlogNineColorsGatheringOriginReleaseNewsRoute
+  '/blog/nine-colors-gathering-origin-set-guide': typeof BlogNineColorsGatheringOriginSetGuideRoute
   '/blog/nuzzle-cheeks-plush-card-display-release-news': typeof BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute
   '/blog/ogerpon-mask-gift-box-release-news': typeof BlogOgerponMaskGiftBoxReleaseNewsRoute
-  '/blog/overshadowed-radiance-card-origins': typeof BlogOvershadowedRadianceCardOriginsRoute
-  '/blog/overshadowed-radiance-release-news': typeof BlogOvershadowedRadianceReleaseNewsRoute
-  '/blog/overshadowed-radiance-set-guide': typeof BlogOvershadowedRadianceSetGuideRoute
   '/blog/pikachu-30th-plush-keychain-release-news': typeof BlogPikachu30thPlushKeychainReleaseNewsRoute
   '/blog/pikachu-dream-painting-figures-release-news': typeof BlogPikachuDreamPaintingFiguresReleaseNewsRoute
   '/blog/pikachu-gift-box-release-news': typeof BlogPikachuGiftBoxReleaseNewsRoute
   '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news': typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
-  '/blog/polychromatic-gathering-friends-card-origins': typeof BlogPolychromaticGatheringFriendsCardOriginsRoute
-  '/blog/polychromatic-gathering-friends-release-news': typeof BlogPolychromaticGatheringFriendsReleaseNewsRoute
-  '/blog/polychromatic-gathering-friends-set-guide': typeof BlogPolychromaticGatheringFriendsSetGuideRoute
-  '/blog/polychromatic-gathering-origin-card-origins': typeof BlogPolychromaticGatheringOriginCardOriginsRoute
-  '/blog/polychromatic-gathering-origin-release-news': typeof BlogPolychromaticGatheringOriginReleaseNewsRoute
-  '/blog/polychromatic-gathering-origin-set-guide': typeof BlogPolychromaticGatheringOriginSetGuideRoute
   '/blog/primordial-arts-overgrow-card-origins': typeof BlogPrimordialArtsOvergrowCardOriginsRoute
   '/blog/primordial-arts-overgrow-release-news': typeof BlogPrimordialArtsOvergrowReleaseNewsRoute
   '/blog/primordial-arts-overgrow-set-guide': typeof BlogPrimordialArtsOvergrowSetGuideRoute
@@ -2627,6 +2618,15 @@ export interface FileRoutesById {
   '/blog/scorching-skies-card-origins': typeof BlogScorchingSkiesCardOriginsRoute
   '/blog/scorching-skies-release-news': typeof BlogScorchingSkiesReleaseNewsRoute
   '/blog/scorching-skies-set-guide': typeof BlogScorchingSkiesSetGuideRoute
+  '/blog/shadow-of-glory-card-origins': typeof BlogShadowOfGloryCardOriginsRoute
+  '/blog/shadow-of-glory-release-news': typeof BlogShadowOfGloryReleaseNewsRoute
+  '/blog/shadow-of-glory-set-guide': typeof BlogShadowOfGlorySetGuideRoute
+  '/blog/shadow-of-the-blue-sea-banish-card-origins': typeof BlogShadowOfTheBlueSeaBanishCardOriginsRoute
+  '/blog/shadow-of-the-blue-sea-banish-release-news': typeof BlogShadowOfTheBlueSeaBanishReleaseNewsRoute
+  '/blog/shadow-of-the-blue-sea-banish-set-guide': typeof BlogShadowOfTheBlueSeaBanishSetGuideRoute
+  '/blog/shadow-of-the-blue-sea-roar-card-origins': typeof BlogShadowOfTheBlueSeaRoarCardOriginsRoute
+  '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
+  '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -2639,9 +2639,9 @@ export interface FileRoutesById {
   '/blog/true-mystery-card-origins': typeof BlogTrueMysteryCardOriginsRoute
   '/blog/true-mystery-release-news': typeof BlogTrueMysteryReleaseNewsRoute
   '/blog/true-mystery-set-guide': typeof BlogTrueMysterySetGuideRoute
-  '/blog/victory-lodestar-card-origins': typeof BlogVictoryLodestarCardOriginsRoute
-  '/blog/victory-lodestar-release-news': typeof BlogVictoryLodestarReleaseNewsRoute
-  '/blog/victory-lodestar-set-guide': typeof BlogVictoryLodestarSetGuideRoute
+  '/blog/victory-stars-card-origins': typeof BlogVictoryStarsCardOriginsRoute
+  '/blog/victory-stars-release-news': typeof BlogVictoryStarsReleaseNewsRoute
+  '/blog/victory-stars-set-guide': typeof BlogVictoryStarsSetGuideRoute
   '/blog/vivid-portrayals-indigo-card-origins': typeof BlogVividPortrayalsIndigoCardOriginsRoute
   '/blog/vivid-portrayals-indigo-release-news': typeof BlogVividPortrayalsIndigoReleaseNewsRoute
   '/blog/vivid-portrayals-indigo-set-guide': typeof BlogVividPortrayalsIndigoSetGuideRoute
@@ -2672,6 +2672,8 @@ export interface FileRoutesById {
   '/sets/chinese/black-bolt-csv10-5': typeof SetsChineseBlackBoltCsv105Route
   '/sets/chinese/black-crystal-blaze-csv5': typeof SetsChineseBlackCrystalBlazeCsv5Route
   '/sets/chinese/blade-awakening-csv7': typeof SetsChineseBladeAwakeningCsv7Route
+  '/sets/chinese/brave-stars-brave-cs5b': typeof SetsChineseBraveStarsBraveCs5bRoute
+  '/sets/chinese/brave-stars-charm-cs5a': typeof SetsChineseBraveStarsCharmCs5aRoute
   '/sets/chinese/brilliant-counterattack-cs2-5': typeof SetsChineseBrilliantCounterattackCs25Route
   '/sets/chinese/brilliant-fantasy-csv8': typeof SetsChineseBrilliantFantasyCsv8Route
   '/sets/chinese/chasing-glory-csv10': typeof SetsChineseChasingGloryCsv10Route
@@ -2684,9 +2686,7 @@ export interface FileRoutesById {
   '/sets/chinese/dynamax-tactics-cs1-5': typeof SetsChineseDynamaxTacticsCs15Route
   '/sets/chinese/eternal-birth-csv1': typeof SetsChineseEternalBirthCsv1Route
   '/sets/chinese/fearless-terastal-csv3': typeof SetsChineseFearlessTerastalCsv3Route
-  '/sets/chinese/flame-dance-of-the-end-cs4-5': typeof SetsChineseFlameDanceOfTheEndCs45Route
-  '/sets/chinese/gallant-galaxy-brave-cs5b': typeof SetsChineseGallantGalaxyBraveCs5bRoute
-  '/sets/chinese/gallant-galaxy-charm-cs5a': typeof SetsChineseGallantGalaxyCharmCs5aRoute
+  '/sets/chinese/final-flame-dance-cs4-5': typeof SetsChineseFinalFlameDanceCs45Route
   '/sets/chinese/gem-vol-1': typeof SetsChineseGemVol1Route
   '/sets/chinese/gem-vol-2': typeof SetsChineseGemVol2Route
   '/sets/chinese/gem-vol-3': typeof SetsChineseGemVol3Route
@@ -2694,20 +2694,20 @@ export interface FileRoutesById {
   '/sets/chinese/gem-vol-5': typeof SetsChineseGemVol5Route
   '/sets/chinese/gem-vol-6': typeof SetsChineseGemVol6Route
   '/sets/chinese/gem-vol-7': typeof SetsChineseGemVol7Route
-  '/sets/chinese/marine-shadow-banish-cs6b': typeof SetsChineseMarineShadowBanishCs6bRoute
-  '/sets/chinese/marine-shadow-roar-cs6a': typeof SetsChineseMarineShadowRoarCs6aRoute
   '/sets/chinese/miracle-journey-csv2': typeof SetsChineseMiracleJourneyCsv2Route
-  '/sets/chinese/overshadowed-radiance-cs5-5': typeof SetsChineseOvershadowedRadianceCs55Route
-  '/sets/chinese/polychromatic-gathering-friends-cs4a': typeof SetsChinesePolychromaticGatheringFriendsCs4aRoute
-  '/sets/chinese/polychromatic-gathering-origin-cs4b': typeof SetsChinesePolychromaticGatheringOriginCs4bRoute
+  '/sets/chinese/nine-colors-gathering-friends-cs4a': typeof SetsChineseNineColorsGatheringFriendsCs4aRoute
+  '/sets/chinese/nine-colors-gathering-origin-cs4b': typeof SetsChineseNineColorsGatheringOriginCs4bRoute
   '/sets/chinese/primordial-arts-overgrow-cs3a': typeof SetsChinesePrimordialArtsOvergrowCs3aRoute
   '/sets/chinese/primordial-arts-torrent-cs3b': typeof SetsChinesePrimordialArtsTorrentCs3bRoute
   '/sets/chinese/reward-round-csv4': typeof SetsChineseRewardRoundCsv4Route
   '/sets/chinese/scorching-skies-cs3-5': typeof SetsChineseScorchingSkiesCs35Route
+  '/sets/chinese/shadow-of-glory-cs5-5': typeof SetsChineseShadowOfGloryCs55Route
+  '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b': typeof SetsChineseShadowOfTheBlueSeaBanishCs6bRoute
+  '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a': typeof SetsChineseShadowOfTheBlueSeaRoarCs6aRoute
   '/sets/chinese/stellar-crystal-csv9': typeof SetsChineseStellarCrystalCsv9Route
   '/sets/chinese/terastal-gathering-csv9-5': typeof SetsChineseTerastalGatheringCsv95Route
   '/sets/chinese/true-mystery-csv6': typeof SetsChineseTrueMysteryCsv6Route
-  '/sets/chinese/victory-lodestar-cs6-5': typeof SetsChineseVictoryLodestarCs65Route
+  '/sets/chinese/victory-stars-cs6-5': typeof SetsChineseVictoryStarsCs65Route
   '/sets/chinese/vivid-portrayals-indigo-cs2b': typeof SetsChineseVividPortrayalsIndigoCs2bRoute
   '/sets/chinese/vivid-portrayals-obsidian-cs2a': typeof SetsChineseVividPortrayalsObsidianCs2aRoute
   '/sets/chinese/white-flare-csv10-6': typeof SetsChineseWhiteFlareCsv106Route
@@ -2776,6 +2776,12 @@ export interface FileRouteTypes {
     | '/blog/blade-awakening-card-origins'
     | '/blog/blade-awakening-release-news'
     | '/blog/blade-awakening-set-guide'
+    | '/blog/brave-stars-brave-card-origins'
+    | '/blog/brave-stars-brave-release-news'
+    | '/blog/brave-stars-brave-set-guide'
+    | '/blog/brave-stars-charm-card-origins'
+    | '/blog/brave-stars-charm-release-news'
+    | '/blog/brave-stars-charm-set-guide'
     | '/blog/brilliant-counterattack-card-origins'
     | '/blog/brilliant-counterattack-release-news'
     | '/blog/brilliant-counterattack-set-guide'
@@ -2828,21 +2834,15 @@ export interface FileRouteTypes {
     | '/blog/fearless-terastal-card-origins'
     | '/blog/fearless-terastal-release-news'
     | '/blog/fearless-terastal-set-guide'
+    | '/blog/final-flame-dance-card-origins'
+    | '/blog/final-flame-dance-release-news'
+    | '/blog/final-flame-dance-set-guide'
     | '/blog/first-partner-30th-vol-1-release-news'
     | '/blog/first-partner-30th-vol-2-release-news'
     | '/blog/first-partner-30th-vol-3-release-news'
-    | '/blog/flame-dance-of-the-end-card-origins'
-    | '/blog/flame-dance-of-the-end-release-news'
-    | '/blog/flame-dance-of-the-end-set-guide'
     | '/blog/funism-ditto-palm-size-wonders-release-news'
     | '/blog/funism-first-partner-mini-figures-release-news'
     | '/blog/futuristic-pikachu-box-release-news'
-    | '/blog/gallant-galaxy-brave-card-origins'
-    | '/blog/gallant-galaxy-brave-release-news'
-    | '/blog/gallant-galaxy-brave-set-guide'
-    | '/blog/gallant-galaxy-charm-card-origins'
-    | '/blog/gallant-galaxy-charm-release-news'
-    | '/blog/gallant-galaxy-charm-set-guide'
     | '/blog/gem-badge-set-1-release-news'
     | '/blog/gem-badge-set-2-release-news'
     | '/blog/gem-vol-1-card-origins'
@@ -2872,32 +2872,23 @@ export interface FileRouteTypes {
     | '/blog/journey-gift-boxes-release-news'
     | '/blog/lillie-n-battle-box-release-news'
     | '/blog/lisia-gift-box-release-news'
-    | '/blog/marine-shadow-banish-card-origins'
-    | '/blog/marine-shadow-banish-release-news'
-    | '/blog/marine-shadow-banish-set-guide'
-    | '/blog/marine-shadow-roar-card-origins'
-    | '/blog/marine-shadow-roar-release-news'
-    | '/blog/marine-shadow-roar-set-guide'
     | '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news'
     | '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news'
     | '/blog/miracle-journey-card-origins'
     | '/blog/miracle-journey-release-news'
     | '/blog/miracle-journey-set-guide'
+    | '/blog/nine-colors-gathering-friends-card-origins'
+    | '/blog/nine-colors-gathering-friends-release-news'
+    | '/blog/nine-colors-gathering-friends-set-guide'
+    | '/blog/nine-colors-gathering-origin-card-origins'
+    | '/blog/nine-colors-gathering-origin-release-news'
+    | '/blog/nine-colors-gathering-origin-set-guide'
     | '/blog/nuzzle-cheeks-plush-card-display-release-news'
     | '/blog/ogerpon-mask-gift-box-release-news'
-    | '/blog/overshadowed-radiance-card-origins'
-    | '/blog/overshadowed-radiance-release-news'
-    | '/blog/overshadowed-radiance-set-guide'
     | '/blog/pikachu-30th-plush-keychain-release-news'
     | '/blog/pikachu-dream-painting-figures-release-news'
     | '/blog/pikachu-gift-box-release-news'
     | '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
-    | '/blog/polychromatic-gathering-friends-card-origins'
-    | '/blog/polychromatic-gathering-friends-release-news'
-    | '/blog/polychromatic-gathering-friends-set-guide'
-    | '/blog/polychromatic-gathering-origin-card-origins'
-    | '/blog/polychromatic-gathering-origin-release-news'
-    | '/blog/polychromatic-gathering-origin-set-guide'
     | '/blog/primordial-arts-overgrow-card-origins'
     | '/blog/primordial-arts-overgrow-release-news'
     | '/blog/primordial-arts-overgrow-set-guide'
@@ -2910,6 +2901,15 @@ export interface FileRouteTypes {
     | '/blog/scorching-skies-card-origins'
     | '/blog/scorching-skies-release-news'
     | '/blog/scorching-skies-set-guide'
+    | '/blog/shadow-of-glory-card-origins'
+    | '/blog/shadow-of-glory-release-news'
+    | '/blog/shadow-of-glory-set-guide'
+    | '/blog/shadow-of-the-blue-sea-banish-card-origins'
+    | '/blog/shadow-of-the-blue-sea-banish-release-news'
+    | '/blog/shadow-of-the-blue-sea-banish-set-guide'
+    | '/blog/shadow-of-the-blue-sea-roar-card-origins'
+    | '/blog/shadow-of-the-blue-sea-roar-release-news'
+    | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -2922,9 +2922,9 @@ export interface FileRouteTypes {
     | '/blog/true-mystery-card-origins'
     | '/blog/true-mystery-release-news'
     | '/blog/true-mystery-set-guide'
-    | '/blog/victory-lodestar-card-origins'
-    | '/blog/victory-lodestar-release-news'
-    | '/blog/victory-lodestar-set-guide'
+    | '/blog/victory-stars-card-origins'
+    | '/blog/victory-stars-release-news'
+    | '/blog/victory-stars-set-guide'
     | '/blog/vivid-portrayals-indigo-card-origins'
     | '/blog/vivid-portrayals-indigo-release-news'
     | '/blog/vivid-portrayals-indigo-set-guide'
@@ -2955,6 +2955,8 @@ export interface FileRouteTypes {
     | '/sets/chinese/black-bolt-csv10-5'
     | '/sets/chinese/black-crystal-blaze-csv5'
     | '/sets/chinese/blade-awakening-csv7'
+    | '/sets/chinese/brave-stars-brave-cs5b'
+    | '/sets/chinese/brave-stars-charm-cs5a'
     | '/sets/chinese/brilliant-counterattack-cs2-5'
     | '/sets/chinese/brilliant-fantasy-csv8'
     | '/sets/chinese/chasing-glory-csv10'
@@ -2967,9 +2969,7 @@ export interface FileRouteTypes {
     | '/sets/chinese/dynamax-tactics-cs1-5'
     | '/sets/chinese/eternal-birth-csv1'
     | '/sets/chinese/fearless-terastal-csv3'
-    | '/sets/chinese/flame-dance-of-the-end-cs4-5'
-    | '/sets/chinese/gallant-galaxy-brave-cs5b'
-    | '/sets/chinese/gallant-galaxy-charm-cs5a'
+    | '/sets/chinese/final-flame-dance-cs4-5'
     | '/sets/chinese/gem-vol-1'
     | '/sets/chinese/gem-vol-2'
     | '/sets/chinese/gem-vol-3'
@@ -2977,20 +2977,20 @@ export interface FileRouteTypes {
     | '/sets/chinese/gem-vol-5'
     | '/sets/chinese/gem-vol-6'
     | '/sets/chinese/gem-vol-7'
-    | '/sets/chinese/marine-shadow-banish-cs6b'
-    | '/sets/chinese/marine-shadow-roar-cs6a'
     | '/sets/chinese/miracle-journey-csv2'
-    | '/sets/chinese/overshadowed-radiance-cs5-5'
-    | '/sets/chinese/polychromatic-gathering-friends-cs4a'
-    | '/sets/chinese/polychromatic-gathering-origin-cs4b'
+    | '/sets/chinese/nine-colors-gathering-friends-cs4a'
+    | '/sets/chinese/nine-colors-gathering-origin-cs4b'
     | '/sets/chinese/primordial-arts-overgrow-cs3a'
     | '/sets/chinese/primordial-arts-torrent-cs3b'
     | '/sets/chinese/reward-round-csv4'
     | '/sets/chinese/scorching-skies-cs3-5'
+    | '/sets/chinese/shadow-of-glory-cs5-5'
+    | '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b'
+    | '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a'
     | '/sets/chinese/stellar-crystal-csv9'
     | '/sets/chinese/terastal-gathering-csv9-5'
     | '/sets/chinese/true-mystery-csv6'
-    | '/sets/chinese/victory-lodestar-cs6-5'
+    | '/sets/chinese/victory-stars-cs6-5'
     | '/sets/chinese/vivid-portrayals-indigo-cs2b'
     | '/sets/chinese/vivid-portrayals-obsidian-cs2a'
     | '/sets/chinese/white-flare-csv10-6'
@@ -3057,6 +3057,12 @@ export interface FileRouteTypes {
     | '/blog/blade-awakening-card-origins'
     | '/blog/blade-awakening-release-news'
     | '/blog/blade-awakening-set-guide'
+    | '/blog/brave-stars-brave-card-origins'
+    | '/blog/brave-stars-brave-release-news'
+    | '/blog/brave-stars-brave-set-guide'
+    | '/blog/brave-stars-charm-card-origins'
+    | '/blog/brave-stars-charm-release-news'
+    | '/blog/brave-stars-charm-set-guide'
     | '/blog/brilliant-counterattack-card-origins'
     | '/blog/brilliant-counterattack-release-news'
     | '/blog/brilliant-counterattack-set-guide'
@@ -3109,21 +3115,15 @@ export interface FileRouteTypes {
     | '/blog/fearless-terastal-card-origins'
     | '/blog/fearless-terastal-release-news'
     | '/blog/fearless-terastal-set-guide'
+    | '/blog/final-flame-dance-card-origins'
+    | '/blog/final-flame-dance-release-news'
+    | '/blog/final-flame-dance-set-guide'
     | '/blog/first-partner-30th-vol-1-release-news'
     | '/blog/first-partner-30th-vol-2-release-news'
     | '/blog/first-partner-30th-vol-3-release-news'
-    | '/blog/flame-dance-of-the-end-card-origins'
-    | '/blog/flame-dance-of-the-end-release-news'
-    | '/blog/flame-dance-of-the-end-set-guide'
     | '/blog/funism-ditto-palm-size-wonders-release-news'
     | '/blog/funism-first-partner-mini-figures-release-news'
     | '/blog/futuristic-pikachu-box-release-news'
-    | '/blog/gallant-galaxy-brave-card-origins'
-    | '/blog/gallant-galaxy-brave-release-news'
-    | '/blog/gallant-galaxy-brave-set-guide'
-    | '/blog/gallant-galaxy-charm-card-origins'
-    | '/blog/gallant-galaxy-charm-release-news'
-    | '/blog/gallant-galaxy-charm-set-guide'
     | '/blog/gem-badge-set-1-release-news'
     | '/blog/gem-badge-set-2-release-news'
     | '/blog/gem-vol-1-card-origins'
@@ -3153,32 +3153,23 @@ export interface FileRouteTypes {
     | '/blog/journey-gift-boxes-release-news'
     | '/blog/lillie-n-battle-box-release-news'
     | '/blog/lisia-gift-box-release-news'
-    | '/blog/marine-shadow-banish-card-origins'
-    | '/blog/marine-shadow-banish-release-news'
-    | '/blog/marine-shadow-banish-set-guide'
-    | '/blog/marine-shadow-roar-card-origins'
-    | '/blog/marine-shadow-roar-release-news'
-    | '/blog/marine-shadow-roar-set-guide'
     | '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news'
     | '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news'
     | '/blog/miracle-journey-card-origins'
     | '/blog/miracle-journey-release-news'
     | '/blog/miracle-journey-set-guide'
+    | '/blog/nine-colors-gathering-friends-card-origins'
+    | '/blog/nine-colors-gathering-friends-release-news'
+    | '/blog/nine-colors-gathering-friends-set-guide'
+    | '/blog/nine-colors-gathering-origin-card-origins'
+    | '/blog/nine-colors-gathering-origin-release-news'
+    | '/blog/nine-colors-gathering-origin-set-guide'
     | '/blog/nuzzle-cheeks-plush-card-display-release-news'
     | '/blog/ogerpon-mask-gift-box-release-news'
-    | '/blog/overshadowed-radiance-card-origins'
-    | '/blog/overshadowed-radiance-release-news'
-    | '/blog/overshadowed-radiance-set-guide'
     | '/blog/pikachu-30th-plush-keychain-release-news'
     | '/blog/pikachu-dream-painting-figures-release-news'
     | '/blog/pikachu-gift-box-release-news'
     | '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
-    | '/blog/polychromatic-gathering-friends-card-origins'
-    | '/blog/polychromatic-gathering-friends-release-news'
-    | '/blog/polychromatic-gathering-friends-set-guide'
-    | '/blog/polychromatic-gathering-origin-card-origins'
-    | '/blog/polychromatic-gathering-origin-release-news'
-    | '/blog/polychromatic-gathering-origin-set-guide'
     | '/blog/primordial-arts-overgrow-card-origins'
     | '/blog/primordial-arts-overgrow-release-news'
     | '/blog/primordial-arts-overgrow-set-guide'
@@ -3191,6 +3182,15 @@ export interface FileRouteTypes {
     | '/blog/scorching-skies-card-origins'
     | '/blog/scorching-skies-release-news'
     | '/blog/scorching-skies-set-guide'
+    | '/blog/shadow-of-glory-card-origins'
+    | '/blog/shadow-of-glory-release-news'
+    | '/blog/shadow-of-glory-set-guide'
+    | '/blog/shadow-of-the-blue-sea-banish-card-origins'
+    | '/blog/shadow-of-the-blue-sea-banish-release-news'
+    | '/blog/shadow-of-the-blue-sea-banish-set-guide'
+    | '/blog/shadow-of-the-blue-sea-roar-card-origins'
+    | '/blog/shadow-of-the-blue-sea-roar-release-news'
+    | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -3203,9 +3203,9 @@ export interface FileRouteTypes {
     | '/blog/true-mystery-card-origins'
     | '/blog/true-mystery-release-news'
     | '/blog/true-mystery-set-guide'
-    | '/blog/victory-lodestar-card-origins'
-    | '/blog/victory-lodestar-release-news'
-    | '/blog/victory-lodestar-set-guide'
+    | '/blog/victory-stars-card-origins'
+    | '/blog/victory-stars-release-news'
+    | '/blog/victory-stars-set-guide'
     | '/blog/vivid-portrayals-indigo-card-origins'
     | '/blog/vivid-portrayals-indigo-release-news'
     | '/blog/vivid-portrayals-indigo-set-guide'
@@ -3236,6 +3236,8 @@ export interface FileRouteTypes {
     | '/sets/chinese/black-bolt-csv10-5'
     | '/sets/chinese/black-crystal-blaze-csv5'
     | '/sets/chinese/blade-awakening-csv7'
+    | '/sets/chinese/brave-stars-brave-cs5b'
+    | '/sets/chinese/brave-stars-charm-cs5a'
     | '/sets/chinese/brilliant-counterattack-cs2-5'
     | '/sets/chinese/brilliant-fantasy-csv8'
     | '/sets/chinese/chasing-glory-csv10'
@@ -3248,9 +3250,7 @@ export interface FileRouteTypes {
     | '/sets/chinese/dynamax-tactics-cs1-5'
     | '/sets/chinese/eternal-birth-csv1'
     | '/sets/chinese/fearless-terastal-csv3'
-    | '/sets/chinese/flame-dance-of-the-end-cs4-5'
-    | '/sets/chinese/gallant-galaxy-brave-cs5b'
-    | '/sets/chinese/gallant-galaxy-charm-cs5a'
+    | '/sets/chinese/final-flame-dance-cs4-5'
     | '/sets/chinese/gem-vol-1'
     | '/sets/chinese/gem-vol-2'
     | '/sets/chinese/gem-vol-3'
@@ -3258,20 +3258,20 @@ export interface FileRouteTypes {
     | '/sets/chinese/gem-vol-5'
     | '/sets/chinese/gem-vol-6'
     | '/sets/chinese/gem-vol-7'
-    | '/sets/chinese/marine-shadow-banish-cs6b'
-    | '/sets/chinese/marine-shadow-roar-cs6a'
     | '/sets/chinese/miracle-journey-csv2'
-    | '/sets/chinese/overshadowed-radiance-cs5-5'
-    | '/sets/chinese/polychromatic-gathering-friends-cs4a'
-    | '/sets/chinese/polychromatic-gathering-origin-cs4b'
+    | '/sets/chinese/nine-colors-gathering-friends-cs4a'
+    | '/sets/chinese/nine-colors-gathering-origin-cs4b'
     | '/sets/chinese/primordial-arts-overgrow-cs3a'
     | '/sets/chinese/primordial-arts-torrent-cs3b'
     | '/sets/chinese/reward-round-csv4'
     | '/sets/chinese/scorching-skies-cs3-5'
+    | '/sets/chinese/shadow-of-glory-cs5-5'
+    | '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b'
+    | '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a'
     | '/sets/chinese/stellar-crystal-csv9'
     | '/sets/chinese/terastal-gathering-csv9-5'
     | '/sets/chinese/true-mystery-csv6'
-    | '/sets/chinese/victory-lodestar-cs6-5'
+    | '/sets/chinese/victory-stars-cs6-5'
     | '/sets/chinese/vivid-portrayals-indigo-cs2b'
     | '/sets/chinese/vivid-portrayals-obsidian-cs2a'
     | '/sets/chinese/white-flare-csv10-6'
@@ -3338,6 +3338,12 @@ export interface FileRouteTypes {
     | '/blog/blade-awakening-card-origins'
     | '/blog/blade-awakening-release-news'
     | '/blog/blade-awakening-set-guide'
+    | '/blog/brave-stars-brave-card-origins'
+    | '/blog/brave-stars-brave-release-news'
+    | '/blog/brave-stars-brave-set-guide'
+    | '/blog/brave-stars-charm-card-origins'
+    | '/blog/brave-stars-charm-release-news'
+    | '/blog/brave-stars-charm-set-guide'
     | '/blog/brilliant-counterattack-card-origins'
     | '/blog/brilliant-counterattack-release-news'
     | '/blog/brilliant-counterattack-set-guide'
@@ -3390,21 +3396,15 @@ export interface FileRouteTypes {
     | '/blog/fearless-terastal-card-origins'
     | '/blog/fearless-terastal-release-news'
     | '/blog/fearless-terastal-set-guide'
+    | '/blog/final-flame-dance-card-origins'
+    | '/blog/final-flame-dance-release-news'
+    | '/blog/final-flame-dance-set-guide'
     | '/blog/first-partner-30th-vol-1-release-news'
     | '/blog/first-partner-30th-vol-2-release-news'
     | '/blog/first-partner-30th-vol-3-release-news'
-    | '/blog/flame-dance-of-the-end-card-origins'
-    | '/blog/flame-dance-of-the-end-release-news'
-    | '/blog/flame-dance-of-the-end-set-guide'
     | '/blog/funism-ditto-palm-size-wonders-release-news'
     | '/blog/funism-first-partner-mini-figures-release-news'
     | '/blog/futuristic-pikachu-box-release-news'
-    | '/blog/gallant-galaxy-brave-card-origins'
-    | '/blog/gallant-galaxy-brave-release-news'
-    | '/blog/gallant-galaxy-brave-set-guide'
-    | '/blog/gallant-galaxy-charm-card-origins'
-    | '/blog/gallant-galaxy-charm-release-news'
-    | '/blog/gallant-galaxy-charm-set-guide'
     | '/blog/gem-badge-set-1-release-news'
     | '/blog/gem-badge-set-2-release-news'
     | '/blog/gem-vol-1-card-origins'
@@ -3434,32 +3434,23 @@ export interface FileRouteTypes {
     | '/blog/journey-gift-boxes-release-news'
     | '/blog/lillie-n-battle-box-release-news'
     | '/blog/lisia-gift-box-release-news'
-    | '/blog/marine-shadow-banish-card-origins'
-    | '/blog/marine-shadow-banish-release-news'
-    | '/blog/marine-shadow-banish-set-guide'
-    | '/blog/marine-shadow-roar-card-origins'
-    | '/blog/marine-shadow-roar-release-news'
-    | '/blog/marine-shadow-roar-set-guide'
     | '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news'
     | '/blog/master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news'
     | '/blog/miracle-journey-card-origins'
     | '/blog/miracle-journey-release-news'
     | '/blog/miracle-journey-set-guide'
+    | '/blog/nine-colors-gathering-friends-card-origins'
+    | '/blog/nine-colors-gathering-friends-release-news'
+    | '/blog/nine-colors-gathering-friends-set-guide'
+    | '/blog/nine-colors-gathering-origin-card-origins'
+    | '/blog/nine-colors-gathering-origin-release-news'
+    | '/blog/nine-colors-gathering-origin-set-guide'
     | '/blog/nuzzle-cheeks-plush-card-display-release-news'
     | '/blog/ogerpon-mask-gift-box-release-news'
-    | '/blog/overshadowed-radiance-card-origins'
-    | '/blog/overshadowed-radiance-release-news'
-    | '/blog/overshadowed-radiance-set-guide'
     | '/blog/pikachu-30th-plush-keychain-release-news'
     | '/blog/pikachu-dream-painting-figures-release-news'
     | '/blog/pikachu-gift-box-release-news'
     | '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
-    | '/blog/polychromatic-gathering-friends-card-origins'
-    | '/blog/polychromatic-gathering-friends-release-news'
-    | '/blog/polychromatic-gathering-friends-set-guide'
-    | '/blog/polychromatic-gathering-origin-card-origins'
-    | '/blog/polychromatic-gathering-origin-release-news'
-    | '/blog/polychromatic-gathering-origin-set-guide'
     | '/blog/primordial-arts-overgrow-card-origins'
     | '/blog/primordial-arts-overgrow-release-news'
     | '/blog/primordial-arts-overgrow-set-guide'
@@ -3472,6 +3463,15 @@ export interface FileRouteTypes {
     | '/blog/scorching-skies-card-origins'
     | '/blog/scorching-skies-release-news'
     | '/blog/scorching-skies-set-guide'
+    | '/blog/shadow-of-glory-card-origins'
+    | '/blog/shadow-of-glory-release-news'
+    | '/blog/shadow-of-glory-set-guide'
+    | '/blog/shadow-of-the-blue-sea-banish-card-origins'
+    | '/blog/shadow-of-the-blue-sea-banish-release-news'
+    | '/blog/shadow-of-the-blue-sea-banish-set-guide'
+    | '/blog/shadow-of-the-blue-sea-roar-card-origins'
+    | '/blog/shadow-of-the-blue-sea-roar-release-news'
+    | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -3484,9 +3484,9 @@ export interface FileRouteTypes {
     | '/blog/true-mystery-card-origins'
     | '/blog/true-mystery-release-news'
     | '/blog/true-mystery-set-guide'
-    | '/blog/victory-lodestar-card-origins'
-    | '/blog/victory-lodestar-release-news'
-    | '/blog/victory-lodestar-set-guide'
+    | '/blog/victory-stars-card-origins'
+    | '/blog/victory-stars-release-news'
+    | '/blog/victory-stars-set-guide'
     | '/blog/vivid-portrayals-indigo-card-origins'
     | '/blog/vivid-portrayals-indigo-release-news'
     | '/blog/vivid-portrayals-indigo-set-guide'
@@ -3517,6 +3517,8 @@ export interface FileRouteTypes {
     | '/sets/chinese/black-bolt-csv10-5'
     | '/sets/chinese/black-crystal-blaze-csv5'
     | '/sets/chinese/blade-awakening-csv7'
+    | '/sets/chinese/brave-stars-brave-cs5b'
+    | '/sets/chinese/brave-stars-charm-cs5a'
     | '/sets/chinese/brilliant-counterattack-cs2-5'
     | '/sets/chinese/brilliant-fantasy-csv8'
     | '/sets/chinese/chasing-glory-csv10'
@@ -3529,9 +3531,7 @@ export interface FileRouteTypes {
     | '/sets/chinese/dynamax-tactics-cs1-5'
     | '/sets/chinese/eternal-birth-csv1'
     | '/sets/chinese/fearless-terastal-csv3'
-    | '/sets/chinese/flame-dance-of-the-end-cs4-5'
-    | '/sets/chinese/gallant-galaxy-brave-cs5b'
-    | '/sets/chinese/gallant-galaxy-charm-cs5a'
+    | '/sets/chinese/final-flame-dance-cs4-5'
     | '/sets/chinese/gem-vol-1'
     | '/sets/chinese/gem-vol-2'
     | '/sets/chinese/gem-vol-3'
@@ -3539,20 +3539,20 @@ export interface FileRouteTypes {
     | '/sets/chinese/gem-vol-5'
     | '/sets/chinese/gem-vol-6'
     | '/sets/chinese/gem-vol-7'
-    | '/sets/chinese/marine-shadow-banish-cs6b'
-    | '/sets/chinese/marine-shadow-roar-cs6a'
     | '/sets/chinese/miracle-journey-csv2'
-    | '/sets/chinese/overshadowed-radiance-cs5-5'
-    | '/sets/chinese/polychromatic-gathering-friends-cs4a'
-    | '/sets/chinese/polychromatic-gathering-origin-cs4b'
+    | '/sets/chinese/nine-colors-gathering-friends-cs4a'
+    | '/sets/chinese/nine-colors-gathering-origin-cs4b'
     | '/sets/chinese/primordial-arts-overgrow-cs3a'
     | '/sets/chinese/primordial-arts-torrent-cs3b'
     | '/sets/chinese/reward-round-csv4'
     | '/sets/chinese/scorching-skies-cs3-5'
+    | '/sets/chinese/shadow-of-glory-cs5-5'
+    | '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b'
+    | '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a'
     | '/sets/chinese/stellar-crystal-csv9'
     | '/sets/chinese/terastal-gathering-csv9-5'
     | '/sets/chinese/true-mystery-csv6'
-    | '/sets/chinese/victory-lodestar-cs6-5'
+    | '/sets/chinese/victory-stars-cs6-5'
     | '/sets/chinese/vivid-portrayals-indigo-cs2b'
     | '/sets/chinese/vivid-portrayals-obsidian-cs2a'
     | '/sets/chinese/white-flare-csv10-6'
@@ -3620,6 +3620,12 @@ export interface RootRouteChildren {
   BlogBladeAwakeningCardOriginsRoute: typeof BlogBladeAwakeningCardOriginsRoute
   BlogBladeAwakeningReleaseNewsRoute: typeof BlogBladeAwakeningReleaseNewsRoute
   BlogBladeAwakeningSetGuideRoute: typeof BlogBladeAwakeningSetGuideRoute
+  BlogBraveStarsBraveCardOriginsRoute: typeof BlogBraveStarsBraveCardOriginsRoute
+  BlogBraveStarsBraveReleaseNewsRoute: typeof BlogBraveStarsBraveReleaseNewsRoute
+  BlogBraveStarsBraveSetGuideRoute: typeof BlogBraveStarsBraveSetGuideRoute
+  BlogBraveStarsCharmCardOriginsRoute: typeof BlogBraveStarsCharmCardOriginsRoute
+  BlogBraveStarsCharmReleaseNewsRoute: typeof BlogBraveStarsCharmReleaseNewsRoute
+  BlogBraveStarsCharmSetGuideRoute: typeof BlogBraveStarsCharmSetGuideRoute
   BlogBrilliantCounterattackCardOriginsRoute: typeof BlogBrilliantCounterattackCardOriginsRoute
   BlogBrilliantCounterattackReleaseNewsRoute: typeof BlogBrilliantCounterattackReleaseNewsRoute
   BlogBrilliantCounterattackSetGuideRoute: typeof BlogBrilliantCounterattackSetGuideRoute
@@ -3672,21 +3678,15 @@ export interface RootRouteChildren {
   BlogFearlessTerastalCardOriginsRoute: typeof BlogFearlessTerastalCardOriginsRoute
   BlogFearlessTerastalReleaseNewsRoute: typeof BlogFearlessTerastalReleaseNewsRoute
   BlogFearlessTerastalSetGuideRoute: typeof BlogFearlessTerastalSetGuideRoute
+  BlogFinalFlameDanceCardOriginsRoute: typeof BlogFinalFlameDanceCardOriginsRoute
+  BlogFinalFlameDanceReleaseNewsRoute: typeof BlogFinalFlameDanceReleaseNewsRoute
+  BlogFinalFlameDanceSetGuideRoute: typeof BlogFinalFlameDanceSetGuideRoute
   BlogFirstPartner30thVol1ReleaseNewsRoute: typeof BlogFirstPartner30thVol1ReleaseNewsRoute
   BlogFirstPartner30thVol2ReleaseNewsRoute: typeof BlogFirstPartner30thVol2ReleaseNewsRoute
   BlogFirstPartner30thVol3ReleaseNewsRoute: typeof BlogFirstPartner30thVol3ReleaseNewsRoute
-  BlogFlameDanceOfTheEndCardOriginsRoute: typeof BlogFlameDanceOfTheEndCardOriginsRoute
-  BlogFlameDanceOfTheEndReleaseNewsRoute: typeof BlogFlameDanceOfTheEndReleaseNewsRoute
-  BlogFlameDanceOfTheEndSetGuideRoute: typeof BlogFlameDanceOfTheEndSetGuideRoute
   BlogFunismDittoPalmSizeWondersReleaseNewsRoute: typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute: typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   BlogFuturisticPikachuBoxReleaseNewsRoute: typeof BlogFuturisticPikachuBoxReleaseNewsRoute
-  BlogGallantGalaxyBraveCardOriginsRoute: typeof BlogGallantGalaxyBraveCardOriginsRoute
-  BlogGallantGalaxyBraveReleaseNewsRoute: typeof BlogGallantGalaxyBraveReleaseNewsRoute
-  BlogGallantGalaxyBraveSetGuideRoute: typeof BlogGallantGalaxyBraveSetGuideRoute
-  BlogGallantGalaxyCharmCardOriginsRoute: typeof BlogGallantGalaxyCharmCardOriginsRoute
-  BlogGallantGalaxyCharmReleaseNewsRoute: typeof BlogGallantGalaxyCharmReleaseNewsRoute
-  BlogGallantGalaxyCharmSetGuideRoute: typeof BlogGallantGalaxyCharmSetGuideRoute
   BlogGemBadgeSet1ReleaseNewsRoute: typeof BlogGemBadgeSet1ReleaseNewsRoute
   BlogGemBadgeSet2ReleaseNewsRoute: typeof BlogGemBadgeSet2ReleaseNewsRoute
   BlogGemVol1CardOriginsRoute: typeof BlogGemVol1CardOriginsRoute
@@ -3716,32 +3716,23 @@ export interface RootRouteChildren {
   BlogJourneyGiftBoxesReleaseNewsRoute: typeof BlogJourneyGiftBoxesReleaseNewsRoute
   BlogLillieNBattleBoxReleaseNewsRoute: typeof BlogLillieNBattleBoxReleaseNewsRoute
   BlogLisiaGiftBoxReleaseNewsRoute: typeof BlogLisiaGiftBoxReleaseNewsRoute
-  BlogMarineShadowBanishCardOriginsRoute: typeof BlogMarineShadowBanishCardOriginsRoute
-  BlogMarineShadowBanishReleaseNewsRoute: typeof BlogMarineShadowBanishReleaseNewsRoute
-  BlogMarineShadowBanishSetGuideRoute: typeof BlogMarineShadowBanishSetGuideRoute
-  BlogMarineShadowRoarCardOriginsRoute: typeof BlogMarineShadowRoarCardOriginsRoute
-  BlogMarineShadowRoarReleaseNewsRoute: typeof BlogMarineShadowRoarReleaseNewsRoute
-  BlogMarineShadowRoarSetGuideRoute: typeof BlogMarineShadowRoarSetGuideRoute
   BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute: typeof BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute
   BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute: typeof BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute
   BlogMiracleJourneyCardOriginsRoute: typeof BlogMiracleJourneyCardOriginsRoute
   BlogMiracleJourneyReleaseNewsRoute: typeof BlogMiracleJourneyReleaseNewsRoute
   BlogMiracleJourneySetGuideRoute: typeof BlogMiracleJourneySetGuideRoute
+  BlogNineColorsGatheringFriendsCardOriginsRoute: typeof BlogNineColorsGatheringFriendsCardOriginsRoute
+  BlogNineColorsGatheringFriendsReleaseNewsRoute: typeof BlogNineColorsGatheringFriendsReleaseNewsRoute
+  BlogNineColorsGatheringFriendsSetGuideRoute: typeof BlogNineColorsGatheringFriendsSetGuideRoute
+  BlogNineColorsGatheringOriginCardOriginsRoute: typeof BlogNineColorsGatheringOriginCardOriginsRoute
+  BlogNineColorsGatheringOriginReleaseNewsRoute: typeof BlogNineColorsGatheringOriginReleaseNewsRoute
+  BlogNineColorsGatheringOriginSetGuideRoute: typeof BlogNineColorsGatheringOriginSetGuideRoute
   BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute: typeof BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute
   BlogOgerponMaskGiftBoxReleaseNewsRoute: typeof BlogOgerponMaskGiftBoxReleaseNewsRoute
-  BlogOvershadowedRadianceCardOriginsRoute: typeof BlogOvershadowedRadianceCardOriginsRoute
-  BlogOvershadowedRadianceReleaseNewsRoute: typeof BlogOvershadowedRadianceReleaseNewsRoute
-  BlogOvershadowedRadianceSetGuideRoute: typeof BlogOvershadowedRadianceSetGuideRoute
   BlogPikachu30thPlushKeychainReleaseNewsRoute: typeof BlogPikachu30thPlushKeychainReleaseNewsRoute
   BlogPikachuDreamPaintingFiguresReleaseNewsRoute: typeof BlogPikachuDreamPaintingFiguresReleaseNewsRoute
   BlogPikachuGiftBoxReleaseNewsRoute: typeof BlogPikachuGiftBoxReleaseNewsRoute
   BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute: typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
-  BlogPolychromaticGatheringFriendsCardOriginsRoute: typeof BlogPolychromaticGatheringFriendsCardOriginsRoute
-  BlogPolychromaticGatheringFriendsReleaseNewsRoute: typeof BlogPolychromaticGatheringFriendsReleaseNewsRoute
-  BlogPolychromaticGatheringFriendsSetGuideRoute: typeof BlogPolychromaticGatheringFriendsSetGuideRoute
-  BlogPolychromaticGatheringOriginCardOriginsRoute: typeof BlogPolychromaticGatheringOriginCardOriginsRoute
-  BlogPolychromaticGatheringOriginReleaseNewsRoute: typeof BlogPolychromaticGatheringOriginReleaseNewsRoute
-  BlogPolychromaticGatheringOriginSetGuideRoute: typeof BlogPolychromaticGatheringOriginSetGuideRoute
   BlogPrimordialArtsOvergrowCardOriginsRoute: typeof BlogPrimordialArtsOvergrowCardOriginsRoute
   BlogPrimordialArtsOvergrowReleaseNewsRoute: typeof BlogPrimordialArtsOvergrowReleaseNewsRoute
   BlogPrimordialArtsOvergrowSetGuideRoute: typeof BlogPrimordialArtsOvergrowSetGuideRoute
@@ -3754,6 +3745,15 @@ export interface RootRouteChildren {
   BlogScorchingSkiesCardOriginsRoute: typeof BlogScorchingSkiesCardOriginsRoute
   BlogScorchingSkiesReleaseNewsRoute: typeof BlogScorchingSkiesReleaseNewsRoute
   BlogScorchingSkiesSetGuideRoute: typeof BlogScorchingSkiesSetGuideRoute
+  BlogShadowOfGloryCardOriginsRoute: typeof BlogShadowOfGloryCardOriginsRoute
+  BlogShadowOfGloryReleaseNewsRoute: typeof BlogShadowOfGloryReleaseNewsRoute
+  BlogShadowOfGlorySetGuideRoute: typeof BlogShadowOfGlorySetGuideRoute
+  BlogShadowOfTheBlueSeaBanishCardOriginsRoute: typeof BlogShadowOfTheBlueSeaBanishCardOriginsRoute
+  BlogShadowOfTheBlueSeaBanishReleaseNewsRoute: typeof BlogShadowOfTheBlueSeaBanishReleaseNewsRoute
+  BlogShadowOfTheBlueSeaBanishSetGuideRoute: typeof BlogShadowOfTheBlueSeaBanishSetGuideRoute
+  BlogShadowOfTheBlueSeaRoarCardOriginsRoute: typeof BlogShadowOfTheBlueSeaRoarCardOriginsRoute
+  BlogShadowOfTheBlueSeaRoarReleaseNewsRoute: typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
+  BlogShadowOfTheBlueSeaRoarSetGuideRoute: typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute: typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   BlogStellarCrystalCardOriginsRoute: typeof BlogStellarCrystalCardOriginsRoute
   BlogStellarCrystalReleaseNewsRoute: typeof BlogStellarCrystalReleaseNewsRoute
@@ -3766,9 +3766,9 @@ export interface RootRouteChildren {
   BlogTrueMysteryCardOriginsRoute: typeof BlogTrueMysteryCardOriginsRoute
   BlogTrueMysteryReleaseNewsRoute: typeof BlogTrueMysteryReleaseNewsRoute
   BlogTrueMysterySetGuideRoute: typeof BlogTrueMysterySetGuideRoute
-  BlogVictoryLodestarCardOriginsRoute: typeof BlogVictoryLodestarCardOriginsRoute
-  BlogVictoryLodestarReleaseNewsRoute: typeof BlogVictoryLodestarReleaseNewsRoute
-  BlogVictoryLodestarSetGuideRoute: typeof BlogVictoryLodestarSetGuideRoute
+  BlogVictoryStarsCardOriginsRoute: typeof BlogVictoryStarsCardOriginsRoute
+  BlogVictoryStarsReleaseNewsRoute: typeof BlogVictoryStarsReleaseNewsRoute
+  BlogVictoryStarsSetGuideRoute: typeof BlogVictoryStarsSetGuideRoute
   BlogVividPortrayalsIndigoCardOriginsRoute: typeof BlogVividPortrayalsIndigoCardOriginsRoute
   BlogVividPortrayalsIndigoReleaseNewsRoute: typeof BlogVividPortrayalsIndigoReleaseNewsRoute
   BlogVividPortrayalsIndigoSetGuideRoute: typeof BlogVividPortrayalsIndigoSetGuideRoute
@@ -3799,6 +3799,8 @@ export interface RootRouteChildren {
   SetsChineseBlackBoltCsv105Route: typeof SetsChineseBlackBoltCsv105Route
   SetsChineseBlackCrystalBlazeCsv5Route: typeof SetsChineseBlackCrystalBlazeCsv5Route
   SetsChineseBladeAwakeningCsv7Route: typeof SetsChineseBladeAwakeningCsv7Route
+  SetsChineseBraveStarsBraveCs5bRoute: typeof SetsChineseBraveStarsBraveCs5bRoute
+  SetsChineseBraveStarsCharmCs5aRoute: typeof SetsChineseBraveStarsCharmCs5aRoute
   SetsChineseBrilliantCounterattackCs25Route: typeof SetsChineseBrilliantCounterattackCs25Route
   SetsChineseBrilliantFantasyCsv8Route: typeof SetsChineseBrilliantFantasyCsv8Route
   SetsChineseChasingGloryCsv10Route: typeof SetsChineseChasingGloryCsv10Route
@@ -3811,9 +3813,7 @@ export interface RootRouteChildren {
   SetsChineseDynamaxTacticsCs15Route: typeof SetsChineseDynamaxTacticsCs15Route
   SetsChineseEternalBirthCsv1Route: typeof SetsChineseEternalBirthCsv1Route
   SetsChineseFearlessTerastalCsv3Route: typeof SetsChineseFearlessTerastalCsv3Route
-  SetsChineseFlameDanceOfTheEndCs45Route: typeof SetsChineseFlameDanceOfTheEndCs45Route
-  SetsChineseGallantGalaxyBraveCs5bRoute: typeof SetsChineseGallantGalaxyBraveCs5bRoute
-  SetsChineseGallantGalaxyCharmCs5aRoute: typeof SetsChineseGallantGalaxyCharmCs5aRoute
+  SetsChineseFinalFlameDanceCs45Route: typeof SetsChineseFinalFlameDanceCs45Route
   SetsChineseGemVol1Route: typeof SetsChineseGemVol1Route
   SetsChineseGemVol2Route: typeof SetsChineseGemVol2Route
   SetsChineseGemVol3Route: typeof SetsChineseGemVol3Route
@@ -3821,20 +3821,20 @@ export interface RootRouteChildren {
   SetsChineseGemVol5Route: typeof SetsChineseGemVol5Route
   SetsChineseGemVol6Route: typeof SetsChineseGemVol6Route
   SetsChineseGemVol7Route: typeof SetsChineseGemVol7Route
-  SetsChineseMarineShadowBanishCs6bRoute: typeof SetsChineseMarineShadowBanishCs6bRoute
-  SetsChineseMarineShadowRoarCs6aRoute: typeof SetsChineseMarineShadowRoarCs6aRoute
   SetsChineseMiracleJourneyCsv2Route: typeof SetsChineseMiracleJourneyCsv2Route
-  SetsChineseOvershadowedRadianceCs55Route: typeof SetsChineseOvershadowedRadianceCs55Route
-  SetsChinesePolychromaticGatheringFriendsCs4aRoute: typeof SetsChinesePolychromaticGatheringFriendsCs4aRoute
-  SetsChinesePolychromaticGatheringOriginCs4bRoute: typeof SetsChinesePolychromaticGatheringOriginCs4bRoute
+  SetsChineseNineColorsGatheringFriendsCs4aRoute: typeof SetsChineseNineColorsGatheringFriendsCs4aRoute
+  SetsChineseNineColorsGatheringOriginCs4bRoute: typeof SetsChineseNineColorsGatheringOriginCs4bRoute
   SetsChinesePrimordialArtsOvergrowCs3aRoute: typeof SetsChinesePrimordialArtsOvergrowCs3aRoute
   SetsChinesePrimordialArtsTorrentCs3bRoute: typeof SetsChinesePrimordialArtsTorrentCs3bRoute
   SetsChineseRewardRoundCsv4Route: typeof SetsChineseRewardRoundCsv4Route
   SetsChineseScorchingSkiesCs35Route: typeof SetsChineseScorchingSkiesCs35Route
+  SetsChineseShadowOfGloryCs55Route: typeof SetsChineseShadowOfGloryCs55Route
+  SetsChineseShadowOfTheBlueSeaBanishCs6bRoute: typeof SetsChineseShadowOfTheBlueSeaBanishCs6bRoute
+  SetsChineseShadowOfTheBlueSeaRoarCs6aRoute: typeof SetsChineseShadowOfTheBlueSeaRoarCs6aRoute
   SetsChineseStellarCrystalCsv9Route: typeof SetsChineseStellarCrystalCsv9Route
   SetsChineseTerastalGatheringCsv95Route: typeof SetsChineseTerastalGatheringCsv95Route
   SetsChineseTrueMysteryCsv6Route: typeof SetsChineseTrueMysteryCsv6Route
-  SetsChineseVictoryLodestarCs65Route: typeof SetsChineseVictoryLodestarCs65Route
+  SetsChineseVictoryStarsCs65Route: typeof SetsChineseVictoryStarsCs65Route
   SetsChineseVividPortrayalsIndigoCs2bRoute: typeof SetsChineseVividPortrayalsIndigoCs2bRoute
   SetsChineseVividPortrayalsObsidianCs2aRoute: typeof SetsChineseVividPortrayalsObsidianCs2aRoute
   SetsChineseWhiteFlareCsv106Route: typeof SetsChineseWhiteFlareCsv106Route
@@ -4236,6 +4236,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogBladeAwakeningSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/brave-stars-brave-card-origins': {
+      id: '/blog/brave-stars-brave-card-origins'
+      path: '/blog/brave-stars-brave-card-origins'
+      fullPath: '/blog/brave-stars-brave-card-origins'
+      preLoaderRoute: typeof BlogBraveStarsBraveCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/brave-stars-brave-release-news': {
+      id: '/blog/brave-stars-brave-release-news'
+      path: '/blog/brave-stars-brave-release-news'
+      fullPath: '/blog/brave-stars-brave-release-news'
+      preLoaderRoute: typeof BlogBraveStarsBraveReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/brave-stars-brave-set-guide': {
+      id: '/blog/brave-stars-brave-set-guide'
+      path: '/blog/brave-stars-brave-set-guide'
+      fullPath: '/blog/brave-stars-brave-set-guide'
+      preLoaderRoute: typeof BlogBraveStarsBraveSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/brave-stars-charm-card-origins': {
+      id: '/blog/brave-stars-charm-card-origins'
+      path: '/blog/brave-stars-charm-card-origins'
+      fullPath: '/blog/brave-stars-charm-card-origins'
+      preLoaderRoute: typeof BlogBraveStarsCharmCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/brave-stars-charm-release-news': {
+      id: '/blog/brave-stars-charm-release-news'
+      path: '/blog/brave-stars-charm-release-news'
+      fullPath: '/blog/brave-stars-charm-release-news'
+      preLoaderRoute: typeof BlogBraveStarsCharmReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/brave-stars-charm-set-guide': {
+      id: '/blog/brave-stars-charm-set-guide'
+      path: '/blog/brave-stars-charm-set-guide'
+      fullPath: '/blog/brave-stars-charm-set-guide'
+      preLoaderRoute: typeof BlogBraveStarsCharmSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/brilliant-counterattack-card-origins': {
       id: '/blog/brilliant-counterattack-card-origins'
       path: '/blog/brilliant-counterattack-card-origins'
@@ -4600,6 +4642,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogFearlessTerastalSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/final-flame-dance-card-origins': {
+      id: '/blog/final-flame-dance-card-origins'
+      path: '/blog/final-flame-dance-card-origins'
+      fullPath: '/blog/final-flame-dance-card-origins'
+      preLoaderRoute: typeof BlogFinalFlameDanceCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/final-flame-dance-release-news': {
+      id: '/blog/final-flame-dance-release-news'
+      path: '/blog/final-flame-dance-release-news'
+      fullPath: '/blog/final-flame-dance-release-news'
+      preLoaderRoute: typeof BlogFinalFlameDanceReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/final-flame-dance-set-guide': {
+      id: '/blog/final-flame-dance-set-guide'
+      path: '/blog/final-flame-dance-set-guide'
+      fullPath: '/blog/final-flame-dance-set-guide'
+      preLoaderRoute: typeof BlogFinalFlameDanceSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/first-partner-30th-vol-1-release-news': {
       id: '/blog/first-partner-30th-vol-1-release-news'
       path: '/blog/first-partner-30th-vol-1-release-news'
@@ -4621,27 +4684,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogFirstPartner30thVol3ReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/flame-dance-of-the-end-card-origins': {
-      id: '/blog/flame-dance-of-the-end-card-origins'
-      path: '/blog/flame-dance-of-the-end-card-origins'
-      fullPath: '/blog/flame-dance-of-the-end-card-origins'
-      preLoaderRoute: typeof BlogFlameDanceOfTheEndCardOriginsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/flame-dance-of-the-end-release-news': {
-      id: '/blog/flame-dance-of-the-end-release-news'
-      path: '/blog/flame-dance-of-the-end-release-news'
-      fullPath: '/blog/flame-dance-of-the-end-release-news'
-      preLoaderRoute: typeof BlogFlameDanceOfTheEndReleaseNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/flame-dance-of-the-end-set-guide': {
-      id: '/blog/flame-dance-of-the-end-set-guide'
-      path: '/blog/flame-dance-of-the-end-set-guide'
-      fullPath: '/blog/flame-dance-of-the-end-set-guide'
-      preLoaderRoute: typeof BlogFlameDanceOfTheEndSetGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/blog/funism-ditto-palm-size-wonders-release-news': {
       id: '/blog/funism-ditto-palm-size-wonders-release-news'
       path: '/blog/funism-ditto-palm-size-wonders-release-news'
@@ -4661,48 +4703,6 @@ declare module '@tanstack/react-router' {
       path: '/blog/futuristic-pikachu-box-release-news'
       fullPath: '/blog/futuristic-pikachu-box-release-news'
       preLoaderRoute: typeof BlogFuturisticPikachuBoxReleaseNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/gallant-galaxy-brave-card-origins': {
-      id: '/blog/gallant-galaxy-brave-card-origins'
-      path: '/blog/gallant-galaxy-brave-card-origins'
-      fullPath: '/blog/gallant-galaxy-brave-card-origins'
-      preLoaderRoute: typeof BlogGallantGalaxyBraveCardOriginsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/gallant-galaxy-brave-release-news': {
-      id: '/blog/gallant-galaxy-brave-release-news'
-      path: '/blog/gallant-galaxy-brave-release-news'
-      fullPath: '/blog/gallant-galaxy-brave-release-news'
-      preLoaderRoute: typeof BlogGallantGalaxyBraveReleaseNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/gallant-galaxy-brave-set-guide': {
-      id: '/blog/gallant-galaxy-brave-set-guide'
-      path: '/blog/gallant-galaxy-brave-set-guide'
-      fullPath: '/blog/gallant-galaxy-brave-set-guide'
-      preLoaderRoute: typeof BlogGallantGalaxyBraveSetGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/gallant-galaxy-charm-card-origins': {
-      id: '/blog/gallant-galaxy-charm-card-origins'
-      path: '/blog/gallant-galaxy-charm-card-origins'
-      fullPath: '/blog/gallant-galaxy-charm-card-origins'
-      preLoaderRoute: typeof BlogGallantGalaxyCharmCardOriginsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/gallant-galaxy-charm-release-news': {
-      id: '/blog/gallant-galaxy-charm-release-news'
-      path: '/blog/gallant-galaxy-charm-release-news'
-      fullPath: '/blog/gallant-galaxy-charm-release-news'
-      preLoaderRoute: typeof BlogGallantGalaxyCharmReleaseNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/gallant-galaxy-charm-set-guide': {
-      id: '/blog/gallant-galaxy-charm-set-guide'
-      path: '/blog/gallant-galaxy-charm-set-guide'
-      fullPath: '/blog/gallant-galaxy-charm-set-guide'
-      preLoaderRoute: typeof BlogGallantGalaxyCharmSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/gem-badge-set-1-release-news': {
@@ -4908,48 +4908,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogLisiaGiftBoxReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/marine-shadow-banish-card-origins': {
-      id: '/blog/marine-shadow-banish-card-origins'
-      path: '/blog/marine-shadow-banish-card-origins'
-      fullPath: '/blog/marine-shadow-banish-card-origins'
-      preLoaderRoute: typeof BlogMarineShadowBanishCardOriginsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/marine-shadow-banish-release-news': {
-      id: '/blog/marine-shadow-banish-release-news'
-      path: '/blog/marine-shadow-banish-release-news'
-      fullPath: '/blog/marine-shadow-banish-release-news'
-      preLoaderRoute: typeof BlogMarineShadowBanishReleaseNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/marine-shadow-banish-set-guide': {
-      id: '/blog/marine-shadow-banish-set-guide'
-      path: '/blog/marine-shadow-banish-set-guide'
-      fullPath: '/blog/marine-shadow-banish-set-guide'
-      preLoaderRoute: typeof BlogMarineShadowBanishSetGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/marine-shadow-roar-card-origins': {
-      id: '/blog/marine-shadow-roar-card-origins'
-      path: '/blog/marine-shadow-roar-card-origins'
-      fullPath: '/blog/marine-shadow-roar-card-origins'
-      preLoaderRoute: typeof BlogMarineShadowRoarCardOriginsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/marine-shadow-roar-release-news': {
-      id: '/blog/marine-shadow-roar-release-news'
-      path: '/blog/marine-shadow-roar-release-news'
-      fullPath: '/blog/marine-shadow-roar-release-news'
-      preLoaderRoute: typeof BlogMarineShadowRoarReleaseNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/marine-shadow-roar-set-guide': {
-      id: '/blog/marine-shadow-roar-set-guide'
-      path: '/blog/marine-shadow-roar-set-guide'
-      fullPath: '/blog/marine-shadow-roar-set-guide'
-      preLoaderRoute: typeof BlogMarineShadowRoarSetGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news': {
       id: '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news'
       path: '/blog/master-strategy-deck-charizard-gardevoir-miraidon-release-news'
@@ -4985,6 +4943,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogMiracleJourneySetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/nine-colors-gathering-friends-card-origins': {
+      id: '/blog/nine-colors-gathering-friends-card-origins'
+      path: '/blog/nine-colors-gathering-friends-card-origins'
+      fullPath: '/blog/nine-colors-gathering-friends-card-origins'
+      preLoaderRoute: typeof BlogNineColorsGatheringFriendsCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/nine-colors-gathering-friends-release-news': {
+      id: '/blog/nine-colors-gathering-friends-release-news'
+      path: '/blog/nine-colors-gathering-friends-release-news'
+      fullPath: '/blog/nine-colors-gathering-friends-release-news'
+      preLoaderRoute: typeof BlogNineColorsGatheringFriendsReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/nine-colors-gathering-friends-set-guide': {
+      id: '/blog/nine-colors-gathering-friends-set-guide'
+      path: '/blog/nine-colors-gathering-friends-set-guide'
+      fullPath: '/blog/nine-colors-gathering-friends-set-guide'
+      preLoaderRoute: typeof BlogNineColorsGatheringFriendsSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/nine-colors-gathering-origin-card-origins': {
+      id: '/blog/nine-colors-gathering-origin-card-origins'
+      path: '/blog/nine-colors-gathering-origin-card-origins'
+      fullPath: '/blog/nine-colors-gathering-origin-card-origins'
+      preLoaderRoute: typeof BlogNineColorsGatheringOriginCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/nine-colors-gathering-origin-release-news': {
+      id: '/blog/nine-colors-gathering-origin-release-news'
+      path: '/blog/nine-colors-gathering-origin-release-news'
+      fullPath: '/blog/nine-colors-gathering-origin-release-news'
+      preLoaderRoute: typeof BlogNineColorsGatheringOriginReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/nine-colors-gathering-origin-set-guide': {
+      id: '/blog/nine-colors-gathering-origin-set-guide'
+      path: '/blog/nine-colors-gathering-origin-set-guide'
+      fullPath: '/blog/nine-colors-gathering-origin-set-guide'
+      preLoaderRoute: typeof BlogNineColorsGatheringOriginSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/nuzzle-cheeks-plush-card-display-release-news': {
       id: '/blog/nuzzle-cheeks-plush-card-display-release-news'
       path: '/blog/nuzzle-cheeks-plush-card-display-release-news'
@@ -4997,27 +4997,6 @@ declare module '@tanstack/react-router' {
       path: '/blog/ogerpon-mask-gift-box-release-news'
       fullPath: '/blog/ogerpon-mask-gift-box-release-news'
       preLoaderRoute: typeof BlogOgerponMaskGiftBoxReleaseNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/overshadowed-radiance-card-origins': {
-      id: '/blog/overshadowed-radiance-card-origins'
-      path: '/blog/overshadowed-radiance-card-origins'
-      fullPath: '/blog/overshadowed-radiance-card-origins'
-      preLoaderRoute: typeof BlogOvershadowedRadianceCardOriginsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/overshadowed-radiance-release-news': {
-      id: '/blog/overshadowed-radiance-release-news'
-      path: '/blog/overshadowed-radiance-release-news'
-      fullPath: '/blog/overshadowed-radiance-release-news'
-      preLoaderRoute: typeof BlogOvershadowedRadianceReleaseNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/overshadowed-radiance-set-guide': {
-      id: '/blog/overshadowed-radiance-set-guide'
-      path: '/blog/overshadowed-radiance-set-guide'
-      fullPath: '/blog/overshadowed-radiance-set-guide'
-      preLoaderRoute: typeof BlogOvershadowedRadianceSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/pikachu-30th-plush-keychain-release-news': {
@@ -5046,48 +5025,6 @@ declare module '@tanstack/react-router' {
       path: '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
       fullPath: '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
       preLoaderRoute: typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/polychromatic-gathering-friends-card-origins': {
-      id: '/blog/polychromatic-gathering-friends-card-origins'
-      path: '/blog/polychromatic-gathering-friends-card-origins'
-      fullPath: '/blog/polychromatic-gathering-friends-card-origins'
-      preLoaderRoute: typeof BlogPolychromaticGatheringFriendsCardOriginsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/polychromatic-gathering-friends-release-news': {
-      id: '/blog/polychromatic-gathering-friends-release-news'
-      path: '/blog/polychromatic-gathering-friends-release-news'
-      fullPath: '/blog/polychromatic-gathering-friends-release-news'
-      preLoaderRoute: typeof BlogPolychromaticGatheringFriendsReleaseNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/polychromatic-gathering-friends-set-guide': {
-      id: '/blog/polychromatic-gathering-friends-set-guide'
-      path: '/blog/polychromatic-gathering-friends-set-guide'
-      fullPath: '/blog/polychromatic-gathering-friends-set-guide'
-      preLoaderRoute: typeof BlogPolychromaticGatheringFriendsSetGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/polychromatic-gathering-origin-card-origins': {
-      id: '/blog/polychromatic-gathering-origin-card-origins'
-      path: '/blog/polychromatic-gathering-origin-card-origins'
-      fullPath: '/blog/polychromatic-gathering-origin-card-origins'
-      preLoaderRoute: typeof BlogPolychromaticGatheringOriginCardOriginsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/polychromatic-gathering-origin-release-news': {
-      id: '/blog/polychromatic-gathering-origin-release-news'
-      path: '/blog/polychromatic-gathering-origin-release-news'
-      fullPath: '/blog/polychromatic-gathering-origin-release-news'
-      preLoaderRoute: typeof BlogPolychromaticGatheringOriginReleaseNewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/polychromatic-gathering-origin-set-guide': {
-      id: '/blog/polychromatic-gathering-origin-set-guide'
-      path: '/blog/polychromatic-gathering-origin-set-guide'
-      fullPath: '/blog/polychromatic-gathering-origin-set-guide'
-      preLoaderRoute: typeof BlogPolychromaticGatheringOriginSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/primordial-arts-overgrow-card-origins': {
@@ -5174,6 +5111,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogScorchingSkiesSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/shadow-of-glory-card-origins': {
+      id: '/blog/shadow-of-glory-card-origins'
+      path: '/blog/shadow-of-glory-card-origins'
+      fullPath: '/blog/shadow-of-glory-card-origins'
+      preLoaderRoute: typeof BlogShadowOfGloryCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/shadow-of-glory-release-news': {
+      id: '/blog/shadow-of-glory-release-news'
+      path: '/blog/shadow-of-glory-release-news'
+      fullPath: '/blog/shadow-of-glory-release-news'
+      preLoaderRoute: typeof BlogShadowOfGloryReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/shadow-of-glory-set-guide': {
+      id: '/blog/shadow-of-glory-set-guide'
+      path: '/blog/shadow-of-glory-set-guide'
+      fullPath: '/blog/shadow-of-glory-set-guide'
+      preLoaderRoute: typeof BlogShadowOfGlorySetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/shadow-of-the-blue-sea-banish-card-origins': {
+      id: '/blog/shadow-of-the-blue-sea-banish-card-origins'
+      path: '/blog/shadow-of-the-blue-sea-banish-card-origins'
+      fullPath: '/blog/shadow-of-the-blue-sea-banish-card-origins'
+      preLoaderRoute: typeof BlogShadowOfTheBlueSeaBanishCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/shadow-of-the-blue-sea-banish-release-news': {
+      id: '/blog/shadow-of-the-blue-sea-banish-release-news'
+      path: '/blog/shadow-of-the-blue-sea-banish-release-news'
+      fullPath: '/blog/shadow-of-the-blue-sea-banish-release-news'
+      preLoaderRoute: typeof BlogShadowOfTheBlueSeaBanishReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/shadow-of-the-blue-sea-banish-set-guide': {
+      id: '/blog/shadow-of-the-blue-sea-banish-set-guide'
+      path: '/blog/shadow-of-the-blue-sea-banish-set-guide'
+      fullPath: '/blog/shadow-of-the-blue-sea-banish-set-guide'
+      preLoaderRoute: typeof BlogShadowOfTheBlueSeaBanishSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/shadow-of-the-blue-sea-roar-card-origins': {
+      id: '/blog/shadow-of-the-blue-sea-roar-card-origins'
+      path: '/blog/shadow-of-the-blue-sea-roar-card-origins'
+      fullPath: '/blog/shadow-of-the-blue-sea-roar-card-origins'
+      preLoaderRoute: typeof BlogShadowOfTheBlueSeaRoarCardOriginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/shadow-of-the-blue-sea-roar-release-news': {
+      id: '/blog/shadow-of-the-blue-sea-roar-release-news'
+      path: '/blog/shadow-of-the-blue-sea-roar-release-news'
+      fullPath: '/blog/shadow-of-the-blue-sea-roar-release-news'
+      preLoaderRoute: typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/shadow-of-the-blue-sea-roar-set-guide': {
+      id: '/blog/shadow-of-the-blue-sea-roar-set-guide'
+      path: '/blog/shadow-of-the-blue-sea-roar-set-guide'
+      fullPath: '/blog/shadow-of-the-blue-sea-roar-set-guide'
+      preLoaderRoute: typeof BlogShadowOfTheBlueSeaRoarSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/simplified-vs-traditional-chinese-pokemon-cards': {
       id: '/blog/simplified-vs-traditional-chinese-pokemon-cards'
       path: '/blog/simplified-vs-traditional-chinese-pokemon-cards'
@@ -5258,25 +5258,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogTrueMysterySetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/victory-lodestar-card-origins': {
-      id: '/blog/victory-lodestar-card-origins'
-      path: '/blog/victory-lodestar-card-origins'
-      fullPath: '/blog/victory-lodestar-card-origins'
-      preLoaderRoute: typeof BlogVictoryLodestarCardOriginsRouteImport
+    '/blog/victory-stars-card-origins': {
+      id: '/blog/victory-stars-card-origins'
+      path: '/blog/victory-stars-card-origins'
+      fullPath: '/blog/victory-stars-card-origins'
+      preLoaderRoute: typeof BlogVictoryStarsCardOriginsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/victory-lodestar-release-news': {
-      id: '/blog/victory-lodestar-release-news'
-      path: '/blog/victory-lodestar-release-news'
-      fullPath: '/blog/victory-lodestar-release-news'
-      preLoaderRoute: typeof BlogVictoryLodestarReleaseNewsRouteImport
+    '/blog/victory-stars-release-news': {
+      id: '/blog/victory-stars-release-news'
+      path: '/blog/victory-stars-release-news'
+      fullPath: '/blog/victory-stars-release-news'
+      preLoaderRoute: typeof BlogVictoryStarsReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/victory-lodestar-set-guide': {
-      id: '/blog/victory-lodestar-set-guide'
-      path: '/blog/victory-lodestar-set-guide'
-      fullPath: '/blog/victory-lodestar-set-guide'
-      preLoaderRoute: typeof BlogVictoryLodestarSetGuideRouteImport
+    '/blog/victory-stars-set-guide': {
+      id: '/blog/victory-stars-set-guide'
+      path: '/blog/victory-stars-set-guide'
+      fullPath: '/blog/victory-stars-set-guide'
+      preLoaderRoute: typeof BlogVictoryStarsSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/vivid-portrayals-indigo-card-origins': {
@@ -5496,6 +5496,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SetsChineseBladeAwakeningCsv7RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sets/chinese/brave-stars-brave-cs5b': {
+      id: '/sets/chinese/brave-stars-brave-cs5b'
+      path: '/sets/chinese/brave-stars-brave-cs5b'
+      fullPath: '/sets/chinese/brave-stars-brave-cs5b'
+      preLoaderRoute: typeof SetsChineseBraveStarsBraveCs5bRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sets/chinese/brave-stars-charm-cs5a': {
+      id: '/sets/chinese/brave-stars-charm-cs5a'
+      path: '/sets/chinese/brave-stars-charm-cs5a'
+      fullPath: '/sets/chinese/brave-stars-charm-cs5a'
+      preLoaderRoute: typeof SetsChineseBraveStarsCharmCs5aRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sets/chinese/brilliant-counterattack-cs2-5': {
       id: '/sets/chinese/brilliant-counterattack-cs2-5'
       path: '/sets/chinese/brilliant-counterattack-cs2-5'
@@ -5580,25 +5594,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SetsChineseFearlessTerastalCsv3RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sets/chinese/flame-dance-of-the-end-cs4-5': {
-      id: '/sets/chinese/flame-dance-of-the-end-cs4-5'
-      path: '/sets/chinese/flame-dance-of-the-end-cs4-5'
-      fullPath: '/sets/chinese/flame-dance-of-the-end-cs4-5'
-      preLoaderRoute: typeof SetsChineseFlameDanceOfTheEndCs45RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sets/chinese/gallant-galaxy-brave-cs5b': {
-      id: '/sets/chinese/gallant-galaxy-brave-cs5b'
-      path: '/sets/chinese/gallant-galaxy-brave-cs5b'
-      fullPath: '/sets/chinese/gallant-galaxy-brave-cs5b'
-      preLoaderRoute: typeof SetsChineseGallantGalaxyBraveCs5bRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sets/chinese/gallant-galaxy-charm-cs5a': {
-      id: '/sets/chinese/gallant-galaxy-charm-cs5a'
-      path: '/sets/chinese/gallant-galaxy-charm-cs5a'
-      fullPath: '/sets/chinese/gallant-galaxy-charm-cs5a'
-      preLoaderRoute: typeof SetsChineseGallantGalaxyCharmCs5aRouteImport
+    '/sets/chinese/final-flame-dance-cs4-5': {
+      id: '/sets/chinese/final-flame-dance-cs4-5'
+      path: '/sets/chinese/final-flame-dance-cs4-5'
+      fullPath: '/sets/chinese/final-flame-dance-cs4-5'
+      preLoaderRoute: typeof SetsChineseFinalFlameDanceCs45RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sets/chinese/gem-vol-1': {
@@ -5650,20 +5650,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SetsChineseGemVol7RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sets/chinese/marine-shadow-banish-cs6b': {
-      id: '/sets/chinese/marine-shadow-banish-cs6b'
-      path: '/sets/chinese/marine-shadow-banish-cs6b'
-      fullPath: '/sets/chinese/marine-shadow-banish-cs6b'
-      preLoaderRoute: typeof SetsChineseMarineShadowBanishCs6bRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sets/chinese/marine-shadow-roar-cs6a': {
-      id: '/sets/chinese/marine-shadow-roar-cs6a'
-      path: '/sets/chinese/marine-shadow-roar-cs6a'
-      fullPath: '/sets/chinese/marine-shadow-roar-cs6a'
-      preLoaderRoute: typeof SetsChineseMarineShadowRoarCs6aRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/sets/chinese/miracle-journey-csv2': {
       id: '/sets/chinese/miracle-journey-csv2'
       path: '/sets/chinese/miracle-journey-csv2'
@@ -5671,25 +5657,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SetsChineseMiracleJourneyCsv2RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sets/chinese/overshadowed-radiance-cs5-5': {
-      id: '/sets/chinese/overshadowed-radiance-cs5-5'
-      path: '/sets/chinese/overshadowed-radiance-cs5-5'
-      fullPath: '/sets/chinese/overshadowed-radiance-cs5-5'
-      preLoaderRoute: typeof SetsChineseOvershadowedRadianceCs55RouteImport
+    '/sets/chinese/nine-colors-gathering-friends-cs4a': {
+      id: '/sets/chinese/nine-colors-gathering-friends-cs4a'
+      path: '/sets/chinese/nine-colors-gathering-friends-cs4a'
+      fullPath: '/sets/chinese/nine-colors-gathering-friends-cs4a'
+      preLoaderRoute: typeof SetsChineseNineColorsGatheringFriendsCs4aRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sets/chinese/polychromatic-gathering-friends-cs4a': {
-      id: '/sets/chinese/polychromatic-gathering-friends-cs4a'
-      path: '/sets/chinese/polychromatic-gathering-friends-cs4a'
-      fullPath: '/sets/chinese/polychromatic-gathering-friends-cs4a'
-      preLoaderRoute: typeof SetsChinesePolychromaticGatheringFriendsCs4aRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sets/chinese/polychromatic-gathering-origin-cs4b': {
-      id: '/sets/chinese/polychromatic-gathering-origin-cs4b'
-      path: '/sets/chinese/polychromatic-gathering-origin-cs4b'
-      fullPath: '/sets/chinese/polychromatic-gathering-origin-cs4b'
-      preLoaderRoute: typeof SetsChinesePolychromaticGatheringOriginCs4bRouteImport
+    '/sets/chinese/nine-colors-gathering-origin-cs4b': {
+      id: '/sets/chinese/nine-colors-gathering-origin-cs4b'
+      path: '/sets/chinese/nine-colors-gathering-origin-cs4b'
+      fullPath: '/sets/chinese/nine-colors-gathering-origin-cs4b'
+      preLoaderRoute: typeof SetsChineseNineColorsGatheringOriginCs4bRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sets/chinese/primordial-arts-overgrow-cs3a': {
@@ -5720,6 +5699,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SetsChineseScorchingSkiesCs35RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sets/chinese/shadow-of-glory-cs5-5': {
+      id: '/sets/chinese/shadow-of-glory-cs5-5'
+      path: '/sets/chinese/shadow-of-glory-cs5-5'
+      fullPath: '/sets/chinese/shadow-of-glory-cs5-5'
+      preLoaderRoute: typeof SetsChineseShadowOfGloryCs55RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b': {
+      id: '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b'
+      path: '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b'
+      fullPath: '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b'
+      preLoaderRoute: typeof SetsChineseShadowOfTheBlueSeaBanishCs6bRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a': {
+      id: '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a'
+      path: '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a'
+      fullPath: '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a'
+      preLoaderRoute: typeof SetsChineseShadowOfTheBlueSeaRoarCs6aRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sets/chinese/stellar-crystal-csv9': {
       id: '/sets/chinese/stellar-crystal-csv9'
       path: '/sets/chinese/stellar-crystal-csv9'
@@ -5741,11 +5741,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SetsChineseTrueMysteryCsv6RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sets/chinese/victory-lodestar-cs6-5': {
-      id: '/sets/chinese/victory-lodestar-cs6-5'
-      path: '/sets/chinese/victory-lodestar-cs6-5'
-      fullPath: '/sets/chinese/victory-lodestar-cs6-5'
-      preLoaderRoute: typeof SetsChineseVictoryLodestarCs65RouteImport
+    '/sets/chinese/victory-stars-cs6-5': {
+      id: '/sets/chinese/victory-stars-cs6-5'
+      path: '/sets/chinese/victory-stars-cs6-5'
+      fullPath: '/sets/chinese/victory-stars-cs6-5'
+      preLoaderRoute: typeof SetsChineseVictoryStarsCs65RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sets/chinese/vivid-portrayals-indigo-cs2b': {
@@ -5863,6 +5863,12 @@ const rootRouteChildren: RootRouteChildren = {
   BlogBladeAwakeningCardOriginsRoute: BlogBladeAwakeningCardOriginsRoute,
   BlogBladeAwakeningReleaseNewsRoute: BlogBladeAwakeningReleaseNewsRoute,
   BlogBladeAwakeningSetGuideRoute: BlogBladeAwakeningSetGuideRoute,
+  BlogBraveStarsBraveCardOriginsRoute: BlogBraveStarsBraveCardOriginsRoute,
+  BlogBraveStarsBraveReleaseNewsRoute: BlogBraveStarsBraveReleaseNewsRoute,
+  BlogBraveStarsBraveSetGuideRoute: BlogBraveStarsBraveSetGuideRoute,
+  BlogBraveStarsCharmCardOriginsRoute: BlogBraveStarsCharmCardOriginsRoute,
+  BlogBraveStarsCharmReleaseNewsRoute: BlogBraveStarsCharmReleaseNewsRoute,
+  BlogBraveStarsCharmSetGuideRoute: BlogBraveStarsCharmSetGuideRoute,
   BlogBrilliantCounterattackCardOriginsRoute:
     BlogBrilliantCounterattackCardOriginsRoute,
   BlogBrilliantCounterattackReleaseNewsRoute:
@@ -5933,33 +5939,21 @@ const rootRouteChildren: RootRouteChildren = {
   BlogFearlessTerastalCardOriginsRoute: BlogFearlessTerastalCardOriginsRoute,
   BlogFearlessTerastalReleaseNewsRoute: BlogFearlessTerastalReleaseNewsRoute,
   BlogFearlessTerastalSetGuideRoute: BlogFearlessTerastalSetGuideRoute,
+  BlogFinalFlameDanceCardOriginsRoute: BlogFinalFlameDanceCardOriginsRoute,
+  BlogFinalFlameDanceReleaseNewsRoute: BlogFinalFlameDanceReleaseNewsRoute,
+  BlogFinalFlameDanceSetGuideRoute: BlogFinalFlameDanceSetGuideRoute,
   BlogFirstPartner30thVol1ReleaseNewsRoute:
     BlogFirstPartner30thVol1ReleaseNewsRoute,
   BlogFirstPartner30thVol2ReleaseNewsRoute:
     BlogFirstPartner30thVol2ReleaseNewsRoute,
   BlogFirstPartner30thVol3ReleaseNewsRoute:
     BlogFirstPartner30thVol3ReleaseNewsRoute,
-  BlogFlameDanceOfTheEndCardOriginsRoute:
-    BlogFlameDanceOfTheEndCardOriginsRoute,
-  BlogFlameDanceOfTheEndReleaseNewsRoute:
-    BlogFlameDanceOfTheEndReleaseNewsRoute,
-  BlogFlameDanceOfTheEndSetGuideRoute: BlogFlameDanceOfTheEndSetGuideRoute,
   BlogFunismDittoPalmSizeWondersReleaseNewsRoute:
     BlogFunismDittoPalmSizeWondersReleaseNewsRoute,
   BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute:
     BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute,
   BlogFuturisticPikachuBoxReleaseNewsRoute:
     BlogFuturisticPikachuBoxReleaseNewsRoute,
-  BlogGallantGalaxyBraveCardOriginsRoute:
-    BlogGallantGalaxyBraveCardOriginsRoute,
-  BlogGallantGalaxyBraveReleaseNewsRoute:
-    BlogGallantGalaxyBraveReleaseNewsRoute,
-  BlogGallantGalaxyBraveSetGuideRoute: BlogGallantGalaxyBraveSetGuideRoute,
-  BlogGallantGalaxyCharmCardOriginsRoute:
-    BlogGallantGalaxyCharmCardOriginsRoute,
-  BlogGallantGalaxyCharmReleaseNewsRoute:
-    BlogGallantGalaxyCharmReleaseNewsRoute,
-  BlogGallantGalaxyCharmSetGuideRoute: BlogGallantGalaxyCharmSetGuideRoute,
   BlogGemBadgeSet1ReleaseNewsRoute: BlogGemBadgeSet1ReleaseNewsRoute,
   BlogGemBadgeSet2ReleaseNewsRoute: BlogGemBadgeSet2ReleaseNewsRoute,
   BlogGemVol1CardOriginsRoute: BlogGemVol1CardOriginsRoute,
@@ -5991,14 +5985,6 @@ const rootRouteChildren: RootRouteChildren = {
   BlogJourneyGiftBoxesReleaseNewsRoute: BlogJourneyGiftBoxesReleaseNewsRoute,
   BlogLillieNBattleBoxReleaseNewsRoute: BlogLillieNBattleBoxReleaseNewsRoute,
   BlogLisiaGiftBoxReleaseNewsRoute: BlogLisiaGiftBoxReleaseNewsRoute,
-  BlogMarineShadowBanishCardOriginsRoute:
-    BlogMarineShadowBanishCardOriginsRoute,
-  BlogMarineShadowBanishReleaseNewsRoute:
-    BlogMarineShadowBanishReleaseNewsRoute,
-  BlogMarineShadowBanishSetGuideRoute: BlogMarineShadowBanishSetGuideRoute,
-  BlogMarineShadowRoarCardOriginsRoute: BlogMarineShadowRoarCardOriginsRoute,
-  BlogMarineShadowRoarReleaseNewsRoute: BlogMarineShadowRoarReleaseNewsRoute,
-  BlogMarineShadowRoarSetGuideRoute: BlogMarineShadowRoarSetGuideRoute,
   BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute:
     BlogMasterStrategyDeckCharizardGardevoirMiraidonReleaseNewsRoute,
   BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsRoute:
@@ -6006,15 +5992,22 @@ const rootRouteChildren: RootRouteChildren = {
   BlogMiracleJourneyCardOriginsRoute: BlogMiracleJourneyCardOriginsRoute,
   BlogMiracleJourneyReleaseNewsRoute: BlogMiracleJourneyReleaseNewsRoute,
   BlogMiracleJourneySetGuideRoute: BlogMiracleJourneySetGuideRoute,
+  BlogNineColorsGatheringFriendsCardOriginsRoute:
+    BlogNineColorsGatheringFriendsCardOriginsRoute,
+  BlogNineColorsGatheringFriendsReleaseNewsRoute:
+    BlogNineColorsGatheringFriendsReleaseNewsRoute,
+  BlogNineColorsGatheringFriendsSetGuideRoute:
+    BlogNineColorsGatheringFriendsSetGuideRoute,
+  BlogNineColorsGatheringOriginCardOriginsRoute:
+    BlogNineColorsGatheringOriginCardOriginsRoute,
+  BlogNineColorsGatheringOriginReleaseNewsRoute:
+    BlogNineColorsGatheringOriginReleaseNewsRoute,
+  BlogNineColorsGatheringOriginSetGuideRoute:
+    BlogNineColorsGatheringOriginSetGuideRoute,
   BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute:
     BlogNuzzleCheeksPlushCardDisplayReleaseNewsRoute,
   BlogOgerponMaskGiftBoxReleaseNewsRoute:
     BlogOgerponMaskGiftBoxReleaseNewsRoute,
-  BlogOvershadowedRadianceCardOriginsRoute:
-    BlogOvershadowedRadianceCardOriginsRoute,
-  BlogOvershadowedRadianceReleaseNewsRoute:
-    BlogOvershadowedRadianceReleaseNewsRoute,
-  BlogOvershadowedRadianceSetGuideRoute: BlogOvershadowedRadianceSetGuideRoute,
   BlogPikachu30thPlushKeychainReleaseNewsRoute:
     BlogPikachu30thPlushKeychainReleaseNewsRoute,
   BlogPikachuDreamPaintingFiguresReleaseNewsRoute:
@@ -6022,18 +6015,6 @@ const rootRouteChildren: RootRouteChildren = {
   BlogPikachuGiftBoxReleaseNewsRoute: BlogPikachuGiftBoxReleaseNewsRoute,
   BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute:
     BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute,
-  BlogPolychromaticGatheringFriendsCardOriginsRoute:
-    BlogPolychromaticGatheringFriendsCardOriginsRoute,
-  BlogPolychromaticGatheringFriendsReleaseNewsRoute:
-    BlogPolychromaticGatheringFriendsReleaseNewsRoute,
-  BlogPolychromaticGatheringFriendsSetGuideRoute:
-    BlogPolychromaticGatheringFriendsSetGuideRoute,
-  BlogPolychromaticGatheringOriginCardOriginsRoute:
-    BlogPolychromaticGatheringOriginCardOriginsRoute,
-  BlogPolychromaticGatheringOriginReleaseNewsRoute:
-    BlogPolychromaticGatheringOriginReleaseNewsRoute,
-  BlogPolychromaticGatheringOriginSetGuideRoute:
-    BlogPolychromaticGatheringOriginSetGuideRoute,
   BlogPrimordialArtsOvergrowCardOriginsRoute:
     BlogPrimordialArtsOvergrowCardOriginsRoute,
   BlogPrimordialArtsOvergrowReleaseNewsRoute:
@@ -6052,6 +6033,21 @@ const rootRouteChildren: RootRouteChildren = {
   BlogScorchingSkiesCardOriginsRoute: BlogScorchingSkiesCardOriginsRoute,
   BlogScorchingSkiesReleaseNewsRoute: BlogScorchingSkiesReleaseNewsRoute,
   BlogScorchingSkiesSetGuideRoute: BlogScorchingSkiesSetGuideRoute,
+  BlogShadowOfGloryCardOriginsRoute: BlogShadowOfGloryCardOriginsRoute,
+  BlogShadowOfGloryReleaseNewsRoute: BlogShadowOfGloryReleaseNewsRoute,
+  BlogShadowOfGlorySetGuideRoute: BlogShadowOfGlorySetGuideRoute,
+  BlogShadowOfTheBlueSeaBanishCardOriginsRoute:
+    BlogShadowOfTheBlueSeaBanishCardOriginsRoute,
+  BlogShadowOfTheBlueSeaBanishReleaseNewsRoute:
+    BlogShadowOfTheBlueSeaBanishReleaseNewsRoute,
+  BlogShadowOfTheBlueSeaBanishSetGuideRoute:
+    BlogShadowOfTheBlueSeaBanishSetGuideRoute,
+  BlogShadowOfTheBlueSeaRoarCardOriginsRoute:
+    BlogShadowOfTheBlueSeaRoarCardOriginsRoute,
+  BlogShadowOfTheBlueSeaRoarReleaseNewsRoute:
+    BlogShadowOfTheBlueSeaRoarReleaseNewsRoute,
+  BlogShadowOfTheBlueSeaRoarSetGuideRoute:
+    BlogShadowOfTheBlueSeaRoarSetGuideRoute,
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute:
     BlogSimplifiedVsTraditionalChinesePokemonCardsRoute,
   BlogStellarCrystalCardOriginsRoute: BlogStellarCrystalCardOriginsRoute,
@@ -6066,9 +6062,9 @@ const rootRouteChildren: RootRouteChildren = {
   BlogTrueMysteryCardOriginsRoute: BlogTrueMysteryCardOriginsRoute,
   BlogTrueMysteryReleaseNewsRoute: BlogTrueMysteryReleaseNewsRoute,
   BlogTrueMysterySetGuideRoute: BlogTrueMysterySetGuideRoute,
-  BlogVictoryLodestarCardOriginsRoute: BlogVictoryLodestarCardOriginsRoute,
-  BlogVictoryLodestarReleaseNewsRoute: BlogVictoryLodestarReleaseNewsRoute,
-  BlogVictoryLodestarSetGuideRoute: BlogVictoryLodestarSetGuideRoute,
+  BlogVictoryStarsCardOriginsRoute: BlogVictoryStarsCardOriginsRoute,
+  BlogVictoryStarsReleaseNewsRoute: BlogVictoryStarsReleaseNewsRoute,
+  BlogVictoryStarsSetGuideRoute: BlogVictoryStarsSetGuideRoute,
   BlogVividPortrayalsIndigoCardOriginsRoute:
     BlogVividPortrayalsIndigoCardOriginsRoute,
   BlogVividPortrayalsIndigoReleaseNewsRoute:
@@ -6105,6 +6101,8 @@ const rootRouteChildren: RootRouteChildren = {
   SetsChineseBlackBoltCsv105Route: SetsChineseBlackBoltCsv105Route,
   SetsChineseBlackCrystalBlazeCsv5Route: SetsChineseBlackCrystalBlazeCsv5Route,
   SetsChineseBladeAwakeningCsv7Route: SetsChineseBladeAwakeningCsv7Route,
+  SetsChineseBraveStarsBraveCs5bRoute: SetsChineseBraveStarsBraveCs5bRoute,
+  SetsChineseBraveStarsCharmCs5aRoute: SetsChineseBraveStarsCharmCs5aRoute,
   SetsChineseBrilliantCounterattackCs25Route:
     SetsChineseBrilliantCounterattackCs25Route,
   SetsChineseBrilliantFantasyCsv8Route: SetsChineseBrilliantFantasyCsv8Route,
@@ -6119,12 +6117,7 @@ const rootRouteChildren: RootRouteChildren = {
   SetsChineseDynamaxTacticsCs15Route: SetsChineseDynamaxTacticsCs15Route,
   SetsChineseEternalBirthCsv1Route: SetsChineseEternalBirthCsv1Route,
   SetsChineseFearlessTerastalCsv3Route: SetsChineseFearlessTerastalCsv3Route,
-  SetsChineseFlameDanceOfTheEndCs45Route:
-    SetsChineseFlameDanceOfTheEndCs45Route,
-  SetsChineseGallantGalaxyBraveCs5bRoute:
-    SetsChineseGallantGalaxyBraveCs5bRoute,
-  SetsChineseGallantGalaxyCharmCs5aRoute:
-    SetsChineseGallantGalaxyCharmCs5aRoute,
+  SetsChineseFinalFlameDanceCs45Route: SetsChineseFinalFlameDanceCs45Route,
   SetsChineseGemVol1Route: SetsChineseGemVol1Route,
   SetsChineseGemVol2Route: SetsChineseGemVol2Route,
   SetsChineseGemVol3Route: SetsChineseGemVol3Route,
@@ -6132,27 +6125,27 @@ const rootRouteChildren: RootRouteChildren = {
   SetsChineseGemVol5Route: SetsChineseGemVol5Route,
   SetsChineseGemVol6Route: SetsChineseGemVol6Route,
   SetsChineseGemVol7Route: SetsChineseGemVol7Route,
-  SetsChineseMarineShadowBanishCs6bRoute:
-    SetsChineseMarineShadowBanishCs6bRoute,
-  SetsChineseMarineShadowRoarCs6aRoute: SetsChineseMarineShadowRoarCs6aRoute,
   SetsChineseMiracleJourneyCsv2Route: SetsChineseMiracleJourneyCsv2Route,
-  SetsChineseOvershadowedRadianceCs55Route:
-    SetsChineseOvershadowedRadianceCs55Route,
-  SetsChinesePolychromaticGatheringFriendsCs4aRoute:
-    SetsChinesePolychromaticGatheringFriendsCs4aRoute,
-  SetsChinesePolychromaticGatheringOriginCs4bRoute:
-    SetsChinesePolychromaticGatheringOriginCs4bRoute,
+  SetsChineseNineColorsGatheringFriendsCs4aRoute:
+    SetsChineseNineColorsGatheringFriendsCs4aRoute,
+  SetsChineseNineColorsGatheringOriginCs4bRoute:
+    SetsChineseNineColorsGatheringOriginCs4bRoute,
   SetsChinesePrimordialArtsOvergrowCs3aRoute:
     SetsChinesePrimordialArtsOvergrowCs3aRoute,
   SetsChinesePrimordialArtsTorrentCs3bRoute:
     SetsChinesePrimordialArtsTorrentCs3bRoute,
   SetsChineseRewardRoundCsv4Route: SetsChineseRewardRoundCsv4Route,
   SetsChineseScorchingSkiesCs35Route: SetsChineseScorchingSkiesCs35Route,
+  SetsChineseShadowOfGloryCs55Route: SetsChineseShadowOfGloryCs55Route,
+  SetsChineseShadowOfTheBlueSeaBanishCs6bRoute:
+    SetsChineseShadowOfTheBlueSeaBanishCs6bRoute,
+  SetsChineseShadowOfTheBlueSeaRoarCs6aRoute:
+    SetsChineseShadowOfTheBlueSeaRoarCs6aRoute,
   SetsChineseStellarCrystalCsv9Route: SetsChineseStellarCrystalCsv9Route,
   SetsChineseTerastalGatheringCsv95Route:
     SetsChineseTerastalGatheringCsv95Route,
   SetsChineseTrueMysteryCsv6Route: SetsChineseTrueMysteryCsv6Route,
-  SetsChineseVictoryLodestarCs65Route: SetsChineseVictoryLodestarCs65Route,
+  SetsChineseVictoryStarsCs65Route: SetsChineseVictoryStarsCs65Route,
   SetsChineseVividPortrayalsIndigoCs2bRoute:
     SetsChineseVividPortrayalsIndigoCs2bRoute,
   SetsChineseVividPortrayalsObsidianCs2aRoute:

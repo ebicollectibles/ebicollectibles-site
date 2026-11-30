@@ -3,13 +3,13 @@ import { ORIGINS } from './cs4a-origins'
 import { POLYCHROMATIC_PRODUCTS } from './products'
 import type { SwshBlogSet, SwshSetData } from './types'
 
-// Polychromatic Gathering: Friends (CS4aC). Release date, prices and pack contents: Pokémon China's
+// Nine Colors Gathering: Friends (CS4aC). Release date, prices and pack contents: Pokémon China's
 // product catalogue. Packs per box, battle styles and cover Pokémon:
 // Bulbapedia. Japanese sources: 52poke. Other products: Pokémon China's
 // product catalogue.
 export const CS4A: SwshBlogSet = {
-  key: 'polychromatic-gathering-friends',
-  name: 'Polychromatic Gathering: Friends',
+  key: 'nine-colors-gathering-friends',
+  name: 'Nine Colors Gathering: Friends',
   zh: '九彩汇聚 朋',
   code: 'CS4aC',
   mark: 'CS4a',
@@ -18,15 +18,15 @@ export const CS4A: SwshBlogSet = {
   data: data as SwshSetData,
   mainCount: 132,
   mainPokemon: 117,
-  cardListPath: '/sets/chinese/polychromatic-gathering-friends-cs4a',
+  cardListPath: '/sets/chinese/nine-colors-gathering-friends-cs4a',
   origins: ORIGINS,
   packs: [
     { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
     { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
-    'It is the Eevee half of Polychromatic Gathering, with the Eeveelutions on the pack and all eight Eeveelutions as Pokémon V and VMAX, each Pokémon V with two Super Rares.',
-  partner: { name: 'Polychromatic Gathering: Origin', key: 'polychromatic-gathering-origin', cardListPath: '/sets/chinese/polychromatic-gathering-origin-cs4b' },
+    'It is the Eevee half of Nine Colors Gathering, with the Eeveelutions on the pack and all eight Eeveelutions as Pokémon V and VMAX, each Pokémon V with two Super Rares.',
+  partner: { name: 'Nine Colors Gathering: Origin', key: 'nine-colors-gathering-origin', cardListPath: '/sets/chinese/nine-colors-gathering-origin-cs4b' },
   japaneseSources:
     'Most of its cards were first printed in the Japanese Sword & Shield sets Eevee Heroes (S6a), Skyscraping Perfection (S7D), Fusion Arts (S8) and Blue Sky Stream (S7R).',
   products: POLYCHROMATIC_PRODUCTS('Friends'),

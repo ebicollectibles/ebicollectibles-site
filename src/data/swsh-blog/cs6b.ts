@@ -3,13 +3,13 @@ import { ORIGINS } from './cs6b-origins'
 import { MARINE_PRODUCTS } from './products'
 import type { SwshBlogSet, SwshSetData } from './types'
 
-// Marine Shadow: Banish (CS6bC). Release date, prices and pack contents: Pokémon China's
+// Shadow of the Blue Sea: Banish (CS6bC). Release date, prices and pack contents: Pokémon China's
 // product catalogue. Packs per box, types and cover Pokémon: Bulbapedia.
 // Japanese sources and Chinese Exclusives (cards marked 独): 52poke. Other
 // products: Pokémon China's product catalogue.
 export const CS6B: SwshBlogSet = {
-  key: 'marine-shadow-banish',
-  name: 'Marine Shadow: Banish',
+  key: 'shadow-of-the-blue-sea-banish',
+  name: 'Shadow of the Blue Sea: Banish',
   zh: '碧海暗影 逐',
   code: 'CS6bC',
   mark: 'CS6b',
@@ -18,15 +18,15 @@ export const CS6B: SwshBlogSet = {
   data: data as SwshSetData,
   mainCount: 131,
   mainPokemon: 120,
-  cardListPath: '/sets/chinese/marine-shadow-banish-cs6b',
+  cardListPath: '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b',
   origins: ORIGINS,
   packs: [
     { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
     { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
-    "It is the Water, Psychic, Fighting and Darkness half of Marine Shadow, with Origin Forme Giratina on the pack.",
-  partner: { name: 'Marine Shadow: Roar', key: 'marine-shadow-roar', cardListPath: '/sets/chinese/marine-shadow-roar-cs6a' },
+    "It is the Water, Psychic, Fighting and Darkness half of Shadow of the Blue Sea, with Origin Forme Giratina on the pack.",
+  partner: { name: 'Shadow of the Blue Sea: Roar', key: 'shadow-of-the-blue-sea-roar', cardListPath: '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a' },
   japaneseSources:
     "Most of its cards were first printed in the Japanese Sword & Shield sets Lost Abyss (S11), Paradigm Trigger (S12) and Star Birth (S9).",
   products: MARINE_PRODUCTS('Banish'),

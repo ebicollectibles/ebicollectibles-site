@@ -3,13 +3,13 @@ import { ORIGINS } from './cs5a-origins'
 import { GALLANT_PRODUCTS, GO_EXCLUSIVE_NOTE } from './products'
 import type { SwshBlogSet, SwshSetData } from './types'
 
-// Gallant Galaxy: Charm (CS5aC). Release date, prices and pack contents: Pokémon China's
+// Brave Stars: Charm (CS5aC). Release date, prices and pack contents: Pokémon China's
 // product catalogue. Packs per box, types and cover Pokémon: Bulbapedia.
 // Japanese sources and Chinese Exclusives (cards marked 独): 52poke. Other
 // products: Pokémon China's product catalogue.
 export const CS5A: SwshBlogSet = {
-  key: 'gallant-galaxy-charm',
-  name: 'Gallant Galaxy: Charm',
+  key: 'brave-stars-charm',
+  name: 'Brave Stars: Charm',
   zh: '勇魅群星 魅',
   code: 'CS5aC',
   mark: 'CS5a',
@@ -18,15 +18,15 @@ export const CS5A: SwshBlogSet = {
   data: data as SwshSetData,
   mainCount: 127,
   mainPokemon: 111,
-  cardListPath: '/sets/chinese/gallant-galaxy-charm-cs5a',
+  cardListPath: '/sets/chinese/brave-stars-charm-cs5a',
   origins: ORIGINS,
   packs: [
     { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
     { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
   ],
   theme:
-    "It is the Fire, Lightning, Psychic and Darkness half of Gallant Galaxy, with Hisuian Typhlosion on the pack. It has Pok\u00e9mon VSTAR, Radiant Pok\u00e9mon and Art Rares, and seven Chinese Exclusives, among them the Charmander line.",
-  partner: { name: 'Gallant Galaxy: Brave', key: 'gallant-galaxy-brave', cardListPath: '/sets/chinese/gallant-galaxy-brave-cs5b' },
+    "It is the Fire, Lightning, Psychic and Darkness half of Brave Stars, with Hisuian Typhlosion on the pack. It has Pok\u00e9mon VSTAR, Radiant Pok\u00e9mon and Art Rares, and seven Chinese Exclusives, among them the Charmander line.",
+  partner: { name: 'Brave Stars: Brave', key: 'brave-stars-brave', cardListPath: '/sets/chinese/brave-stars-brave-cs5b' },
   japaneseSources:
     "Most of its cards were first printed in the Japanese Sword & Shield sets Star Birth (S9), Battle Region (S9a), Space Juggler (S10P), Pok\u00e9mon GO (S10b), Time Gazer (S10D) and Dark Phantasma (S10a).",
   products: GALLANT_PRODUCTS('Charm'),

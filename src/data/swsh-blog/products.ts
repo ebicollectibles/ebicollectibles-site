@@ -35,7 +35,7 @@ export const ONE_YEAR_BINDER_AND_SLEEVES: SwshProduct[] = [
   },
 ]
 
-/** 收藏周边礼盒 百变宝盒: one random 25-card pack (Primordial Arts, Polychromatic Gathering, Gallant Galaxy or Marine Shadow) and one random enhanced pack (Scorching Skies, Flame Dance of the End, Overshadowed Radiance or Victory Lodestar). */
+/** 收藏周边礼盒 百变宝盒: one random 25-card pack (Primordial Arts, Nine Colors Gathering, Brave Stars or Shadow of the Blue Sea) and one random enhanced pack (Scorching Skies, Final Flame Dance, Shadow of Glory or Victory Stars). */
 export const VARIETY_TREASURE_BOX = (which: string): SwshProduct => ({
   name: 'Variety Treasure Box',
   zh: '收藏周边礼盒 百变宝盒',
@@ -44,7 +44,7 @@ export const VARIETY_TREASURE_BOX = (which: string): SwshProduct => ({
 })
 
 /**
- * Pokémon China products with Polychromatic Gathering packs (both halves unless noted).
+ * Pokémon China products with Nine Colors Gathering packs (both halves unless noted).
  * Product names in English follow Bulbapedia where it has a page for them.
  */
 export const POLYCHROMATIC_PRODUCTS = (half: 'Friends' | 'Origin'): SwshProduct[] => [
@@ -70,7 +70,7 @@ export const POLYCHROMATIC_PRODUCTS = (half: 'Friends' | 'Origin'): SwshProduct[
     name: 'Radiant Energy Art Sleeves Gift Boxes (four designs)',
     zh: '辉耀能量 宝可梦艺术卡套礼盒',
     released: 'March 29, 2024',
-    contents: 'Radiant Energy theme packs and sleeves, with 30 random Polychromatic Gathering 5-card packs',
+    contents: 'Radiant Energy theme packs and sleeves, with 30 random Nine Colors Gathering 5-card packs',
   },
   {
     name: 'Eevee Advanced Gift Boxes (Vaporeon, Jolteon and Flareon)',
@@ -91,13 +91,13 @@ export const POLYCHROMATIC_PRODUCTS = (half: 'Friends' | 'Origin'): SwshProduct[
     name: 'Radiant Energy Collection Binder Gift Boxes (Water and Psychic)',
     zh: '辉耀能量宝可梦收藏卡册礼盒 水属性 / 超属性',
     released: 'May 31, 2024',
-    contents: 'A binder and Radiant Energy theme packs, with six random Polychromatic Gathering 25-card packs',
+    contents: 'A binder and Radiant Energy theme packs, with six random Nine Colors Gathering 25-card packs',
   },
   {
     name: 'Pokémon Art Illustration Festival Scene Poké Ball and Premier Ball Gift Boxes',
     zh: '精灵球/高级球礼盒：宝可梦艺术插画庆典 景',
     released: 'June 28, 2024',
-    contents: 'A storage ball and holo cards, with one random Polychromatic Gathering 25-card pack',
+    contents: 'A storage ball and holo cards, with one random Nine Colors Gathering 25-card pack',
   },
   ...(half === 'Origin'
     ? [
@@ -109,15 +109,15 @@ export const POLYCHROMATIC_PRODUCTS = (half: 'Friends' | 'Origin'): SwshProduct[
         },
       ]
     : []),
-  VARIETY_TREASURE_BOX('Polychromatic Gathering'),
-  PARTNERS_GATHERING_BOX(`two Polychromatic Gathering: ${half} 25-card packs`),
+  VARIETY_TREASURE_BOX('Nine Colors Gathering'),
+  PARTNERS_GATHERING_BOX(`two Nine Colors Gathering: ${half} 25-card packs`),
 ]
 
-/** Pokémon China products with Gallant Galaxy packs (both halves unless noted). */
+/** Pokémon China products with Brave Stars packs (both halves unless noted). */
 export const GALLANT_PRODUCTS = (half: 'Charm' | 'Brave'): SwshProduct[] => [
-  { name: 'Gallant Galaxy V Starter Deck', zh: '勇魅群星 V起始卡组', released: 'June 18, 2024', contents: 'A ready-to-play 60-card deck' },
-  { name: 'Gallant Galaxy Deck Building Gift Box', zh: '勇魅群星 卡组构筑礼盒', released: 'June 18, 2024', contents: 'A random Pokémon V holo, Trainers, Energy and one random Gallant Galaxy 25-card pack' },
-  { name: 'Pokémon Card Display Set Gift Box Vol. 2', zh: '卡牌展示套礼盒 第二弹', released: 'June 18, 2024', contents: 'A display set with one random Gallant Galaxy 25-card pack' },
+  { name: 'Brave Stars V Starter Deck', zh: '勇魅群星 V起始卡组', released: 'June 18, 2024', contents: 'A ready-to-play 60-card deck' },
+  { name: 'Brave Stars Deck Building Gift Box', zh: '勇魅群星 卡组构筑礼盒', released: 'June 18, 2024', contents: 'A random Pokémon V holo, Trainers, Energy and one random Brave Stars 25-card pack' },
+  { name: 'Pokémon Card Display Set Gift Box Vol. 2', zh: '卡牌展示套礼盒 第二弹', released: 'June 18, 2024', contents: 'A display set with one random Brave Stars 25-card pack' },
   {
     name: 'Irida and Adaman gift boxes (set box, binder boxes and sleeve boxes)',
     zh: '珠贝&刚石套装礼盒 / 宝可梦收藏卡册礼盒 / 宝可梦艺术卡套礼盒',
@@ -134,74 +134,74 @@ export const GALLANT_PRODUCTS = (half: 'Charm' | 'Brave'): SwshProduct[] => [
     name: 'Radiant Energy Art Sleeves Gift Boxes (five designs)',
     zh: '辉耀能量 宝可梦艺术卡套礼盒',
     released: 'July 12, 2024',
-    contents: 'Radiant Energy theme packs and sleeves, with 30 random Gallant Galaxy 5-card packs',
+    contents: 'Radiant Energy theme packs and sleeves, with 30 random Brave Stars 5-card packs',
   },
   half === 'Charm'
-    ? { name: 'Card Display Set: Hisuian Typhlosion', zh: '卡牌展示组合 洗翠火暴兽', released: 'August 2, 2024', contents: 'A Hisuian Typhlosion display frame, one Charm 25-card pack and one Overshadowed Radiance pack' }
-    : { name: 'Card Display Set: Lucario', zh: '卡牌展示组合 路卡利欧', released: 'August 2, 2024', contents: 'A Lucario display frame, one Brave 25-card pack and one Overshadowed Radiance pack' },
-  { name: 'Battle Accessory Gift Box: Hisuian Days', zh: '对战周边礼盒 洗翠日常', released: 'August 2, 2024', contents: 'Battle accessories with one random Gallant Galaxy 5-card pack' },
+    ? { name: 'Card Display Set: Hisuian Typhlosion', zh: '卡牌展示组合 洗翠火暴兽', released: 'August 2, 2024', contents: 'A Hisuian Typhlosion display frame, one Charm 25-card pack and one Shadow of Glory pack' }
+    : { name: 'Card Display Set: Lucario', zh: '卡牌展示组合 路卡利欧', released: 'August 2, 2024', contents: 'A Lucario display frame, one Brave 25-card pack and one Shadow of Glory pack' },
+  { name: 'Battle Accessory Gift Box: Hisuian Days', zh: '对战周边礼盒 洗翠日常', released: 'August 2, 2024', contents: 'Battle accessories with one random Brave Stars 5-card pack' },
   {
     name: 'Radiant Energy Collection Binder Gift Boxes (Fire, Fighting and Darkness)',
     zh: '辉耀能量 宝可梦收藏卡册礼盒',
     released: 'August 2, 2024',
-    contents: 'A binder and Radiant Energy theme packs, with six random Gallant Galaxy 25-card packs',
+    contents: 'A binder and Radiant Energy theme packs, with six random Brave Stars 25-card packs',
   },
-  VARIETY_TREASURE_BOX('Gallant Galaxy'),
-  PARTNERS_GATHERING_BOX(`two Gallant Galaxy: ${half} 25-card packs`),
+  VARIETY_TREASURE_BOX('Brave Stars'),
+  PARTNERS_GATHERING_BOX(`two Brave Stars: ${half} 25-card packs`),
 ]
 
 export const GO_EXCLUSIVE_NOTE =
   'They are the cards that came from the Japanese Pokémon GO set (S10b): the Simplified Chinese printing gives them new illustrations and drops the Pokémon GO logo.'
 
-/** Gift boxes from September and October 2024 with Marine Shadow and Overshadowed Radiance packs. */
+/** Gift boxes from September and October 2024 with Shadow of the Blue Sea and Shadow of Glory packs. */
 export const ARCEUS_NOVA_BOX: SwshProduct = {
   name: 'Arceus Nova Gift Box',
   zh: '阿尔宙斯新星礼盒',
   released: 'September 20, 2024',
-  contents: `Radiant Energy theme packs, Arceus sleeves and a display frame, with three Roar and three Banish 25-card packs and three Overshadowed Radiance packs`,
+  contents: `Radiant Energy theme packs, Arceus sleeves and a display frame, with three Roar and three Banish 25-card packs and three Shadow of Glory packs`,
 }
 export const VSTAR_SET_BOXES: SwshProduct = {
   name: 'Charizard VSTAR Collection Set and Mewtwo VSTAR Battle Set Gift Boxes',
   zh: '喷火龙VSTAR收藏套装礼盒 / 超梦VSTAR对战套装礼盒',
   released: 'October 26, 2024',
-  contents: `A special illustration VSTAR holo and accessories, with two Roar and two Banish 25-card packs and two Overshadowed Radiance packs`,
+  contents: `A special illustration VSTAR holo and accessories, with two Roar and two Banish 25-card packs and two Shadow of Glory packs`,
 }
 
-/** Pokémon China products with Marine Shadow packs (both halves unless noted). */
+/** Pokémon China products with Shadow of the Blue Sea packs (both halves unless noted). */
 export const MARINE_PRODUCTS = (half: 'Roar' | 'Banish'): SwshProduct[] => [
   {
     name: 'Radiant Energy Art Sleeves Gift Boxes (Giratina, Palkia and Dialga)',
     zh: '辉耀能量 宝可梦艺术卡套礼盒',
     released: 'September 20, 2024',
-    contents: 'Radiant Energy theme packs and sleeves, with 30 random Marine Shadow 5-card packs',
+    contents: 'Radiant Energy theme packs and sleeves, with 30 random Shadow of the Blue Sea 5-card packs',
   },
   ARCEUS_NOVA_BOX,
-  { name: 'Pokémon Card Display Set Gift Box Vol. 3', zh: '卡牌展示套礼盒 第三弹', released: 'October 26, 2024', contents: 'A display set with one random Marine Shadow 25-card pack' },
+  { name: 'Pokémon Card Display Set Gift Box Vol. 3', zh: '卡牌展示套礼盒 第三弹', released: 'October 26, 2024', contents: 'A display set with one random Shadow of the Blue Sea 25-card pack' },
   VSTAR_SET_BOXES,
   half === 'Roar'
-    ? { name: 'Card Display Set: Lugia', zh: '卡牌展示组合 洛奇亚', released: 'November 15, 2024', contents: 'A Lugia display frame, one Roar 25-card pack and one Victory Lodestar pack' }
-    : { name: 'Card Display Set: Giratina', zh: '卡牌展示组合 骑拉帝纳', released: 'November 15, 2024', contents: 'A Giratina display frame, one Banish 25-card pack and one Victory Lodestar pack' },
+    ? { name: 'Card Display Set: Lugia', zh: '卡牌展示组合 洛奇亚', released: 'November 15, 2024', contents: 'A Lugia display frame, one Roar 25-card pack and one Victory Stars pack' }
+    : { name: 'Card Display Set: Giratina', zh: '卡牌展示组合 骑拉帝纳', released: 'November 15, 2024', contents: 'A Giratina display frame, one Banish 25-card pack and one Victory Stars pack' },
   {
     name: 'Radiant Energy Collection Binder Gift Boxes (Grass, Lightning and Metal)',
     zh: '辉耀能量 宝可梦收藏卡册礼盒',
     released: 'November 15, 2024',
-    contents: 'A binder and Radiant Energy theme packs, with six random Marine Shadow 25-card packs',
+    contents: 'A binder and Radiant Energy theme packs, with six random Shadow of the Blue Sea 25-card packs',
   },
   {
     name: 'Pikachu and Eevee Together Quicksand Card Display Pendant Gift Box',
     zh: '皮在伊起 流沙卡牌展示挂件礼盒',
     released: 'December 6, 2024',
-    contents: 'A card display pendant with one random Marine Shadow 25-card pack',
+    contents: 'A card display pendant with one random Shadow of the Blue Sea 25-card pack',
   },
   {
     name: 'Pokémon Art Illustration Festival Gather Poké Ball and Level Ball Gift Boxes',
     zh: '精灵球礼盒 / 等级球礼盒：宝可梦艺术插画庆典 聚',
     released: 'December 6, 2024',
-    contents: 'A storage ball and holo cards, with one random Marine Shadow 25-card pack',
+    contents: 'A storage ball and holo cards, with one random Shadow of the Blue Sea 25-card pack',
   },
   ...(half === 'Banish'
     ? [{ name: 'Giratina VSTAR Advanced Deck Building Gift Box', zh: '骑拉帝纳VSTAR卡组构筑进阶礼盒', released: 'December 21, 2024', contents: 'A Giratina VSTAR deck kit with six Banish 25-card packs' }]
     : []),
-  VARIETY_TREASURE_BOX('Marine Shadow'),
-  PARTNERS_GATHERING_BOX(`two Marine Shadow: ${half} 25-card packs`),
+  VARIETY_TREASURE_BOX('Shadow of the Blue Sea'),
+  PARTNERS_GATHERING_BOX(`two Shadow of the Blue Sea: ${half} 25-card packs`),
 ]

@@ -3,12 +3,12 @@ import { ORIGINS } from './cs6-5-origins'
 import { PARTNERS_GATHERING_BOX, VARIETY_TREASURE_BOX } from './products'
 import type { SwshBlogSet, SwshSetData } from './types'
 
-// Victory Lodestar (CS6.5C). Release date, prices and pack contents: Pokémon
+// Victory Stars (CS6.5C). Release date, prices and pack contents: Pokémon
 // China's product catalogue. Japanese sources and Chinese Exclusives (cards
 // marked 独): 52poke. Other products: Pokémon China's product catalogue.
 export const CS6_5: SwshBlogSet = {
-  key: 'victory-lodestar',
-  name: 'Victory Lodestar',
+  key: 'victory-stars',
+  name: 'Victory Stars',
   zh: '胜象星引',
   code: 'CS6.5C',
   mark: 'CS6.5',
@@ -17,11 +17,11 @@ export const CS6_5: SwshBlogSet = {
   data: data as SwshSetData,
   mainCount: 72,
   mainPokemon: 61,
-  cardListPath: '/sets/chinese/victory-lodestar-cs6-5',
+  cardListPath: '/sets/chinese/victory-stars-cs6-5',
   origins: ORIGINS,
   packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
-    'It is the enhanced pack set that followed Marine Shadow, with Hatterene VMAX as its Special Art Rare Pokémon, Regidrago, Unown and Alolan Vulpix VSTAR, and one Chinese Exclusive, Articuno.',
+    'It is the enhanced pack set that followed Shadow of the Blue Sea, with Hatterene VMAX as its Special Art Rare Pokémon, Regidrago, Unown and Alolan Vulpix VSTAR, and one Chinese Exclusive, Articuno.',
   japaneseSources:
     'Most of its cards were first printed in the Japanese Sword & Shield sets Incandescent Arcana (S11a), Paradigm Trigger (S12) and Lost Abyss (S11).',
   products: [
@@ -29,10 +29,10 @@ export const CS6_5: SwshBlogSet = {
       name: 'Card Display Sets: Lugia and Giratina',
       zh: '卡牌展示组合 洛奇亚 / 骑拉帝纳',
       released: 'November 15, 2024',
-      contents: 'A display frame, one Marine Shadow 25-card pack and one Victory Lodestar pack',
+      contents: 'A display frame, one Shadow of the Blue Sea 25-card pack and one Victory Stars pack',
     },
-    VARIETY_TREASURE_BOX('Victory Lodestar'),
-    PARTNERS_GATHERING_BOX('two Victory Lodestar packs'),
+    VARIETY_TREASURE_BOX('Victory Stars'),
+    PARTNERS_GATHERING_BOX('two Victory Stars packs'),
   ],
   headline: ['085', '082', '091', '089', '087', '015'],
   headlineNote:

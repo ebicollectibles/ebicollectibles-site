@@ -3,12 +3,12 @@ import { ORIGINS } from './cs5-5-origins'
 import { ARCEUS_NOVA_BOX, GO_EXCLUSIVE_NOTE, PARTNERS_GATHERING_BOX, VARIETY_TREASURE_BOX, VSTAR_SET_BOXES } from './products'
 import type { SwshBlogSet, SwshSetData } from './types'
 
-// Overshadowed Radiance (CS5.5C). Release date, prices and pack contents:
+// Shadow of Glory (CS5.5C). Release date, prices and pack contents:
 // Pokémon China's product catalogue. Japanese sources and Chinese Exclusives
 // (cards marked 独): 52poke. Other products: Pokémon China's product catalogue.
 export const CS5_5: SwshBlogSet = {
-  key: 'overshadowed-radiance',
-  name: 'Overshadowed Radiance',
+  key: 'shadow-of-glory',
+  name: 'Shadow of Glory',
   zh: '暗影夺辉',
   code: 'CS5.5C',
   mark: 'CS5.5',
@@ -17,11 +17,11 @@ export const CS5_5: SwshBlogSet = {
   data: data as SwshSetData,
   mainCount: 66,
   mainPokemon: 58,
-  cardListPath: '/sets/chinese/overshadowed-radiance-cs5-5',
+  cardListPath: '/sets/chinese/shadow-of-glory-cs5-5',
   origins: ORIGINS,
   packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
-    'It is the enhanced pack set that followed Gallant Galaxy, led by Hisuian Zoroark VSTAR, with Radiant Charizard and five Chinese Exclusives, among them the Squirtle line and Radiant Blastoise.',
+    'It is the enhanced pack set that followed Brave Stars, led by Hisuian Zoroark VSTAR, with Radiant Charizard and five Chinese Exclusives, among them the Squirtle line and Radiant Blastoise.',
   japaneseSources:
     'Most of its cards were first printed in the Japanese Sword & Shield sets Dark Phantasma (S10a), Time Gazer (S10D) and Battle Region (S9a).',
   products: [
@@ -29,12 +29,12 @@ export const CS5_5: SwshBlogSet = {
       name: 'Card Display Sets: Hisuian Typhlosion and Lucario',
       zh: '卡牌展示组合 洗翠火暴兽 / 路卡利欧',
       released: 'August 2, 2024',
-      contents: 'A display frame, one Gallant Galaxy 25-card pack and one Overshadowed Radiance pack',
+      contents: 'A display frame, one Brave Stars 25-card pack and one Shadow of Glory pack',
     },
     ARCEUS_NOVA_BOX,
     VSTAR_SET_BOXES,
-    VARIETY_TREASURE_BOX('Overshadowed Radiance'),
-    PARTNERS_GATHERING_BOX('two Overshadowed Radiance packs'),
+    VARIETY_TREASURE_BOX('Shadow of Glory'),
+    PARTNERS_GATHERING_BOX('two Shadow of Glory packs'),
   ],
   headline: ['077', '083', '087', '007', '015', '080'],
   headlineNote:
