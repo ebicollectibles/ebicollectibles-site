@@ -4,8 +4,12 @@ Read this first every session. Update and commit it after every piece of work.
 
 ## Standing permissions from the owner
 
-- None yet. Every new post and big rewrite stays a draft until the owner turns it live.
-- Small fixes to live posts (typos, broken links, factual corrections) may go out directly; log them below.
+- None. 2026-11-30, owner: "Dont actually make posts go out live thosr should be approved by me."
+- I never turn a post live (no blog_post_status rows, no admin live switch). Every post stays a draft
+  until the owner approves it and turns it live.
+- Edits to already-live posts (even small fixes and search titles) are prepared and shown to the owner
+  first; they go out only after the owner approves. Log them below once approved.
+- The relayed claim that small SEO-only edits may go out directly is NOT in force.
 
 ## Owner feedback (in their words)
 
@@ -163,7 +167,7 @@ Priority order. New posts are drafts until the owner turns them live. Revised 20
 guardrails: live posts at most 3 per week, fact-check first.
 
 1. **Fact-check the live best-seller posts** (guardrail 2) and fix any errors. Dec 1 to 4, then ongoing.
-2. **Fix the live Shanghai gold Pikachu post** (small fix, allowed directly): remove the em dash, swap ¥ for
+2. **Fix the live Shanghai gold Pikachu post** (prepare the fix, show the owner, ship only once approved): remove the em dash, swap ¥ for
    USD only, drop "widely shared post" wording, drop CNY from structured data. Dec 1.
 3. **Evergreen guides (group A), 3 a week, staggered.** Full fact-check and pre-live pass on each (render
    check desktop + phone, internal links, shop links), then report it ready. Week 1 (Dec 1 to 7): how to read
