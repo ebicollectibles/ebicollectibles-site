@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import homeV2CssUrl from '~/styles/home-v2.css?url'
 import homeShopCssUrl from '~/styles/home-shop.css?url'
-import { BlackFridayBanner } from '~/components/home/BlackFridayBanner'
 import { HomeV2 } from '~/components/home/HomeV2'
 import { EmailSignup } from '~/components/home/EmailSignup'
 import { useCart } from '~/lib/cart-context'
@@ -9,7 +8,7 @@ import { getMySubscriptionStatus } from '~/server/subscribers'
 import { getBlogLiveMap } from '~/server/blog-status'
 import { contestLive } from '~/lib/contest'
 
-// Homepage: sale banner, category chips, trust strip, shop by set, sale,
+// Homepage: category chips, trust strip, shop by set, sale,
 // best sellers, other categories, new & upcoming, pre-orders,
 // the blog and the restock email band.
 // Everything product-related comes from the live catalog (components/home/HomeV2).
@@ -53,8 +52,6 @@ function HomePage() {
   return (
     <>
       <h1 className="sr-only">EBI Collectibles: sealed Simplified Chinese Pokémon cards, figures and blind boxes</h1>
-      {/* Black Friday Week: keep at the top while the sale runs. */}
-      <BlackFridayBanner />
       <HomeV2 products={products} live={live} />
       <div className="hv2-email-wrap" id="restock-alerts">
         <EmailSignup status={status} />
