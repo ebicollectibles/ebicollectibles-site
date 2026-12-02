@@ -70,6 +70,9 @@ days: 9 paid, utm: discord 1, email 2, none from social.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-02 · Owner: "Holy long". Status replies stay to 3 to 5 short
+  lines: what's done, what's broken, one question. Details only if asked.
+
 - 2026-12-01 · YouTube Shorts are our best reach channel so far: the first
   silent slideshow Short got 26 views in a day, against 5 on every IG
   carousel and 2 to 4 on the owner's older long videos. Keep a Short in every
