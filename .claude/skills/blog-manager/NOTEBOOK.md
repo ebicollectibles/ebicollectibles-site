@@ -298,6 +298,10 @@ than the names buyers use.
     Removed as unverifiable rather than hedged: 68 x 95 mm size, Dec 30 end, gift dates, queues and sell-outs,
     drinkware specifics, delivery cards being random (a box of five may hold all five). Kept: launch Dec 1,
     designated grande drink, reseller asking prices (~$13 / ~$43).
+  - 2026-12-02: owner sent a pre-launch news article (Nov 29) on the collab. It has nothing on the cards; it confirms
+    the mainland-only Dec 1 launch and lists the merch. The merch list was added to the "rest of the collaboration"
+    section: light-up Pikachu mug, tumblers, 740 ml titanium straw cup, fluffy card holders, 14 random cup sleeves,
+    home goods. No prices. Source not named in the post.
   - Images: the owner's 4 images are NOT used on the site (two carry other sellers' branding and watermarks;
     the box photo's owner is unknown). Banner v2 swaps the size diagram for 11 drawn card tiles in each card's
     colour (in store / delivery rows) and the subtitle to "11 designs: 6 in store, 5 by delivery." Script:

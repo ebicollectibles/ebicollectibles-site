@@ -312,8 +312,34 @@ function StarbucksLenticularCardsPost() {
 
         <h2 id="collab">The rest of the collaboration</h2>
         <p>
-          The cards are part of a wider Starbucks China x Pokémon range that includes drinkware and other goods, all sold in mainland
-          China. The cards are the only part given away free.
+          The cards sit inside a wider Starbucks China x Pokémon range, led by Pikachu, Eevee and the Kanto first partners. It is
+          sold in mainland China only:
+        </p>
+        <ul>
+          <li>
+            <strong>Pikachu light-up ceramic mug.</strong> A star-shaped handle and a magnetic lightning bolt that lights up.
+          </li>
+          <li>
+            <strong>Tumblers.</strong> A stainless steel Pikachu mini tumbler with Pikachu&rsquo;s tail on the lid loop, and a Pikachu
+            titanium tumbler with a lightning bolt handle.
+          </li>
+          <li>
+            <strong>Pikachu and Eevee titanium straw cup.</strong> Champagne gold, about 740 ml, the largest piece in the range.
+          </li>
+          <li>
+            <strong>Fluffy card holders.</strong> Three cup-shaped ID card holders on wrist straps: Pikachu, Psyduck and Slowpoke.
+          </li>
+          <li>
+            <strong>Cup sleeves.</strong> Given at random with selected drinks, in 14 designs, including Pikachu, Eevee, Bulbasaur,
+            Squirtle and Mew.
+          </li>
+          <li>
+            <strong>Home goods.</strong> Fridge magnets, a desk calendar, a Bulbasaur, Charmander and Squirtle mug with a Poké Ball
+            coaster, and Pikachu and Psyduck carryout bags.
+          </li>
+        </ul>
+        <p>
+          The lenticular cards and the cup sleeves come free with a drink. The drinkware and other goods are sold on their own.
         </p>
 
         <h2 id="news-signup">More Pokémon China news</h2>
