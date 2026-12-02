@@ -102,6 +102,13 @@ const SET_PRODUCTS: Record<string, string[]> = {
     'pokemon-chinese-pikachu-30th-celebration-figures-blind-box',
     'pokemon-chinese-pikachu-30th-celebration-plush-keychain',
   ],
+  // News about a Starbucks China giveaway we do not sell: shows Pikachu-led
+  // Simplified Chinese products instead.
+  'starbucks-china-pokemon-lenticular-cards': [
+    'pokemon-chinese-30th-celebration-booster-box',
+    'pokemon-chinese-pikachu-30th-celebration-plush-keychain',
+    'pokemon-chinese-gem-volume-7-booster-box',
+  ],
   '30th-celebration-pikachu-cards-artists': [
     'pokemon-chinese-30th-celebration-booster-box',
     'pokemon-chinese-pikachu-30th-celebration-figures-blind-box',

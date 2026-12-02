@@ -199,6 +199,7 @@ import { Route as BlogShadowOfTheBlueSeaRoarCardOriginsRouteImport } from './rou
 import { Route as BlogShadowOfTheBlueSeaRoarReleaseNewsRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-release-news'
 import { Route as BlogShadowOfTheBlueSeaRoarSetGuideRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-set-guide'
 import { Route as BlogSimplifiedVsTraditionalChinesePokemonCardsRouteImport } from './routes/blog/simplified-vs-traditional-chinese-pokemon-cards'
+import { Route as BlogStarbucksChinaPokemonLenticularCardsRouteImport } from './routes/blog/starbucks-china-pokemon-lenticular-cards'
 import { Route as BlogStellarCrystalCardOriginsRouteImport } from './routes/blog/stellar-crystal-card-origins'
 import { Route as BlogStellarCrystalReleaseNewsRouteImport } from './routes/blog/stellar-crystal-release-news'
 import { Route as BlogStellarCrystalSetGuideRouteImport } from './routes/blog/stellar-crystal-set-guide'
@@ -1370,6 +1371,12 @@ const BlogSimplifiedVsTraditionalChinesePokemonCardsRoute =
     path: '/blog/simplified-vs-traditional-chinese-pokemon-cards',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogStarbucksChinaPokemonLenticularCardsRoute =
+  BlogStarbucksChinaPokemonLenticularCardsRouteImport.update({
+    id: '/blog/starbucks-china-pokemon-lenticular-cards',
+    path: '/blog/starbucks-china-pokemon-lenticular-cards',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogStellarCrystalCardOriginsRoute =
   BlogStellarCrystalCardOriginsRouteImport.update({
     id: '/blog/stellar-crystal-card-origins',
@@ -2065,6 +2072,7 @@ export interface FileRoutesByFullPath {
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
+  '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
   '/blog/stellar-crystal-set-guide': typeof BlogStellarCrystalSetGuideRoute
@@ -2346,6 +2354,7 @@ export interface FileRoutesByTo {
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
+  '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
   '/blog/stellar-crystal-set-guide': typeof BlogStellarCrystalSetGuideRoute
@@ -2628,6 +2637,7 @@ export interface FileRoutesById {
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
+  '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
   '/blog/stellar-crystal-set-guide': typeof BlogStellarCrystalSetGuideRoute
@@ -2911,6 +2921,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
+    | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
     | '/blog/stellar-crystal-set-guide'
@@ -3192,6 +3203,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
+    | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
     | '/blog/stellar-crystal-set-guide'
@@ -3473,6 +3485,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
+    | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
     | '/blog/stellar-crystal-set-guide'
@@ -3755,6 +3768,7 @@ export interface RootRouteChildren {
   BlogShadowOfTheBlueSeaRoarReleaseNewsRoute: typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   BlogShadowOfTheBlueSeaRoarSetGuideRoute: typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute: typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
+  BlogStarbucksChinaPokemonLenticularCardsRoute: typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   BlogStellarCrystalCardOriginsRoute: typeof BlogStellarCrystalCardOriginsRoute
   BlogStellarCrystalReleaseNewsRoute: typeof BlogStellarCrystalReleaseNewsRoute
   BlogStellarCrystalSetGuideRoute: typeof BlogStellarCrystalSetGuideRoute
@@ -5181,6 +5195,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/starbucks-china-pokemon-lenticular-cards': {
+      id: '/blog/starbucks-china-pokemon-lenticular-cards'
+      path: '/blog/starbucks-china-pokemon-lenticular-cards'
+      fullPath: '/blog/starbucks-china-pokemon-lenticular-cards'
+      preLoaderRoute: typeof BlogStarbucksChinaPokemonLenticularCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/stellar-crystal-card-origins': {
       id: '/blog/stellar-crystal-card-origins'
       path: '/blog/stellar-crystal-card-origins'
@@ -6050,6 +6071,8 @@ const rootRouteChildren: RootRouteChildren = {
     BlogShadowOfTheBlueSeaRoarSetGuideRoute,
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute:
     BlogSimplifiedVsTraditionalChinesePokemonCardsRoute,
+  BlogStarbucksChinaPokemonLenticularCardsRoute:
+    BlogStarbucksChinaPokemonLenticularCardsRoute,
   BlogStellarCrystalCardOriginsRoute: BlogStellarCrystalCardOriginsRoute,
   BlogStellarCrystalReleaseNewsRoute: BlogStellarCrystalReleaseNewsRoute,
   BlogStellarCrystalSetGuideRoute: BlogStellarCrystalSetGuideRoute,
