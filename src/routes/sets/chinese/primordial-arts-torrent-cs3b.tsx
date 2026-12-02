@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { getBlogGuidesFor } from '~/server/blog-status'
 import { cardSearchValidator, cardSearchValue, openCardIdFromSearch } from '~/lib/gem-sets/card-search'
 import rawData from '~/data/swsh-cs3b.json'
 import { buildGemSetData } from '~/lib/gem-sets/buildSetData'
@@ -30,10 +31,10 @@ const config: GemSetConfig = {
     "176",
     "178"
   ],
-  "fanCaption": "The set's top rarity cards",
+  "fanCaption": "The set's top chase cards",
   "glow1": "rgb(70 100 170 / .30)",
   "glow2": "rgb(150 60 80 / .22)",
-  "heroLede": "All 179 cards in Primordial Arts: Torrent (CS3bC), a Simplified Chinese Sword & Shield set. The main set runs 001 to 122, and 57 secret cards run from 123 to 179. Tap any card for its rarity and number.",
+  "heroLede": "All 179 cards in Primordial Arts: Torrent (CS3bC), a Simplified Chinese Sword & Shield set led by Blastoise VMAX. The main set runs 001 to 122, and 57 secret cards run above it, up to the Ultra Rares. Tap any card for a closer look.",
   "pokemonFact": "103",
   "rarityVersionLabelsOverride": {
     "Common (C)": "001–103 (mixed)",
@@ -49,13 +50,29 @@ const config: GemSetConfig = {
   },
   "aboutParagraphs": [
     "Primordial Arts: Torrent (洪荒演武 激, set code CS3bC, printed as CS3b) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on November 17, 2023. Main expansions came in 5-card packs (30 per box) and 25-card packs (24 per box).",
-    "It has 179 cards: 122 in the main set (103 Pokémon, the rest Trainers and Energy) and 57 secret cards numbered above /122. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Character Rare, Super Rare, Character Super Rare, Hyper Rare and Ultra Rare. Like other Simplified Chinese releases, it collects cards first printed in Japanese sets (S5R Rapid Strike Master, S6H, S5a, S6K, S5I, SEK).",
+    "It has 179 cards: 122 in the main set (103 Pokémon, the rest Trainers and Energy) and 57 secret cards numbered above /122. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Character Rare, Super Rare, Character Super Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Rapid Strike Master (S5R), Silver Lance (S6H), Peerless Fighters (S5a) and Jet-Black Spirit (S6K).",
     "Primordial Arts: Torrent is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
   "faq": [
     {
       "q": "How many cards are in Primordial Arts: Torrent?",
-      "a": "179 cards: 122 in the main set plus 57 secret cards."
+      "a": "179 cards: 122 in the main set plus 57 secret cards numbered above /122."
+    },
+    {
+      "q": "What are the chase cards in Primordial Arts: Torrent?",
+      "a": "The lead chase card is Blastoise VMAX 160/122, a Hyper Rare. Blastoise, the Pokémon on the pack, prints at four rarities, and its Super Rare and Hyper Rare use art that English printed only as regular promos or not at all. Rapid Strike Urshifu and Ice Rider Calyrex each have Character Super Rares and two Hyper Rares, a rainbow and an alternate art."
+    },
+    {
+      "q": "What rarities are in Primordial Arts: Torrent?",
+      "a": "10 rarities, from most common to rarest: Common, Uncommon, Rare, Double Rare, Triple Rare, Character Rare, Super Rare, Character Super Rare, Hyper Rare and Ultra Rare."
+    },
+    {
+      "q": "How were Primordial Arts: Torrent packs sold?",
+      "a": "5-card pack: 1 holo per pack, 30 packs per box. 25-card pack: 5 holos per pack, 24 packs per box."
+    },
+    {
+      "q": "Where do the Primordial Arts: Torrent cards come from?",
+      "a": "Most of its cards were first printed in the Japanese Sword & Shield sets Rapid Strike Master (S5R), Silver Lance (S6H), Peerless Fighters (S5a) and Jet-Black Spirit (S6K)."
     },
     {
       "q": "When did Primordial Arts: Torrent release?",
@@ -67,13 +84,15 @@ const config: GemSetConfig = {
     }
   ],
   "metaTitle": "Pokémon Primordial Arts: Torrent (CS3bC) Card List: All 179 Cards | EBI Collectibles",
-  "metaDescription": "All 179 cards in Pokémon Primordial Arts: Torrent (CS3bC), a Simplified Chinese Sword & Shield set.",
+  "metaDescription": "All 179 cards in Pokémon Primordial Arts: Torrent (CS3bC), a Simplified Chinese Sword & Shield set led by Blastoise VMAX: every rarity and secret card.",
   "ogTitle": "Pokémon Primordial Arts: Torrent (CS3bC) Card List: All 179 Cards",
-  "ogDescription": "All 179 cards in Pokémon Primordial Arts: Torrent (CS3bC), a Simplified Chinese Sword & Shield set.",
+  "ogDescription": "All 179 cards in Pokémon Primordial Arts: Torrent (CS3bC), a Simplified Chinese Sword & Shield set led by Blastoise VMAX: every rarity and secret card.",
   "noindex": true
 }
 
+
 export const Route = createFileRoute('/sets/chinese/primordial-arts-torrent-cs3b')({
+  loader: () => getBlogGuidesFor({ data: { setPath: '/sets/chinese/primordial-arts-torrent-cs3b' } }).catch(() => []),
   validateSearch: cardSearchValidator(/^\d{3}$/),
   head: () => buildGemSetHead(data, config),
   component: PrimordialArtsTorrentCs3BPage,

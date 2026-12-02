@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { getBlogGuidesFor } from '~/server/blog-status'
 import { cardSearchValidator, cardSearchValue, openCardIdFromSearch } from '~/lib/gem-sets/card-search'
 import rawData from '~/data/swsh-cs1a.json'
 import { buildGemSetData } from '~/lib/gem-sets/buildSetData'
@@ -30,10 +31,10 @@ const config: GemSetConfig = {
     "214",
     "216"
   ],
-  "fanCaption": "The set's top rarity cards",
+  "fanCaption": "The set's top chase cards",
   "glow1": "rgb(70 100 170 / .30)",
   "glow2": "rgb(150 60 80 / .22)",
-  "heroLede": "All 217 cards in Dynamax Clash: Thunder (CS1aC), a Simplified Chinese Sword & Shield set. The main set runs 001 to 135, and 82 secret cards run from 136 to 217. Tap any card for its rarity and number.",
+  "heroLede": "All 217 cards in Dynamax Clash: Thunder (CS1aC), a Simplified Chinese Sword & Shield set led by Pikachu VMAX. The main set runs 001 to 135, and 82 secret cards run above it, up to the Ultra Rares. Tap any card for a closer look.",
   "pokemonFact": "119",
   "rarityVersionLabelsOverride": {
     "Common (C)": "001–118 (mixed)",
@@ -49,13 +50,29 @@ const config: GemSetConfig = {
   },
   "aboutParagraphs": [
     "Dynamax Clash: Thunder (极巨争锋 雷, set code CS1aC, printed as CS1a) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on May 19, 2023. Main expansions came in 5-card packs (30 per box) and 25-card packs (24 per box).",
-    "It has 217 cards: 135 in the main set (119 Pokémon, the rest Trainers and Energy) and 82 secret cards numbered above /135. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare. Like other Simplified Chinese releases, it collects cards first printed in Japanese sets (S2 Rebellion Crash, S1a VMAX Rising, S1W Sword, S1H Shield, S2a Explosive Walker, S4 Amazing Volt Tackle, S4a/SA/SSB promos).",
+    "It has 217 cards: 135 in the main set (119 Pokémon, the rest Trainers and Energy) and 82 secret cards numbered above /135. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Sword (S1W), Shield (S1H), VMAX Rising (S1a), Rebellion Crash (S2), Explosive Walker (S2a) and Amazing Volt Tackle (S4), and its shiny cards in Shiny Star V (S4a).",
     "Dynamax Clash: Thunder is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
   "faq": [
     {
       "q": "How many cards are in Dynamax Clash: Thunder?",
-      "a": "217 cards: 135 in the main set plus 82 secret cards."
+      "a": "217 cards: 135 in the main set plus 82 secret cards numbered above /135."
+    },
+    {
+      "q": "What are the chase cards in Dynamax Clash: Thunder?",
+      "a": "The lead chase card is Pikachu VMAX 202/135, a Hyper Rare. Pikachu prints at four rarities, from Pikachu V up to the rainbow Pikachu VMAX, and Marnie and Boss’s Orders are the Supporter secret cards most collectors chase."
+    },
+    {
+      "q": "What rarities are in Dynamax Clash: Thunder?",
+      "a": "10 rarities, from most common to rarest: Common, Uncommon, Rare, Double Rare, Triple Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare."
+    },
+    {
+      "q": "How were Dynamax Clash: Thunder packs sold?",
+      "a": "5-card pack: 1 holo per pack, 30 packs per box. 25-card pack: 5 holos per pack, 24 packs per box."
+    },
+    {
+      "q": "Where do the Dynamax Clash: Thunder cards come from?",
+      "a": "Most of its cards were first printed in the Japanese Sword & Shield sets Sword (S1W), Shield (S1H), VMAX Rising (S1a), Rebellion Crash (S2), Explosive Walker (S2a) and Amazing Volt Tackle (S4), and its shiny cards in Shiny Star V (S4a)."
     },
     {
       "q": "When did Dynamax Clash: Thunder release?",
@@ -67,13 +84,15 @@ const config: GemSetConfig = {
     }
   ],
   "metaTitle": "Pokémon Dynamax Clash: Thunder (CS1aC) Card List: All 217 Cards | EBI Collectibles",
-  "metaDescription": "All 217 cards in Pokémon Dynamax Clash: Thunder (CS1aC), a Simplified Chinese Sword & Shield set.",
+  "metaDescription": "All 217 cards in Pokémon Dynamax Clash: Thunder (CS1aC), a Simplified Chinese Sword & Shield set led by Pikachu VMAX: every rarity and secret card.",
   "ogTitle": "Pokémon Dynamax Clash: Thunder (CS1aC) Card List: All 217 Cards",
-  "ogDescription": "All 217 cards in Pokémon Dynamax Clash: Thunder (CS1aC), a Simplified Chinese Sword & Shield set.",
+  "ogDescription": "All 217 cards in Pokémon Dynamax Clash: Thunder (CS1aC), a Simplified Chinese Sword & Shield set led by Pikachu VMAX: every rarity and secret card.",
   "noindex": true
 }
 
+
 export const Route = createFileRoute('/sets/chinese/dynamax-clash-thunder-cs1a')({
+  loader: () => getBlogGuidesFor({ data: { setPath: '/sets/chinese/dynamax-clash-thunder-cs1a' } }).catch(() => []),
   validateSearch: cardSearchValidator(/^\d{3}$/),
   head: () => buildGemSetHead(data, config),
   component: DynamaxClashThunderCs1APage,

@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { getBlogGuidesFor } from '~/server/blog-status'
 import { cardSearchValidator, cardSearchValue, openCardIdFromSearch } from '~/lib/gem-sets/card-search'
 import rawData from '~/data/swsh-cs2a.json'
 import { buildGemSetData } from '~/lib/gem-sets/buildSetData'
@@ -30,10 +31,10 @@ const config: GemSetConfig = {
     "135",
     "137"
   ],
-  "fanCaption": "The set's top rarity cards",
+  "fanCaption": "The set's top chase cards",
   "glow1": "rgb(70 100 170 / .30)",
   "glow2": "rgb(150 60 80 / .22)",
-  "heroLede": "All 143 cards in Vivid Portrayals: Obsidian (CS2aC), a Simplified Chinese Sword & Shield set. The main set runs 001 to 115, and 28 secret cards run from 116 to 143. Tap any card for its rarity and number.",
+  "heroLede": "All 143 cards in Vivid Portrayals: Obsidian (CS2aC), a Simplified Chinese Sword & Shield set led by Charizard VMAX. The main set runs 001 to 115, and 28 secret cards run above it, up to the Ultra Rares. Tap any card for a closer look.",
   "pokemonFact": "101",
   "rarityVersionLabelsOverride": {
     "Common (C)": "001–100 (mixed)",
@@ -50,13 +51,29 @@ const config: GemSetConfig = {
   },
   "aboutParagraphs": [
     "Vivid Portrayals: Obsidian (浓墨重彩 黎, set code CS2aC, printed as CS2a) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on August 18, 2023. Main expansions came in 5-card packs (30 per box) and 25-card packs (24 per box).",
-    "It has 143 cards: 115 in the main set (101 Pokémon, the rest Trainers and Energy) and 28 secret cards numbered above /115. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Amazing Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare. Like other Simplified Chinese releases, it collects cards first printed in Japanese sets (S3 Infinity Zone, S3a Legendary Heartbeat, S4 Amazing Volt Tackle, SC, S-P).",
+    "It has 143 cards: 115 in the main set (101 Pokémon, the rest Trainers and Energy) and 28 secret cards numbered above /115. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Amazing Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Infinity Zone (S3), Legendary Heartbeat (S3a) and Amazing Volt Tackle (S4), and its shiny cards in Shiny Star V (S4a).",
     "Vivid Portrayals: Obsidian is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
   "faq": [
     {
       "q": "How many cards are in Vivid Portrayals: Obsidian?",
-      "a": "143 cards: 115 in the main set plus 28 secret cards."
+      "a": "143 cards: 115 in the main set plus 28 secret cards numbered above /115."
+    },
+    {
+      "q": "What are the chase cards in Vivid Portrayals: Obsidian?",
+      "a": "The lead chase card is Charizard VMAX 134/115, a Shiny Super Rare. Charizard, the Pokémon on the pack, prints as Charizard V and VMAX in the main set and again as shiny Shiny Super Rares. Leon, Bea and Allister have rainbow Hyper Rares."
+    },
+    {
+      "q": "What rarities are in Vivid Portrayals: Obsidian?",
+      "a": "11 rarities, from most common to rarest: Common, Uncommon, Rare, Double Rare, Triple Rare, Amazing Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare."
+    },
+    {
+      "q": "How were Vivid Portrayals: Obsidian packs sold?",
+      "a": "5-card pack: 1 holo per pack, 30 packs per box. 25-card pack: 5 holos per pack, 24 packs per box."
+    },
+    {
+      "q": "Where do the Vivid Portrayals: Obsidian cards come from?",
+      "a": "Most of its cards were first printed in the Japanese Sword & Shield sets Infinity Zone (S3), Legendary Heartbeat (S3a) and Amazing Volt Tackle (S4), and its shiny cards in Shiny Star V (S4a)."
     },
     {
       "q": "When did Vivid Portrayals: Obsidian release?",
@@ -68,13 +85,15 @@ const config: GemSetConfig = {
     }
   ],
   "metaTitle": "Pokémon Vivid Portrayals: Obsidian (CS2aC) Card List: All 143 Cards | EBI Collectibles",
-  "metaDescription": "All 143 cards in Pokémon Vivid Portrayals: Obsidian (CS2aC), a Simplified Chinese Sword & Shield set.",
+  "metaDescription": "All 143 cards in Pokémon Vivid Portrayals: Obsidian (CS2aC), a Simplified Chinese Sword & Shield set led by Charizard VMAX: every rarity and secret card.",
   "ogTitle": "Pokémon Vivid Portrayals: Obsidian (CS2aC) Card List: All 143 Cards",
-  "ogDescription": "All 143 cards in Pokémon Vivid Portrayals: Obsidian (CS2aC), a Simplified Chinese Sword & Shield set.",
+  "ogDescription": "All 143 cards in Pokémon Vivid Portrayals: Obsidian (CS2aC), a Simplified Chinese Sword & Shield set led by Charizard VMAX: every rarity and secret card.",
   "noindex": true
 }
 
+
 export const Route = createFileRoute('/sets/chinese/vivid-portrayals-obsidian-cs2a')({
+  loader: () => getBlogGuidesFor({ data: { setPath: '/sets/chinese/vivid-portrayals-obsidian-cs2a' } }).catch(() => []),
   validateSearch: cardSearchValidator(/^\d{3}$/),
   head: () => buildGemSetHead(data, config),
   component: VividPortrayalsObsidianCs2APage,

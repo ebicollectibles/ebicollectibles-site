@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { getBlogGuidesFor } from '~/server/blog-status'
 import { cardSearchValidator, cardSearchValue, openCardIdFromSearch } from '~/lib/gem-sets/card-search'
 import rawData from '~/data/swsh-cs1-5.json'
 import { buildGemSetData } from '~/lib/gem-sets/buildSetData'
@@ -30,10 +31,10 @@ const config: GemSetConfig = {
     "093",
     "095"
   ],
-  "fanCaption": "The set's top rarity cards",
+  "fanCaption": "The set's top chase cards",
   "glow1": "rgb(70 100 170 / .30)",
   "glow2": "rgb(150 60 80 / .22)",
-  "heroLede": "All 96 cards in Dynamax Tactics (CS1.5C), a Simplified Chinese Sword & Shield set. The main set runs 001 to 055, and 41 secret cards run from 056 to 096. Tap any card for its rarity and number.",
+  "heroLede": "All 96 cards in Dynamax Tactics (CS1.5C), a Simplified Chinese Sword & Shield set led by Dragapult VMAX. The main set runs 001 to 055, and 41 secret cards run above it, up to the Ultra Rares. Tap any card for a closer look.",
   "pokemonFact": "41",
   "rarityVersionLabelsOverride": {
     "Common (C)": "003–038 (mixed)",
@@ -49,13 +50,29 @@ const config: GemSetConfig = {
   },
   "aboutParagraphs": [
     "Dynamax Tactics (极巨攻防, set code CS1.5C, printed as CS1.5) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on June 28, 2023. Enhanced packs have 6 cards each, 20 packs per box.",
-    "It has 96 cards: 55 in the main set (41 Pokémon, the rest Trainers and Energy) and 41 secret cards numbered above /55. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare. Like other Simplified Chinese releases, it collects cards first printed in Japanese sets (S2a, S2, S1H, S1W, S1a, SP1/SP2 decks, S4a).",
+    "It has 96 cards: 55 in the main set (41 Pokémon, the rest Trainers and Energy) and 41 secret cards numbered above /55. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare. It broadly follows the Japanese high class set Shiny Star V (S4a), and most of its cards were first printed in the Japanese sets Explosive Walker (S2a), Rebellion Crash (S2), Shield (S1H) and Sword (S1W).",
     "Dynamax Tactics is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
   "faq": [
     {
       "q": "How many cards are in Dynamax Tactics?",
-      "a": "96 cards: 55 in the main set plus 41 secret cards."
+      "a": "96 cards: 55 in the main set plus 41 secret cards numbered above /55."
+    },
+    {
+      "q": "What are the chase cards in Dynamax Tactics?",
+      "a": "The lead chase card is Dragapult VMAX 087/055, a Hyper Rare. Dragapult V and Dragapult VMAX each print at three rarities, up to the shiny and rainbow Dragapult VMAX. Oleana, Kabu and Pokémon Breeder’s Nurturing are the Supporters with rainbow Hyper Rares."
+    },
+    {
+      "q": "What rarities are in Dynamax Tactics?",
+      "a": "10 rarities, from most common to rarest: Common, Uncommon, Rare, Double Rare, Triple Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare."
+    },
+    {
+      "q": "How were Dynamax Tactics packs sold?",
+      "a": "6-card enhanced pack: 2 holos per pack, 20 packs per box."
+    },
+    {
+      "q": "Where do the Dynamax Tactics cards come from?",
+      "a": "It broadly follows the Japanese high class set Shiny Star V (S4a), and most of its cards were first printed in the Japanese sets Explosive Walker (S2a), Rebellion Crash (S2), Shield (S1H) and Sword (S1W)."
     },
     {
       "q": "When did Dynamax Tactics release?",
@@ -67,13 +84,15 @@ const config: GemSetConfig = {
     }
   ],
   "metaTitle": "Pokémon Dynamax Tactics (CS1.5C) Card List: All 96 Cards | EBI Collectibles",
-  "metaDescription": "All 96 cards in Pokémon Dynamax Tactics (CS1.5C), a Simplified Chinese Sword & Shield set.",
+  "metaDescription": "All 96 cards in Pokémon Dynamax Tactics (CS1.5C), a Simplified Chinese Sword & Shield set led by Dragapult VMAX: every rarity and secret card.",
   "ogTitle": "Pokémon Dynamax Tactics (CS1.5C) Card List: All 96 Cards",
-  "ogDescription": "All 96 cards in Pokémon Dynamax Tactics (CS1.5C), a Simplified Chinese Sword & Shield set.",
+  "ogDescription": "All 96 cards in Pokémon Dynamax Tactics (CS1.5C), a Simplified Chinese Sword & Shield set led by Dragapult VMAX: every rarity and secret card.",
   "noindex": true
 }
 
+
 export const Route = createFileRoute('/sets/chinese/dynamax-tactics-cs1-5')({
+  loader: () => getBlogGuidesFor({ data: { setPath: '/sets/chinese/dynamax-tactics-cs1-5' } }).catch(() => []),
   validateSearch: cardSearchValidator(/^\d{3}$/),
   head: () => buildGemSetHead(data, config),
   component: DynamaxTacticsCs15Page,

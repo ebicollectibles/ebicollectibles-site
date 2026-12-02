@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { getBlogGuidesFor } from '~/server/blog-status'
 import { cardSearchValidator, cardSearchValue, openCardIdFromSearch } from '~/lib/gem-sets/card-search'
 import rawData from '~/data/swsh-cs6-5.json'
 import { buildGemSetData } from '~/lib/gem-sets/buildSetData'
@@ -30,10 +31,10 @@ const config: GemSetConfig = {
     "096",
     "090"
   ],
-  "fanCaption": "The set's top rarity cards",
+  "fanCaption": "The set's top chase cards",
   "glow1": "rgb(70 100 170 / .30)",
   "glow2": "rgb(150 60 80 / .22)",
-  "heroLede": "All 96 cards in Victory Stars (CS6.5C), a Simplified Chinese Sword & Shield set. The main set runs 001 to 072, and 24 secret cards run from 073 to 096. Tap any card for its rarity and number.",
+  "heroLede": "All 96 cards in Victory Stars (CS6.5C), a Simplified Chinese Sword & Shield set led by Hatterene VMAX. The main set runs 001 to 072, and 24 secret cards run above it, up to the Ultra Rares. Tap any card for a closer look.",
   "pokemonFact": "61",
   "rarityVersionLabelsOverride": {
     "Common (C)": "002–061 (mixed)",
@@ -49,13 +50,33 @@ const config: GemSetConfig = {
   },
   "aboutParagraphs": [
     "Victory Stars (胜象星引, set code CS6.5C, printed as CS6.5) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on November 15, 2024. Enhanced packs have 6 cards each, 20 packs per box.",
-    "It has 96 cards: 72 in the main set (61 Pokémon, the rest Trainers and Energy) and 24 secret cards numbered above /72. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare. Like other Simplified Chinese releases, it collects cards first printed in Japanese sets (S11a, S12, S11, S12a VSTAR Universe).",
+    "It has 96 cards: 72 in the main set (61 Pokémon, the rest Trainers and Energy) and 24 secret cards numbered above /72. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Incandescent Arcana (S11a), Paradigm Trigger (S12) and Lost Abyss (S11).",
     "Victory Stars is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
   "faq": [
     {
       "q": "How many cards are in Victory Stars?",
-      "a": "96 cards: 72 in the main set plus 24 secret cards."
+      "a": "96 cards: 72 in the main set plus 24 secret cards numbered above /72."
+    },
+    {
+      "q": "What are the chase cards in Victory Stars?",
+      "a": "The lead chase card is Hatterene VMAX 085/072, a Special Art Rare. Hatterene VMAX is the Special Art Rare Pokémon, Regidrago V has a full art and an alternate art, and Gardenia's Vigor prints at four rarities, up to a Special Art Rare and a rainbow. Articuno is the Chinese Exclusive."
+    },
+    {
+      "q": "What rarities are in Victory Stars?",
+      "a": "10 rarities, from most common to rarest: Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare."
+    },
+    {
+      "q": "How were Victory Stars packs sold?",
+      "a": "6-card enhanced pack: 2 holos per pack, 20 packs per box."
+    },
+    {
+      "q": "Where do the Victory Stars cards come from?",
+      "a": "Most of its cards were first printed in the Japanese Sword & Shield sets Incandescent Arcana (S11a), Paradigm Trigger (S12) and Lost Abyss (S11)."
+    },
+    {
+      "q": "Does Victory Stars have Chinese Exclusive cards?",
+      "a": "Yes, 1. It is the card that came from the Japanese Pokémon GO set (S10b): the Simplified Chinese printing gives it a new illustration and drops the Pokémon GO logo."
     },
     {
       "q": "When did Victory Stars release?",
@@ -67,13 +88,15 @@ const config: GemSetConfig = {
     }
   ],
   "metaTitle": "Pokémon Victory Stars (CS6.5C) Card List: All 96 Cards | EBI Collectibles",
-  "metaDescription": "All 96 cards in Pokémon Victory Stars (CS6.5C), a Simplified Chinese Sword & Shield set.",
+  "metaDescription": "All 96 cards in Pokémon Victory Stars (CS6.5C), a Simplified Chinese Sword & Shield set led by Hatterene VMAX: every rarity and secret card.",
   "ogTitle": "Pokémon Victory Stars (CS6.5C) Card List: All 96 Cards",
-  "ogDescription": "All 96 cards in Pokémon Victory Stars (CS6.5C), a Simplified Chinese Sword & Shield set.",
+  "ogDescription": "All 96 cards in Pokémon Victory Stars (CS6.5C), a Simplified Chinese Sword & Shield set led by Hatterene VMAX: every rarity and secret card.",
   "noindex": true
 }
 
+
 export const Route = createFileRoute('/sets/chinese/victory-stars-cs6-5')({
+  loader: () => getBlogGuidesFor({ data: { setPath: '/sets/chinese/victory-stars-cs6-5' } }).catch(() => []),
   validateSearch: cardSearchValidator(/^\d{3}$/),
   head: () => buildGemSetHead(data, config),
   component: VictoryStarsCs65Page,

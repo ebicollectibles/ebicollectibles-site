@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { getBlogGuidesFor } from '~/server/blog-status'
 import { cardSearchValidator, cardSearchValue, openCardIdFromSearch } from '~/lib/gem-sets/card-search'
 import rawData from '~/data/swsh-cs6b.json'
 import { buildGemSetData } from '~/lib/gem-sets/buildSetData'
@@ -30,10 +31,10 @@ const config: GemSetConfig = {
     "171",
     "159"
   ],
-  "fanCaption": "The set's top rarity cards",
+  "fanCaption": "The set's top chase cards",
   "glow1": "rgb(70 100 170 / .30)",
   "glow2": "rgb(150 60 80 / .22)",
-  "heroLede": "All 172 cards in Shadow of the Blue Sea: Banish (CS6bC), a Simplified Chinese Sword & Shield set. The main set runs 001 to 131, and 41 secret cards run from 132 to 172. Tap any card for its rarity and number.",
+  "heroLede": "All 172 cards in Shadow of the Blue Sea: Banish (CS6bC), a Simplified Chinese Sword & Shield set led by Giratina V. The main set runs 001 to 131, and 41 secret cards run above it, up to the Ultra Rares. Tap any card for a closer look.",
   "pokemonFact": "120",
   "rarityVersionLabelsOverride": {
     "Common (C)": "001–121 (mixed)",
@@ -50,13 +51,29 @@ const config: GemSetConfig = {
   },
   "aboutParagraphs": [
     "Shadow of the Blue Sea: Banish (碧海暗影 逐, set code CS6bC, printed as CS6b) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on September 20, 2024. Main expansions came in 5-card packs (30 per box) and 25-card packs (24 per box).",
-    "It has 172 cards: 131 in the main set (120 Pokémon, the rest Trainers and Energy) and 41 secret cards numbered above /131. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare. Like other Simplified Chinese releases, it collects cards first printed in Japanese sets (S11, S12, S9, S11a, S9a).",
+    "It has 172 cards: 131 in the main set (120 Pokémon, the rest Trainers and Energy) and 41 secret cards numbered above /131. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Lost Abyss (S11), Paradigm Trigger (S12) and Star Birth (S9).",
     "Shadow of the Blue Sea: Banish is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
   "faq": [
     {
       "q": "How many cards are in Shadow of the Blue Sea: Banish?",
-      "a": "172 cards: 131 in the main set plus 41 secret cards."
+      "a": "172 cards: 131 in the main set plus 41 secret cards numbered above /131."
+    },
+    {
+      "q": "What are the chase cards in Shadow of the Blue Sea: Banish?",
+      "a": "The lead chase card is Giratina V 150/131, a Super Rare. Giratina, the Pokémon on the pack, has a full art and an alternate art Giratina V and a rainbow and a gold Giratina VSTAR. Colress's Experiment prints at four rarities, up to a Special Art Rare and a rainbow."
+    },
+    {
+      "q": "What rarities are in Shadow of the Blue Sea: Banish?",
+      "a": "11 rarities, from most common to rarest: Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare."
+    },
+    {
+      "q": "How were Shadow of the Blue Sea: Banish packs sold?",
+      "a": "5-card pack: 1 holo per pack, 30 packs per box. 25-card pack: 5 holos per pack, 24 packs per box."
+    },
+    {
+      "q": "Where do the Shadow of the Blue Sea: Banish cards come from?",
+      "a": "Most of its cards were first printed in the Japanese Sword & Shield sets Lost Abyss (S11), Paradigm Trigger (S12) and Star Birth (S9)."
     },
     {
       "q": "When did Shadow of the Blue Sea: Banish release?",
@@ -68,13 +85,15 @@ const config: GemSetConfig = {
     }
   ],
   "metaTitle": "Pokémon Shadow of the Blue Sea: Banish (CS6bC) Card List: All 172 Cards | EBI Collectibles",
-  "metaDescription": "All 172 cards in Pokémon Shadow of the Blue Sea: Banish (CS6bC), a Simplified Chinese Sword & Shield set.",
+  "metaDescription": "All 172 cards in Pokémon Shadow of the Blue Sea: Banish (CS6bC), a Simplified Chinese Sword & Shield set led by Giratina V: every rarity and secret card.",
   "ogTitle": "Pokémon Shadow of the Blue Sea: Banish (CS6bC) Card List: All 172 Cards",
-  "ogDescription": "All 172 cards in Pokémon Shadow of the Blue Sea: Banish (CS6bC), a Simplified Chinese Sword & Shield set.",
+  "ogDescription": "All 172 cards in Pokémon Shadow of the Blue Sea: Banish (CS6bC), a Simplified Chinese Sword & Shield set led by Giratina V: every rarity and secret card.",
   "noindex": true
 }
 
+
 export const Route = createFileRoute('/sets/chinese/shadow-of-the-blue-sea-banish-cs6b')({
+  loader: () => getBlogGuidesFor({ data: { setPath: '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b' } }).catch(() => []),
   validateSearch: cardSearchValidator(/^\d{3}$/),
   head: () => buildGemSetHead(data, config),
   component: ShadowOfTheBlueSeaBanishCs6BPage,

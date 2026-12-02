@@ -204,7 +204,8 @@ export function blogSetKeyForSetPath(path: string): string | null {
   const jp = path.match(/^\/sets\/japanese\/([^/?#]+)/)
   if (jp) return JAPANESE_SET_KEYS[jp[1]] ?? null
   const m = path.match(/^\/sets\/chinese\/([^/?#]+)/)
-  return m ? m[1].replace(/-csv[0-9-]+$/, '') : null
+  // Scarlet & Violet pages end in -csvN, Sword & Shield pages in -csNa / -csN-5.
+  return m ? m[1].replace(/-csv[0-9-]+$/, '').replace(/-cs\d[0-9a-z-]*$/, '') : null
 }
 
 /** The set key for a store product, if any blog set sells it. */

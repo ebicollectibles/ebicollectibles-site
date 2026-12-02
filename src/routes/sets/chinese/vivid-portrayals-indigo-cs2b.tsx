@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { getBlogGuidesFor } from '~/server/blog-status'
 import { cardSearchValidator, cardSearchValue, openCardIdFromSearch } from '~/lib/gem-sets/card-search'
 import rawData from '~/data/swsh-cs2b.json'
 import { buildGemSetData } from '~/lib/gem-sets/buildSetData'
@@ -30,10 +31,10 @@ const config: GemSetConfig = {
     "135",
     "137"
   ],
-  "fanCaption": "The set's top rarity cards",
+  "fanCaption": "The set's top chase cards",
   "glow1": "rgb(70 100 170 / .30)",
   "glow2": "rgb(150 60 80 / .22)",
-  "heroLede": "All 143 cards in Vivid Portrayals: Indigo (CS2bC), a Simplified Chinese Sword & Shield set. The main set runs 001 to 115, and 28 secret cards run from 116 to 143. Tap any card for its rarity and number.",
+  "heroLede": "All 143 cards in Vivid Portrayals: Indigo (CS2bC), a Simplified Chinese Sword & Shield set led by Eternatus VMAX. The main set runs 001 to 115, and 28 secret cards run above it, up to the Ultra Rares. Tap any card for a closer look.",
   "pokemonFact": "102",
   "rarityVersionLabelsOverride": {
     "Common (C)": "003–105 (mixed)",
@@ -50,13 +51,29 @@ const config: GemSetConfig = {
   },
   "aboutParagraphs": [
     "Vivid Portrayals: Indigo (浓墨重彩 靛, set code CS2bC, printed as CS2b) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on August 18, 2023. Main expansions came in 5-card packs (30 per box) and 25-card packs (24 per box).",
-    "It has 143 cards: 115 in the main set (102 Pokémon, the rest Trainers and Energy) and 28 secret cards numbered above /115. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Amazing Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare. Like other Simplified Chinese releases, it collects cards first printed in Japanese sets (S3, S4, S3a, S4a Shiny Star V).",
+    "It has 143 cards: 115 in the main set (102 Pokémon, the rest Trainers and Energy) and 28 secret cards numbered above /115. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Amazing Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Infinity Zone (S3), Amazing Volt Tackle (S4) and Legendary Heartbeat (S3a), and its shiny cards in Shiny Star V (S4a).",
     "Vivid Portrayals: Indigo is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
   "faq": [
     {
       "q": "How many cards are in Vivid Portrayals: Indigo?",
-      "a": "143 cards: 115 in the main set plus 28 secret cards."
+      "a": "143 cards: 115 in the main set plus 28 secret cards numbered above /115."
+    },
+    {
+      "q": "What are the chase cards in Vivid Portrayals: Indigo?",
+      "a": "The lead chase card is Eternatus VMAX 138/115, a Hyper Rare. Eternatus, the Pokémon on the pack, prints at four rarities, up to the rainbow Eternatus VMAX. Crobat V and VMAX are the shiny Shiny Super Rares, and Piers, Opal and Nessa have rainbow Hyper Rares."
+    },
+    {
+      "q": "What rarities are in Vivid Portrayals: Indigo?",
+      "a": "11 rarities, from most common to rarest: Common, Uncommon, Rare, Double Rare, Triple Rare, Amazing Rare, Shiny, Super Rare, Shiny Super Rare, Hyper Rare and Ultra Rare."
+    },
+    {
+      "q": "How were Vivid Portrayals: Indigo packs sold?",
+      "a": "5-card pack: 1 holo per pack, 30 packs per box. 25-card pack: 5 holos per pack, 24 packs per box."
+    },
+    {
+      "q": "Where do the Vivid Portrayals: Indigo cards come from?",
+      "a": "Most of its cards were first printed in the Japanese Sword & Shield sets Infinity Zone (S3), Amazing Volt Tackle (S4) and Legendary Heartbeat (S3a), and its shiny cards in Shiny Star V (S4a)."
     },
     {
       "q": "When did Vivid Portrayals: Indigo release?",
@@ -68,13 +85,15 @@ const config: GemSetConfig = {
     }
   ],
   "metaTitle": "Pokémon Vivid Portrayals: Indigo (CS2bC) Card List: All 143 Cards | EBI Collectibles",
-  "metaDescription": "All 143 cards in Pokémon Vivid Portrayals: Indigo (CS2bC), a Simplified Chinese Sword & Shield set.",
+  "metaDescription": "All 143 cards in Pokémon Vivid Portrayals: Indigo (CS2bC), a Simplified Chinese Sword & Shield set led by Eternatus VMAX: every rarity and secret card.",
   "ogTitle": "Pokémon Vivid Portrayals: Indigo (CS2bC) Card List: All 143 Cards",
-  "ogDescription": "All 143 cards in Pokémon Vivid Portrayals: Indigo (CS2bC), a Simplified Chinese Sword & Shield set.",
+  "ogDescription": "All 143 cards in Pokémon Vivid Portrayals: Indigo (CS2bC), a Simplified Chinese Sword & Shield set led by Eternatus VMAX: every rarity and secret card.",
   "noindex": true
 }
 
+
 export const Route = createFileRoute('/sets/chinese/vivid-portrayals-indigo-cs2b')({
+  loader: () => getBlogGuidesFor({ data: { setPath: '/sets/chinese/vivid-portrayals-indigo-cs2b' } }).catch(() => []),
   validateSearch: cardSearchValidator(/^\d{3}$/),
   head: () => buildGemSetHead(data, config),
   component: VividPortrayalsIndigoCs2BPage,

@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { getBlogGuidesFor } from '~/server/blog-status'
 import { cardSearchValidator, cardSearchValue, openCardIdFromSearch } from '~/lib/gem-sets/card-search'
 import rawData from '~/data/swsh-cs3a.json'
 import { buildGemSetData } from '~/lib/gem-sets/buildSetData'
@@ -30,10 +31,10 @@ const config: GemSetConfig = {
     "179",
     "181"
   ],
-  "fanCaption": "The set's top rarity cards",
+  "fanCaption": "The set's top chase cards",
   "glow1": "rgb(70 100 170 / .30)",
   "glow2": "rgb(150 60 80 / .22)",
-  "heroLede": "All 184 cards in Primordial Arts: Overgrow (CS3aC), a Simplified Chinese Sword & Shield set. The main set runs 001 to 125, and 59 secret cards run from 126 to 184. Tap any card for its rarity and number.",
+  "heroLede": "All 184 cards in Primordial Arts: Overgrow (CS3aC), a Simplified Chinese Sword & Shield set led by Venusaur VMAX. The main set runs 001 to 125, and 59 secret cards run above it, up to the Ultra Rares. Tap any card for a closer look.",
   "pokemonFact": "105",
   "rarityVersionLabelsOverride": {
     "Common (C)": "003–104 (mixed)",
@@ -49,13 +50,29 @@ const config: GemSetConfig = {
   },
   "aboutParagraphs": [
     "Primordial Arts: Overgrow (洪荒演武 茂, set code CS3aC, printed as CS3a) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on November 17, 2023. Main expansions came in 5-card packs (30 per box) and 25-card packs (24 per box).",
-    "It has 184 cards: 125 in the main set (105 Pokémon, the rest Trainers and Energy) and 59 secret cards numbered above /125. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Character Rare, Super Rare, Character Super Rare, Hyper Rare and Ultra Rare. Like other Simplified Chinese releases, it collects cards first printed in Japanese sets (S5I Single Strike Master, S6K Jet-Black Spirit, S6H Silver Lance, S5a Peerless Fighters, SEF deck, S5R).",
+    "It has 184 cards: 125 in the main set (105 Pokémon, the rest Trainers and Energy) and 59 secret cards numbered above /125. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Character Rare, Super Rare, Character Super Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Single Strike Master (S5I), Jet-Black Spirit (S6K), Silver Lance (S6H) and Peerless Fighters (S5a).",
     "Primordial Arts: Overgrow is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
   "faq": [
     {
       "q": "How many cards are in Primordial Arts: Overgrow?",
-      "a": "184 cards: 125 in the main set plus 59 secret cards."
+      "a": "184 cards: 125 in the main set plus 59 secret cards numbered above /125."
+    },
+    {
+      "q": "What are the chase cards in Primordial Arts: Overgrow?",
+      "a": "The lead chase card is Venusaur VMAX 161/125, a Hyper Rare. Venusaur, the Pokémon on the pack, prints at four rarities, and its Super Rare and Hyper Rare use art that English printed only as regular promos or not at all. Single Strike Urshifu and Shadow Rider Calyrex each have Character Super Rares and two Hyper Rares, a rainbow and an alternate art."
+    },
+    {
+      "q": "What rarities are in Primordial Arts: Overgrow?",
+      "a": "10 rarities, from most common to rarest: Common, Uncommon, Rare, Double Rare, Triple Rare, Character Rare, Super Rare, Character Super Rare, Hyper Rare and Ultra Rare."
+    },
+    {
+      "q": "How were Primordial Arts: Overgrow packs sold?",
+      "a": "5-card pack: 1 holo per pack, 30 packs per box. 25-card pack: 5 holos per pack, 24 packs per box."
+    },
+    {
+      "q": "Where do the Primordial Arts: Overgrow cards come from?",
+      "a": "Most of its cards were first printed in the Japanese Sword & Shield sets Single Strike Master (S5I), Jet-Black Spirit (S6K), Silver Lance (S6H) and Peerless Fighters (S5a)."
     },
     {
       "q": "When did Primordial Arts: Overgrow release?",
@@ -67,13 +84,15 @@ const config: GemSetConfig = {
     }
   ],
   "metaTitle": "Pokémon Primordial Arts: Overgrow (CS3aC) Card List: All 184 Cards | EBI Collectibles",
-  "metaDescription": "All 184 cards in Pokémon Primordial Arts: Overgrow (CS3aC), a Simplified Chinese Sword & Shield set.",
+  "metaDescription": "All 184 cards in Pokémon Primordial Arts: Overgrow (CS3aC), a Simplified Chinese Sword & Shield set led by Venusaur VMAX: every rarity and secret card.",
   "ogTitle": "Pokémon Primordial Arts: Overgrow (CS3aC) Card List: All 184 Cards",
-  "ogDescription": "All 184 cards in Pokémon Primordial Arts: Overgrow (CS3aC), a Simplified Chinese Sword & Shield set.",
+  "ogDescription": "All 184 cards in Pokémon Primordial Arts: Overgrow (CS3aC), a Simplified Chinese Sword & Shield set led by Venusaur VMAX: every rarity and secret card.",
   "noindex": true
 }
 
+
 export const Route = createFileRoute('/sets/chinese/primordial-arts-overgrow-cs3a')({
+  loader: () => getBlogGuidesFor({ data: { setPath: '/sets/chinese/primordial-arts-overgrow-cs3a' } }).catch(() => []),
   validateSearch: cardSearchValidator(/^\d{3}$/),
   head: () => buildGemSetHead(data, config),
   component: PrimordialArtsOvergrowCs3APage,

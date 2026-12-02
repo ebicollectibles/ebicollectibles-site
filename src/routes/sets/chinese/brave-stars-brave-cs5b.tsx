@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { getBlogGuidesFor } from '~/server/blog-status'
 import { cardSearchValidator, cardSearchValue, openCardIdFromSearch } from '~/lib/gem-sets/card-search'
 import rawData from '~/data/swsh-cs5b.json'
 import { buildGemSetData } from '~/lib/gem-sets/buildSetData'
@@ -30,10 +31,10 @@ const config: GemSetConfig = {
     "174",
     "176"
   ],
-  "fanCaption": "The set's top rarity cards",
+  "fanCaption": "The set's top chase cards",
   "glow1": "rgb(70 100 170 / .30)",
   "glow2": "rgb(150 60 80 / .22)",
-  "heroLede": "All 178 cards in Brave Stars: Brave (CS5bC), a Simplified Chinese Sword & Shield set. The main set runs 001 to 128, and 50 secret cards run from 129 to 178. Tap any card for its rarity and number.",
+  "heroLede": "All 178 cards in Brave Stars: Brave (CS5bC), a Simplified Chinese Sword & Shield set led by Lucario VSTAR. The main set runs 001 to 128, and 50 secret cards run above it, up to the Ultra Rares. Tap any card for a closer look.",
   "pokemonFact": "113",
   "rarityVersionLabelsOverride": {
     "Common (C)": "001–126 (mixed)",
@@ -50,13 +51,33 @@ const config: GemSetConfig = {
   },
   "aboutParagraphs": [
     "Brave Stars: Brave (勇魅群星 勇, set code CS5bC, printed as CS5b) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on June 18, 2024. Main expansions came in 5-card packs (30 per box) and 25-card packs (24 per box).",
-    "It has 178 cards: 128 in the main set (113 Pokémon, the rest Trainers and Energy) and 50 secret cards numbered above /128. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare. Like other Simplified Chinese releases, it collects cards first printed in Japanese sets (S9, S10P, S10D, S9a, S10a, S10b, S11a, SLL).",
+    "It has 178 cards: 128 in the main set (113 Pokémon, the rest Trainers and Energy) and 50 secret cards numbered above /128. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Star Birth (S9), Space Juggler (S10P), Time Gazer (S10D), Battle Region (S9a), Dark Phantasma (S10a) and Pokémon GO (S10b).",
     "Brave Stars: Brave is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
   "faq": [
     {
       "q": "How many cards are in Brave Stars: Brave?",
-      "a": "178 cards: 128 in the main set plus 50 secret cards."
+      "a": "178 cards: 128 in the main set plus 50 secret cards numbered above /128."
+    },
+    {
+      "q": "What are the chase cards in Brave Stars: Brave?",
+      "a": "The lead chase card is Lucario VSTAR 158/128, a Special Art Rare. Lucario, the Pokémon on the pack, has a Special Art Rare and a rainbow VSTAR. Origin Forme Palkia and Dialga each have gold VSTARs, and Radiant Venusaur is one of the Chinese Exclusives."
+    },
+    {
+      "q": "What rarities are in Brave Stars: Brave?",
+      "a": "11 rarities, from most common to rarest: Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare."
+    },
+    {
+      "q": "How were Brave Stars: Brave packs sold?",
+      "a": "5-card pack: 1 holo per pack, 30 packs per box. 25-card pack: 5 holos per pack, 24 packs per box."
+    },
+    {
+      "q": "Where do the Brave Stars: Brave cards come from?",
+      "a": "Most of its cards were first printed in the Japanese Sword & Shield sets Star Birth (S9), Space Juggler (S10P), Time Gazer (S10D), Battle Region (S9a), Dark Phantasma (S10a) and Pokémon GO (S10b)."
+    },
+    {
+      "q": "Does Brave Stars: Brave have Chinese Exclusive cards?",
+      "a": "Yes, 7. They are the cards that came from the Japanese Pokémon GO set (S10b): the Simplified Chinese printing gives them new illustrations and drops the Pokémon GO logo."
     },
     {
       "q": "When did Brave Stars: Brave release?",
@@ -68,13 +89,15 @@ const config: GemSetConfig = {
     }
   ],
   "metaTitle": "Pokémon Brave Stars: Brave (CS5bC) Card List: All 178 Cards | EBI Collectibles",
-  "metaDescription": "All 178 cards in Pokémon Brave Stars: Brave (CS5bC), a Simplified Chinese Sword & Shield set.",
+  "metaDescription": "All 178 cards in Pokémon Brave Stars: Brave (CS5bC), a Simplified Chinese Sword & Shield set led by Lucario VSTAR: every rarity and secret card.",
   "ogTitle": "Pokémon Brave Stars: Brave (CS5bC) Card List: All 178 Cards",
-  "ogDescription": "All 178 cards in Pokémon Brave Stars: Brave (CS5bC), a Simplified Chinese Sword & Shield set.",
+  "ogDescription": "All 178 cards in Pokémon Brave Stars: Brave (CS5bC), a Simplified Chinese Sword & Shield set led by Lucario VSTAR: every rarity and secret card.",
   "noindex": true
 }
 
+
 export const Route = createFileRoute('/sets/chinese/brave-stars-brave-cs5b')({
+  loader: () => getBlogGuidesFor({ data: { setPath: '/sets/chinese/brave-stars-brave-cs5b' } }).catch(() => []),
   validateSearch: cardSearchValidator(/^\d{3}$/),
   head: () => buildGemSetHead(data, config),
   component: BraveStarsBraveCs5BPage,

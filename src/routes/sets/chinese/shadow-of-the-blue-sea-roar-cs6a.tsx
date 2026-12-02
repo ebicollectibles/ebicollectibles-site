@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { getBlogGuidesFor } from '~/server/blog-status'
 import { cardSearchValidator, cardSearchValue, openCardIdFromSearch } from '~/lib/gem-sets/card-search'
 import rawData from '~/data/swsh-cs6a.json'
 import { buildGemSetData } from '~/lib/gem-sets/buildSetData'
@@ -30,10 +31,10 @@ const config: GemSetConfig = {
     "169",
     "159"
   ],
-  "fanCaption": "The set's top rarity cards",
+  "fanCaption": "The set's top chase cards",
   "glow1": "rgb(70 100 170 / .30)",
   "glow2": "rgb(150 60 80 / .22)",
-  "heroLede": "All 169 cards in Shadow of the Blue Sea: Roar (CS6aC), a Simplified Chinese Sword & Shield set. The main set runs 001 to 131, and 38 secret cards run from 132 to 169. Tap any card for its rarity and number.",
+  "heroLede": "All 169 cards in Shadow of the Blue Sea: Roar (CS6aC), a Simplified Chinese Sword & Shield set led by Lugia V. The main set runs 001 to 131, and 38 secret cards run above it, up to the Ultra Rares. Tap any card for a closer look.",
   "pokemonFact": "119",
   "rarityVersionLabelsOverride": {
     "Common (C)": "002–128 (mixed)",
@@ -50,13 +51,33 @@ const config: GemSetConfig = {
   },
   "aboutParagraphs": [
     "Shadow of the Blue Sea: Roar (碧海暗影 啸, set code CS6aC, printed as CS6a) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on September 20, 2024. Main expansions came in 5-card packs (30 per box) and 25-card packs (24 per box).",
-    "It has 169 cards: 131 in the main set (119 Pokémon, the rest Trainers and Energy) and 38 secret cards numbered above /131. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare. Like other Simplified Chinese releases, it collects cards first printed in Japanese sets (S12 Paradigm Trigger, S11 Lost Abyss, S11a Incandescent Arcana, S9/S10D/SI (Start Deck 100)).",
+    "It has 169 cards: 131 in the main set (119 Pokémon, the rest Trainers and Energy) and 38 secret cards numbered above /131. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Paradigm Trigger (S12), Lost Abyss (S11) and Incandescent Arcana (S11a).",
     "Shadow of the Blue Sea: Roar is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
   "faq": [
     {
       "q": "How many cards are in Shadow of the Blue Sea: Roar?",
-      "a": "169 cards: 131 in the main set plus 38 secret cards."
+      "a": "169 cards: 131 in the main set plus 38 secret cards numbered above /131."
+    },
+    {
+      "q": "What are the chase cards in Shadow of the Blue Sea: Roar?",
+      "a": "The lead chase card is Lugia V 146/131, a Super Rare. Lugia, the Pokémon on the pack, has a full art and an alternate art Lugia V and a rainbow and a gold Lugia VSTAR. Entei V, Raikou V and Zamazenta V are Special Art Rares."
+    },
+    {
+      "q": "What rarities are in Shadow of the Blue Sea: Roar?",
+      "a": "11 rarities, from most common to rarest: Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare."
+    },
+    {
+      "q": "How were Shadow of the Blue Sea: Roar packs sold?",
+      "a": "5-card pack: 1 holo per pack, 30 packs per box. 25-card pack: 5 holos per pack, 24 packs per box."
+    },
+    {
+      "q": "Where do the Shadow of the Blue Sea: Roar cards come from?",
+      "a": "Most of its cards were first printed in the Japanese Sword & Shield sets Paradigm Trigger (S12), Lost Abyss (S11) and Incandescent Arcana (S11a)."
+    },
+    {
+      "q": "Does Shadow of the Blue Sea: Roar have Chinese Exclusive cards?",
+      "a": "Yes, 1. It is the card that came from the Japanese Pokémon GO set (S10b): the Simplified Chinese printing gives it a new illustration and drops the Pokémon GO logo."
     },
     {
       "q": "When did Shadow of the Blue Sea: Roar release?",
@@ -68,13 +89,15 @@ const config: GemSetConfig = {
     }
   ],
   "metaTitle": "Pokémon Shadow of the Blue Sea: Roar (CS6aC) Card List: All 169 Cards | EBI Collectibles",
-  "metaDescription": "All 169 cards in Pokémon Shadow of the Blue Sea: Roar (CS6aC), a Simplified Chinese Sword & Shield set.",
+  "metaDescription": "All 169 cards in Pokémon Shadow of the Blue Sea: Roar (CS6aC), a Simplified Chinese Sword & Shield set led by Lugia V: every rarity and secret card.",
   "ogTitle": "Pokémon Shadow of the Blue Sea: Roar (CS6aC) Card List: All 169 Cards",
-  "ogDescription": "All 169 cards in Pokémon Shadow of the Blue Sea: Roar (CS6aC), a Simplified Chinese Sword & Shield set.",
+  "ogDescription": "All 169 cards in Pokémon Shadow of the Blue Sea: Roar (CS6aC), a Simplified Chinese Sword & Shield set led by Lugia V: every rarity and secret card.",
   "noindex": true
 }
 
+
 export const Route = createFileRoute('/sets/chinese/shadow-of-the-blue-sea-roar-cs6a')({
+  loader: () => getBlogGuidesFor({ data: { setPath: '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a' } }).catch(() => []),
   validateSearch: cardSearchValidator(/^\d{3}$/),
   head: () => buildGemSetHead(data, config),
   component: ShadowOfTheBlueSeaRoarCs6APage,
