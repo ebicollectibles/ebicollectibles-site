@@ -70,6 +70,14 @@ days: 9 paid, utm: discord 1, email 2, none from social.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-02 · TikTok: the owner never approved any notify-mode post, so no
+  TikTok has gone live. Owner: "Tomorrow morning lets try the videos i didnt
+  post again feed them to me". Re-sent as notify posts on Thu 12/3, 30 min
+  apart from 08:00 PT: Pikachu 450717794 (Black Friday line removed), Gem 7
+  450717930, Black Bolt 450718066, Myths 450718169, Psyduck ladder 450718289,
+  Slim or jumbo 450718413. Black Friday TikToks are never re-sent. Next: ask
+  whether to keep feeding TikToks or auto-post them with no music.
+
 - 2026-12-02 · Owner: "Holy long". Status replies stay to 3 to 5 short
   lines: what's done, what's broken, one question. Details only if asked.
 
