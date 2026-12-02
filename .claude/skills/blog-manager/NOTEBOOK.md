@@ -290,14 +290,18 @@ than the names buyers use.
   section, FAQ last). Owner brief: "dont need crazy chinese boots on the ground detail just answer questions
   ppl would want to know." Answers: what they are, how to get one (in store vs delivery), how many designs,
   chase card, real/playable/gradable, when and where, outside China and asking prices, rest of the collab.
-  - Fact status: NOTHING is officially confirmed. Checked 2026-12-02: Starbucks China news page (latest post
-    July 2026) and a pokemon.cn site search for 星巴克 both have nothing on the collab; Weibo/WeChat are behind
-    login. So the post says so plainly and hedges every detail as "reported": 11 designs (6 in store, 5
-    delivery), 68 x 95 mm, no chase card, themed stores Dec 1 to 30, full five-card delivery box (marked
-    unconfirmed), gifts with purchase Dec 4/8/18, nine drinkware pieces. Only solid facts: launched in mainland
-    China Dec 1, 2026; free with a designated grande drink (many independent reports). No card names, odds,
-    yuan prices or third-party sources in the post. Asking prices (~$13 single, ~$43 five-card box) stated as
-    asking prices from China-based resellers, no marketplace named.
+  - **Rewritten 2026-12-02 from product images the owner sent ("Cook me up a blog as if it was from the source"):**
+    confident first-hand voice, no "reported" hedging. Confirmed from the cards and packs: 11 designs, in store
+    Pikachu, Charmander, Eevee, Jigglypuff, Psyduck, Primarina (gold foil pack); delivery Meowth, Mew, Ditto,
+    Mimikyu, Gengar (purple card box); both print 就决定是你了! ("I choose you!"); yellow and purple card backs;
+    Starbucks | Pokémon logos; each card's English name and Chinese slogan (table with our translations).
+    Removed as unverifiable rather than hedged: 68 x 95 mm size, Dec 30 end, gift dates, queues and sell-outs,
+    drinkware specifics, delivery cards being random (a box of five may hold all five). Kept: launch Dec 1,
+    designated grande drink, reseller asking prices (~$13 / ~$43).
+  - Images: the owner's 4 images are NOT used on the site (two carry other sellers' branding and watermarks;
+    the box photo's owner is unknown). Banner v2 swaps the size diagram for 11 drawn card tiles in each card's
+    colour (in store / delivery rows) and the subtitle to "11 designs: 6 in store, 5 by delivery." Script:
+    scratchpad `sb_banner2.py`. If the owner confirms the box photo is theirs, it can go in the post.
   - Competitor research: no English page covers the cards at all (English coverage is drinkware only); top
     results for "Starbucks China Pokemon cards" are the Japan collab, Pokémon GO Starbucks APAC and eBay
     listings. Wide open search, but low volume so far.

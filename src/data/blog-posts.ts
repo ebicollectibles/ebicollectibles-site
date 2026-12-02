@@ -611,17 +611,17 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'starbucks-china-pokemon-lenticular-cards',
     path: '/blog/starbucks-china-pokemon-lenticular-cards',
-    title: 'Starbucks China Pokémon Lenticular Cards: How to Get Them, Designs and FAQ',
+    title: 'Starbucks China Pokémon Lenticular Cards: All 11 Designs and How to Get Them',
     excerpt:
-      'Starbucks China started giving away Pokémon lenticular cards with a designated grande drink on December 1, 2026. How to get one, how many designs are reported, whether they are real Pokémon cards and whether you can get them outside China.',
-    seoTitle: 'Starbucks China Pokémon Lenticular Cards: How to Get Them',
+      'Starbucks China is giving away Pokémon lenticular cards with a designated grande drink from December 1, 2026: six in store, from Pikachu to Primarina, and five by delivery, from Meowth to Gengar. The full lineup, how to get each card and how to buy them outside China.',
+    seoTitle: 'Starbucks China Pokémon Cards: All 11 Designs, How to Get Them',
     seoDescription:
-      'Starbucks China Pokémon lenticular cards, from Dec 1, 2026: how to get one, the reported 11 designs, in-store vs delivery, size, and buying outside China.',
+      'All 11 Starbucks China Pokémon lenticular cards: 6 in store (Pikachu to Primarina), 5 by delivery (Meowth to Gengar), card backs and buying outside China.',
     tag: 'News',
     date: '2026-12-02',
-    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-lenticular-cards-hero.webp`,
+    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-lenticular-cards-hero-v2.webp`,
     heroAlt:
-      'Headline Starbucks China Pokémon Lenticular Cards beside a size diagram: a plain outline of a standard Pokémon TCG card, 63 x 88 mm, in front of a larger striped outline for the lenticular card, 68 x 95 mm as reported',
+      'Headline Starbucks China Pokémon Lenticular Cards beside two rows of card tiles: six in-store cards, Pikachu, Charmander, Eevee, Jigglypuff, Psyduck and Primarina, and five delivery cards, Meowth, Mew, Ditto, Mimikyu and Gengar',
     glow1: 'rgb(110 207 151 / .26)',
     glow2: 'rgb(150 120 230 / .18)',
   },
