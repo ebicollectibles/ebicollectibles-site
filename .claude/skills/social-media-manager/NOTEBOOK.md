@@ -22,6 +22,7 @@ every session; update it and commit after every piece of work.
   | Tue 12/1 03:00 | Gem Vol. 7 top chase (hype) | 447492990 | 447493133 | 447493312 | 447493427 |
   | Tue 12/1 09:00 | Black Bolt top 5 (hype) | 447493527 | 447493635 | 447493889 | 447494028 |
 - Scheduled 12/1 review: Myths 12/1 18:00 (IG 450030021, TT 450030125, BS 450030235, YT 450030341); Psyduck ladder 12/2 03:00 (450030389/450030482/450030596, YT 450030712); Slim or jumbo 12/2 09:00 (450030769/450030868/450031021, YT 450031160). Bluesky Black Bolt repost 12/1 12:45 = 450028131. POV (446287937/446287990/446288038, Short short-pov.mp4 in Drive id 1yAj7K1gAo_y5t4MQu5rU4QI-6FfozF0Y) is the last approved post: default for 12/2 18:00.
+- 12/2 review scheduled: POV 12/2 18:00 PT (IG 451581378, BS 451581497, YT 451581631). Re-used approved Shorts as IG Reels: Pikachu 12/3 03:00 (451581713, no Black Friday line), Gem 7 12/3 09:00 (451581759). The approved pool is now EMPTY: no new concept goes out until the owner picks one.
 - Still drafts, the pool for later slots: Myths 447053791/447053835/447053906;
   Psyduck ladder 446287814/446287848/446287902; POV 446287937/446287990/446288038;
   Slim or jumbo 446288075/446288151/446288275. Old Black Friday drafts
@@ -46,29 +47,29 @@ every session; update it and commit after every piece of work.
   With almost no followers, read early results as "did anyone see it", not
   as which post is better.
 
-### Scoreboard (newest first; checked 12/1 12:24 PT)
-| Posted (PT) | Pillar | Post | IG views/reach | TikTok | Bluesky likes/reposts | YouTube views | Orders (utm) |
-|---|---|---|---|---|---|---|---|
-| 12/1 09:00 | Set spotlight | Black Bolt top 5 | not synced | not synced | FAILED (reply 304 chars), reposted 12:45 | not synced | 0 |
-| 12/1 03:00 | Set spotlight | Gem 7 top chase | 2 / 1 | not synced | 1 / 0 | not synced | 0 |
-| 11/30 18:00 | Shop moments | BF "6 hours left" | 5 / 1 | not synced | 1 / 1 | not synced | 0 |
-| 11/30 09:00 | Release news | Pikachu Gift Box | 5 / 1 | not synced | 2 / 1 | not synced | 0 |
-| 11/30 03:00 | Shop moments | BF "final day" | 5 / 2 | not synced | 2 / 1 | not synced | 0 |
-| 11/29 19:35 | Shop moments | BF "last chance" | 5 / 1 | not synced | 3 / 1 | **26** (first day) | 0 |
-Older YouTube for comparison: the owner's long videos (Nov 16) got 2 and 4
-views. TikTok: Metricool still shows no rows, so either the owner has not
-posted from the notifications or stats lag; ask the owner. Orders, last 2
-days: 9 paid, utm: discord 1, email 2, none from social.
+### Scoreboard (newest first; checked 12/2 12:24 PT)
+YouTube Shorts views: Pikachu Gift Box **104**, BF "last chance" 54, BF "final
+day" 9 (the rest not synced yet). Owner's older long videos: 2 and 6.
+IG carousels: 2 to 9 views each (Black Bolt top 5 best at 9), reach 1, no
+saves or shares. Bluesky: 2 to 3 likes and 0 to 1 reposts each, steady (myths
+3/1 and slim or jumbo 2/1 best). TikTok: none live (owner did not approve the
+notifications); re-fed Thu/Fri. Orders: none from social utm yet.
 
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 12/3 | Same video as an IG REEL vs our IG carousels (Pikachu Reel 03:00 PT, Gem 7 Reel 09:00 PT) | IG views at 24h vs the 2 to 9 carousel median | 12/4 review | |
 | 12/2 | YouTube Short title: question ("Slim or jumbo? ...") vs statement ("Your odds of pulling this Psyduck") | YouTube views at 24h | 12/3 review | |
 | 12/1 | Bluesky mystery hook (blurred card, reveal in the reply) vs plain sale posts | replies, likes, reposts on the Gem 7 and Black Bolt threads vs the sale posts' 1 to 3 likes | 12/2 review | |
 | 11/30 | Countdown hook ("6 hours left") vs "last day" hook, same deck | Bluesky likes/reposts, IG views, sale clicks | 12/1 review | |
 | 11/30 | YouTube Shorts (silent slideshow) as a 4th channel | does it get any views vs IG | 3 days | |
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-02 · Best post so far: the Pikachu Gift Box YouTube Short, 104
+  views, about 2x the best sale Short and over 10x any IG carousel. The
+  mascot product plus the "390 cards. One box." number hook wins. Lean into
+  Pikachu and product reveals, and put video everywhere (IG Reels test).
 
 - 2026-12-02 · TikTok: the owner never approved any notify-mode post, so no
   TikTok has gone live. Owner: "Tomorrow morning lets try the videos i didnt
