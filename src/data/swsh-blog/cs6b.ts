@@ -33,6 +33,8 @@ export const CS6B: SwshBlogSet = {
   headline: ['150', '164', '169', '158', '157', '156'],
   headlineNote:
     "Giratina, the Pok\u00e9mon on the pack, has a full art and an alternate art Giratina V and a rainbow and a gold Giratina VSTAR. Colress's Experiment prints at four rarities, up to a Special Art Rare and a rainbow.",
+  take:
+    "Shadow of the Blue Sea: Banish is the Origin Forme Giratina half, with Giratina V and VSTAR running from Super Rare to a gold Ultra Rare and Colress's Experiment as a Special Art Rare. Together with Roar it closes the main expansions of the series.",
   ladderNames: [
     "Giratina V",
     "Giratina VSTAR",

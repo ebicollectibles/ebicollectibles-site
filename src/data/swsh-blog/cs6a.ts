@@ -33,6 +33,8 @@ export const CS6A: SwshBlogSet = {
   headline: ['146', '161', '167', '156', '154', '157'],
   headlineNote:
     "Lugia, the Pok\u00e9mon on the pack, has a full art and an alternate art Lugia V and a rainbow and a gold Lugia VSTAR. Entei V, Raikou V and Zamazenta V are Special Art Rares.",
+  take:
+    "Shadow of the Blue Sea: Roar is the Lugia half of the last main Sword & Shield expansion in Chinese. Lugia V and VSTAR run from Super Rare to a gold Ultra Rare, Raikou V leads the Special Art Rares, and its Zapdos is a Chinese Exclusive.",
   ladderNames: [
     "Lugia V",
     "Lugia VSTAR",

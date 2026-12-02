@@ -61,6 +61,8 @@ export const CS3B: SwshBlogSet = {
   headline: ['160', '129', '164', '161', '151', '174'],
   headlineNote:
     'Blastoise, the Pokémon on the pack, prints at four rarities, and its Super Rare and Hyper Rare use art that English printed only as regular promos or not at all. Rapid Strike Urshifu and Ice Rider Calyrex each have Character Super Rares and two Hyper Rares, a rainbow and an alternate art.',
+  take:
+    "Primordial Arts: Torrent is the Rapid Strike half and Overgrow's mirror, with Gigantamax Blastoise on the pack and a rainbow Blastoise VMAX at the top. Rapid Strike Urshifu and Ice Rider Calyrex VMAX lead its other secret cards, and it shares Overgrow's Character Rare and Character Super Rare cards.",
   ladderNames: [
     'Blastoise V',
     'Blastoise VMAX',

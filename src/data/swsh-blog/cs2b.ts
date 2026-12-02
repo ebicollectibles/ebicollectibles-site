@@ -37,6 +37,8 @@ export const CS2B: SwshBlogSet = {
   headline: ['138', '129', '134', '141', '071', '006'],
   headlineNote:
     'Eternatus, the Pokémon on the pack, prints at four rarities, up to the rainbow Eternatus VMAX. Crobat V and VMAX are the shiny Shiny Super Rares, and Piers, Opal and Nessa have rainbow Hyper Rares.',
+  take:
+    "Vivid Portrayals: Indigo is the Eternatus half, led by a rainbow Eternatus VMAX, with a shiny Crobat VMAX and Nessa among its secret cards. Like Obsidian, it has three Amazing Rares, here Kyogre, Raikou and Zacian, with their rainbow-splash art.",
   ladderNames: [
     'Eternatus V',
     'Eternatus VMAX',

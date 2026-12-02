@@ -28,6 +28,8 @@ export const CS3_5: SwshBlogSet = {
   headline: ['083', '077', '073', '082', '084', '088'],
   headlineNote:
     'Victini VMAX and Dracozolt VMAX are the rainbow Hyper Rare Pokémon, and Empoleon V and Galarian Moltres V each have two Super Rares: a full art and an alternate art.',
+  take:
+    "Scorching Skies is an enhanced pack set with Victini VMAX and Dracozolt VMAX as its rainbow Pokémon, and its alternate art Super Rares of Galarian Moltres V and Empoleon V are the standout cards. Its Character Rare cards give it the same Pokémon-and-Trainer scenes as Primordial Arts in a smaller list.",
   ladderNames: [
     'Victini V',
     'Victini VMAX',

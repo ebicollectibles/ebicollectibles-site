@@ -42,6 +42,8 @@ export const CS1_5: SwshBlogSet = {
   headline: ['087', '085', '077', '088', '091', '096'],
   headlineNote:
     'Dragapult V and Dragapult VMAX each print at three rarities, up to the shiny and rainbow Dragapult VMAX. Oleana, Kabu and Pokémon Breeder’s Nurturing are the Supporters with rainbow Hyper Rares.',
+  take:
+    "Dynamax Tactics is the small one: an enhanced pack set built around Dragapult VMAX, which prints as both a rainbow Hyper Rare and a shiny card. Its four Special Energy cards made it a player set as much as a collector set, and its short card list makes a master set far easier than the main expansions.",
   ladderNames: [
     'Dragapult V',
     'Dragapult VMAX',

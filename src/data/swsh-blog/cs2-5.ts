@@ -28,6 +28,8 @@ export const CS2_5: SwshBlogSet = {
   headline: ['075', '074', '073', '070', '077', '030'],
   headlineNote:
     'Togekiss VMAX and Aegislash VMAX are the rainbow Hyper Rare Pokémon, Ditto V and VMAX are the shiny Shiny Super Rares, and Beauty and Rose have rainbow Hyper Rares.',
+  take:
+    "Brilliant Counterattack is an enhanced pack set with two rainbow leads, Togekiss VMAX and Aegislash VMAX, and a shiny Ditto VMAX that stands out in any binder. Three more Amazing Rares, Celebi, Yveltal and Jirachi, and a Boss's Orders Super Rare round out a short, collectable list.",
   ladderNames: [
     'Togekiss V',
     'Togekiss VMAX',

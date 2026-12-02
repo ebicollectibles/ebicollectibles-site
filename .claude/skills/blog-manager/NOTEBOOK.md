@@ -274,6 +274,23 @@ than the names buyers use.
     striking-competition-csm2-5.
   - S&V names unchanged, with no alternates added (owner: keep).
 
+## Research 2026-12-02: beginner guide and streamer post (owner asked for both, aiming for #1)
+
+- **Beginner guide competitors:** 3 collector-shop guides (~1,700 to 2,000 words each, no tables, thin FAQs) cover
+  official/real, Simplified vs Traditional, Gem Packs, ID tells, grading, sealed vs open. None has: a slim vs jumbo vs
+  Gem table, "which box to start with" by goal, set codes and rarity symbols explained, a fakes checklist with an FAQ.
+  "Best Chinese booster box" has no editorial page at all (only listings). One ranking page wrongly calls Traditional
+  cards fakes.
+- **Streamer post competitors:** none. "why whatnot streamers open chinese packs" / "gem pack whatnot" return only
+  listings, TikTok discover pages and rip-and-ship shops; the one "card breaks explained" page never mentions Chinese.
+- Whatnot rules (help centre, Dec 2026): breaks can't include purchase-based prizes or bonuses tied to pulls; every
+  buyer gets at least one card; giveaways must need no purchase; personals/rip-and-ship are exempt from break rules but
+  must be on stream. TikTok Shop (secondary coverage): random breaks restricted in 2026, giveaways must use LIVE
+  Giveaway and be free. Use only in general terms; platform rules change.
+- Unverified, keep out: "guaranteed star-tier hit" wording beyond our own Rare-or-better fact; embossed-logo tells;
+  resale prices.
+- Stock: Gem Vol. 6 boxes are sold out; only Gem Vol. 4 and Gem Vol. 2 are in stock (2026-12-02).
+
 ## Posts in progress
 
 - Week-1 evergreen guides polished and pushed 2026-11-30: how-to-read, rarities, slim-vs-jumbo (facts rechecked
@@ -282,6 +299,10 @@ than the names buyers use.
 - Week 2 order: booster-box guaranteed hits first (rarities and slim-vs-jumbo link to it), then are-they-real,
   Chinese vs English.
 - Rarities guide: add a Sword & Shield rarity section once the SwSh set pages are live.
+- SwSh (2026-12-02): set pages got 7 to 8 FAQs, lead chase card, rarity list, post links; release news got a
+  top-rarity gallery and a hand-written "Our take" per set (src/data/swsh-blog/*.ts `take`); removed the
+  unverified embossed-logo claim and a wrong "Prices" note. Open: card images on the SwSh set pages come from a
+  non-commercial mirror (owner decision before going public).
 - Unverified, ask owner: whether Simplified Chinese holos carry an embossed English Pokémon logo bottom left
   (fan wiki claim; can't be checked from scans).
 

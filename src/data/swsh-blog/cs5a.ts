@@ -33,6 +33,8 @@ export const CS5A: SwshBlogSet = {
   headline: ['161', '152', '158', '157', '172', '003'],
   headlineNote:
     "Hisuian Typhlosion, the Pok\u00e9mon on the pack, has a rainbow VSTAR. Charizard V has a full art, an alternate art and a Special Art Rare, and the main set's Charmander, Charmeleon and Charizard are Chinese Exclusives.",
+  take:
+    "Brave Stars: Charm has Pokémon VSTAR, Radiant Pokémon and Art Rares, with Hisuian Typhlosion on the pack. Charizard V and VSTAR and a Cynthia's Ambition Special Art Rare lead the chase, and its seven Chinese Exclusives make it one of the most distinctive Sword & Shield sets in Chinese.",
   ladderNames: [
     "Charizard V",
     "Charizard VSTAR",

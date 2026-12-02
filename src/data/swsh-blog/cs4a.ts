@@ -33,6 +33,8 @@ export const CS4A: SwshBlogSet = {
   headline: ['173', '171', '166', '168', '163', '172'],
   headlineNote:
     'Umbreon VMAX, Sylveon VMAX, Leafeon VMAX and Glaceon VMAX each have two Hyper Rares, a rainbow and an alternate art, and Umbreon and Sylveon also have Character Super Rares.',
+  take:
+    "Nine Colors Gathering: Friends is the Eevee set. All eight Eeveelutions appear as Pokémon V and VMAX, every Pokémon V has two Super Rares, and the rainbow VMAX of Umbreon, Sylveon, Leafeon and Glaceon lead the secret cards. If you collect Eeveelutions in Chinese, this is the set to start with.",
   ladderNames: [
     'Umbreon V',
     'Umbreon VMAX',

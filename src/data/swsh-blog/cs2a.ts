@@ -49,6 +49,8 @@ export const CS2A: SwshBlogSet = {
   headline: ['134', '133', '141', '142', '093', '138'],
   headlineNote:
     'Charizard, the Pokémon on the pack, prints as Charizard V and VMAX in the main set and again as shiny Shiny Super Rares. Leon, Bea and Allister have rainbow Hyper Rares.',
+  take:
+    "Vivid Portrayals: Obsidian is the Charizard half. Gigantamax Charizard is on the pack, and the shiny Charizard VMAX and Charizard V are the cards most collectors open it for, with Leon and a gold Snorlax among the other secret cards. It also brings three Amazing Rares, a rarity the Scarlet & Violet sets do not have.",
   ladderNames: [
     'Charizard V',
     'Charizard VMAX',

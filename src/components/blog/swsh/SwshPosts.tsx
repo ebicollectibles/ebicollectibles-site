@@ -287,6 +287,7 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
   const headline = set.headline.map((n) => f.byNo.get(n)!).filter(Boolean)
   const lead = headline[0]
   const topSecret = f.tiers.filter((t) => t.inSecret)
+  const topTier = topSecret[topSecret.length - 1]
   // The biggest English sources: the top two, plus up to two more with at least five cards.
   const enList = counts.filter((c, i) => i < 2 || (i < 4 && c.n >= 5)).map((c) => `${EN_SET_NAME[c.s]} (${c.n})`)
   const others = counts.length - enList.length
@@ -318,10 +319,12 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
     { id: 'packs', label: 'How it was sold' },
     { id: 'rarities', label: 'Set size and rarities' },
     { id: 'headline', label: 'The cards to know' },
+    ...(topTier && topTier.cards.length ? [{ id: 'top-tier', label: `The ${topTier.name}s` }] : []),
     ...(ex.length ? [{ id: 'exclusives', label: 'The Chinese Exclusives' }] : []),
     { id: 'chinese-only', label: 'What only the Chinese printing has' },
     { id: 'origins', label: 'Where the cards come from' },
     ...(set.products.length ? [{ id: 'products', label: 'Other products with these packs' }] : []),
+    ...(set.take ? [{ id: 'our-take', label: 'Our take' }] : []),
     { id: 'faq', label: 'FAQ' },
   ]
   return (
@@ -399,7 +402,7 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
             : `Pokémon China sold ${set.name} in ${set.packs.length} pack sizes with the same card list:`}
         </p>
         <DataTable caption={`${set.name} pack sizes`} head={['Pack', 'Contents']} rows={set.packs.map((p) => [p.label, p.detail])} />
-        <p className="table-note">Prices and holos per pack from Pokémon China's product page. Pokémon China did not publish an odds chart for this set.</p>
+        <p className="table-note">Holos per pack from Pokémon China's product page. Pokémon China did not publish an odds chart for this set.</p>
 
         <h2 id="rarities">Set size and rarities</h2>
         <p>
@@ -415,6 +418,17 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
         <h2 id="headline">The cards to know</h2>
         <p>{set.headlineNote}</p>
         <Gallery set={set} cards={headline} cols={3} />
+
+        {topTier && topTier.cards.length > 0 && (
+          <>
+            <h2 id="top-tier">{allOf(topTier.count, topTier.name)}</h2>
+            <p>
+              The rarest cards in {set.name}, numbered {topTier.range}. Every other secret card is in our{' '}
+              <Link to={`/blog/${set.key}-set-guide` as never}>set guide</Link>.
+            </p>
+            <Gallery set={set} cards={topTier.cards} cols={topTier.cards.length >= 4 ? 4 : 3} />
+          </>
+        )}
 
         {ex.length > 0 && (
           <>
@@ -432,8 +446,7 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
         <h2 id="chinese-only">What only the Chinese printing has</h2>
         <p>
           Every Common, Uncommon and Rare in {set.name} also comes as a reverse type holo with the same number, a print that only
-          Simplified Chinese sets have. That adds {f.reverse} cards, so the official card database lists {f.prints} prints in all. Every
-          holo, reverse holos included, has an English Pokémon logo embossed at the bottom left as a mark of authenticity.
+          Simplified Chinese sets have. That adds {f.reverse} cards, so the official card database lists {f.prints} prints in all.
         </p>
 
         <h2 id="origins">Where the cards come from</h2>
@@ -458,6 +471,13 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
               rows={set.products.map((p) => [`${p.name} (${p.zh})`, p.released, p.contents])}
             />
             <p className="table-note">From Pokémon China's product catalogue.</p>
+          </>
+        )}
+
+        {set.take && (
+          <>
+            <h2 id="our-take">Our take</h2>
+            <p>{set.take}</p>
           </>
         )}
 

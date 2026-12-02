@@ -33,6 +33,8 @@ export const CS5B: SwshBlogSet = {
   headline: ['158', '163', '156', '157', '173', '004'],
   headlineNote:
     "Lucario, the Pok\u00e9mon on the pack, has a Special Art Rare and a rainbow VSTAR. Origin Forme Palkia and Dialga each have gold VSTARs, and Radiant Venusaur is one of the Chinese Exclusives.",
+  take:
+    "Brave Stars: Brave is the Lucario half, with Lucario VSTAR as both a Special Art Rare and a rainbow Hyper Rare, and Suicune V and Lumineon V Special Art Rares behind it. Like Charm, it has seven Chinese Exclusives, cards with art printed only in Simplified Chinese.",
   ladderNames: [
     "Lucario V",
     "Lucario VSTAR",

@@ -39,5 +39,7 @@ export const CS1A: SwshBlogSet = {
   ],
   headline: ['202', '177', '029', '211', '192', '191'],
   headlineNote: 'Pikachu prints at four rarities, from Pikachu V up to the rainbow Pikachu VMAX, and Marnie and Boss’s Orders are the Supporter secret cards most collectors chase.',
+  take:
+    "Dynamax Clash: Thunder is where the Simplified Chinese Sword & Shield series begins, and Pikachu carries it. Gigantamax Pikachu is on the pack, Pikachu V and VMAX climb all the way to a rainbow Hyper Rare, and Marnie heads the Supporter secret cards. For a first Sword & Shield set in Chinese, this is the one with the most recognisable chase.",
   ladderNames: ['Pikachu V', 'Pikachu VMAX', 'Lapras V', 'Lapras VMAX', 'Toxtricity V', 'Toxtricity VMAX', 'Gardevoir V', 'Gardevoir VMAX', 'Snorlax V', 'Snorlax VMAX', 'Marnie', "Boss's Orders"],
 }

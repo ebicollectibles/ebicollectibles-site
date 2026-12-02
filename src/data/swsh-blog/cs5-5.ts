@@ -39,6 +39,8 @@ export const CS5_5: SwshBlogSet = {
   headline: ['077', '083', '087', '007', '015', '080'],
   headlineNote:
     'Hisuian Zoroark VSTAR prints at four rarities, up to a Special Art Rare, a rainbow and a gold card. Radiant Charizard matches the English Crown Zenith card, while Radiant Blastoise is a Chinese Exclusive.',
+  take:
+    "Shadow of Glory is Hisuian Zoroark's set: its VSTAR prints as a Special Art Rare, a rainbow Hyper Rare and a gold Ultra Rare. Radiant Charizard is here too, and five Chinese Exclusives, among them the Squirtle line and Radiant Blastoise, give it art you will not find in English.",
   ladderNames: [
     'Hisuian Zoroark V',
     'Hisuian Zoroark VSTAR',

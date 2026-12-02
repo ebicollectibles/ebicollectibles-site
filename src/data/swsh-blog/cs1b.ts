@@ -45,6 +45,8 @@ export const CS1B: SwshBlogSet = {
   headline: ['184', '165', '192', '193', '188', '183'],
   headlineNote:
     'Cinderace prints at four rarities, from Cinderace V up to the rainbow Cinderace VMAX, and the gold Zacian V and Zamazenta V are the Legendary pair most collectors chase.',
+  take:
+    "Dynamax Clash: Flame is the other half of the first release, and the one with the Legendary Pokémon of Sword and Shield. Cinderace leads the pack and the rainbow Hyper Rares, while gold Zacian V and Zamazenta V Ultra Rares sit at the top of the secret set. Pair it with Thunder for the full launch of the series.",
   ladderNames: [
     'Rillaboom V',
     'Rillaboom VMAX',

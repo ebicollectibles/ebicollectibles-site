@@ -33,6 +33,8 @@ export const CS4B: SwshBlogSet = {
   headline: ['162', '165', '144', '138', '156', '161'],
   headlineNote:
     'Mew VMAX and Rayquaza VMAX each have two Hyper Rares, a rainbow and an alternate art. Mew V and Genesect V each have two Super Rares, and Rayquaza VMAX also has a Character Super Rare.',
+  take:
+    "Nine Colors Gathering: Origin is the Fusion Strike half, with Mew, Genesect and Dragapult on the pack. The rainbow Mew VMAX and Rayquaza VMAX are its best-known cards, and Mew V and Genesect V Super Rares sit just below them.",
   ladderNames: [
     'Mew V',
     'Mew VMAX',

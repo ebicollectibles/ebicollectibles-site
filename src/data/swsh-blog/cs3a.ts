@@ -61,6 +61,8 @@ export const CS3A: SwshBlogSet = {
   headline: ['161', '130', '166', '164', '159', '177'],
   headlineNote:
     'Venusaur, the Pokémon on the pack, prints at four rarities, and its Super Rare and Hyper Rare use art that English printed only as regular promos or not at all. Single Strike Urshifu and Shadow Rider Calyrex each have Character Super Rares and two Hyper Rares, a rainbow and an alternate art.',
+  take:
+    "Primordial Arts: Overgrow is the Single Strike half, with Gigantamax Venusaur on the pack and a rainbow Venusaur VMAX at the top. It also brings Character Rare and Character Super Rare cards, which pair Pokémon with Trainers in full scenes, alongside Single Strike Urshifu and Shadow Rider Calyrex VMAX.",
   ladderNames: [
     'Venusaur V',
     'Venusaur VMAX',

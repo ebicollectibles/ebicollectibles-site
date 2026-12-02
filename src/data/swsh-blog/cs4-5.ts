@@ -35,6 +35,8 @@ export const CS4_5: SwshBlogSet = {
   headline: ['079', '069', '071', '078', '080', '076'],
   headlineNote:
     'Inteleon VMAX (an alternate art) and Garbodor VMAX (a rainbow) are the Hyper Rare Pokémon, Dragonite V and Noivern V each have a full art and an alternate art Super Rare, and Mimikyu V and VMAX are the Character Super Rares.',
+  take:
+    "Final Flame Dance is the enhanced pack set that followed Nine Colors Gathering. Inteleon VMAX leads as a Hyper Rare, and its alternate art Super Rares of Dragonite V and Noivern V, plus a Character Super Rare Mimikyu VMAX, are the cards worth looking for.",
   ladderNames: ['Inteleon VMAX', 'Garbodor V', 'Garbodor VMAX', 'Mimikyu V', 'Mimikyu VMAX', 'Dragonite V', 'Noivern V', 'Volcarona V', 'Suicune V', 'Aroma Lady', "Acerola's Premonition", "Adventurer's Discovery", 'Café Master', 'Gloria'],
   laterThan: 'swsh8',
   tierMeaning: {

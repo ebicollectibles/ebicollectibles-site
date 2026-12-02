@@ -110,6 +110,8 @@ export type SwshBlogSet = {
   headline: string[]
   /** One line on the headline cards. */
   headlineNote: string
+  /** Closing "Our take" paragraph for the overview: what makes this set worth knowing, in our words. */
+  take?: string
   /** Shown beside each Pokémon in the "several rarities" table. */
   ladderNames: string[]
   /** Cards matching English sets released after this one are called out as "from later English sets". Default swsh45sv. */
