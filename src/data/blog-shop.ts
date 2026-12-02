@@ -151,6 +151,15 @@ const SET_PRODUCTS: Record<string, string[]> = {
     'pokemon-chinese-black-crystal-blaze-booster-box',
     'pokemon-chinese-black-crystal-blaze-jumbo-booster-box',
   ],
+  // The beginner guide leads with the Gem Pack boxes, then the jumbo boxes it recommends next.
+  'chinese-pokemon-cards-for-beginners': [
+    'pokemon-chinese-gem-volume-4-booster-box',
+    'pokemon-chinese-gem-volume-2-booster-box',
+    'pokemon-chinese-gem-volume-7-booster-box',
+    'pokemon-chinese-gem-volume-6-booster-box',
+    'pokemon-chinese-white-flare-jumbo-booster-box',
+    'pokemon-chinese-black-bolt-jumbo-booster-box',
+  ],
   // The booster box guarantee guide sells the same slim and jumbo boxes.
   'chinese-booster-box-guaranteed-hits': [
     'pokemon-chinese-white-flare-jumbo-booster-box',

@@ -293,6 +293,23 @@ than the names buyers use.
 
 ## Posts in progress
 
+- **chinese-pokemon-cards-for-beginners** (draft, 2026-12-02). Owner: "diabolically good beginners chinese guide",
+  recommend Gem Packs for guaranteed hits, aim #1 for "chinese pokemon cards for beginners". Built to beat the 3
+  ranking shop guides: three-box comparison table (Gem vs slim vs jumbo), why-Gem section with the honest catch,
+  which volume first (table + 4 chase full arts), reading pulls table, real-or-fake checklist, play/grade/keep,
+  5 mistakes, glossary, 10 FAQs. Shop panel: Gem Vol. 4 and 2 first (in stock), then Gem 7/6, BB/WF jumbo.
+  Links to drafts (how-to-read, rarities, slim-vs-jumbo, are-real, tournament-legal, English equivalents): turn those
+  live first or with it.
+- **why-streamers-open-gem-packs** (draft, 2026-12-02). Owner: why Whatnot/TikTok streamers give out Gem 6, no
+  pricing. No ranking competitor exists. No prices anywhere: no shop panel, CTA links only. Covers short answer, what
+  Gem 6 is (fact box, 4 apple-family full arts), why it works on stream, why it is a go-to giveaway, formats, viewer
+  checklist, seller tips, 9 FAQs. Platform rules stated only in general terms. Gem Vol. 6 boxes are sold out; the CTA
+  still points at the Gem 6 product page plus all Chinese products.
+- Banners for both: new collecting-guide composer (scratchpad cg_banner.py) on the Gem Pack banner's measured layout.
+- Flag: are-chinese-pokemon-cards-real draft attributes the embossed holo logo to Pokémon China's 2022 launch post;
+  I could not find that text on the launch article or special page (may be in an image). Verify before it goes live.
+
+
 - Week-1 evergreen guides polished and pushed 2026-11-30: how-to-read, rarities, slim-vs-jumbo (facts rechecked
   against set data and card images; Collect 151 links point at live card lists; switch them back to the Collect
   151 posts when those go live). Ready for the owner to turn live, a day or more apart.

@@ -84,6 +84,7 @@ import { Route as BlogChineseBoosterBoxGuaranteedHitsRouteImport } from './route
 import { Route as BlogChineseExclusivePokemonCardsRouteImport } from './routes/blog/chinese-exclusive-pokemon-cards'
 import { Route as BlogChineseGemPackHitRatesRouteImport } from './routes/blog/chinese-gem-pack-hit-rates'
 import { Route as BlogChinesePokemonCardRaritiesRouteImport } from './routes/blog/chinese-pokemon-card-rarities'
+import { Route as BlogChinesePokemonCardsForBeginnersRouteImport } from './routes/blog/chinese-pokemon-cards-for-beginners'
 import { Route as BlogChinesePokemonSetEnglishEquivalentsRouteImport } from './routes/blog/chinese-pokemon-set-english-equivalents'
 import { Route as BlogChinesePokemonSetsInOrderRouteImport } from './routes/blog/chinese-pokemon-sets-in-order'
 import { Route as BlogChinesePokemonSlimVsJumboRouteImport } from './routes/blog/chinese-pokemon-slim-vs-jumbo'
@@ -223,6 +224,7 @@ import { Route as BlogVividPortrayalsObsidianSetGuideRouteImport } from './route
 import { Route as BlogWhatIsAGemPackRouteImport } from './routes/blog/what-is-a-gem-pack'
 import { Route as BlogWhiteFlareCardOriginsRouteImport } from './routes/blog/white-flare-card-origins'
 import { Route as BlogWhiteFlareSetGuideRouteImport } from './routes/blog/white-flare-set-guide'
+import { Route as BlogWhyStreamersOpenGemPacksRouteImport } from './routes/blog/why-streamers-open-gem-packs'
 import { Route as BlogsIndexRouteImport } from './routes/blogs/index'
 import { Route as BlogsSplatRouteImport } from './routes/blogs/$'
 import { Route as GoSlugRouteImport } from './routes/go.$slug'
@@ -698,6 +700,12 @@ const BlogChinesePokemonCardRaritiesRoute =
   BlogChinesePokemonCardRaritiesRouteImport.update({
     id: '/blog/chinese-pokemon-card-rarities',
     path: '/blog/chinese-pokemon-card-rarities',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogChinesePokemonCardsForBeginnersRoute =
+  BlogChinesePokemonCardsForBeginnersRouteImport.update({
+    id: '/blog/chinese-pokemon-cards-for-beginners',
+    path: '/blog/chinese-pokemon-cards-for-beginners',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogChinesePokemonSetEnglishEquivalentsRoute =
@@ -1512,6 +1520,12 @@ const BlogWhiteFlareSetGuideRoute = BlogWhiteFlareSetGuideRouteImport.update({
   path: '/blog/white-flare-set-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogWhyStreamersOpenGemPacksRoute =
+  BlogWhyStreamersOpenGemPacksRouteImport.update({
+    id: '/blog/why-streamers-open-gem-packs',
+    path: '/blog/why-streamers-open-gem-packs',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogsIndexRoute = BlogsIndexRouteImport.update({
   id: '/blogs/',
   path: '/blogs/',
@@ -1957,6 +1971,7 @@ export interface FileRoutesByFullPath {
   '/blog/chinese-exclusive-pokemon-cards': typeof BlogChineseExclusivePokemonCardsRoute
   '/blog/chinese-gem-pack-hit-rates': typeof BlogChineseGemPackHitRatesRoute
   '/blog/chinese-pokemon-card-rarities': typeof BlogChinesePokemonCardRaritiesRoute
+  '/blog/chinese-pokemon-cards-for-beginners': typeof BlogChinesePokemonCardsForBeginnersRoute
   '/blog/chinese-pokemon-set-english-equivalents': typeof BlogChinesePokemonSetEnglishEquivalentsRoute
   '/blog/chinese-pokemon-sets-in-order': typeof BlogChinesePokemonSetsInOrderRoute
   '/blog/chinese-pokemon-slim-vs-jumbo': typeof BlogChinesePokemonSlimVsJumboRoute
@@ -2096,6 +2111,7 @@ export interface FileRoutesByFullPath {
   '/blog/what-is-a-gem-pack': typeof BlogWhatIsAGemPackRoute
   '/blog/white-flare-card-origins': typeof BlogWhiteFlareCardOriginsRoute
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
+  '/blog/why-streamers-open-gem-packs': typeof BlogWhyStreamersOpenGemPacksRoute
   '/blogs/$': typeof BlogsSplatRoute
   '/go/$slug': typeof GoSlugRoute
   '/links/$slug': typeof LinksSlugRoute
@@ -2239,6 +2255,7 @@ export interface FileRoutesByTo {
   '/blog/chinese-exclusive-pokemon-cards': typeof BlogChineseExclusivePokemonCardsRoute
   '/blog/chinese-gem-pack-hit-rates': typeof BlogChineseGemPackHitRatesRoute
   '/blog/chinese-pokemon-card-rarities': typeof BlogChinesePokemonCardRaritiesRoute
+  '/blog/chinese-pokemon-cards-for-beginners': typeof BlogChinesePokemonCardsForBeginnersRoute
   '/blog/chinese-pokemon-set-english-equivalents': typeof BlogChinesePokemonSetEnglishEquivalentsRoute
   '/blog/chinese-pokemon-sets-in-order': typeof BlogChinesePokemonSetsInOrderRoute
   '/blog/chinese-pokemon-slim-vs-jumbo': typeof BlogChinesePokemonSlimVsJumboRoute
@@ -2378,6 +2395,7 @@ export interface FileRoutesByTo {
   '/blog/what-is-a-gem-pack': typeof BlogWhatIsAGemPackRoute
   '/blog/white-flare-card-origins': typeof BlogWhiteFlareCardOriginsRoute
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
+  '/blog/why-streamers-open-gem-packs': typeof BlogWhyStreamersOpenGemPacksRoute
   '/blogs/$': typeof BlogsSplatRoute
   '/go/$slug': typeof GoSlugRoute
   '/links/$slug': typeof LinksSlugRoute
@@ -2522,6 +2540,7 @@ export interface FileRoutesById {
   '/blog/chinese-exclusive-pokemon-cards': typeof BlogChineseExclusivePokemonCardsRoute
   '/blog/chinese-gem-pack-hit-rates': typeof BlogChineseGemPackHitRatesRoute
   '/blog/chinese-pokemon-card-rarities': typeof BlogChinesePokemonCardRaritiesRoute
+  '/blog/chinese-pokemon-cards-for-beginners': typeof BlogChinesePokemonCardsForBeginnersRoute
   '/blog/chinese-pokemon-set-english-equivalents': typeof BlogChinesePokemonSetEnglishEquivalentsRoute
   '/blog/chinese-pokemon-sets-in-order': typeof BlogChinesePokemonSetsInOrderRoute
   '/blog/chinese-pokemon-slim-vs-jumbo': typeof BlogChinesePokemonSlimVsJumboRoute
@@ -2661,6 +2680,7 @@ export interface FileRoutesById {
   '/blog/what-is-a-gem-pack': typeof BlogWhatIsAGemPackRoute
   '/blog/white-flare-card-origins': typeof BlogWhiteFlareCardOriginsRoute
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
+  '/blog/why-streamers-open-gem-packs': typeof BlogWhyStreamersOpenGemPacksRoute
   '/blogs/$': typeof BlogsSplatRoute
   '/go/$slug': typeof GoSlugRoute
   '/links/$slug': typeof LinksSlugRoute
@@ -2806,6 +2826,7 @@ export interface FileRouteTypes {
     | '/blog/chinese-exclusive-pokemon-cards'
     | '/blog/chinese-gem-pack-hit-rates'
     | '/blog/chinese-pokemon-card-rarities'
+    | '/blog/chinese-pokemon-cards-for-beginners'
     | '/blog/chinese-pokemon-set-english-equivalents'
     | '/blog/chinese-pokemon-sets-in-order'
     | '/blog/chinese-pokemon-slim-vs-jumbo'
@@ -2945,6 +2966,7 @@ export interface FileRouteTypes {
     | '/blog/what-is-a-gem-pack'
     | '/blog/white-flare-card-origins'
     | '/blog/white-flare-set-guide'
+    | '/blog/why-streamers-open-gem-packs'
     | '/blogs/$'
     | '/go/$slug'
     | '/links/$slug'
@@ -3088,6 +3110,7 @@ export interface FileRouteTypes {
     | '/blog/chinese-exclusive-pokemon-cards'
     | '/blog/chinese-gem-pack-hit-rates'
     | '/blog/chinese-pokemon-card-rarities'
+    | '/blog/chinese-pokemon-cards-for-beginners'
     | '/blog/chinese-pokemon-set-english-equivalents'
     | '/blog/chinese-pokemon-sets-in-order'
     | '/blog/chinese-pokemon-slim-vs-jumbo'
@@ -3227,6 +3250,7 @@ export interface FileRouteTypes {
     | '/blog/what-is-a-gem-pack'
     | '/blog/white-flare-card-origins'
     | '/blog/white-flare-set-guide'
+    | '/blog/why-streamers-open-gem-packs'
     | '/blogs/$'
     | '/go/$slug'
     | '/links/$slug'
@@ -3370,6 +3394,7 @@ export interface FileRouteTypes {
     | '/blog/chinese-exclusive-pokemon-cards'
     | '/blog/chinese-gem-pack-hit-rates'
     | '/blog/chinese-pokemon-card-rarities'
+    | '/blog/chinese-pokemon-cards-for-beginners'
     | '/blog/chinese-pokemon-set-english-equivalents'
     | '/blog/chinese-pokemon-sets-in-order'
     | '/blog/chinese-pokemon-slim-vs-jumbo'
@@ -3509,6 +3534,7 @@ export interface FileRouteTypes {
     | '/blog/what-is-a-gem-pack'
     | '/blog/white-flare-card-origins'
     | '/blog/white-flare-set-guide'
+    | '/blog/why-streamers-open-gem-packs'
     | '/blogs/$'
     | '/go/$slug'
     | '/links/$slug'
@@ -3653,6 +3679,7 @@ export interface RootRouteChildren {
   BlogChineseExclusivePokemonCardsRoute: typeof BlogChineseExclusivePokemonCardsRoute
   BlogChineseGemPackHitRatesRoute: typeof BlogChineseGemPackHitRatesRoute
   BlogChinesePokemonCardRaritiesRoute: typeof BlogChinesePokemonCardRaritiesRoute
+  BlogChinesePokemonCardsForBeginnersRoute: typeof BlogChinesePokemonCardsForBeginnersRoute
   BlogChinesePokemonSetEnglishEquivalentsRoute: typeof BlogChinesePokemonSetEnglishEquivalentsRoute
   BlogChinesePokemonSetsInOrderRoute: typeof BlogChinesePokemonSetsInOrderRoute
   BlogChinesePokemonSlimVsJumboRoute: typeof BlogChinesePokemonSlimVsJumboRoute
@@ -3792,6 +3819,7 @@ export interface RootRouteChildren {
   BlogWhatIsAGemPackRoute: typeof BlogWhatIsAGemPackRoute
   BlogWhiteFlareCardOriginsRoute: typeof BlogWhiteFlareCardOriginsRoute
   BlogWhiteFlareSetGuideRoute: typeof BlogWhiteFlareSetGuideRoute
+  BlogWhyStreamersOpenGemPacksRoute: typeof BlogWhyStreamersOpenGemPacksRoute
   BlogsSplatRoute: typeof BlogsSplatRoute
   GoSlugRoute: typeof GoSlugRoute
   LinksSlugRoute: typeof LinksSlugRoute
@@ -4388,6 +4416,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/chinese-pokemon-card-rarities'
       fullPath: '/blog/chinese-pokemon-card-rarities'
       preLoaderRoute: typeof BlogChinesePokemonCardRaritiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/chinese-pokemon-cards-for-beginners': {
+      id: '/blog/chinese-pokemon-cards-for-beginners'
+      path: '/blog/chinese-pokemon-cards-for-beginners'
+      fullPath: '/blog/chinese-pokemon-cards-for-beginners'
+      preLoaderRoute: typeof BlogChinesePokemonCardsForBeginnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/chinese-pokemon-set-english-equivalents': {
@@ -5363,6 +5398,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogWhiteFlareSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/why-streamers-open-gem-packs': {
+      id: '/blog/why-streamers-open-gem-packs'
+      path: '/blog/why-streamers-open-gem-packs'
+      fullPath: '/blog/why-streamers-open-gem-packs'
+      preLoaderRoute: typeof BlogWhyStreamersOpenGemPacksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blogs/': {
       id: '/blogs/'
       path: '/blogs'
@@ -5909,6 +5951,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogChineseExclusivePokemonCardsRoute: BlogChineseExclusivePokemonCardsRoute,
   BlogChineseGemPackHitRatesRoute: BlogChineseGemPackHitRatesRoute,
   BlogChinesePokemonCardRaritiesRoute: BlogChinesePokemonCardRaritiesRoute,
+  BlogChinesePokemonCardsForBeginnersRoute:
+    BlogChinesePokemonCardsForBeginnersRoute,
   BlogChinesePokemonSetEnglishEquivalentsRoute:
     BlogChinesePokemonSetEnglishEquivalentsRoute,
   BlogChinesePokemonSetsInOrderRoute: BlogChinesePokemonSetsInOrderRoute,
@@ -6103,6 +6147,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogWhatIsAGemPackRoute: BlogWhatIsAGemPackRoute,
   BlogWhiteFlareCardOriginsRoute: BlogWhiteFlareCardOriginsRoute,
   BlogWhiteFlareSetGuideRoute: BlogWhiteFlareSetGuideRoute,
+  BlogWhyStreamersOpenGemPacksRoute: BlogWhyStreamersOpenGemPacksRoute,
   BlogsSplatRoute: BlogsSplatRoute,
   GoSlugRoute: GoSlugRoute,
   LinksSlugRoute: LinksSlugRoute,
