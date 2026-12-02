@@ -302,10 +302,13 @@ than the names buyers use.
     the mainland-only Dec 1 launch and lists the merch. The merch list was added to the "rest of the collaboration"
     section: light-up Pikachu mug, tumblers, 740 ml titanium straw cup, fluffy card holders, 14 random cup sleeves,
     home goods. No prices. Source not named in the post.
-  - Images: the owner's 4 images are NOT used on the site (two carry other sellers' branding and watermarks;
-    the box photo's owner is unknown). Banner v2 swaps the size diagram for 11 drawn card tiles in each card's
-    colour (in store / delivery rows) and the subtitle to "11 designs: 6 in store, 5 by delivery." Script:
-    scratchpad `sb_banner2.py`. If the owner confirms the box photo is theirs, it can go in the post.
+  - Images (2026-12-02): owner: "I can ise the images but better yet cut out stuff so its not using th image verbadem".
+    Cut-outs only, no source graphic reused whole: 11 card fronts (214x300, none enlarged), gold in-store pack (218x362),
+    purple delivery box (perspective-corrected from the owner's photo, 480 wide), two card backs. Small sources, all
+    flagged to owner: backs 128x177 and 176x248, so both backs are shown at 128 wide. Files in
+    public/assets/blog/starbucks-china/. Post shows card grids per set, the pack and box, and the backs. Banner v3: pack
+    and box as a mirrored pair with Pikachu and Gengar in front (no overlap at the centre); v2 removed.
+    Scripts: scratchpad sbcut.py, sb_banner3.py.
   - Competitor research: no English page covers the cards at all (English coverage is drinkware only); top
     results for "Starbucks China Pokemon cards" are the Japan collab, Pokémon GO Starbucks APAC and eBay
     listings. Wide open search, but low volume so far.

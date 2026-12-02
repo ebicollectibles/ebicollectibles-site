@@ -6,6 +6,7 @@ import { BLOG_POSTS, BLOG_SITE_URL, blogSeoDescription, blogSeoTitle, blogShareI
 import { BlogPostLayout } from '~/components/blog/BlogPostLayout'
 import { getBlogPostStatus } from '~/server/blog-status'
 import { safeJsonLd } from '~/lib/gem-sets/head'
+import { SITE_URL } from '~/lib/gem-sets/constants'
 
 const post = BLOG_POSTS.find((p) => p.slug === 'starbucks-china-pokemon-lenticular-cards')!
 
@@ -34,6 +35,40 @@ const CARDS: { set: 'In store' | 'Delivery'; name: string; zh: string; en: strin
   { set: 'Delivery', name: 'Mimikyu', zh: '「谜」之心动了', en: 'A mysterious crush (谜 starts Mimikyu’s Chinese name, 谜拟Q)' },
   { set: 'Delivery', name: 'Gengar', zh: '好运如影随行', en: 'Good luck follows you like a shadow' },
 ]
+
+const SB = (f: string) => `${SITE_URL}/assets/blog/starbucks-china/${f}.webp`
+const slug = (name: string) => name.toLowerCase()
+
+function CardGrid({ set }: { set: 'In store' | 'Delivery' }) {
+  return (
+    <ul className="card-grid cols-3">
+      {CARDS.filter((c) => c.set === set).map((c) => (
+        <li key={c.name}>
+          <figure>
+            <img src={SB(`card-${slug(c.name)}`)} alt={`Starbucks China Pokémon lenticular card: ${c.name}, ${c.set.toLowerCase()}`} loading="lazy" width={214} height={300} />
+            <figcaption>
+              <strong>{c.name}</strong>
+              <span lang="zh-Hans">{c.zh}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Pair({ items }: { items: { file: string; w: number; h: number; alt: string; caption: string }[] }) {
+  return (
+    <div style={{ display: 'flex', gap: 24, justifyContent: 'center', alignItems: 'flex-end', flexWrap: 'wrap', margin: '24px 0 30px' }}>
+      {items.map((i) => (
+        <figure key={i.file} style={{ margin: 0, width: i.w, maxWidth: '45%', textAlign: 'center' }}>
+          <img src={SB(i.file)} alt={i.alt} loading="lazy" width={i.w} height={i.h} style={{ display: 'block', width: '100%', height: 'auto', filter: 'drop-shadow(0 6px 14px rgb(0 0 0 / .28))' }} />
+          <figcaption className="table-note" style={{ marginTop: 8 }}>{i.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
 
 const FAQ = [
   {
@@ -178,6 +213,10 @@ function StarbucksLenticularCardsPost() {
           Pokémon&rsquo;s English name in script and a short Chinese slogan. Most slogans are puns on the Pokémon&rsquo;s Chinese
           name.
         </p>
+        <h3>In store: 6 cards</h3>
+        <CardGrid set="In store" />
+        <h3>Delivery: 5 cards</h3>
+        <CardGrid set="Delivery" />
         <div className="table-scroll" role="group" aria-labelledby="tbl-cards" tabIndex={0}>
           <table className="data-table">
             <caption id="tbl-cards" className="sr-only">
@@ -227,6 +266,12 @@ function StarbucksLenticularCardsPost() {
             know which of the six you have until you open it.
           </li>
         </ul>
+        <Pair
+          items={[
+            { file: 'pack-instore', w: 218, h: 362, alt: 'The gold foil Starbucks China Pokémon in-store card pack, printed with I choose you! in Chinese and Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina', caption: 'In-store pack: gold foil, one card' },
+            { file: 'box-delivery', w: 228, h: 361, alt: 'The purple Starbucks China Pokémon delivery card box, printed with I choose you! in Chinese and Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery box: purple' },
+          ]}
+        />
 
         <h2 id="backs">Card backs: telling the two sets apart</h2>
         <p>The back tells you which set a card is from, which helps when you buy one sealed or second hand:</p>
@@ -239,6 +284,12 @@ function StarbucksLenticularCardsPost() {
             <strong>Delivery back:</strong> purple, with Mew, Mimikyu, Meowth, Gengar and Ditto, the same art as the purple box.
           </li>
         </ul>
+        <Pair
+          items={[
+            { file: 'back-instore', w: 128, h: 177, alt: 'The yellow back of a Starbucks China Pokémon in-store card, with Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina', caption: 'In-store back' },
+            { file: 'back-delivery', w: 128, h: 180, alt: 'The purple back of a Starbucks China Pokémon delivery card, with Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery back' },
+          ]}
+        />
         <p>
           A genuine card carries the Starbucks and Pokémon logos on the front and back. If a listing shows only the front, ask for a
           photo of the back.

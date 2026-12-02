@@ -619,9 +619,9 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'All 11 Starbucks China Pokémon lenticular cards: 6 in store (Pikachu to Primarina), 5 by delivery (Meowth to Gengar), card backs and buying outside China.',
     tag: 'News',
     date: '2026-12-02',
-    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-lenticular-cards-hero-v2.webp`,
+    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-lenticular-cards-hero-v3.webp`,
     heroAlt:
-      'Headline Starbucks China Pokémon Lenticular Cards beside two rows of card tiles: six in-store cards, Pikachu, Charmander, Eevee, Jigglypuff, Psyduck and Primarina, and five delivery cards, Meowth, Mew, Ditto, Mimikyu and Gengar',
+      'Headline Starbucks China Pokémon Lenticular Cards beside the gold in-store card pack and the purple delivery card box, with the Pikachu and Gengar cards in front',
     glow1: 'rgb(110 207 151 / .26)',
     glow2: 'rgb(150 120 230 / .18)',
   },
