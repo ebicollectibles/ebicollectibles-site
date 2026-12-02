@@ -66,7 +66,7 @@ const FAQ = [
   },
   {
     q: 'Is this the same as the Starbucks Japan Pokémon collaboration?',
-    a: 'No. Starbucks Japan ran its own Pokémon collaboration earlier in 2026, with different merchandise. These lenticular cards are from Starbucks China.',
+    a: 'No. Starbucks Japan ran its own Pokémon 30th anniversary collaboration in September 2026: 41 items built around 12 original illustrations of Pokémon and baristas. The Starbucks China range is a different lineup, and the lenticular cards are only from Starbucks China.',
   },
   {
     q: 'Does EBI Collectibles sell the Starbucks cards?',
@@ -312,30 +312,30 @@ function StarbucksLenticularCardsPost() {
 
         <h2 id="collab">The rest of the collaboration</h2>
         <p>
-          The cards sit inside a wider Starbucks China x Pokémon range, led by Pikachu, Eevee and the Kanto first partners. It is
-          sold in mainland China only:
+          The cards sit inside a wider Starbucks China x Pokémon range starring Pikachu, Eevee and the Kanto first partners,
+          Bulbasaur, Charmander and Squirtle. It is sold in mainland China only, and it is a different lineup from the Starbucks
+          Japan collaboration, with sculpted characters and moving parts:
         </p>
         <ul>
           <li>
-            <strong>Pikachu light-up ceramic mug.</strong> A star-shaped handle and a magnetic lightning bolt that lights up.
+            <strong>Pikachu light-up ceramic mug.</strong> A yellow mug with a star-shaped handle, a white cloud lid and a magnetic
+            lightning bolt on top that lights up.
           </li>
           <li>
-            <strong>Tumblers.</strong> A stainless steel Pikachu mini tumbler with Pikachu&rsquo;s tail on the lid loop, and a Pikachu
-            titanium tumbler with a lightning bolt handle.
+            <strong>Nine drinkware designs in all.</strong> They include a mini Pikachu bottle whose tail swings on the lid, insulated
+            bottles with metal Bulbasaur, Charmander and Squirtle charms, a large straw tumbler that comes with a plush pouch in three
+            swappable designs, and two titanium pieces: a Pikachu and Eevee straw cup of about 740 ml and a Pikachu tumbler.
           </li>
           <li>
-            <strong>Pikachu and Eevee titanium straw cup.</strong> Champagne gold, about 740 ml, the largest piece in the range.
+            <strong>Apparel and accessories.</strong> Yellow and black Pikachu hoodies, and fluffy cup-shaped card holders on wrist
+            straps: Pikachu, Psyduck and Slowpoke.
           </li>
           <li>
-            <strong>Fluffy card holders.</strong> Three cup-shaped ID card holders on wrist straps: Pikachu, Psyduck and Slowpoke.
+            <strong>Home goods.</strong> Rotating fridge magnets, a desk calendar and Pikachu and Psyduck carryout bags.
           </li>
           <li>
-            <strong>Cup sleeves.</strong> Given at random with selected drinks, in 14 designs, including Pikachu, Eevee, Bulbasaur,
-            Squirtle and Mew.
-          </li>
-          <li>
-            <strong>Home goods.</strong> Fridge magnets, a desk calendar, a Bulbasaur, Charmander and Squirtle mug with a Poké Ball
-            coaster, and Pikachu and Psyduck carryout bags.
+            <strong>Poké Ball cup sleeves.</strong> Given with selected drinks. Open one to reveal one of 14 Pokémon designs, at
+            random.
           </li>
         </ul>
         <p>
