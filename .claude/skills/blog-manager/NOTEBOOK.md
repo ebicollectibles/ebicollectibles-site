@@ -285,7 +285,27 @@ than the names buyers use.
 - Unverified, ask owner: whether Simplified Chinese holos carry an embossed English Pokémon logo bottom left
   (fan wiki claim; can't be checked from scans).
 
-- (none; this run was audit only)
+- **starbucks-china-pokemon-lenticular-cards** (draft, committed 2026-12-02). News post (tag "News", same
+  structure as the Shanghai gold Pikachu post: dateline lead, glance strip, sections, email signup, at-EBI
+  section, FAQ last). Owner brief: "dont need crazy chinese boots on the ground detail just answer questions
+  ppl would want to know." Answers: what they are, how to get one (in store vs delivery), how many designs,
+  chase card, real/playable/gradable, when and where, outside China and asking prices, rest of the collab.
+  - Fact status: NOTHING is officially confirmed. Checked 2026-12-02: Starbucks China news page (latest post
+    July 2026) and a pokemon.cn site search for 星巴克 both have nothing on the collab; Weibo/WeChat are behind
+    login. So the post says so plainly and hedges every detail as "reported": 11 designs (6 in store, 5
+    delivery), 68 x 95 mm, no chase card, themed stores Dec 1 to 30, full five-card delivery box (marked
+    unconfirmed), gifts with purchase Dec 4/8/18, nine drinkware pieces. Only solid facts: launched in mainland
+    China Dec 1, 2026; free with a designated grande drink (many independent reports). No card names, odds,
+    yuan prices or third-party sources in the post. Asking prices (~$13 single, ~$43 five-card box) stated as
+    asking prices from China-based resellers, no marketplace named.
+  - Competitor research: no English page covers the cards at all (English coverage is drinkware only); top
+    results for "Starbucks China Pokemon cards" are the Japan collab, Pokémon GO Starbucks APAC and eBay
+    listings. Wide open search, but low volume so far.
+  - Banner: text-led, with a drawn size diagram (63 x 88 TCG outline vs striped 68 x 95 "as reported"); no
+    product or Pokémon art because no official card image exists. Logo test passes. Script: scratchpad
+    `sblens/build_banner.py`. Swap in an official card image if Starbucks China or Pokémon China publishes one.
+  - Before turning live: recheck for an official Starbucks China / Pokémon China post and update hedges; the
+    news value fades after Dec 30. Shop panel shows 30th Celebration box, Pikachu plush keychain, Gem Vol. 7.
 
 ## Published log
 
