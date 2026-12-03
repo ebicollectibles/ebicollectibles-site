@@ -651,7 +651,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'All 11 Starbucks China Pokémon lenticular cards: Pikachu, Gengar, Mew and more, slogans translated, the two sets, card size and how to buy them abroad.',
     tag: 'News',
     date: '2026-12-02',
-    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-lenticular-cards-hero-v4.webp`,
+    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-lenticular-cards-hero-v5.webp`,
     heroAlt:
       'Headline Starbucks China Pokémon Lenticular Cards beside a fanned hand of five of the cards: Pikachu in front, with Eevee, Gengar, Charmander and Mew',
     glow1: 'rgb(110 207 151 / .26)',

@@ -469,3 +469,7 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   supersampled 2x; v3 removed. Script: scratchpad sb_banner4.py.
 - **Delivery packaging corrected:** a US shop's product photos show purple foil packs (1 random card of 5) AND a box of
   5 packs (one of each) given with some delivery orders. Post now says both.
+- **Wordmark fix 2026-12-03:** the upscaler garbled the small "STARBUCKS | Pokémon" header on every card. Rebuilt it
+  on all 11: old header erased (inpaint), "STARBUCKS®" re-set in Archivo wide 800, divider redrawn, the official
+  Pokémon logo (Wikimedia SVG) converted to one-colour outline, plus 宝可梦 and TM, in each card's own ink colour at the
+  original positions. Banner re-rendered as v5 (v4 removed). Script: scratchpad wm/fixwm.py.
