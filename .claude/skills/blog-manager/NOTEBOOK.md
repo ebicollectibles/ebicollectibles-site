@@ -493,3 +493,7 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   (variant group `starbucks-lenticular`, hidden from grid), all coming_soon + hide_price, DropNotify off. Blog CTA,
   "outside China" section, FAQs and EBI section link the hub. To launch: owner sets prices and stock in Square, then
   switch coming_soon/hide_price off on the 13 option rows (and hub).
+- **2026-12-03:** Jigglypuff sharpened (two-pass upscale; slogan 保持可爱 and JIGGLYPUFF redrawn, scratchpad
+  wm/cardtext.py, reusable per card with a JSON config). Product photos: 13 white 1100x1100 shots stamped with the
+  EBI badge (ebi-badge-overlay skill, all `ok`), in public/assets/products/pokemon-chinese-starbucks-lenticular-cards-
+  <option>-product-photo-badged.webp; DB img/images now point there. Blog keeps the unbadged cut-outs.
