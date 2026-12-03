@@ -483,3 +483,7 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
 - Gift-only note ("Only available free...") now hidden whenever the gift product is sellable on its own.
 - Free binder deal (1 per 5 Gem 7 boxes) ended: `active: false` in src/lib/promotions.ts. Tests use their own
   switched-on copy. No blog post mentioned the deal.
+- **Owner 2026-12-03: "No prices in china i'm selling them so sales funnel".** EBI sells the Starbucks cards. Removed
+  all reseller prices; CTA, "outside China" section, FAQs and the EBI section now point to our shop. No Starbucks
+  product exists in the DB yet, so links go to the Chinese Pokémon shop category: swap to the product page(s) once
+  listed. Gengar-led banner option rendered (scratchpad sb_banner_gengar.py, ban/sb_gengar.png), awaiting owner pick.

@@ -106,7 +106,7 @@ const FAQ = [
   },
   {
     q: 'Can I get the Starbucks Pokémon cards in the US or UK?',
-    a: 'Not from Starbucks. The cards were given out in mainland China only. Outside China you buy them from resellers, at asking prices of about $13 for one card and about $43 for the delivery box of five.',
+    a: 'Not from Starbucks. The cards were given out in mainland China only, so outside China they are bought second hand. EBI Collectibles sells them in our Chinese Pokémon shop.',
   },
   {
     q: 'How long will the cards be available?',
@@ -122,7 +122,7 @@ const FAQ = [
   },
   {
     q: 'Does EBI Collectibles sell the Starbucks cards?',
-    a: 'No. We sell Simplified Chinese Pokémon TCG booster boxes and official Pokémon China merchandise, not the Starbucks cards.',
+    a: 'Yes. We sell the Starbucks China Pokémon lenticular cards alongside our Simplified Chinese Pokémon TCG booster boxes and official Pokémon China merchandise.',
   },
 ]
 
@@ -191,11 +191,11 @@ function StarbucksLenticularCardsPost() {
         post={post}
         lede="Starbucks China and Pokémon made 11 lenticular cards for their December 2026 collaboration, from Pikachu and Eevee to Mew and Gengar. Here is every card, what each slogan means, how this fits Starbucks and Pokémon’s 30th anniversary collabs, how to tell the two sets apart and how to get them from outside China."
         cta={{
-          heading: 'Shop Simplified Chinese Pokémon',
-          body: 'We do not sell the Starbucks cards. For Pikachu from China, try the 30th Celebration booster box and the Pikachu 30th plush keychain.',
+          heading: 'Get the Starbucks China Pokémon cards',
+          body: 'We sell the Starbucks China lenticular cards, the China-only giveaway you cannot get from any Starbucks outside mainland China.',
           links: [
-            { to: '/products/$id', params: { id: 'pokemon-chinese-30th-celebration-booster-box' }, label: 'Shop 30th Celebration' },
-            { to: '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news', label: 'Read about the gold Pikachu cards', variant: 'ghost' },
+            { to: '/shop', search: { category: 'Chinese Pokémon Products' }, label: 'Shop the Starbucks cards' },
+            { to: '/products/$id', params: { id: 'pokemon-chinese-30th-celebration-booster-box' }, label: 'Shop 30th Celebration', variant: 'ghost' },
           ],
         }}
       >
@@ -370,12 +370,11 @@ function StarbucksLenticularCardsPost() {
 
         <h2 id="outside-china">How to get them outside China</h2>
         <p>
-          Starbucks only gave the cards out in mainland China, until December 30, 2026. Outside China, you buy them second hand from
-          collectors and resellers. Resellers based in China listed them within a day of launch, at asking prices of about $13 for a
-          single card and about $43 for the sealed delivery box of five. These are asking prices, not sales, and prices on a new
-          giveaway move a lot in the first weeks.
+          Starbucks only gave the cards out in mainland China, until December 30, 2026, so outside China they are a second-hand
+          collectible. <strong>We sell them:</strong> find the Starbucks China cards in our{' '}
+          <Link to="/shop" search={{ category: 'Chinese Pokémon Products' }}>Chinese Pokémon shop</Link>.
         </p>
-        <p>Before you buy:</p>
+        <p>Wherever you buy, check these first:</p>
         <ul>
           <li>
             <strong>Want one Pokémon? Buy an opened card.</strong> A sealed in-store pack could hold any of the six.
@@ -402,7 +401,8 @@ function StarbucksLenticularCardsPost() {
 
         <h2 id="at-ebi">Pokémon from China at EBI Collectibles</h2>
         <p>
-          We do not sell the Starbucks cards. We sell official Simplified Chinese Pokémon TCG and Pokémon China merchandise. For Pikachu, there is the{' '}
+          We sell the Starbucks China Pokémon lenticular cards, plus official Simplified Chinese Pokémon TCG and Pokémon China
+          merchandise. For more Pikachu from China, there is the{' '}
           <Link to="/products/$id" params={{ id: 'pokemon-chinese-30th-celebration-booster-box' }}>
             30th Celebration booster box
           </Link>{' '}
