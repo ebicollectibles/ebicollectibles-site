@@ -509,3 +509,7 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
 - **Standing rule (owner, 2026-12-03): announcements (Discord/news drafts) are neutral news, not marketing, not store
   specific, and no emojis.** Interest in where to get them goes through a neutral "Where to get them" link to the post.
   Link-preview summaries (excerpt) stay neutral too; the post body itself may funnel to our listing.
+- **Owner, 2026-12-03:** "in store delivery nobody cares ... bait readers like saying includ Gengar, Pikachu, Psyduck".
+  **Standing rule: in banners, summaries, ledes and announcements, name the big Pokémon instead of logistics
+  (channels, pack types).** Avoid repeating "led by". Starbucks banner v8 subtitle: "11 designs, including Pikachu,
+  Gengar, Mew, Eevee and Psyduck." (scratchpad sb_subtitle.py redraws a banner subtitle in place).
