@@ -34,17 +34,6 @@ const CARDS: { set: 'In store' | 'Delivery'; name: string; zh: string; en: strin
   { set: 'Delivery', name: 'Gengar', zh: '好运如影随行', en: 'Good luck follows you like a shadow' },
 ]
 
-const TOC = [
-  { id: 'cards', label: 'All 11 cards' },
-  { id: 'card-by-card', label: 'What the slogans say' },
-  { id: 'history', label: 'Starbucks and Pokémon: China’s collab in context' },
-  { id: 'two-sets', label: 'Two sets, two backs, two kinds of packaging' },
-  { id: 'real-cards', label: 'Are they real Pokémon cards?' },
-  { id: 'storage', label: 'Size, storage and grading' },
-  { id: 'outside-china', label: 'How to get them outside China' },
-  { id: 'faq', label: 'FAQ' },
-]
-
 // Files carry a version suffix: browsers cache images for a year, so a changed image needs a new name.
 const SB = (f: string) => `${SITE_URL}/assets/blog/starbucks-china/${f}-v2.webp`
 const slug = (name: string) => name.toLowerCase()
@@ -190,7 +179,7 @@ function StarbucksLenticularCardsPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Starbucks China and Pokémon made 11 lenticular cards for their December 2026 collaboration, from Pikachu and Eevee to Mew and Gengar. Here is every card, what each slogan means, how this fits Starbucks and Pokémon’s 30th anniversary collabs, how to tell the two sets apart and how to get them from outside China."
+        lede="Starbucks China and Pokémon are giving away 11 Pokémon lenticular cards with designated drinks in mainland China, from December 1 to 30, 2026. Six come with in-store orders and five with delivery orders, and the cards are not being released anywhere else."
         cta={{
           heading: 'Get the Starbucks China Pokémon cards',
           body: 'We sell the Starbucks China lenticular cards, the China-only giveaway you cannot get from any Starbucks outside mainland China.',
@@ -201,10 +190,16 @@ function StarbucksLenticularCardsPost() {
         }}
       >
         <p>
-          Starbucks China and Pokémon (<Zh>星巴克 x 宝可梦</Zh>) launched a collaboration in mainland China in December 2026, and the
-          pieces collectors want are its 11 lenticular cards (<Zh>宝可梦光栅卡</Zh>), one Pokémon per card, each with a Chinese
-          slogan. Starbucks is only giving them out in China, with drinks, and no other country&rsquo;s Starbucks has them, so outside China
-          they are a resale-only collectible.
+          <strong>CHINA, December 3, 2026:</strong> Starbucks China and Pokémon (<Zh>星巴克 x 宝可梦</Zh>) launched their
+          collaboration across mainland China on December 1, and its headline piece is free: a set of 11 Pokémon lenticular cards
+          (<Zh>宝可梦光栅卡</Zh>), each showing one Pokémon and a Chinese slogan, given with designated drinks until December 30.
+        </p>
+        <p>
+          The set is split in two. Six cards, led by Pikachu, come with in-store orders, one at random in a sealed gold foil pack. Five,
+          led by Gengar and Mew, come with delivery orders in purple packaging. Starbucks has announced no release outside mainland
+          China, so overseas the cards are only available second hand. EBI Collectibles has them: sealed in-store packs, every single
+          card and the sealed delivery set, on our{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-lenticular-cards' }}>Starbucks China lenticular cards page</Link>.
         </p>
         <p>
           <strong>
@@ -221,30 +216,42 @@ function StarbucksLenticularCardsPost() {
           ))}
         </ul>
 
-        <nav className="toc" aria-label="In this guide">
-          <p className="toc-title">In this guide</p>
-          <ol>
-            {TOC.map((t) => (
-              <li key={t.id}>
-                <a href={`#${t.id}`}>{t.label}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <h2 id="cards">All 11 cards</h2>
+        <h2 id="cards">The 11 cards</h2>
         <p>
-          Two sets. In store: Pikachu, Charmander, Eevee, Jigglypuff, Psyduck and Primarina. Delivery: Meowth, Mew, Ditto, Mimikyu
-          and Gengar.
+          The in-store set is Pikachu, Charmander, Eevee, Jigglypuff, Psyduck and Primarina. The delivery set is Meowth, Mew, Ditto,
+          Mimikyu and Gengar. There is no rare, gold or secret version of any card.
         </p>
         <h3>In-store set: 6 cards</h3>
         <CardGrid set="In store" />
         <h3>Delivery set: 5 cards</h3>
         <CardGrid set="Delivery" />
 
+        <h2 id="two-sets">Two sets, packed two ways</h2>
+        <p>
+          In-store cards come one per sealed gold foil pack, at random from the six. Delivery cards come in purple foil packs, one of the
+          five at random, and some delivery orders came with a purple box of five packs, one of each design. Every pack and box carries
+          the same line, <Zh>就决定是你了！</Zh>, the Chinese for &ldquo;I choose you!&rdquo;
+        </p>
+        <Pair
+          items={[
+            { file: 'pack-instore', w: 218, h: 362, alt: 'The gold foil Starbucks China Pokémon in-store card pack, printed with I choose you! in Chinese and Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina', caption: 'In-store pack: gold foil, one card' },
+            { file: 'box-delivery', w: 228, h: 361, alt: 'The purple Starbucks China Pokémon delivery card box, printed with I choose you! in Chinese and Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery box: five packs, one of each' },
+          ]}
+        />
+        <p>
+          The card backs match the packaging: yellow for the in-store set, with all six of its Pokémon, and purple for the delivery set,
+          with all five of its own.
+        </p>
+        <Pair
+          items={[
+            { file: 'back-instore', w: 180, h: 249, alt: 'The yellow back of a Starbucks China Pokémon in-store card, with Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina', caption: 'In-store back' },
+            { file: 'back-delivery', w: 180, h: 254, alt: 'The purple back of a Starbucks China Pokémon delivery card, with Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery back' },
+          ]}
+        />
+
         <h2 id="card-by-card">What the slogans say</h2>
         <p>
-          Every slogan is a short line of encouragement, and most are puns on the Pokémon&rsquo;s Chinese name. The translations are
+          Each card carries a short line of encouragement, and most are puns on the Pokémon&rsquo;s Chinese name. The translations are
           ours.
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-cards" tabIndex={0}>
@@ -275,122 +282,37 @@ function StarbucksLenticularCardsPost() {
           </table>
         </div>
 
-        <h2 id="history">Starbucks and Pokémon: China&rsquo;s collab in context</h2>
-        <ul>
-          <li>
-            <strong>September 2026, Japan.</strong> Starbucks Japan opened the Starbucks and Pokémon partnership on September 30,
-            2026, as part of Pokémon&rsquo;s 30th anniversary: 41 items, mostly drinkware and coffee gear, plus a Pikachu Honey
-            Cream Latte. No cards; the closest it came was a sticker set and postcards.
-          </li>
-          <li>
-            <strong>December 2026, China.</strong> Starbucks China followed on December 1 with a completely different range, built
-            mostly on original 151 Pokémon such as Pikachu, Eevee, Psyduck and the Kanto starters. The 11 lenticular cards are part
-            of this range only.
-          </li>
-          <li>
-            <strong>One of many 30th anniversary collabs.</strong> Both sit in Pokémon&rsquo;s 30th anniversary year of brand
-            partnerships, alongside UNIQLO, Casetify and Adidas. They are separate regional programs, not one worldwide release.
-          </li>
-          <li>
-            <strong>Nowhere else, so far.</strong> Pokémon has not announced a Starbucks collaboration for any other country, and
-            no reissue of the cards has been announced.
-          </li>
-        </ul>
+        <h2 id="history">Starbucks and Pokémon so far</h2>
         <p>
-          That makes these cards unique to China twice over: no other Starbucks is giving out Pokémon cards, and Japan&rsquo;s
-          collaboration had none at all.
+          The China launch follows Starbucks Japan, which opened the Starbucks and Pokémon partnership on September 30, 2026, as part of
+          Pokémon&rsquo;s 30th anniversary. Japan&rsquo;s range ran to 41 items, mostly drinkware and coffee gear, plus a Pikachu Honey
+          Cream Latte, but no cards; its closest pieces were a sticker set and postcards.
+        </p>
+        <p>
+          Starbucks China&rsquo;s range is a separate lineup built mostly on original 151 Pokémon, including Pikachu, Eevee, Psyduck
+          and the Kanto starters, and the lenticular cards appear only in it. Both programs sit among Pokémon&rsquo;s 30th anniversary
+          brand collaborations, alongside UNIQLO, Casetify and Adidas. Pokémon has not announced a Starbucks collaboration for any
+          other country, and no reissue of the cards has been announced.
         </p>
 
-        <h2 id="two-sets">Two sets, two backs, two kinds of packaging</h2>
-        <p>The two sets are packed differently in China, and that changes what you are buying:</p>
-        <ul>
-          <li>
-            <strong>In-store set: random, one per pack.</strong> Each sealed gold foil pack holds one of the six in-store cards at
-            random. A sealed pack could be any of them; to get a specific Pokémon, buy an opened card.
-          </li>
-          <li>
-            <strong>Delivery set: packs, and a box of all five.</strong> Delivery cards come in purple foil packs, one of the five
-            at random. Some delivery orders came with the purple box instead: five packs inside, one of each design, Mew, Mimikyu,
-            Meowth, Gengar and Ditto. A sealed box is the complete delivery set.
-          </li>
-        </ul>
-        <Pair
-          items={[
-            { file: 'pack-instore', w: 218, h: 362, alt: 'The gold foil Starbucks China Pokémon in-store card pack, printed with I choose you! in Chinese and Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina', caption: 'In-store pack: gold foil, one card' },
-            { file: 'box-delivery', w: 228, h: 361, alt: 'The purple Starbucks China Pokémon delivery card box, printed with I choose you! in Chinese and Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery box: five packs, one of each' },
-          ]}
-        />
+        <h2 id="real-cards">Card details</h2>
         <p>
-          Both carry the same line, <Zh>就决定是你了！</Zh>, the Chinese for &ldquo;I choose you!&rdquo; The backs match the
-          packaging, which tells you which set a loose card is from:
-        </p>
-        <ul>
-          <li>
-            <strong>In-store back:</strong> yellow, with Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina together.
-          </li>
-          <li>
-            <strong>Delivery back:</strong> purple, with Mew, Mimikyu, Meowth, Gengar and Ditto.
-          </li>
-        </ul>
-        <Pair
-          items={[
-            { file: 'back-instore', w: 180, h: 249, alt: 'The yellow back of a Starbucks China Pokémon in-store card, with Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina', caption: 'In-store back' },
-            { file: 'back-delivery', w: 180, h: 254, alt: 'The purple back of a Starbucks China Pokémon delivery card, with Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery back' },
-          ]}
-        />
-
-        <h2 id="real-cards">Are they real Pokémon cards?</h2>
-        <p>
-          They are official collectibles, with the Starbucks and Pokémon logos on the front and back, but they are not Pokémon
-          Trading Card Game cards. There is no HP, no attacks and no game text, so they cannot go in a deck. Think of them as display
-          pieces.
+          The cards are official collectibles, with the Starbucks and Pokémon logos on the front and back, but they are not Pokémon
+          Trading Card Game cards: there is no HP, no attacks and no game text. Each measures about 68 × 95 mm, a little larger than a
+          TCG card (63 × 88 mm), so standard penny sleeves do not fit, though the bare card fits a 3 × 4 inch toploader.
         </p>
         <p>
-          If you want official Pikachu cards from China that you can play, they come in Simplified Chinese booster packs: every pack of
-          the 30th Celebration set has a Pikachu. See our <Link to="/blog/30th-celebration-set-guide">30th Celebration set guide</Link>.
+          Official Pikachu cards from China that can be played come in Simplified Chinese booster packs: every pack of the 30th
+          Celebration set has a Pikachu. See our <Link to="/blog/30th-celebration-set-guide">30th Celebration set guide</Link>.
         </p>
 
-        <h2 id="storage">Size, storage and grading</h2>
-        <ul>
-          <li>
-            <strong>Size.</strong> About 68 × 95 mm, a little bigger than a Pokémon TCG card (63 × 88 mm).
-          </li>
-          <li>
-            <strong>Sleeves.</strong> Standard penny sleeves will not fit. The bare card fits a 3 × 4 inch toploader.
-          </li>
-          <li>
-            <strong>Surface.</strong> Lenticular ridges scratch and pick up dust easily. Store them flat and keep them apart from loose
-            cards.
-          </li>
-          <li>
-            <strong>Grading.</strong> Since these are not TCG cards and are an unusual size, check with the grading company before
-            sending one in. Lenticular cards also vary in print quality, so look closely at the edges and surface before you pay to
-            grade one.
-          </li>
-        </ul>
-
-        <h2 id="outside-china">How to get them outside China</h2>
+        <h2 id="outside-china">Available outside China</h2>
         <p>
-          Starbucks is only giving the cards out in mainland China, until December 30, 2026, so outside China they are a second-hand
-          collectible. <strong>We sell them:</strong> sealed in-store packs, every single card and the sealed delivery set of five, on
-          our <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-lenticular-cards' }}>Starbucks China lenticular cards page</Link>.
+          With the giveaway limited to mainland China and running only until December 30, 2026, the cards reach other countries through
+          resale. EBI Collectibles carries every format: sealed in-store packs (one of six at random), each of the 11 single cards, and
+          the sealed delivery set of five. All are on our{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-lenticular-cards' }}>Starbucks China lenticular cards page</Link>.
         </p>
-        <p>Wherever you buy, check these first:</p>
-        <ul>
-          <li>
-            <strong>Want one Pokémon? Buy an opened card.</strong> A sealed in-store pack could hold any of the six.
-          </li>
-          <li>
-            <strong>Want the delivery five? Buy the sealed box.</strong> It holds one pack of each design. A single purple pack could be any of the five.
-          </li>
-          <li>
-            <strong>Check the back.</strong> Yellow for the in-store set, purple for delivery.
-          </li>
-          <li>
-            <strong>Watch for fan-made cards.</strong> Unofficial lenticular cards are sold too. A genuine one shows the Starbucks and
-            Pokémon logos and matches one of the 11 designs above.
-          </li>
-        </ul>
 
         <h2 id="news-signup">More Pokémon China news</h2>
         <p>Join our email list below to get more news like this.</p>

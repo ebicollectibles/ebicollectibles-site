@@ -497,3 +497,7 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   wm/cardtext.py, reusable per card with a JSON config). Product photos: 13 white 1100x1100 shots stamped with the
   EBI badge (ebi-badge-overlay skill, all `ok`), in public/assets/products/pokemon-chinese-starbucks-lenticular-cards-
   <option>-product-photo-badged.webp; DB img/images now point there. Blog keeps the unbadged cut-outs.
+- **2026-12-03, owner: "Read more like a news release than a guide".** Starbucks post rewritten to the news-series pattern
+  (like the Shanghai gold Pikachu post): dateline lead, who/what/when/where up top, short factual sections in prose
+  (The 11 cards; Two sets, packed two ways; What the slogans say; Starbucks and Pokémon so far; Card details; Available
+  outside China), no contents box, no buyer checklists or storage how-to. Banner now v7 (Gengar, logos above the fan).
