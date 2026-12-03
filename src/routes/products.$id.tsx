@@ -622,10 +622,11 @@ function ProductDetailPage() {
             )
           })()}
           {(() => {
-            // A free-gift product can't be bought on its own; point to the deal.
+            // A gift-only product (not sellable on its own) points to the deal.
+            // Once the gift is also sold on its own, the note is not shown.
             const promo = promoForGiftProduct(product.id)
             const buy = promo && products.find((p) => p.id === promo.buyProductId)
-            if (!promo || !buy) return null
+            if (!promo || !buy || !notSellable) return null
             return (
               <p style={{ fontSize: 13.5, fontWeight: 600, color: '#3f7a63', margin: '10px 0 0', lineHeight: 1.5, padding: '10px 12px', background: '#eef6f2', border: '1px solid #cfe5da', borderRadius: 4 }}>
                 {product.stock > 0 ? (
