@@ -487,3 +487,9 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   all reseller prices; CTA, "outside China" section, FAQs and the EBI section now point to our shop. No Starbucks
   product exists in the DB yet, so links go to the Chinese Pokémon shop category: swap to the product page(s) once
   listed. Gengar-led banner option rendered (scratchpad sb_banner_gengar.py, ban/sb_gengar.png), awaiting owner pick.
+- **Starbucks listing created 2026-12-03 (owner: "Go live", prices TBA, no qty yet).** Square item
+  7FFEQ2AW3JCBHFXLXM7PT3DU, 13 variable-price variations (sealed in-store pack, 11 singles, sealed delivery set),
+  stock tracked from 0. Site: hub `pokemon-chinese-starbucks-lenticular-cards` (not sellable, in grid) + 13 option rows
+  (variant group `starbucks-lenticular`, hidden from grid), all coming_soon + hide_price, DropNotify off. Blog CTA,
+  "outside China" section, FAQs and EBI section link the hub. To launch: owner sets prices and stock in Square, then
+  switch coming_soon/hide_price off on the 13 option rows (and hub).
