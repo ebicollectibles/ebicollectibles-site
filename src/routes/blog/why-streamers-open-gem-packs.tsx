@@ -32,11 +32,14 @@ const TOC = [
   { id: 'short-answer', label: 'The short answer' },
   { id: 'room', label: 'What a live room needs from a pack' },
   { id: 'why-giveaway', label: 'Why Gem 6 is the giveaway pack' },
+  { id: 'giveaway-math', label: 'The giveaway math' },
   { id: 'gem-6', label: 'Gem Vol. 6 in 60 seconds' },
   { id: 'odds', label: 'The real odds, no hype' },
   { id: 'formats', label: 'Formats that fit Gem Packs' },
   { id: 'viewers', label: 'Before you bid or buy' },
   { id: 'sellers', label: 'Running Gem Packs on stream' },
+  { id: 'not-a-fit', label: 'Where Gem Packs are the wrong call' },
+  { id: 'slang', label: 'Live stream slang, decoded' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -59,7 +62,11 @@ const FAQ = [
   },
   {
     q: 'Does every Gem Vol. 6 box have a full art?',
-    a: 'No. A box averages about 1.3 full arts, so some boxes have two or more and some have none. Any stream promising a full art in every box is not reading the odds chart.',
+    a: 'No. A box averages about 1.3 full arts. Treating each pack as an independent 1-in-14 shot, about 1 box in 4 has none, about 1 in 3 has exactly one, and the rest have two or more. Any stream promising a full art in every box is not reading the odds chart.',
+  },
+  {
+    q: 'What does “brick” mean on a Whatnot or TikTok stream?',
+    a: 'A brick is a pack with nothing worth showing: no hit, just commons. Gem Packs are popular on stream because they cannot brick. The worst a Gem Pack does is four holos and a ★ Rare.',
   },
   {
     q: 'Are the Chinese packs on Whatnot and TikTok real?',
@@ -145,7 +152,7 @@ function WhyStreamersPost() {
       <BlogPostLayout
         updated={status.liveAt}
         post={post}
-        lede="Whatnot and TikTok Live sellers rip and give away Chinese Gem Packs, Gem Vol. 6 above all, because a Gem Pack never bricks on camera: four holos, a Rare or better every time, and a Chinese Exclusive Applin to chase. Here is why the format works, the real odds behind the hype, and what to know before you bid or go live."
+        lede="Every Gem Vol. 6 pack has a Rare or better. Zero bricks, ever. That one fact is why Whatnot and TikTok Live sellers rip Chinese Gem Packs and hand them out as giveaways: four holos on camera every time, plus a Chinese Exclusive Applin that lands about once in 387 packs. Here is the room psychology, the giveaway math, the real odds and what to know before you bid or go live."
         cta={{
           heading: 'Gem Pack boxes for your stream',
           body: 'Sealed Simplified Chinese Gem Pack boxes: 18 packs, every card holo, a Rare or better in every pack.',
@@ -159,7 +166,7 @@ function WhyStreamersPost() {
           Sit in any Pokémon show on Whatnot or TikTok Live long enough and someone will rip a small four-card pack with{' '}
           <Zh>宝可梦</Zh> across the top. That is a Simplified Chinese Gem Pack, and on a lot of streams it is the pack that gets
           handed out as the giveaway. Gem Vol. 6, the Applin set, is the one you will see most. The reason is not hype. It is how a
-          live room works.
+          live room works, and the math behind a giveaway. Platform rules quoted here were last checked on December 3, 2026.
         </p>
 
         <nav className="toc" aria-label="In this guide">
@@ -259,6 +266,37 @@ function WhyStreamersPost() {
           </li>
         </ul>
 
+        <h2 id="giveaway-math">The giveaway math</h2>
+        <p>
+          Sellers do not think of a giveaway as a lost pack. They think of it as marketing spend, and they judge it the way any
+          business judges an ad: what did it cost, and what did it bring back?
+        </p>
+        <ul>
+          <li>
+            <strong>The cost is the pack plus the label.</strong> On Whatnot the seller pays to ship the prize. A single pack that goes
+            out in the same box as the winner&rsquo;s purchases adds almost nothing to shipping. A bulky prize sent on its own can cost
+            more to post than it did to buy.
+          </li>
+          <li>
+            <strong>Cheap items are hard to sell one at a time anyway.</strong> Whatnot charges a commission plus a fixed processing fee
+            on every order. On a low-value sale, that fixed part takes a big bite, which is why cheap packs tend to be bundled, used as
+            buy-it-now add-ons, or given away instead of auctioned one by one.
+          </li>
+          <li>
+            <strong>The return is people who stay and buy.</strong> A giveaway timed for the end of a segment keeps viewers through the
+            next auctions, &ldquo;follow to enter&rdquo; turns watchers into followers who get notified next show, and a Buyer
+            Appreciation giveaway gives buyers one more reason to buy now rather than later.
+          </li>
+          <li>
+            <strong>The winner&rsquo;s reaction is part of the return.</strong> A winner who rips a brick on camera makes the giveaway
+            look cheap. A winner who flips four holos and a Rare makes the next pack easier to sell. That is the whole case for Gem.
+          </li>
+        </ul>
+        <p>
+          Seasoned sellers put it simply: a dollar spent giving a buyer a good moment is a dollar that brings them back next week.
+          Gem Packs make that dollar go further than almost anything else in Pokémon.
+        </p>
+
         <h2 id="gem-6">Gem Vol. 6 in 60 seconds</h2>
         <aside className="fact-box" aria-label="Gem Vol. 6 key facts">
           <img src={card('1907')} alt="Applin 1907/07 Chinese Exclusive full art from Gem Vol. 6: Applin hides in an apple on a sunny kitchen table among fruit and drinks" loading="lazy" width={300} height={419} />
@@ -334,6 +372,16 @@ function WhyStreamersPost() {
                 <td>About 1.3 on average</td>
               </tr>
               <tr>
+                <th scope="row">Box with no full art</th>
+                <td>n/a</td>
+                <td>About 1 box in 4†</td>
+              </tr>
+              <tr>
+                <th scope="row">Box with two or more</th>
+                <td>n/a</td>
+                <td>About 3 boxes in 8†</td>
+              </tr>
+              <tr>
                 <th scope="row">Applin 1907/07</th>
                 <td>About 1 in 387*</td>
                 <td>About 1 in 21 or 22 boxes*</td>
@@ -343,12 +391,13 @@ function WhyStreamersPost() {
         </div>
         <p>
           <small>
-            *If all 28 full arts are printed in equal numbers. Pokémon China does not give odds for single cards.
+            *If all 28 full arts are printed in equal numbers. Pokémon China does not give odds for single cards. †Treating each
+            pack as an independent 1-in-14 shot at a full art. Real boxes are packed in batches, so read these as long-run averages.
           </small>
         </p>
         <p>
-          Two things follow. First, a box averages 1.3 full arts, so some boxes have none: a stream that promises a full art in every
-          box is not reading the chart. Second, Applin is a long shot even across a case. When it lands live, it is a real event, and
+          Two things follow. First, about one box in four comes up with no full art at all. That is not a bad box or a searched box;
+          it is the math, and a stream that promises a full art in every box is not reading the chart. Second, Applin is a long shot even across a case. When it lands live, it is a real event, and
           that is exactly why chat stays for it. Our <Link to="/blog/chinese-gem-pack-hit-rates">Gem Pack hit rates guide</Link> has
           the full charts for every volume.
         </p>
@@ -382,6 +431,11 @@ function WhyStreamersPost() {
           <li>
             <strong>Price a pack at its floor, not its ceiling.</strong> Most packs give you a ★ Rare and three lower holos. A full
             art is a bonus that turns up about once in 14 packs. Bid on that basis and you will never feel burned.
+          </li>
+          <li>
+            <strong>Set a limit before the auction starts.</strong> Live bidding is built to be exciting, and the timer resets when
+            bids come in late. Decide your number first and stop there. Treat a rip as paid entertainment with a chance at a hit, not
+            as the cheapest way to own a specific card: if you want one card, buying the single is almost always cheaper.
           </li>
           <li>
             <strong>Watch the seal.</strong> The box should be shown sealed and opened on camera, with packs pulled straight from it.
@@ -423,10 +477,64 @@ function WhyStreamersPost() {
             lists them all.
           </li>
           <li>
+            <strong>Only $1-start what you can live with at $1.</strong> A $1 start pulls a crowd, but if one bid would be a loss you
+            cannot take, run it as a buy-it-now or set a real starting price.
+          </li>
+          <li>
             <strong>Open from sealed boxes only.</strong> Show the sealed box and open it on camera at the start of the show. It answers the
             &ldquo;searched packs?&rdquo; question before anyone types it.
           </li>
         </ul>
+
+        <h2 id="not-a-fit">Where Gem Packs are the wrong call</h2>
+        <p>Gem Packs are a great stream product, not a perfect one. Good hosts know where they fall short:</p>
+        <ul>
+          <li>
+            <strong>Players.</strong> Gem cards are a collector line and cannot be used to play on their own. A room of players
+            wants playable product.
+          </li>
+          <li>
+            <strong>Big-chase rooms.</strong> Gem Packs trade a high floor for a modest ceiling. A room that only comes alive for the
+            set&rsquo;s most expensive English chase cards is chasing something else.
+          </li>
+          <li>
+            <strong>Thin breaks.</strong> A 28-spot break on one 18-pack box leaves many spots with nothing but low holos. Run it
+            across enough boxes or do not run it.
+          </li>
+          <li>
+            <strong>Overselling the hit.</strong> &ldquo;Guaranteed hit&rdquo; means a Rare or better, not a full art. Hosts who blur
+            that get called out in chat, and in reviews.
+          </li>
+        </ul>
+
+        <h2 id="slang">Live stream slang, decoded</h2>
+        <div className="table-scroll" role="group" aria-labelledby="tbl-slang" tabIndex={0}>
+          <table className="data-table">
+            <caption id="tbl-slang" className="sr-only">
+              Common live stream terms and what they mean
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Term</th>
+                <th scope="col">What it means</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Rip</th><td>Open a pack on camera.</td></tr>
+              <tr><th scope="row">Hit</th><td>A card worth showing. In a Gem Pack, the guaranteed card is a ★ Rare or better.</td></tr>
+              <tr><th scope="row">Brick</th><td>A pack with no hit. Gem Packs cannot brick.</td></tr>
+              <tr><th scope="row">Chase</th><td>The card everyone wants. In Gem Vol. 6, the Applin full art.</td></tr>
+              <tr><th scope="row">Personals</th><td>Product you buy for yourself; the host opens it live and ships you every card.</td></tr>
+              <tr><th scope="row">Rip and ship</th><td>Same idea: your packs are opened on stream and the cards are mailed to you.</td></tr>
+              <tr><th scope="row">Break</th><td>Several buyers share a box; spots decide who gets which cards.</td></tr>
+              <tr><th scope="row">$1 start</th><td>An auction that opens at a dollar and lets the room set the price.</td></tr>
+              <tr><th scope="row">Sudden death</th><td>An auction setting where late bids do not extend the timer.</td></tr>
+              <tr><th scope="row">BA giveaway</th><td>Buyer Appreciation giveaway: a Whatnot giveaway for people who bought in that show, with a free way to enter.</td></tr>
+              <tr><th scope="row">Dead air</th><td>Time on stream with nothing happening. Rooms empty during it.</td></tr>
+              <tr><th scope="row">07</th><td>The last two digits of a Gem Pack full art&rsquo;s number. &ldquo;07!&rdquo; means a full art.</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2 id="faq">FAQ</h2>
         <div className="faq">

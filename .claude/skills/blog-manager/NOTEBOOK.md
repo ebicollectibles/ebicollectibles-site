@@ -396,3 +396,19 @@ TikTok Shop 2026 break rules (personal breaks OK, pull games/bounty out, random 
 tool, giveaways via LIVE Giveaway), viewer and host checklists. Cut generic filler (Simplified vs Traditional,
 "read your platform's rules"). Platform rules checked against Whatnot's help centre and 2026 TikTok Shop
 coverage; recheck the TikTok part before going live, those rules changed three times in 2026. Still no prices.
+
+## Writing lessons from top live-selling guides (2026-12-03)
+
+Owner: "Look at how other successful blogs about this write and learn". Studied the ranking Whatnot selling guides,
+Whatnot's own seller case studies and summit recaps, and a buyer-side Whatnot guide. Patterns that make them read
+as expert, now standing practice for practical/industry posts:
+1. Open with one hard number, then explain it (e.g. "Every pack has a Rare or better. Zero bricks, ever.").
+2. Show the arithmetic, including the losing case (e.g. about 1 box in 4 has no full art).
+3. Date platform rules ("last checked ...") and say plainly what is not published.
+4. Define each piece of slang once, with an example; a glossary table also catches "what does X mean" searches.
+5. Admit limits: a "where this is the wrong call" section reads more credible than pure praise.
+6. Talk money as operators do (cost per giveaway = item + label; fixed per-order fees eat cheap sales) without
+   quoting our own prices. Fee rates now vary by seller tier, so describe the structure, not numbers.
+7. Buyer-side candour: set a limit, treat rips as entertainment, the single is cheaper for one specific card.
+Applied to why-streamers-open-gem-packs (draft): new giveaway math section, box-variance rows, $1-start advice,
+"wrong call" section, slang table, 2 more FAQs. Box spread assumes independent packs (P0 26%, P1 36%, P2+ 38%).
