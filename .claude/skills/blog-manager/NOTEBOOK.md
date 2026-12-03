@@ -458,3 +458,14 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   (Sep 30, 2026, 30th anniversary, 41 items, Pikachu Honey Cream Latte, no cards; sticker and postcard sets only),
   China's separate range Dec 1, both among Pokémon 30th anniversary brand collabs (UNIQLO, Casetify, Adidas), no
   other countries announced. No earlier Starbucks x Pokémon collab found anywhere (stated without a "first" claim).
+- **Images rebuilt 2026-12-03** (owner: cut-outs jagged, cards blurry, "go get some actual good media"). eBay blocks
+  automated access (403, not bypassed); Weibo needs login; US shop and news images were no sharper than ours. So the
+  11 cards, both backs, the pack and the box were AI-upscaled 4x with Real-ESRGAN's anime model (built for flat cartoon
+  art) from the same sources, then given clean anti-aliased masks (rounded-rect at high res for cards; smoothstep alpha
+  for pack/box/backs). Cards now 600x842, pack 520x863, box 600x951, backs 400 wide. Tiny print (the STARBUCKS wordmark
+  at the top of each card) can show slight upscaler artefacts up close. Tools: scratchpad esr/esr.py, esr/cards_hq.py
+  (weights esr/anime6B.pth, CPU torch). Reusable for any small flat-art source; tell the owner when it is used.
+- **Banner v4:** fanned hand of cards (Pikachu front, Eevee/Gengar and Charmander/Mew mirrored pairs), art layer
+  supersampled 2x; v3 removed. Script: scratchpad sb_banner4.py.
+- **Delivery packaging corrected:** a US shop's product photos show purple foil packs (1 random card of 5) AND a box of
+  5 packs (one of each) given with some delivery orders. Post now says both.

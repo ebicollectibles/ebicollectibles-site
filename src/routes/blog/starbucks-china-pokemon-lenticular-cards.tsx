@@ -94,7 +94,7 @@ const FAQ = [
   },
   {
     q: 'What is the difference between the in-store and delivery cards?',
-    a: 'Different Pokémon, different backs and different packaging. In-store cards come one at a time, at random, in a sealed gold foil pack and have a yellow back. Delivery cards come as a set of five in a purple box and have a purple back.',
+    a: 'Different Pokémon, different backs and different packaging. In-store cards come one at a time, at random, in a sealed gold foil pack and have a yellow back. Delivery cards come in purple foil packs, one card each, and some delivery orders came with a purple box of five packs, one of each design. Delivery cards have a purple back.',
   },
   {
     q: 'Are the Starbucks lenticular cards real Pokémon TCG cards?',
@@ -308,14 +308,15 @@ function StarbucksLenticularCardsPost() {
             random. A sealed pack could be any of them; to get a specific Pokémon, buy an opened card.
           </li>
           <li>
-            <strong>Delivery set: all five in one box.</strong> The purple box holds the five delivery cards, Mew, Mimikyu, Meowth,
-            Gengar and Ditto, so a sealed box is the complete delivery set.
+            <strong>Delivery set: packs, and a box of all five.</strong> Delivery cards come in purple foil packs, one of the five
+            at random. Some delivery orders came with the purple box instead: five packs inside, one of each design, Mew, Mimikyu,
+            Meowth, Gengar and Ditto. A sealed box is the complete delivery set.
           </li>
         </ul>
         <Pair
           items={[
             { file: 'pack-instore', w: 218, h: 362, alt: 'The gold foil Starbucks China Pokémon in-store card pack, printed with I choose you! in Chinese and Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina', caption: 'In-store pack: gold foil, one card' },
-            { file: 'box-delivery', w: 228, h: 361, alt: 'The purple Starbucks China Pokémon delivery card box, printed with I choose you! in Chinese and Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery box: purple, all five' },
+            { file: 'box-delivery', w: 228, h: 361, alt: 'The purple Starbucks China Pokémon delivery card box, printed with I choose you! in Chinese and Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery box: five packs, one of each' },
           ]}
         />
         <p>
@@ -332,8 +333,8 @@ function StarbucksLenticularCardsPost() {
         </ul>
         <Pair
           items={[
-            { file: 'back-instore', w: 128, h: 177, alt: 'The yellow back of a Starbucks China Pokémon in-store card, with Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina', caption: 'In-store back' },
-            { file: 'back-delivery', w: 128, h: 180, alt: 'The purple back of a Starbucks China Pokémon delivery card, with Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery back' },
+            { file: 'back-instore', w: 180, h: 249, alt: 'The yellow back of a Starbucks China Pokémon in-store card, with Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina', caption: 'In-store back' },
+            { file: 'back-delivery', w: 180, h: 254, alt: 'The purple back of a Starbucks China Pokémon delivery card, with Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery back' },
           ]}
         />
 
@@ -380,7 +381,7 @@ function StarbucksLenticularCardsPost() {
             <strong>Want one Pokémon? Buy an opened card.</strong> A sealed in-store pack could hold any of the six.
           </li>
           <li>
-            <strong>Want the delivery five? Buy the sealed box.</strong> It holds all five, so it is usually the best value.
+            <strong>Want the delivery five? Buy the sealed box.</strong> It holds one pack of each design. A single purple pack could be any of the five.
           </li>
           <li>
             <strong>Check the back.</strong> Yellow for the in-store set, purple for delivery. Ask for a photo if the listing shows only
