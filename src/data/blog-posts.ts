@@ -645,7 +645,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/starbucks-china-pokemon-lenticular-cards',
     title: 'Starbucks China and Pokémon Give Away 11 Lenticular Cards, China Only',
     excerpt:
-      'Starbucks China and Pokémon are giving away 11 lenticular cards with designated drinks in mainland China until December 30, 2026: six in store, led by Pikachu, and five by delivery, led by Gengar and Mew. No release outside China, and they are coming to EBI Collectibles.',
+      'Starbucks China and Pokémon are giving away 11 lenticular cards with designated drinks in mainland China until December 30, 2026: six in store, led by Pikachu, and five by delivery, led by Gengar and Mew. No release outside China.',
     seoTitle: 'Starbucks China Pokémon Lenticular Cards: All 11 Designs',
     seoDescription:
       'All 11 Starbucks China Pokémon lenticular cards: Pikachu, Gengar, Mew and more, slogans translated, the two sets, card size and how to buy them abroad.',
