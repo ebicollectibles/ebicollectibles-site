@@ -257,30 +257,18 @@ export function Header({
           )}
         </button>
 
-        {/* The logo sits beside the same words as text, so its alt is empty
-            and the link is named once, by that text ("EBI Collectibles"). */}
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 11, flexShrink: 0 }}>
+        {/* The wide lockup (mark + COLLECTIBLES) used on the blog banners, in
+            Ink. Its alt names the home link. Height steps down on phones via
+            .ebi-header-logo in app.css. */}
+        <Link to="/" style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
           <img
-            src="/assets/ebi-logo.jpg"
-            alt=""
-            width={42}
-            height={42}
-            style={{ width: 42, height: 42, objectFit: 'contain', mixBlendMode: 'multiply' }}
+            src="/assets/ebi-logo-wide-ink.png"
+            alt="EBI Collectibles"
+            width={388}
+            height={100}
+            className="ebi-header-logo"
+            style={{ height: 36, width: 'auto', display: 'block' }}
           />
-          <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
-            <span style={{ fontSize: 17, fontWeight: 700, letterSpacing: '0.16em' }}>EBI</span>
-            <span
-              style={{
-                fontFamily: "'IBM Plex Mono', monospace",
-                fontSize: 9,
-                letterSpacing: '0.24em',
-                color: '#5a6875',
-                textTransform: 'uppercase',
-              }}
-            >
-              Collectibles
-            </span>
-          </span>
         </Link>
 
         <nav

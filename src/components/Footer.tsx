@@ -28,14 +28,14 @@ export function Footer() {
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <img
-              src="/assets/ebi-logo.jpg"
-              alt=""
-              style={{ width: 34, height: 34, objectFit: 'contain', mixBlendMode: 'multiply' }}
-            />
-            <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: '0.16em' }}>EBI COLLECTIBLES</span>
-          </div>
+          <img
+            src="/assets/ebi-logo-wide-ink.png"
+            alt="EBI Collectibles"
+            width={388}
+            height={100}
+            loading="lazy"
+            style={{ height: 32, width: 'auto', display: 'block' }}
+          />
           <p style={{ fontSize: 13, lineHeight: 1.6, color: '#131b28', margin: '14px 0 0', maxWidth: '34ch' }}>
             Simplified Chinese Pokémon boxes, figures and blind boxes, sourced directly from China and checked
             in-house before it ships.
