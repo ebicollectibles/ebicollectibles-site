@@ -384,3 +384,15 @@ than the names buyers use.
   need login; news-site copies are hotlink-protected (not bypassed). Owner's original photos are the best source.
 - Note for later: official articles carry 868x1212 card images for featured cards, sharper than the 300x419 lead
   cards in SwSh banners, if those banners ever need bigger cards.
+
+## Streamer post rewrite (2026-12-03, draft)
+
+Owner: "gives some useless info ... write like someone who knows the ... livestream industry in n out".
+Rewrote why-streamers-open-gem-packs from an operator's view: room energy and dead air, the "never bricks"
+worst-case rip, giveaway economics (Whatnot seller pays giveaway shipping, Buyer Appreciation giveaways, no
+inflating prices for entries), odds table (1 in 14 packs, 1.3 per box, Applin about 1 in 387 packs / 1 in 21.5
+boxes under the equal-print assumption, same as the hit-rates guide), pick-your-Pokémon breaks (28 spots),
+TikTok Shop 2026 break rules (personal breaks OK, pull games/bounty out, random team breaks only via TikTok's
+tool, giveaways via LIVE Giveaway), viewer and host checklists. Cut generic filler (Simplified vs Traditional,
+"read your platform's rules"). Platform rules checked against Whatnot's help centre and 2026 TikTok Shop
+coverage; recheck the TikTok part before going live, those rules changed three times in 2026. Still no prices.

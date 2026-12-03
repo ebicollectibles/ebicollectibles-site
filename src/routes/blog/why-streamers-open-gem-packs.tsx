@@ -30,51 +30,56 @@ const FULL_ARTS = [
 
 const TOC = [
   { id: 'short-answer', label: 'The short answer' },
-  { id: 'gem-6', label: 'What Gem Vol. 6 is' },
-  { id: 'why-stream', label: 'Why Gem Packs work on a live stream' },
-  { id: 'why-giveaway', label: 'Why Gem 6 packs are a go-to giveaway' },
-  { id: 'formats', label: 'How live pack openings work' },
-  { id: 'viewers', label: 'For viewers: what you are actually buying' },
-  { id: 'sellers', label: 'For streamers: running Gem Packs on stream' },
+  { id: 'room', label: 'What a live room needs from a pack' },
+  { id: 'why-giveaway', label: 'Why Gem 6 is the giveaway pack' },
+  { id: 'gem-6', label: 'Gem Vol. 6 in 60 seconds' },
+  { id: 'odds', label: 'The real odds, no hype' },
+  { id: 'formats', label: 'Formats that fit Gem Packs' },
+  { id: 'viewers', label: 'Before you bid or buy' },
+  { id: 'sellers', label: 'Running Gem Packs on stream' },
   { id: 'faq', label: 'FAQ' },
 ]
 
 const FAQ = [
   {
     q: 'Why do Whatnot and TikTok streamers open Chinese Gem Packs?',
-    a: 'Because every Gem Pack has a hit. Each pack has 4 cards, all holo, and one is always Rare (★) or better, so no pack is a dud on camera. The packs are quick to open, and every volume has a Chinese Exclusive full art for viewers to chase.',
+    a: 'Because a Gem Pack never bricks on camera. Four cards, all holo, and one is always Rare (★) or better, so every rip shows something. Packs open in seconds, which keeps a show moving, and every volume has a Chinese Exclusive full art for chat to chase.',
   },
   {
     q: 'Why do streamers give away Gem Vol. 6 packs?',
-    a: 'A Gem Pack is small, light and never empty: the winner always gets 4 holos and a Rare or better. Gem Vol. 6 also has a named chase, the Chinese Exclusive Applin full art, so even a free pack has a real shot at something special.',
+    a: 'A giveaway pack has to cost the seller little, ship in the winner’s order and still look like a win when it is opened live. A Gem Pack does all three: the winner always flips four holos and a Rare or better. Gem Vol. 6 adds a named chase, the Chinese Exclusive Applin full art, and artwork English collectors already know.',
   },
   {
-    q: 'What is Gem Vol. 6?',
-    a: `Gem Pack Vol. 6 (set code CBB6C) is a Simplified Chinese Pokémon TCG collector set released on ${formatDate(G6.releaseDate)}. It has 196 holo cards: 28 Pokémon in seven versions each, led by a Chinese Exclusive Applin full art.`,
+    q: 'Who pays shipping on a Whatnot giveaway?',
+    a: 'The seller does. That is why streamers pick giveaway items that are light and cheap to send, and why a single pack that rides along with the winner’s other purchases is the classic choice.',
   },
   {
-    q: 'What are the odds of pulling a full art in Gem Vol. 6?',
-    a: 'Full arts are 1.81% of the cards printed, going by Pokémon China’s odds chart. That is about 1 full art in every 14 packs, or about 1.3 per 18-pack box on average. Pulling one named full art, such as Applin, is far rarer.',
+    q: 'How rare is the Applin full art in Gem Vol. 6?',
+    a: 'Full arts are 1.81% of the cards printed, going by Pokémon China’s odds chart: about 1 in 14 packs, or 1.3 per 18-pack box on average. Applin is one of 28 full arts. If all 28 are printed in equal numbers, which Pokémon China does not say, that is about 1 in 387 packs, or about 1 in every 21 or 22 boxes.',
+  },
+  {
+    q: 'Does every Gem Vol. 6 box have a full art?',
+    a: 'No. A box averages about 1.3 full arts, so some boxes have two or more and some have none. Any stream promising a full art in every box is not reading the odds chart.',
   },
   {
     q: 'Are the Chinese packs on Whatnot and TikTok real?',
-    a: 'Gem Packs are official Pokémon China products. Fakes exist in every language, so watch for sealed product opened on camera, and check any pull against the official card list: the number and rarity mark must match.',
+    a: 'Gem Packs are official Pokémon China products. Watch for a sealed box opened on camera and fresh packs pulled from it, and check any hit against the official card list: the number and the rarity mark must match.',
   },
   {
-    q: 'What is the chase card in Gem Vol. 6?',
-    a: 'Applin 1907/07, a full art drawn for this set and printed only in Simplified Chinese. The other 27 full arts, all numbered 07, include the rest of the apple family: Flapple, Appletun and Dipplin.',
+    q: 'Are card breaks allowed on TikTok Live?',
+    a: 'TikTok Shop cut back chance-based formats in 2026. Personal breaks, where you buy the pack or box and watch it opened for you, are allowed. Pull games and bounty-style formats are not, random team breaks have to run through TikTok’s own tool for them, and giveaways have to be free and run through TikTok’s LIVE Giveaway feature.',
   },
   {
     q: 'How many packs are in a Gem Vol. 6 box?',
-    a: '18 packs of 4 cards, 72 holo cards in all.',
+    a: '18 packs of 4 cards, 72 holo cards in all, with 18 guaranteed Rare-or-better cards.',
   },
   {
     q: 'Can you play with Gem Pack cards?',
-    a: 'Pokémon China says a Gem Pack on its own cannot be used to play; it is a collector line. The cards are for collecting, not deck building.',
+    a: 'Pokémon China says a Gem Pack on its own cannot be used to play; it is a collector line. Viewers buy them for the cards, not for decks.',
   },
   {
     q: 'Is Gem Vol. 6 the newest Gem Pack?',
-    a: 'No. Gem Vol. 7, the Misty’s Psyduck set, followed on November 6, 2026. Gem Vol. 6 is still opened on streams because of its Applin chase and apple family full arts.',
+    a: 'No. Gem Vol. 7, the Misty’s Psyduck set, followed on November 6, 2026. Gem Vol. 6 stays on streams for its Applin chase and its apple family full arts.',
   },
 ]
 
@@ -140,10 +145,10 @@ function WhyStreamersPost() {
       <BlogPostLayout
         updated={status.liveAt}
         post={post}
-        lede="Whatnot and TikTok Live streamers open and give away Chinese Gem Packs, Gem Vol. 6 above all, because every pack has a hit. Four cards, all holo, one always Rare or better, and a Chinese Exclusive Applin full art to chase. Here is what Gem Vol. 6 is, why it works so well on stream, and what viewers are really getting."
+        lede="Whatnot and TikTok Live sellers rip and give away Chinese Gem Packs, Gem Vol. 6 above all, because a Gem Pack never bricks on camera: four holos, a Rare or better every time, and a Chinese Exclusive Applin to chase. Here is why the format works, the real odds behind the hype, and what to know before you bid or go live."
         cta={{
           heading: 'Gem Pack boxes for your stream',
-          body: 'Sealed Simplified Chinese Gem Pack boxes: 18 packs, every card holo, a hit in every pack.',
+          body: 'Sealed Simplified Chinese Gem Pack boxes: 18 packs, every card holo, a Rare or better in every pack.',
           links: [
             { to: '/products/$id', params: { id: 'pokemon-chinese-gem-volume-6-booster-box' }, label: 'Gem Pack Vol. 6 box' },
             { to: '/shop', search: { category: 'Chinese Pokémon Products' }, label: 'All Gem Pack boxes', variant: 'ghost' },
@@ -151,10 +156,10 @@ function WhyStreamersPost() {
         }}
       >
         <p>
-          Spend ten minutes on a Pokémon stream on Whatnot or TikTok Live and you will see small, bright four-card packs with{' '}
-          <Zh>宝可梦</Zh> on the front. Those are Simplified Chinese Gem Packs, Pokémon China&rsquo;s all-holo collector line, and
-          Gem Vol. 6, the Applin set, is one of the most opened. This guide is for both sides of the stream: viewers wondering what
-          they are buying, and streamers wondering why everyone else is ripping them.
+          Sit in any Pokémon show on Whatnot or TikTok Live long enough and someone will rip a small four-card pack with{' '}
+          <Zh>宝可梦</Zh> across the top. That is a Simplified Chinese Gem Pack, and on a lot of streams it is the pack that gets
+          handed out as the giveaway. Gem Vol. 6, the Applin set, is the one you will see most. The reason is not hype. It is how a
+          live room works.
         </p>
 
         <nav className="toc" aria-label="In this guide">
@@ -171,31 +176,90 @@ function WhyStreamersPost() {
         <h2 id="short-answer">The short answer</h2>
         <ul>
           <li>
-            <strong>No dead packs.</strong> Every Gem Pack has one card that is Rare (★) or better. On a live stream, every rip shows a
-            hit.
+            <strong>No bricked packs.</strong> Every Gem Pack has a Rare (★) or better and four holos. A giveaway winner never flips a
+            pack of bulk on camera.
           </li>
           <li>
-            <strong>All holo.</strong> Four holo cards a pack. Nothing looks better under a camera light.
+            <strong>Fast rips.</strong> Four cards is a five-second reveal. More rips per hour, less dead air.
           </li>
           <li>
-            <strong>Fast.</strong> Four cards open in seconds, so a stream can move through pack after pack, and an 18-pack box keeps
-            a show going.
+            <strong>Cheap to give, easy to ship.</strong> On Whatnot the seller pays shipping on giveaways. One light pack that rides
+            in the winner&rsquo;s order is the cheapest win a seller can hand out.
           </li>
           <li>
-            <strong>A real chase.</strong> 28 full arts, about 1 in every 14 packs, led by the Chinese Exclusive Applin full art that
-            exists only in Simplified Chinese.
+            <strong>A chase chat understands.</strong> 28 full arts, about 1 in 14 packs, led by an Applin full art that exists only in
+            Simplified Chinese.
           </li>
           <li>
-            <strong>Easy to call live.</strong> Every card number ends in its version, and 07 is the full art, so a host can read a pull
-            out loud at a glance.
+            <strong>Easy to call.</strong> A card number ending in 07 is a full art. The host can call a hit out loud before the card
+            is even in a sleeve.
           </li>
         </ul>
 
-        <h2 id="gem-6">What Gem Vol. 6 is</h2>
+        <h2 id="room">What a live room needs from a pack</h2>
         <p>
-          Gem Pack Vol. 6 (set code {G6.code}, <Zh>宝石包</Zh>) is a Simplified Chinese Pokémon TCG collector set released in mainland
-          China on {formatDate(G6.releaseDate)}. Applin is on the pack.
+          A live show sells on energy. The room stays full when something worth reacting to happens every minute or two, and every
+          viewer who leaves is a bidder gone. Packs get judged on stream by different rules than packs at home:
         </p>
+        <ol>
+          <li>
+            <strong>The worst rip still has to look good.</strong> An English booster is mostly commons with one rare slot. On camera
+            that reads as a loss most of the time, and a few losses in a row cool chat right down. The worst a Gem Pack can do is four
+            holos and a ★ Rare.
+          </li>
+          <li>
+            <strong>Short reveals.</strong> Flipping ten non-holo cards before the rare is dead air. Four cards keeps the pace up, so
+            a host can run pack after pack between auctions.
+          </li>
+          <li>
+            <strong>It has to read on a phone.</strong> Viewers watch on a small screen. Full-bleed holo art reads at that size; a
+            text-heavy trainer card does not.
+          </li>
+          <li>
+            <strong>A hit worth clipping.</strong> A full art about once every 14 packs means a stream lands a few on camera in a
+            normal night. Those moments become the short clips that bring the next room in.
+          </li>
+          <li>
+            <strong>Something English packs cannot give.</strong> Chinese Exclusives are a reason to watch this stream and not the
+            next one. &ldquo;Anyone hit the Applin yet?&rdquo; is a conversation that runs all night.
+          </li>
+        </ol>
+
+        <h2 id="why-giveaway">Why Gem 6 is the giveaway pack</h2>
+        <p>
+          Giveaways are how a show holds its audience between sales: people stay to the end for the next one, follow to enter, and
+          share the stream. On Whatnot, Buyer Appreciation giveaways go to people who bought in that show, and on TikTok, giveaways
+          run through the LIVE Giveaway feature. Either way, the giveaway item has three jobs:
+        </p>
+        <ul>
+          <li>
+            <strong>Cost little to give.</strong> On Whatnot the seller covers the giveaway&rsquo;s shipping, so the real cost is the
+            item plus a label. A single pack that ships with the winner&rsquo;s other purchases keeps that cost down.
+          </li>
+          <li>
+            <strong>Look like a win.</strong> The winner usually asks for it to be opened live. That rip is an ad for the next sale,
+            and a Gem Pack always shows four holos and a Rare or better.
+          </li>
+          <li>
+            <strong>Carry a real shot at something.</strong> A free pack with a real chase keeps people entering.
+          </li>
+        </ul>
+        <p>Gem Vol. 6 adds three things on top of that:</p>
+        <ul>
+          <li>
+            <strong>A named chase.</strong> Applin 1907/07, a full art drawn for this set and printed only in Simplified Chinese.
+          </li>
+          <li>
+            <strong>A set inside the set.</strong> Applin, Flapple, Appletun and Dipplin all have full arts, so &ldquo;finish the apple
+            family&rdquo; gives regulars a reason to come back.
+          </li>
+          <li>
+            <strong>Art people already know.</strong> Most of the illustrations match English Scarlet &amp; Violet cards, mainly from
+            Surging Sparks, so English collectors recognise the cards the moment they flip.
+          </li>
+        </ul>
+
+        <h2 id="gem-6">Gem Vol. 6 in 60 seconds</h2>
         <aside className="fact-box" aria-label="Gem Vol. 6 key facts">
           <img src={card('1907')} alt="Applin 1907/07 Chinese Exclusive full art from Gem Vol. 6: Applin hides in an apple on a sunny kitchen table among fruit and drinks" loading="lazy" width={300} height={419} />
           <div>
@@ -222,10 +286,8 @@ function WhyStreamersPost() {
         </aside>
         <p>
           Each of the 28 Pokémon comes in seven versions: two Commons (●), two Uncommons (◆), a Rare (★), a Double Rare (★★) and the
-          full art, the Triple Rare (★★★). The card number tells you which: 1907/07 is Pokémon 19 (Applin), version 07 of 7, the full
-          art. Most of the illustrations match English Scarlet &amp; Violet cards, mainly from Surging Sparks, and the Applin full art
-          was drawn for this set. Every card is on our{' '}
-          <Link to="/sets/chinese/gem-vol-6">Gem Vol. 6 card list</Link>, and the{' '}
+          full art (★★★). The last two digits of the number are the version: 1907/07 is Pokémon 19, Applin, version 07, the full art.
+          Every card is on our <Link to="/sets/chinese/gem-vol-6">Gem Vol. 6 card list</Link>, and the{' '}
           <Link to="/blog/gem-vol-6-set-guide">Gem Vol. 6 set guide</Link> shows all 28 full arts.
         </p>
         <ul className="card-grid cols-4">
@@ -243,107 +305,126 @@ function WhyStreamersPost() {
           ))}
         </ul>
 
-        <h2 id="why-stream">Why Gem Packs work on a live stream</h2>
-        <p>Live selling rewards products that make every moment on camera worth watching. Gem Packs are built for that:</p>
-        <ol>
-          <li>
-            <strong>The guaranteed hit.</strong> A regular 5-card Chinese slim pack guarantees one holo. A Gem Pack guarantees four
-            holos and a Rare or better. When a viewer pays to have a pack opened, there is always something to show.
-          </li>
-          <li>
-            <strong>The pace.</strong> Four cards make a short, clean reveal. Hosts can open many packs in a show without the dead air of
-            flipping through common cards.
-          </li>
-          <li>
-            <strong>The look.</strong> Every card is holo, and the full arts are bright, illustrated scenes. They read well on a phone
-            screen.
-          </li>
-          <li>
-            <strong>The chase.</strong> A full art in about 1 pack in 14 means a stream sees full arts often enough to stay exciting,
-            while the Applin full art stays a genuine event.
-          </li>
-          <li>
-            <strong>The story.</strong> Chinese Exclusives give viewers something they cannot pull from English packs. &ldquo;Has
-            anyone pulled the Applin yet?&rdquo; keeps a chat going.
-          </li>
-          <li>
-            <strong>Easy to explain.</strong> Seven versions per Pokémon and a number that shows the version means a host can call
-            out a pull instantly, and a viewer can check it later.
-          </li>
-        </ol>
-
-        <h2 id="why-giveaway">Why Gem 6 packs are a go-to giveaway</h2>
+        <h2 id="odds">The real odds, no hype</h2>
         <p>
-          Streams thank their viewers with free giveaways, and a Gem Pack is a natural fit. It is small and light to ship, it looks
-          good opened on camera, and it can never disappoint: the winner always gets four holos and a Rare or better. With Gem Vol. 6,
-          every free pack also carries a real shot at a full art and a long shot at Applin, which is why you will see Gem 6 packs
-          handed out on so many streams.
+          Pokémon China publishes the rarity split for Gem Packs. For Gem Vol. 6, full arts are 1.81% of the cards printed. Here is
+          what that means on a stream:
+        </p>
+        <div className="table-scroll" role="group" aria-labelledby="tbl-odds" tabIndex={0}>
+          <table className="data-table">
+            <caption id="tbl-odds" className="sr-only">
+              Gem Vol. 6 pull odds per pack and per box
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Pull</th>
+                <th scope="col">Per pack</th>
+                <th scope="col">Per 18-pack box</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Rare (★) or better</th>
+                <td>Every pack</td>
+                <td>18</td>
+              </tr>
+              <tr>
+                <th scope="row">Any full art (★★★)</th>
+                <td>About 1 in 14</td>
+                <td>About 1.3 on average</td>
+              </tr>
+              <tr>
+                <th scope="row">Applin 1907/07</th>
+                <td>About 1 in 387*</td>
+                <td>About 1 in 21 or 22 boxes*</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <small>
+            *If all 28 full arts are printed in equal numbers. Pokémon China does not give odds for single cards.
+          </small>
+        </p>
+        <p>
+          Two things follow. First, a box averages 1.3 full arts, so some boxes have none: a stream that promises a full art in every
+          box is not reading the chart. Second, Applin is a long shot even across a case. When it lands live, it is a real event, and
+          that is exactly why chat stays for it. Our <Link to="/blog/chinese-gem-pack-hit-rates">Gem Pack hit rates guide</Link> has
+          the full charts for every volume.
         </p>
 
-        <h2 id="formats">How live pack openings work</h2>
-        <p>Formats vary by stream, but most fall into a few types:</p>
+        <h2 id="formats">Formats that fit Gem Packs</h2>
         <ul>
           <li>
-            <strong>Single packs.</strong> You buy one pack, the host opens it live, and you get every card in it.
+            <strong>Single packs and personals.</strong> You buy a pack, a stack or a sealed box, the host rips it live and ships you
+            every card. The format every platform allows.
           </li>
           <li>
-            <strong>Personals or rip and ship.</strong> You buy several packs or a whole box for yourself. The host opens them on
-            stream and ships the cards to you.
+            <strong>Pick-your-Pokémon breaks.</strong> Gem Vol. 6 has exactly 28 Pokémon, so a break can sell 28 spots, one per
+            Pokémon, and each buyer gets every version of their Pokémon pulled. Twenty-eight spots against 18 guaranteed hits a box
+            means many spots come up empty on a single box, so hosts who run it well run it across several boxes and say so up front.
+            Applin, the Chinese Exclusive, is the premium spot.
           </li>
           <li>
-            <strong>Breaks.</strong> Several buyers share a box, with spots assigned by rules the host posts before the break.
-          </li>
-          <li>
-            <strong>Giveaways.</strong> Free entries, usually a pack, as a thank-you to the audience.
+            <strong>Giveaways.</strong> Free to enter, usually a single pack, opened live if the winner wants.
           </li>
         </ul>
         <p>
-          Whatnot and TikTok both set rules for live openings and giveaways, such as keeping giveaways free to enter and not tying
-          prizes to what someone pulls. The rules change, so streamers should read their platform&rsquo;s current policies, and
-          viewers can ask a host to explain a format before buying.
+          <strong>On TikTok Live</strong>, the 2026 TikTok Shop rules cut most chance-based formats. Personal breaks are fine, pull
+          games and bounty formats are out, random team breaks have to go through TikTok&rsquo;s own tool, and giveaways run through
+          its LIVE Giveaway feature. That is part of why straight pack rips and personal boxes dominate TikTok. <strong>On Whatnot</strong>,
+          giveaways must be free to enter, Buyer Appreciation giveaways keep a free entry route open, and a seller cannot raise prices to
+          sell entries.
         </p>
 
-        <h2 id="viewers">For viewers: what you are actually buying</h2>
+        <h2 id="viewers">Before you bid or buy</h2>
         <ul>
           <li>
-            <strong>Expect a Rare, hope for a full art.</strong> Most of the time the guaranteed card is a Rare (★). Full arts turn up
-            about once in 14 packs, and any one named full art, like Applin, is far rarer than that.
+            <strong>Price a pack at its floor, not its ceiling.</strong> Most packs give you a ★ Rare and three lower holos. A full
+            art is a bonus that turns up about once in 14 packs. Bid on that basis and you will never feel burned.
           </li>
           <li>
-            <strong>Sealed, on camera.</strong> A good stream shows the sealed pack or box before opening it.
+            <strong>Watch the seal.</strong> The box should be shown sealed and opened on camera, with packs pulled straight from it.
+            A host pulling single packs from a loose pile is a reason to ask questions.
           </li>
           <li>
-            <strong>Check your pull.</strong> Look up the number on the <Link to="/sets/chinese/gem-vol-6">Gem Vol. 6 card list</Link>.
-            The number and rarity mark must match: a full art is always numbered 07 and marked ★★★.
+            <strong>Know the call.</strong> The full art is always numbered 07 and marked ★★★. ★★ is a Double Rare, not a full art.
           </li>
           <li>
-            <strong>Know what Gem Packs are.</strong> They are an official collector line from Pokémon China. Pokémon China says they
-            cannot be used to play on their own.
+            <strong>Check your hit.</strong> Look the number up on the <Link to="/sets/chinese/gem-vol-6">Gem Vol. 6 card list</Link>{' '}
+            when it arrives. Number, artwork and rarity mark must all match.
           </li>
           <li>
-            <strong>Simplified, not Traditional.</strong> Gem Packs print <Zh>宝可梦</Zh>. Our{' '}
-            <Link to="/blog/simplified-vs-traditional-chinese-pokemon-cards">Simplified vs Traditional guide</Link> explains the
-            difference.
+            <strong>Know what you are buying.</strong> Gem Packs are an official Pokémon China collector line. The cards are for
+            collecting; Pokémon China says a Gem Pack alone cannot be used to play.
           </li>
         </ul>
 
-        <h2 id="sellers">For streamers: running Gem Packs on stream</h2>
+        <h2 id="sellers">Running Gem Packs on stream</h2>
         <ul>
           <li>
-            <strong>Know the odds before you go live.</strong> Full arts are 1.81% of cards printed: about 1.3 per box on average, and
-            not every box has one. Our <Link to="/blog/chinese-gem-pack-hit-rates">Gem Pack hit rates guide</Link> has the full charts
-            for every volume.
+            <strong>Set expectations on air.</strong> Say the odds out loud: a Rare every pack, a full art about once in 14 packs, no
+            full art promised per box. Rooms trust hosts who do, and trust is what brings buyers back next week.
           </li>
           <li>
-            <strong>Mix volumes.</strong> Each volume has its own Chinese Exclusive chase, from Ponyta in Vol. 4 to Misty&rsquo;s
-            Psyduck in Vol. 7. Our <Link to="/blog/what-is-a-gem-pack">Gem Pack guide</Link> lists every volume.
+            <strong>Light for holo.</strong> All-holo cards wash out under a ring light pointed straight at them. Diffuse the light or
+            angle the card slightly, and hold a hit still for a beat so the clip is usable.
           </li>
           <li>
-            <strong>Buy sealed, from a seller you trust.</strong> Your viewers&rsquo; trust depends on it. We sell sealed Simplified
-            Chinese Gem Pack boxes.
+            <strong>Call the number.</strong> &ldquo;07, that&rsquo;s the full art&rdquo; lands instantly with a room that knows the
+            set. Teach new viewers once per show and the regulars will start calling it for you.
           </li>
           <li>
-            <strong>Follow your platform&rsquo;s rules</strong> on breaks and giveaways, and post your format in the show notes.
+            <strong>Sleeve and toploader hits on camera.</strong> It shows care, and the buyer sees how their card was handled.
+          </li>
+          <li>
+            <strong>Rotate volumes.</strong> Every volume has its own Chinese Exclusive, from Ponyta in Vol. 4 to Misty&rsquo;s Psyduck
+            in Vol. 7. A new chase gives regulars a reason to come back. Our <Link to="/blog/what-is-a-gem-pack">Gem Pack guide</Link>{' '}
+            lists them all.
+          </li>
+          <li>
+            <strong>Open from sealed boxes only.</strong> Show the sealed box and open it on camera at the start of the show. It answers the
+            &ldquo;searched packs?&rdquo; question before anyone types it.
           </li>
         </ul>
 
