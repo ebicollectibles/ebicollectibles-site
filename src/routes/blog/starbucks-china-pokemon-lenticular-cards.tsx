@@ -68,7 +68,7 @@ function CardGrid({ set }: { set: 'In store' | 'Delivery' }) {
 
 function Pair({ items }: { items: { file: string; w: number; h: number; alt: string; caption: string }[] }) {
   return (
-    <div style={{ display: 'flex', gap: 24, justifyContent: 'center', alignItems: 'flex-end', flexWrap: 'wrap', margin: '24px 0 30px' }}>
+    <div style={{ display: 'flex', gap: 24, justifyContent: 'center', alignItems: 'flex-end', flexWrap: 'wrap', margin: '24px auto 30px' }}>
       {items.map((i) => (
         <figure key={i.file} style={{ margin: 0, width: i.w, maxWidth: '45%', textAlign: 'center' }}>
           <img src={SB(i.file)} alt={i.alt} loading="lazy" width={i.w} height={i.h} style={{ display: 'block', width: '100%', height: 'auto', filter: 'drop-shadow(0 6px 14px rgb(0 0 0 / .28))' }} />
