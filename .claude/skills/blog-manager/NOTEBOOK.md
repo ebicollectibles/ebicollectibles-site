@@ -518,3 +518,4 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   index,follow, listed on /blog and in the sitemap. Live count this week: 1 (previous live Nov 29).
 - Bait method and announcement tone added to SKILL.md standing orders.
 - 2026-12-03 (live post, owner-requested edit): added one line on the other merchandise ("The collaboration also brings Pokémon drinkware, apparel and other merchandise to Starbucks China.") to the Starbucks post's opening.
+- 2026-12-03 (live post, owner request): title shortened to "Starbucks China and Pokémon Give Away 11 Lenticular Cards" (dropped ", China Only").
