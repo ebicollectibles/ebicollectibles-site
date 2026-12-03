@@ -446,3 +446,9 @@ Research (Chinese campaign rundown, Starbucks China's Weibo announcement as quot
 - All yuan prices left out. Images still limited by source size (owner's originals would help).
 Post changes: new at-a-glance stats, contents list, delivery rules fixed, end date (was "no end date"), calendar table,
 stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt and search description.
+- **Owner, 2026-12-03, same day:** "My readers dont give a shit about store details they are halfway across the world
+  they jsut want to know what fucking cool cards are available". Rebuilt the post cards-first: card-by-card table
+  (art, slogan, meaning), our standouts (Pikachu, Gengar, Mew, Mimikyu, Primarina), the two sets / backs / packaging
+  (matters when buying), real or not, size/storage/grading, buying abroad. CUT: campaign calendar, stamp rally, store
+  counts, drinks, merch list, "when and where". **Standing lesson for China news: write for overseas collectors.
+  Lead with the cards/products and what they cost to get abroad; skip in-China logistics (stores, menus, routes).**

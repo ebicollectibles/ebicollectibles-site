@@ -645,10 +645,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/starbucks-china-pokemon-lenticular-cards',
     title: 'Starbucks China Pokémon Lenticular Cards: All 11 Designs and How to Get Them',
     excerpt:
-      'Starbucks China is giving away Pokémon lenticular cards with designated drinks from December 1 to 30, 2026: six in store, one at random per drink, and five in a delivery box. Every card, how to get each one, the campaign calendar, the stamp rally and buying outside China.',
+      'All 11 Starbucks China Pokémon lenticular cards up close, from Pikachu and Eevee to Mew and Gengar: the art, what each slogan means, our standouts, how to tell the two sets apart and how to get them outside China.',
     seoTitle: 'Starbucks China Pokémon Cards: All 11 Designs, How to Get Them',
     seoDescription:
-      'All 11 Starbucks China Pokémon lenticular cards, how to get them (Dec 1 to 30), the delivery box of five, the stamp rally, card size and buying abroad.',
+      'All 11 Starbucks China Pokémon lenticular cards: Pikachu, Gengar, Mew and more, slogans translated, the two sets, card size and how to buy them abroad.',
     tag: 'News',
     date: '2026-12-02',
     heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-lenticular-cards-hero-v3.webp`,
