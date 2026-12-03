@@ -192,7 +192,8 @@ function StarbucksLenticularCardsPost() {
         <p>
           <strong>CHINA, December 3, 2026:</strong> Starbucks China and Pokémon (<Zh>星巴克 x 宝可梦</Zh>) launched their
           collaboration across mainland China on December 1, and its headline piece is free: a set of 11 Pokémon lenticular cards
-          (<Zh>宝可梦光栅卡</Zh>), each showing one Pokémon and a Chinese slogan, given with designated drinks until December 30.
+          (<Zh>宝可梦光栅卡</Zh>), each showing one Pokémon and a Chinese slogan, given with designated drinks until December 30. The
+          collaboration also brings Pokémon drinkware, apparel and other merchandise to Starbucks China.
         </p>
         <p>
           The 11 cards feature Pikachu, Gengar, Mew, Eevee, Psyduck, Charmander, Jigglypuff, Primarina, Meowth, Ditto and Mimikyu.
