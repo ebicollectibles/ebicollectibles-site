@@ -506,3 +506,6 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   When stock lands, email the subscribers tagged with that source.
 - **Standing rule (owner, 2026-12-03): never show a long raw link. Links are always clickable text**, in posts, social
   drafts and Discord drafts alike (Discord: masked link `[text](url)`).
+- **Standing rule (owner, 2026-12-03): announcements (Discord/news drafts) are neutral news, not marketing, not store
+  specific, and no emojis.** Interest in where to get them goes through a neutral "Where to get them" link to the post.
+  Link-preview summaries (excerpt) stay neutral too; the post body itself may funnel to our listing.
