@@ -13,11 +13,20 @@ const post = BLOG_POSTS.find((p) => p.slug === 'starbucks-china-pokemon-lenticul
 // At-a-glance strip under the lead. The lineup, packaging and card backs are
 // taken from the cards and packs themselves.
 const GLANCE = [
-  { num: 'Dec 1', label: 'Launched in mainland China, 2026' },
-  { num: 'Free', label: 'With a designated grande drink' },
-  { num: '11', label: 'Designs: 6 in store, 5 by delivery' },
-  { num: '2', label: 'Card backs, one for each set' },
-  { num: '0', label: 'Rare or secret versions' },
+  { num: '30', label: 'Days: December 1 to 30, 2026' },
+  { num: '11', label: 'Card designs: 6 in store, 5 by delivery' },
+  { num: '128', label: 'Pokémon themed stores in 18 cities' },
+  { num: '8,888', label: 'Stamp rally medals, nationwide' },
+  { num: '0', label: 'Rare or secret card versions' },
+]
+
+// The campaign calendar, from Starbucks China's announcements. No prices (owner rule: no yuan figures).
+const CALENDAR = [
+  { date: 'December 1', what: 'Lenticular cards, cheese latte drinks, Pokémon puddings, drinkware, hoodies, cup sleeves and the themed store stamp rally' },
+  { date: 'December 4', what: 'Four storage pouches, including Psyduck, Slowpoke and Gengar, one at random with a designated food or drink set' },
+  { date: 'December 8', what: 'A Pokémon magnetic calendar, with a designated grande drink set' },
+  { date: 'December 18', what: 'Three character spoons: Snorlax, Psyduck and Slowpoke, with a designated food or drink set' },
+  { date: 'December 30', what: 'The campaign ends. Cards and gifts are given while each store has stock' },
 ]
 
 // The 11 designs. Each card prints the Pokémon's English name and a short Chinese
@@ -34,6 +43,19 @@ const CARDS: { set: 'In store' | 'Delivery'; name: string; zh: string; en: strin
   { set: 'Delivery', name: 'Ditto', zh: '「百变」应万变', en: 'Ready for anything (百变 starts Ditto’s Chinese name, 百变怪)' },
   { set: 'Delivery', name: 'Mimikyu', zh: '「谜」之心动了', en: 'A mysterious crush (谜 starts Mimikyu’s Chinese name, 谜拟Q)' },
   { set: 'Delivery', name: 'Gengar', zh: '好运如影随行', en: 'Good luck follows you like a shadow' },
+]
+
+const TOC = [
+  { id: 'cards', label: 'All 11 cards' },
+  { id: 'how-to-get', label: 'How to get them' },
+  { id: 'backs', label: 'Telling the two sets apart' },
+  { id: 'real-cards', label: 'Are they real Pokémon cards?' },
+  { id: 'when-where', label: 'When and where' },
+  { id: 'calendar', label: 'The campaign calendar' },
+  { id: 'stamp-rally', label: 'The themed store stamp rally' },
+  { id: 'outside-china', label: 'How to get them outside China' },
+  { id: 'collab', label: 'The rest of the collaboration' },
+  { id: 'faq', label: 'FAQ' },
 ]
 
 const SB = (f: string) => `${SITE_URL}/assets/blog/starbucks-china/${f}.webp`
@@ -81,11 +103,23 @@ const FAQ = [
   },
   {
     q: 'How do you get a Starbucks Pokémon lenticular card?',
-    a: 'Buy a designated grande drink at a Starbucks in mainland China for one of the six in-store designs, sealed in a gold foil pack. Delivery orders come with the five delivery designs instead, in a purple card box. You need both to complete the set.',
+    a: 'Buy a designated grande drink at a participating Starbucks in mainland China for one of the six in-store designs, at random, sealed in a gold foil pack. A designated delivery set ordered in the Starbucks China app or mini program comes with the purple box, which holds all five delivery designs. You need both to complete the set.',
   },
   {
     q: 'Is there a rare or secret Starbucks Pokémon card?',
-    a: 'No. The lineup is 11 designs with no rare, gold or secret version. In-store cards come one at a time in sealed packs, so expect duplicates.',
+    a: 'No. The lineup is 11 designs with no rare, gold or secret version. In-store cards come one at a time in sealed packs, so expect duplicates. The delivery box holds all five delivery designs, so it has no duplicates.',
+  },
+  {
+    q: 'When does the Starbucks China Pokémon collaboration end?',
+    a: 'December 30, 2026. It started on December 1. Cards and gifts are given while each store has stock, and some stores received only a small allocation, so they can run out earlier.',
+  },
+  {
+    q: 'How big are the Starbucks Pokémon lenticular cards?',
+    a: 'About 68 × 95 mm, a little bigger than a standard Pokémon card (63 × 88 mm). Standard card sleeves are too small. The bare card fits a 3 × 4 inch toploader.',
+  },
+  {
+    q: 'What is the Starbucks Pokémon stamp rally?',
+    a: 'A collecting challenge at the 128 Pokémon themed stores. Buy the designated set for the stamp book, pick a route of four themed stores in the Starbucks app, and collect stamps and stickers at each one for the full set of seven Pokémon stickers. Finishing qualifies you to redeem a collaboration medal, limited to 8,888 nationwide, first come, first served.',
   },
   {
     q: 'Are the Starbucks lenticular cards real Pokémon TCG cards?',
@@ -97,7 +131,7 @@ const FAQ = [
   },
   {
     q: 'Can I get the Starbucks Pokémon cards in the US?',
-    a: 'Not from Starbucks. The cards are given out in mainland China only. Resellers based in China list them online, at asking prices of about $13 for one card and about $43 for a box of five.',
+    a: 'Not from Starbucks. The cards are given out in mainland China only. Resellers based in China list them online, at asking prices of about $13 for one card and about $43 for the delivery box of five.',
   },
   {
     q: 'Is this the same as the Starbucks Japan Pokémon collaboration?',
@@ -172,7 +206,7 @@ function StarbucksLenticularCardsPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Starbucks China is giving away Pokémon lenticular cards with a designated grande drink, from December 1, 2026. There are 11 designs: six in store, from Pikachu to Primarina, and five with delivery orders, from Meowth to Gengar. Here is the full lineup, how to get each card and how to buy them outside China."
+        lede="Starbucks China is giving away Pokémon lenticular cards with designated drinks from December 1 to 30, 2026. There are 11 designs: six in store, one at random per drink, and five in a delivery box that holds the whole set. Here is every card, how to get each one, the campaign calendar, the stamp rally and how to buy the cards outside China."
         cta={{
           heading: 'Shop Simplified Chinese Pokémon',
           body: 'We do not sell the Starbucks cards. For Pikachu from China, try the 30th Celebration booster box and the Pikachu 30th plush keychain.',
@@ -188,9 +222,10 @@ function StarbucksLenticularCardsPost() {
           given with a designated grande drink.
         </p>
         <p>
-          The set is 11 cards, split between two channels. Six come with in-store orders and five come with delivery orders, so
-          nobody completes the set without using both. Every pack and box carries the same line, <Zh>就决定是你了！</Zh>, the
-          Chinese for &ldquo;I choose you!&rdquo;
+          The set is 11 cards, split between two channels. Six come one at a time, at random, with in-store drinks. Five come
+          together in a box with a designated delivery set. You need both to complete it. Every pack and box carries the same line,{' '}
+          <Zh>就决定是你了！</Zh>, the Chinese for &ldquo;I choose you!&rdquo; The campaign runs to December 30 across mainland China,
+          with 128 Pokémon themed stores in 18 cities.
         </p>
         <p>
           <strong>
@@ -206,6 +241,17 @@ function StarbucksLenticularCardsPost() {
             </li>
           ))}
         </ul>
+
+        <nav className="toc" aria-label="In this guide">
+          <p className="toc-title">In this guide</p>
+          <ol>
+            {TOC.map((t) => (
+              <li key={t.id}>
+                <a href={`#${t.id}`}>{t.label}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
         <h2 id="cards">All 11 cards</h2>
         <p>
@@ -257,19 +303,20 @@ function StarbucksLenticularCardsPost() {
             The card comes sealed in a gold foil pack showing Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina.
           </li>
           <li>
-            <strong>Delivery: five designs.</strong> Order through Starbucks delivery (<Zh>专星送</Zh>, in the Starbucks China app and
-            WeChat mini program) or a delivery app. The delivery cards come in a purple card box showing Mew, Mimikyu, Meowth, Gengar
-            and Ditto.
+            <strong>Delivery: five designs, in one box.</strong> Order a designated set through Starbucks delivery (<Zh>专星送</Zh>, in
+            the Starbucks China app and WeChat mini program). Starbucks China says the set comes with the purple card box holding all
+            five delivery designs: Mew, Mimikyu, Meowth, Gengar and Ditto.
           </li>
           <li>
-            <strong>The full set.</strong> Six in-store cards plus five delivery cards. The in-store pack is sealed, so you will not
-            know which of the six you have until you open it.
+            <strong>The full set.</strong> One delivery box completes the delivery five. The in-store six are the hard part: each
+            sealed pack holds one card at random, so collectors in China buy several drinks or trade duplicates. Some stores
+            received only a small number of packs and ran out on the first day.
           </li>
         </ul>
         <Pair
           items={[
             { file: 'pack-instore', w: 218, h: 362, alt: 'The gold foil Starbucks China Pokémon in-store card pack, printed with I choose you! in Chinese and Psyduck, Jigglypuff, Pikachu, Eevee, Charmander and Primarina', caption: 'In-store pack: gold foil, one card' },
-            { file: 'box-delivery', w: 228, h: 361, alt: 'The purple Starbucks China Pokémon delivery card box, printed with I choose you! in Chinese and Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery box: purple' },
+            { file: 'box-delivery', w: 228, h: 361, alt: 'The purple Starbucks China Pokémon delivery card box, printed with I choose you! in Chinese and Mew, Mimikyu, Meowth, Gengar and Ditto', caption: 'Delivery box: purple, all five' },
           ]}
         />
 
@@ -306,8 +353,9 @@ function StarbucksLenticularCardsPost() {
             tournament.
           </li>
           <li>
-            <strong>Storage.</strong> Measure yours before choosing sleeves or a toploader. Lenticular surfaces scratch easily, so
-            sleeve them early.
+            <strong>Storage.</strong> The cards are about 68 × 95 mm, a little bigger than a Pokémon TCG card (63 × 88 mm), so
+            standard penny sleeves will not fit. The bare card fits a 3 × 4 inch toploader. Lenticular surfaces scratch easily, so
+            store them flat and keep them apart from loose cards.
           </li>
           <li>
             <strong>Grading.</strong> Check with the grading company before sending one in, since these are not TCG cards.
@@ -322,16 +370,67 @@ function StarbucksLenticularCardsPost() {
         <h2 id="when-where">When and where</h2>
         <ul>
           <li>
-            <strong>Start date.</strong> December 1, 2026.
+            <strong>Dates.</strong> December 1 to 30, 2026.
           </li>
           <li>
-            <strong>Where.</strong> Starbucks in mainland China, in store and through delivery. No release in the US, Europe or
-            elsewhere has been announced.
+            <strong>Where.</strong> Participating Starbucks stores in mainland China, in store and through Starbucks delivery, plus
+            128 Pokémon themed stores in 18 cities. No release in the US, Europe or elsewhere has been announced.
           </li>
           <li>
-            <strong>How long.</strong> No end date has been announced. The cards are given while each store has them.
+            <strong>Stock.</strong> Cards and gifts are given while each store has them. Allocations vary by store.
           </li>
         </ul>
+
+        <h2 id="calendar">The campaign calendar</h2>
+        <p>The collaboration rolls out in waves through December, so the lineup grows as the month goes on:</p>
+        <div className="table-scroll" role="group" aria-labelledby="tbl-calendar" tabIndex={0}>
+          <table className="data-table">
+            <caption id="tbl-calendar" className="sr-only">
+              Starbucks China x Pokémon campaign calendar, December 2026
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">What arrives</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CALENDAR.map((c) => (
+                <tr key={c.date}>
+                  <th scope="row">{c.date}</th>
+                  <td>{c.what}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="stamp-rally">The themed store stamp rally</h2>
+        <p>
+          The 128 Pokémon themed stores run a collecting challenge (<Zh>集章</Zh>) for the whole campaign. It is the hardest piece of
+          the collaboration to complete:
+        </p>
+        <ol>
+          <li>
+            <strong>Get the stamp book.</strong> Buy the designated set at a themed store for the collaboration stamp book.
+          </li>
+          <li>
+            <strong>Pick a route.</strong> Choose a route of four themed stores in the Starbucks China app, starting with the first
+            store.
+          </li>
+          <li>
+            <strong>Collect.</strong> Complete each store&rsquo;s task and collect its stamp, working toward the full set of seven
+            Pokémon stickers.
+          </li>
+          <li>
+            <strong>Redeem the medal.</strong> Finishing qualifies you to redeem a collaboration medal at a designated store. Only
+            8,888 medals exist nationwide, first come, first served.
+          </li>
+        </ol>
+        <p>
+          The 8,888 medals are the scarcest item in the campaign, more limited than the cards. Participating stores and redemption
+          rules are listed in the Starbucks China app.
+        </p>
 
         <h2 id="outside-china">How to get them outside China</h2>
         <p>
@@ -378,19 +477,32 @@ function StarbucksLenticularCardsPost() {
             swappable designs, and two titanium pieces: a Pikachu and Eevee straw cup of about 740 ml and a Pikachu tumbler.
           </li>
           <li>
-            <strong>Apparel and accessories.</strong> Yellow and black Pikachu hoodies, and fluffy cup-shaped card holders on wrist
+            <strong>Apparel and accessories.</strong> Yellow and black Pikachu zip hoodies in sizes M and L, and fluffy cup-shaped card holders on wrist
             straps: Pikachu, Psyduck and Slowpoke.
           </li>
           <li>
-            <strong>Home goods.</strong> Rotating fridge magnets, a desk calendar and Pikachu and Psyduck carryout bags.
+            <strong>Carryout bags.</strong> Pikachu and Psyduck carryout bags.
           </li>
           <li>
-            <strong>Poké Ball cup sleeves.</strong> Given with selected drinks. Open one to reveal one of 14 Pokémon designs, at
-            random.
+            <strong>Poké Ball cup sleeves and cups.</strong> Given with selected drinks. Open a sleeve to reveal one of 14 Pokémon
+            designs, at random. Poké Ball paper cups and separate in-store and delivery paper bags complete the set.
+          </li>
+          <li>
+            <strong>Gift packs.</strong> Two limited Star gift packs, one with a rotating Pokémon fridge magnet and one with a
+            collaboration card holder, plus member packs with lanyard charms, card holders and a Pikachu magnetic charger.
+          </li>
+          <li>
+            <strong>Later drops.</strong> Storage pouches from December 4, a magnetic calendar from December 8 and Snorlax, Psyduck
+            and Slowpoke spoons from December 18, each with a designated set. See the calendar above.
+          </li>
+          <li>
+            <strong>Drinks and food.</strong> Three cheese lattes launch the menu: a cheese latte, a lime cheese latte and a black
+            sesame cheese latte, alongside milk, chocolate and matcha puddings in Squirtle, Charmander and Bulbasaur packaging.
           </li>
         </ul>
         <p>
-          The lenticular cards and the cup sleeves come free with a drink. The drinkware and other goods are sold on their own.
+          The lenticular cards and cup sleeves come with designated drinks, the pouches, calendar and spoons with designated sets,
+          and the drinkware and apparel are sold on their own.
         </p>
 
         <h2 id="news-signup">More Pokémon China news</h2>

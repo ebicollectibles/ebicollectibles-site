@@ -428,3 +428,21 @@ about a quarter of sentences 8 words or fewer). The differences, now house style
 - **Name the real risk plainly**, then the fix.
 - **Date platform rules** and describe structures (fees) rather than numbers that change.
 Applied to why-streamers-open-gem-packs (draft) the same day.
+
+## Starbucks post upgrade (2026-12-03, draft; owner: "its not an enterprise product do research and write until it is")
+
+Research (Chinese campaign rundown, Starbucks China's Weibo announcement as quoted in search results, collector posts):
+- Campaign Dec 1 to 30, 2026; 128 Pokémon themed stores in 18 cities.
+- Delivery: designated delivery set comes with the purple box holding ALL FIVE delivery designs (Starbucks China's
+  announcement; matches the rigid box in the owner's photo and resellers' "box of five"). One Weibo line also said
+  "1 card, five at random", so this is the one fact to recheck before going live.
+- Card size about 68 x 95 mm (one collector source; card proportions match). Storage advice: penny sleeves too small,
+  3x4 toploader fits.
+- Stamp rally: designated set for the stamp book, route of 4 themed stores in the app, 7 stickers, medal redemption,
+  8,888 medals nationwide.
+- Calendar: Dec 4 pouches (Psyduck, Slowpoke, Gengar + 1), Dec 8 magnetic calendar, Dec 18 spoons (Snorlax, Psyduck,
+  Slowpoke). Drinks: 3 cheese lattes; puddings in Squirtle/Charmander/Bulbasaur packaging. Hoodies M and L.
+  Gift packs: fridge magnet, card holder; member packs: lanyard charms, card holders, Pikachu magnetic charger.
+- All yuan prices left out. Images still limited by source size (owner's originals would help).
+Post changes: new at-a-glance stats, contents list, delivery rules fixed, end date (was "no end date"), calendar table,
+stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt and search description.
