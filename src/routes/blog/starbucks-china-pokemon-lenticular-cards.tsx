@@ -179,7 +179,7 @@ function StarbucksLenticularCardsPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Starbucks China and Pokémon are giving away 11 Pokémon lenticular cards with designated drinks in mainland China, from December 1 to 30, 2026. Six come with in-store orders and five with delivery orders, and the cards are not being released anywhere else."
+        lede="Starbucks China and Pokémon are giving away 11 Pokémon lenticular cards with designated drinks in mainland China, from December 1 to 30, 2026. Six come with in-store orders and five with delivery orders. The cards are not being released anywhere else, and they are coming to EBI Collectibles."
         cta={{
           heading: 'Get the Starbucks China Pokémon cards',
           body: 'We sell the Starbucks China lenticular cards, the China-only giveaway you cannot get from any Starbucks outside mainland China.',
