@@ -643,7 +643,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'starbucks-china-pokemon-lenticular-cards',
     path: '/blog/starbucks-china-pokemon-lenticular-cards',
-    title: 'Starbucks China and Pokémon Give Away 11 Lenticular Cards',
+    title: 'Pokémon and Starbucks China Give Away 11 Lenticular Cards',
     excerpt:
       'Pokémon and Starbucks China are giving away 11 lenticular cards with designated drinks in mainland China until December 30, 2026, including Pikachu, Gengar, Mew, Eevee and Psyduck. No release outside China.',
     seoTitle: 'Starbucks China Pokémon Promo Cards: All 11 Lenticular Designs',

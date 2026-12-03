@@ -35,7 +35,7 @@ const CARDS: { set: 'In store' | 'Delivery'; name: string; zh: string; en: strin
 ]
 
 // Files carry a version suffix: browsers cache images for a year, so a changed image needs a new name.
-const SB = (f: string) => `${SITE_URL}/assets/blog/starbucks-china/${f}-v2.webp`
+const SB = (f: string) => `${SITE_URL}/assets/blog/starbucks-china/${f}-v3.webp`
 const slug = (name: string) => name.toLowerCase()
 
 function CardGrid({ set }: { set: 'In store' | 'Delivery' }) {
