@@ -195,8 +195,8 @@ function StarbucksLenticularCardsPost() {
           (<Zh>宝可梦光栅卡</Zh>), each showing one Pokémon and a Chinese slogan, given with designated drinks until December 30.
         </p>
         <p>
-          The set is split in two. Six cards, led by Pikachu, come with in-store orders, one at random in a sealed gold foil pack. Five,
-          led by Gengar and Mew, come with delivery orders in purple packaging. Starbucks has announced no release outside mainland
+          The set is split in two. Six cards, including Pikachu, come with in-store orders, one at random in a sealed gold foil pack.
+          The other five, including Gengar and Mew, come with delivery orders in purple packaging. Starbucks has announced no release outside mainland
           China, so overseas the cards are only available second hand. EBI Collectibles has them: sealed in-store packs, every single
           card and the sealed delivery set, on our{' '}
           <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-lenticular-cards' }}>Starbucks China lenticular cards page</Link>.
