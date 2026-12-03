@@ -519,3 +519,4 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
 - Bait method and announcement tone added to SKILL.md standing orders.
 - 2026-12-03 (live post, owner-requested edit): added one line on the other merchandise ("The collaboration also brings Pokémon drinkware, apparel and other merchandise to Starbucks China.") to the Starbucks post's opening.
 - 2026-12-03 (live post, owner request): title shortened to "Starbucks China and Pokémon Give Away 11 Lenticular Cards" (dropped ", China Only").
+- 2026-12-03 (live post, owner OK "Go live"): added "promo" for search: SEO title "Starbucks China Pokémon Promo Cards: All 11 Lenticular Designs", SEO description, body ("lenticular promo cards"), and the 14 product rows renamed to "…Lenticular Promo Card(s)…" (Square item name unchanged). Headline left as approved.

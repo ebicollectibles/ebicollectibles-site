@@ -646,9 +646,9 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     title: 'Starbucks China and Pokémon Give Away 11 Lenticular Cards',
     excerpt:
       'Pokémon and Starbucks China are giving away 11 lenticular cards with designated drinks in mainland China until December 30, 2026, including Pikachu, Gengar, Mew, Eevee and Psyduck. No release outside China.',
-    seoTitle: 'Starbucks China Pokémon Lenticular Cards: All 11 Designs',
+    seoTitle: 'Starbucks China Pokémon Promo Cards: All 11 Lenticular Designs',
     seoDescription:
-      'All 11 Starbucks China Pokémon lenticular cards: Pikachu, Gengar, Mew and more, slogans translated, the two sets, card size and how to buy them abroad.',
+      'All 11 Starbucks China Pokémon lenticular promo cards: Pikachu, Gengar, Mew, Eevee and more, with the slogans translated and how to get them abroad.',
     tag: 'News',
     date: '2026-12-02',
     heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-lenticular-cards-hero-v8.webp`,
