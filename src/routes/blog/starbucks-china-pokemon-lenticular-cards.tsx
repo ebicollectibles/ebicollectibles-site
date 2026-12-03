@@ -45,7 +45,8 @@ const TOC = [
   { id: 'faq', label: 'FAQ' },
 ]
 
-const SB = (f: string) => `${SITE_URL}/assets/blog/starbucks-china/${f}.webp`
+// Files carry a version suffix: browsers cache images for a year, so a changed image needs a new name.
+const SB = (f: string) => `${SITE_URL}/assets/blog/starbucks-china/${f}-v2.webp`
 const slug = (name: string) => name.toLowerCase()
 
 function CardGrid({ set }: { set: 'In store' | 'Delivery' }) {
@@ -82,7 +83,7 @@ function Pair({ items }: { items: { file: string; w: number; h: number; alt: str
 const FAQ = [
   {
     q: 'What are the Starbucks China Pokémon lenticular cards?',
-    a: 'Eleven Pokémon lenticular cards (光栅卡) made for the Starbucks China and Pokémon collaboration in December 2026. Each shows one Pokémon with a Chinese slogan. They were given with drinks in mainland China only.',
+    a: 'Eleven Pokémon lenticular cards (光栅卡) made for the Starbucks China and Pokémon collaboration in December 2026. Each shows one Pokémon with a Chinese slogan. Starbucks China is giving them out with drinks, in mainland China only, until December 30, 2026.',
   },
   {
     q: 'Which Pokémon are on the Starbucks China cards?',
@@ -106,7 +107,7 @@ const FAQ = [
   },
   {
     q: 'Can I get the Starbucks Pokémon cards in the US or UK?',
-    a: 'Not from Starbucks. The cards were given out in mainland China only, so outside China they are bought second hand. EBI Collectibles sells sealed in-store packs, every single card and the sealed delivery set.',
+    a: 'Not from Starbucks. Starbucks is only giving the cards out in mainland China, so outside China they are bought second hand. EBI Collectibles sells sealed in-store packs, every single card and the sealed delivery set.',
   },
   {
     q: 'How long will the cards be available?',
@@ -202,7 +203,7 @@ function StarbucksLenticularCardsPost() {
         <p>
           Starbucks China and Pokémon (<Zh>星巴克 x 宝可梦</Zh>) launched a collaboration in mainland China in December 2026, and the
           pieces collectors want are its 11 lenticular cards (<Zh>宝可梦光栅卡</Zh>), one Pokémon per card, each with a Chinese
-          slogan. They were only given out in China, with drinks, and no other country&rsquo;s Starbucks has them, so outside China
+          slogan. Starbucks is only giving them out in China, with drinks, and no other country&rsquo;s Starbucks has them, so outside China
           they are a resale-only collectible.
         </p>
         <p>
@@ -296,12 +297,12 @@ function StarbucksLenticularCardsPost() {
           </li>
         </ul>
         <p>
-          That makes these cards unique to China twice over: no other Starbucks gave out Pokémon cards, and Japan&rsquo;s
+          That makes these cards unique to China twice over: no other Starbucks is giving out Pokémon cards, and Japan&rsquo;s
           collaboration had none at all.
         </p>
 
         <h2 id="two-sets">Two sets, two backs, two kinds of packaging</h2>
-        <p>The two sets were packed differently in China, and that changes what you are buying:</p>
+        <p>The two sets are packed differently in China, and that changes what you are buying:</p>
         <ul>
           <li>
             <strong>In-store set: random, one per pack.</strong> Each sealed gold foil pack holds one of the six in-store cards at
@@ -370,7 +371,7 @@ function StarbucksLenticularCardsPost() {
 
         <h2 id="outside-china">How to get them outside China</h2>
         <p>
-          Starbucks only gave the cards out in mainland China, until December 30, 2026, so outside China they are a second-hand
+          Starbucks is only giving the cards out in mainland China, until December 30, 2026, so outside China they are a second-hand
           collectible. <strong>We sell them:</strong> sealed in-store packs, every single card and the sealed delivery set of five, on
           our <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-lenticular-cards' }}>Starbucks China lenticular cards page</Link>.
         </p>
@@ -383,11 +384,7 @@ function StarbucksLenticularCardsPost() {
             <strong>Want the delivery five? Buy the sealed box.</strong> It holds one pack of each design. A single purple pack could be any of the five.
           </li>
           <li>
-            <strong>Check the back.</strong> Yellow for the in-store set, purple for delivery. Ask for a photo if the listing shows only
-            the front.
-          </li>
-          <li>
-            <strong>Ask for photos of the actual card.</strong> Front, back and edges, to check for scratches on the lenticular surface.
+            <strong>Check the back.</strong> Yellow for the in-store set, purple for delivery.
           </li>
           <li>
             <strong>Watch for fan-made cards.</strong> Unofficial lenticular cards are sold too. A genuine one shows the Starbucks and
