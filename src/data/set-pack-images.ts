@@ -25,7 +25,7 @@ export const SET_PACK_IMAGES: Record<string, { w: number; h: number }> = {
   'collect-151-hope': { w: 405, h: 760 },
   'collect-151-surprise': { w: 405, h: 760 },
   'collect-151-gathering': { w: 405, h: 760 },
-  'collect-151-journey': { w: 352, h: 654 },
+  'collect-151-journey': { w: 416, h: 760 },
   // Sword & Shield era (official Pokémon China pack art). No set pages yet, so these
   // entries are not shown anywhere until each set is added to GEM_SETS.
   'dynamax-clash-thunder-cs1a': { w: 379, h: 760 },

@@ -189,8 +189,8 @@ function Collect151JourneyReleasePost() {
             src={PACK}
             alt="Collect 151: Journey booster pack with Pikachu on the front"
             loading="lazy"
-            width={352}
-            height={654}
+            width={416}
+            height={760}
             style={{ background: 'transparent', boxShadow: 'none' }}
           />
           <div>

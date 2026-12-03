@@ -289,8 +289,8 @@ function Collect151SetGuide() {
                   src={packImg(r.slug)}
                   alt={`Collect 151: ${r.name} booster pack with ${r.cover} on the front`}
                   loading="lazy"
-                  width={r.slug === 'journey' ? 352 : 405}
-                  height={r.slug === 'journey' ? 654 : 760}
+                  width={r.slug === 'journey' ? 416 : 405}
+                  height={760}
                   style={{ background: 'transparent', boxShadow: 'none' }}
                 />
                 <figcaption>

@@ -369,3 +369,18 @@ than the names buyers use.
 - "Are Chinese Pokémon cards worth it" guide.
 - Per-set pull rate wording inside set guides (see gaps).
 - UTM tags on blog shop links so blog-driven sales can be measured (needs owner OK; touches shop links).
+
+## Higher-quality cut-outs pass (2026-12-03, owner: "crawl china sites ... get higher quality photos for the cutouts")
+
+- Sharpness check on all 51 pack cut-outs: all come from 1442x2560-class official PNGs downscaled to 760 tall,
+  except Collect 151 Journey (old file 352x654, soft and cropped inside the pack edge).
+- **Collect 151 Journey replaced** from Pokémon China article 15688 (image 02, 1442x2560 transparent): now 416x760,
+  full pack with crimps like the others. Size updated in set-pack-images.ts, collect-151-set-guide.tsx and
+  collect-151-journey-release-news.tsx (image swap and dimensions only, done on the owner's request).
+- **Dynamax Tactics (CS1.5):** the only official pack shot is inside the article 16208 banner. Cut out at native
+  259x525 (scratchpad `hq/dynamax-tactics-cs1-5-small.png`), NOT added: small source, owner to decide.
+- **Storming Emergence CSM1b/CSM1c:** still no pack shot in any official article (16368, 17403 checked again).
+- **Starbucks cards:** no larger official source reachable. Starbucks China's site has no collab page; Weibo/WeChat
+  need login; news-site copies are hotlink-protected (not bypassed). Owner's original photos are the best source.
+- Note for later: official articles carry 868x1212 card images for featured cards, sharper than the 300x419 lead
+  cards in SwSh banners, if those banners ever need bigger cards.
