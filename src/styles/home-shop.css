@@ -50,17 +50,14 @@
 .hp2-chip--hot { background: var(--hp2-rust); border-color: var(--hp2-rust); color: #fff; }
 .hp2-chip--hot:hover { border-color: #7e4220; }
 
-/* Trust strip */
-.hp2-trust { background: var(--hp2-ink); color: #fff; }
-.hp2-trust ul { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
-.hp2-trust li + li { border-left: 1px solid rgba(255, 255, 255, 0.12); }
-.hp2-trust-item { display: flex; align-items: center; gap: 12px; padding: 16px 18px; color: #fff; text-decoration: none; height: 100%; }
-a.hp2-trust-item:hover b { text-decoration: underline; }
-.hp2-trust li:first-child .hp2-trust-item { padding-left: 0; }
-.hp2-trust-ico { flex: 0 0 auto; color: var(--hp2-gold); }
-.hp2-trust-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.hp2-trust-text b { font-size: 14px; font-weight: 700; letter-spacing: -0.005em; }
-.hp2-trust-text span { font-size: 12.5px; color: #b9c2cd; line-height: 1.35; }
+/* Shop-by row at the top of the homepage (ShopBy in HomeV2.tsx) */
+.hp2-shopby { padding: 28px 0 0; }
+.hp2-shopby-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hp2-chip-n { margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; color: var(--hp2-slate); }
+.hp2-chip--sale { border-color: var(--hp2-rust); color: var(--hp2-rust); }
+.hp2-chip--sale .hp2-chip-n { color: var(--hp2-rust); }
+.hp2-chip--all { background: var(--hp2-ink); border-color: var(--hp2-ink); color: #fff; }
+.hp2-chip--all:hover { background: #2a3546; }
 
 /* Product rails */
 .hp2-cream { background: var(--hp2-cream); border-top: 1px solid #f0e3cc; border-bottom: 1px solid #f0e3cc; margin-top: 56px; padding: 44px 0 40px; }
@@ -162,10 +159,6 @@ a.hp2-trust-item:hover b { text-decoration: underline; }
 .hp2-starter a:hover { text-decoration: underline; }
 
 @media (max-width: 1080px) {
-  .hp2-trust ul { grid-template-columns: repeat(2, 1fr); }
-  .hp2-trust li:nth-child(3) { border-left: 0; }
-  .hp2-trust li:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.12); }
-  .hp2-trust li:nth-child(3) .hp2-trust-item { padding-left: 0; }
   .hp2-rail { grid-auto-columns: calc((100% - 24px) / 3.2); }
   .hp2-sets { grid-auto-columns: calc((100% - 36px) / 4.3); }
   .hp2-why { grid-template-columns: 1fr; gap: 16px; }
@@ -183,13 +176,10 @@ a.hp2-trust-item:hover b { text-decoration: underline; }
   .hp2-arrows { display: none; }
   .hp2-chips ul { padding-top: 8px; padding-bottom: 8px; gap: 6px; }
   .hp2-chip { height: 32px; padding: 0 12px; font-size: 12.5px; }
-
-  /* Phones: titles only, two by two, so the strip stays short. */
-  .hp2-trust ul { padding: 0; }
-  .hp2-trust-item { padding: 10px 12px 10px 16px !important; gap: 8px; }
-  .hp2-trust-ico { width: 17px; height: 17px; }
-  .hp2-trust-text b { font-size: 12px; }
-  .hp2-trust-text span { display: none; }
+  /* Phones: one swipeable row, edge to edge. */
+  .hp2-shopby { padding-top: 20px; }
+  .hp2-shopby-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 4px -16px 0; padding: 0 16px 4px; }
+  .hp2-shopby-list::-webkit-scrollbar { display: none; }
 
   /* Rails run to the screen edges and the next card peeks in. */
   .hp2-rail, .hp2-sets, .hp2-guide-rail { margin: 0 -16px; padding-left: 16px; padding-right: 16px; scroll-padding-left: 16px; }

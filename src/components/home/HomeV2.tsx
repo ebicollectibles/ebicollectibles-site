@@ -2,16 +2,15 @@ import * as React from 'react'
 import { Link } from '@tanstack/react-router'
 import { ResponsiveImage } from '~/components/ResponsiveImage'
 import { SHOW_ACRYLICS } from '~/lib/feature-flags'
-import { HOLIDAY_SHIPPING_NOTICE, SHIPPING_HANDLING_MAX_DAYS, SHIPPING_HANDLING_MIN_DAYS } from '~/lib/policy'
-import { FLAT_SHIPPING_RATE, formatMoney, isOnSale, rankProducts, type Product } from '~/lib/products'
+import { isOnSale, rankProducts, type Product } from '~/lib/products'
 import { HomeRail, availability, percentOff, sortForRail } from './HomeRail'
 import { HomeGuides } from './HomeGuides'
 import { HomeContest } from './HomeContest'
 
-// Homepage body (routes/index.tsx). Order, top to bottom: sale banner (in
-// the route), the promotion, best sellers,
-// the non-card categories, the biggest markdowns, new & upcoming,
-// the trust strip, the blog, and the restock email band (in the route).
+// Homepage body (routes/index.tsx). Order, top to bottom: the promotion
+// (while live), the shop-by row, best sellers, new & upcoming, the non-card
+// categories, the biggest markdowns, the blog, and the restock email band
+// (in the route).
 // Everything product-related is worked out from the live catalog.
 
 type ShopSearch = Record<string, unknown>
@@ -37,64 +36,57 @@ const MORE_THAN_CARDS: Category[] = [
   { key: 'binder', title: 'Binders', blurb: 'Pokémon China card binders', match: (p) => p.subcategory === 'Binder', search: { subcategory: 'Binder' } },
 ]
 
-const TRUST_ICONS: Record<string, React.ReactNode> = {
-  ship: (
-    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-      <path d="M3 6h11v10H3zM14 9.5h4l3 3.5v3h-7z" />
-      <circle cx="7" cy="17.5" r="1.8" fill="#131b28" />
-      <circle cx="17.5" cy="17.5" r="1.8" fill="#131b28" />
-    </g>
-  ),
-  rate: <path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />,
-  family: (
-    <path d="M4 11l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-  ),
-  alerts: (
-    <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
-  ),
+interface ShopLink {
+  key: string
+  label: string
+  search: ShopSearch
+  match: (p: Product, all: Product[]) => boolean
 }
 
-// Only facts the shop's own policy pages and header already state.
-function TrustStrip() {
-  const items: { k: string; title: string; sub: string; to?: string; href?: string }[] = [
-    { k: 'ship', title: 'Ships from WA', sub: HOLIDAY_SHIPPING_NOTICE ? 'Holiday orders may take longer than usual' : `In-stock orders ship in ${SHIPPING_HANDLING_MIN_DAYS}–${SHIPPING_HANDLING_MAX_DAYS} business days`, to: '/shipping-policy' },
-    { k: 'rate', title: `${formatMoney(FLAT_SHIPPING_RATE).replace('.00', '')} flat-rate US shipping`, sub: 'Tracking emailed on every order', to: '/shipping-policy' },
-    { k: 'family', title: 'Family owned', sub: 'Sourced from China, checked before it ships' },
-    { k: 'alerts', title: 'Restock alerts', sub: 'Email updates on restocks and new drops', href: '#restock-alerts' },
-  ]
+const isChinese = (p: Product) => p.category === 'Chinese Pokémon Products'
+const isJapanese = (p: Product) => p.category === 'Japanese Pokémon Products'
+
+// The quick-browse row at the top: every main way into the shop, each with
+// its live count. A link with nothing in it drops out.
+const SHOP_LINKS: ShopLink[] = [
+  { key: 'cn-box', label: 'Chinese booster boxes', search: { category: 'Chinese Pokémon Products', subcategory: 'Booster Box' }, match: (p) => isChinese(p) && p.subcategory === 'Booster Box' },
+  { key: 'jp', label: 'Japanese', search: { category: 'Japanese Pokémon Products' }, match: isJapanese },
+  { key: 'special', label: 'Gift & special boxes', search: { subcategory: 'Special Products' }, match: (p) => p.subcategory === 'Special Products' },
+  { key: 'blind', label: 'Blind boxes', search: { subcategory: 'Blind Box' }, match: isBlind },
+  { key: 'figure', label: 'Figures & plush', search: { subcategories: ['Figure', 'Plush'] }, match: isFigure },
+  { key: 'binder', label: 'Binders', search: { subcategory: 'Binder' }, match: (p) => p.subcategory === 'Binder' },
+  { key: 'sale', label: 'On sale', search: { sale: true }, match: (p, all) => isOnSale(p, all) },
+  { key: 'pre', label: 'Pre-orders', search: { preorder: true }, match: (p) => !!p.preorder && !p.comingSoon && !p.notSellable },
+]
+
+function ShopBy({ eligible, all }: { eligible: Product[]; all: Product[] }) {
+  const links = SHOP_LINKS.map((l) => ({ ...l, count: eligible.filter((p) => l.match(p, all)).length })).filter((l) => l.count > 0)
   return (
-    <section className="hp2-trust" aria-label="Why shop with us">
-      <ul className="hp2-wrap">
-        {items.map((it) => {
-          const body = (
-            <>
-              <svg className="hp2-trust-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-                {TRUST_ICONS[it.k]}
-              </svg>
-              <span className="hp2-trust-text">
-                <b>{it.title}</b>
-                <span>{it.sub}</span>
-              </span>
-            </>
-          )
-          return (
-            <li key={it.k}>
-              {it.to ? (
-                <Link to={it.to as never} className="hp2-trust-item">
-                  {body}
-                </Link>
-              ) : it.href ? (
-                <a href={it.href} className="hp2-trust-item">
-                  {body}
-                </a>
-              ) : (
-                <span className="hp2-trust-item">{body}</span>
-              )}
+    <nav className="hp2-shopby" aria-label="Shop by type">
+      <div className="hp2-wrap">
+        <div className="hp2-eyebrow">Simplified Chinese &amp; Japanese Pokémon</div>
+        <ul className="hp2-shopby-list">
+          {links.map((l) => (
+            <li key={l.key}>
+              <Link to="/shop" search={l.search as never} className={`hp2-chip${l.key === 'sale' ? ' hp2-chip--sale' : ''}`}>
+                {l.label}
+                <span className="hp2-chip-n">{l.count}</span>
+              </Link>
             </li>
-          )
-        })}
-      </ul>
-    </section>
+          ))}
+          <li>
+            <Link to="/shop" className="hp2-chip hp2-chip--all">
+              Shop all
+            </Link>
+          </li>
+          <li>
+            <Link to="/sets" className="hp2-chip hp2-chip--all">
+              Set lists
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </nav>
   )
 }
 
@@ -154,15 +146,23 @@ export function HomeV2({ products, live }: { products: Product[]; live: Record<s
 
   return (
     <div className="hp2">
-      {/* Leads straight into the product rails, no featured cards on top
-          (owner's call, Dec 2026: simpler and easier to browse). */}
+      {/* Browse-first (owner's call, Dec 2026): a quick shop-by row, then
+          best sellers, what's new, the other categories and the markdowns. */}
       <HomeContest />
+      <ShopBy eligible={data.eligible} all={products} />
       <HomeRail
         id="best"
         eyebrow="What collectors buy"
         title="Best sellers"
         products={data.best}
         seeAll={{ label: 'See all', to: '/best-selling' }}
+      />
+      <HomeRail
+        id="new"
+        eyebrow="Just landed"
+        title="New & upcoming"
+        products={data.fresh}
+        seeAll={{ label: 'See all', to: '/new-and-upcoming' }}
       />
       <MoreThanCards eligible={data.eligible} />
       <HomeRail
@@ -178,14 +178,6 @@ export function HomeV2({ products, live }: { products: Product[]; live: Record<s
         seeAll={{ label: `See all ${data.saleCount}`, to: '/shop', search: { sale: true } }}
         tone="cream"
       />
-      <HomeRail
-        id="new"
-        eyebrow="Just landed"
-        title="New & upcoming"
-        products={data.fresh}
-        seeAll={{ label: 'See all', to: '/new-and-upcoming' }}
-      />
-      <TrustStrip />
       <HomeGuides live={live} />
     </div>
   )
