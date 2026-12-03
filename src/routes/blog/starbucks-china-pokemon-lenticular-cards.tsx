@@ -20,25 +20,24 @@ const GLANCE = [
 
 // The 11 designs. Each card prints the Pokémon's English name and a short Chinese
 // slogan, most of them puns on the Pokémon's Chinese name. Translations are ours.
-// Art notes describe the card fronts as printed.
-const CARDS: { set: 'In store' | 'Delivery'; name: string; zh: string; en: string; art: string }[] = [
-  { set: 'In store', name: 'Pikachu', zh: '今日电量充足', en: 'Fully charged today', art: 'Pikachu waving, with its lightning tail breaking out past the edge of the card, on bright yellow.' },
-  { set: 'In store', name: 'Charmander', zh: '保持热烈', en: 'Stay fired up', art: 'Charmander mid-cheer with its tail flame lit, on orange.' },
-  { set: 'In store', name: 'Eevee', zh: '快乐「伊布」到位', en: 'Happiness in one go (伊布, Eevee, sounds like 一步, "one step")', art: 'Eevee mid-stride, ears up, on warm amber.' },
-  { set: 'In store', name: 'Jigglypuff', zh: '保持可爱', en: 'Stay cute', art: 'Jigglypuff floating with a big wide-eyed stare, on soft pink.' },
-  { set: 'In store', name: 'Psyduck', zh: '万事「可达」', en: 'Everything within reach (可达 is the start of 可达鸭, Psyduck)', art: 'Psyduck clutching its head in its classic headache pose, on yellow.' },
-  { set: 'In store', name: 'Primarina', zh: '对生活保持优雅', en: 'Stay graceful about life', art: 'Primarina swimming through the frame, the only blue card in the set.' },
-  { set: 'Delivery', name: 'Meowth', zh: '「喵」不可言', en: 'Too wonderful for words (喵, "meow", replaces 妙, "wonderful")', art: 'Meowth leaping with one paw raised and its gold charm showing, on yellow.' },
-  { set: 'Delivery', name: 'Mew', zh: '梦想成真', en: 'Dreams come true (梦, "dream", starts Mew’s Chinese name, 梦幻)', art: 'Mew diving head first, tail curling up the card, on lilac with a little star.' },
-  { set: 'Delivery', name: 'Ditto', zh: '「百变」应万变', en: 'Ready for anything (百变 starts Ditto’s Chinese name, 百变怪)', art: 'Ditto as one big smiling purple blob filling the middle of the card.' },
-  { set: 'Delivery', name: 'Mimikyu', zh: '「谜」之心动了', en: 'A mysterious crush (谜 starts Mimikyu’s Chinese name, 谜拟Q)', art: 'Mimikyu in its scribbled Pikachu disguise with its stick tail, on pale yellow.' },
-  { set: 'Delivery', name: 'Gengar', zh: '好运如影随行', en: 'Good luck follows you like a shadow', art: 'Gengar arms wide with its huge grin, filling the card edge to edge, on purple.' },
+const CARDS: { set: 'In store' | 'Delivery'; name: string; zh: string; en: string }[] = [
+  { set: 'In store', name: 'Pikachu', zh: '今日电量充足', en: 'Fully charged today' },
+  { set: 'In store', name: 'Charmander', zh: '保持热烈', en: 'Stay fired up' },
+  { set: 'In store', name: 'Eevee', zh: '快乐「伊布」到位', en: 'Happiness in one go (伊布, Eevee, sounds like 一步, "one step")' },
+  { set: 'In store', name: 'Jigglypuff', zh: '保持可爱', en: 'Stay cute' },
+  { set: 'In store', name: 'Psyduck', zh: '万事「可达」', en: 'Everything within reach (可达 is the start of 可达鸭, Psyduck)' },
+  { set: 'In store', name: 'Primarina', zh: '对生活保持优雅', en: 'Stay graceful about life' },
+  { set: 'Delivery', name: 'Meowth', zh: '「喵」不可言', en: 'Too wonderful for words (喵, "meow", replaces 妙, "wonderful")' },
+  { set: 'Delivery', name: 'Mew', zh: '梦想成真', en: 'Dreams come true (梦, "dream", starts Mew’s Chinese name, 梦幻)' },
+  { set: 'Delivery', name: 'Ditto', zh: '「百变」应万变', en: 'Ready for anything (百变 starts Ditto’s Chinese name, 百变怪)' },
+  { set: 'Delivery', name: 'Mimikyu', zh: '「谜」之心动了', en: 'A mysterious crush (谜 starts Mimikyu’s Chinese name, 谜拟Q)' },
+  { set: 'Delivery', name: 'Gengar', zh: '好运如影随行', en: 'Good luck follows you like a shadow' },
 ]
 
 const TOC = [
   { id: 'cards', label: 'All 11 cards' },
-  { id: 'card-by-card', label: 'Card by card' },
-  { id: 'best', label: 'The standouts' },
+  { id: 'card-by-card', label: 'What the slogans say' },
+  { id: 'history', label: 'Starbucks and Pokémon: China’s collab in context' },
   { id: 'two-sets', label: 'Two sets, two backs, two kinds of packaging' },
   { id: 'real-cards', label: 'Are they real Pokémon cards?' },
   { id: 'storage', label: 'Size, storage and grading' },
@@ -83,7 +82,7 @@ function Pair({ items }: { items: { file: string; w: number; h: number; alt: str
 const FAQ = [
   {
     q: 'What are the Starbucks China Pokémon lenticular cards?',
-    a: 'Eleven Pokémon lenticular cards (光栅卡) made for the Starbucks China and Pokémon collaboration in December 2026. Each shows one Pokémon in a 3D-style layered picture over a Starbucks cup and Poké Ball design, with a Chinese slogan. They were given with drinks in mainland China only.',
+    a: 'Eleven Pokémon lenticular cards (光栅卡) made for the Starbucks China and Pokémon collaboration in December 2026. Each shows one Pokémon with a Chinese slogan. They were given with drinks in mainland China only.',
   },
   {
     q: 'Which Pokémon are on the Starbucks China cards?',
@@ -91,7 +90,7 @@ const FAQ = [
   },
   {
     q: 'Is there a rare or secret Starbucks Pokémon card?',
-    a: 'No. The 11 designs are the whole lineup, with no rare, gold or secret version. The appeal comes down to the Pokémon and the art; our picks are Pikachu, Gengar and Mew.',
+    a: 'No. The 11 designs are the whole lineup, with no rare, gold or secret version.',
   },
   {
     q: 'What is the difference between the in-store and delivery cards?',
@@ -115,7 +114,11 @@ const FAQ = [
   },
   {
     q: 'Is this the same as the Starbucks Japan Pokémon collaboration?',
-    a: 'No. Starbucks Japan ran its own Pokémon 30th anniversary collaboration in September 2026 with a different lineup. The lenticular cards are only from Starbucks China.',
+    a: 'No. Starbucks Japan ran its own Pokémon 30th anniversary collaboration from September 30, 2026: 41 items and a Pikachu Honey Cream Latte, but no cards. Starbucks China’s December range is a different lineup, and the lenticular cards are only from Starbucks China.',
+  },
+  {
+    q: 'Is the Starbucks China Pokémon collab part of a worldwide release?',
+    a: 'No. It is a mainland China program, one of several Pokémon 30th anniversary brand collaborations in 2026. Starbucks Japan ran its own, different range in September, and Pokémon has not announced Starbucks collaborations anywhere else.',
   },
   {
     q: 'Does EBI Collectibles sell the Starbucks cards?',
@@ -186,7 +189,7 @@ function StarbucksLenticularCardsPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Starbucks China and Pokémon made 11 lenticular cards for their December 2026 collaboration, from Pikachu and Eevee to Mew and Gengar. Here is every card up close, what each slogan means, our standouts, how to tell the two sets apart and how to get them from outside China."
+        lede="Starbucks China and Pokémon made 11 lenticular cards for their December 2026 collaboration, from Pikachu and Eevee to Mew and Gengar. Here is every card, what each slogan means, how this fits Starbucks and Pokémon’s 30th anniversary collabs, how to tell the two sets apart and how to get them from outside China."
         cta={{
           heading: 'Shop Simplified Chinese Pokémon',
           body: 'We do not sell the Starbucks cards. For Pikachu from China, try the 30th Celebration booster box and the Pikachu 30th plush keychain.',
@@ -198,9 +201,9 @@ function StarbucksLenticularCardsPost() {
       >
         <p>
           Starbucks China and Pokémon (<Zh>星巴克 x 宝可梦</Zh>) launched a collaboration in mainland China in December 2026, and the
-          pieces collectors want are its 11 lenticular cards (<Zh>宝可梦光栅卡</Zh>). Each one is a 3D-style picture of a single
-          Pokémon, layered over a Starbucks cup and Poké Ball backdrop, with the two logos on top and a Chinese pun slogan along the
-          bottom. They were only given out in China, with drinks, so outside China they are a resale-only collectible.
+          pieces collectors want are its 11 lenticular cards (<Zh>宝可梦光栅卡</Zh>), one Pokémon per card, each with a Chinese
+          slogan. They were only given out in China, with drinks, and no other country&rsquo;s Starbucks has them, so outside China
+          they are a resale-only collectible.
         </p>
         <p>
           <strong>
@@ -230,15 +233,15 @@ function StarbucksLenticularCardsPost() {
 
         <h2 id="cards">All 11 cards</h2>
         <p>
-          The lineup splits into two sets. The six in-store cards are the bright ones: yellow, orange, amber, pink and one blue. The
-          five delivery cards lean purple and pale yellow, built around Gengar and Mew.
+          Two sets. In store: Pikachu, Charmander, Eevee, Jigglypuff, Psyduck and Primarina. Delivery: Meowth, Mew, Ditto, Mimikyu
+          and Gengar.
         </p>
         <h3>In-store set: 6 cards</h3>
         <CardGrid set="In store" />
         <h3>Delivery set: 5 cards</h3>
         <CardGrid set="Delivery" />
 
-        <h2 id="card-by-card">Card by card</h2>
+        <h2 id="card-by-card">What the slogans say</h2>
         <p>
           Every slogan is a short line of encouragement, and most are puns on the Pokémon&rsquo;s Chinese name. The translations are
           ours.
@@ -246,13 +249,12 @@ function StarbucksLenticularCardsPost() {
         <div className="table-scroll" role="group" aria-labelledby="tbl-cards" tabIndex={0}>
           <table className="data-table">
             <caption id="tbl-cards" className="sr-only">
-              The 11 Starbucks China Pokémon lenticular cards: set, artwork and slogan
+              The 11 Starbucks China Pokémon lenticular cards: set and slogan
             </caption>
             <thead>
               <tr>
                 <th scope="col">Pokémon</th>
                 <th scope="col">Set</th>
-                <th scope="col">On the card</th>
                 <th scope="col">Slogan</th>
                 <th scope="col">What it means</th>
               </tr>
@@ -262,7 +264,6 @@ function StarbucksLenticularCardsPost() {
                 <tr key={c.name}>
                   <th scope="row">{c.name}</th>
                   <td>{c.set}</td>
-                  <td>{c.art}</td>
                   <td>
                     <Zh>{c.zh}</Zh>
                   </td>
@@ -273,29 +274,31 @@ function StarbucksLenticularCardsPost() {
           </table>
         </div>
 
-        <h2 id="best">The standouts</h2>
-        <p>There is no rare version of any card, so the chase is about the Pokémon and the art. Our picks:</p>
+        <h2 id="history">Starbucks and Pokémon: China&rsquo;s collab in context</h2>
         <ul>
           <li>
-            <strong>Pikachu.</strong> The face of the collaboration, and the one card where the art breaks the frame: the lightning
-            tail runs off the edge.
+            <strong>September 2026, Japan.</strong> Starbucks Japan opened the Starbucks and Pokémon partnership on September 30,
+            2026, as part of Pokémon&rsquo;s 30th anniversary: 41 items, mostly drinkware and coffee gear, plus a Pikachu Honey
+            Cream Latte. No cards; the closest it came was a sticker set and postcards.
           </li>
           <li>
-            <strong>Gengar.</strong> The boldest card in the set. Gengar fills it edge to edge, and the deep purple is the strongest
-            colour in either set.
+            <strong>December 2026, China.</strong> Starbucks China followed on December 1 with a completely different range, built
+            mostly on original 151 Pokémon such as Pikachu, Eevee, Psyduck and the Kanto starters. The 11 lenticular cards are part
+            of this range only.
           </li>
           <li>
-            <strong>Mew.</strong> A clean, elegant pose, head first with the tail curling up the card. A Mythical Pokémon on a
-            giveaway card is always going to draw attention.
+            <strong>One of many 30th anniversary collabs.</strong> Both sit in Pokémon&rsquo;s 30th anniversary year of brand
+            partnerships, alongside UNIQLO, Casetify and Adidas. They are separate regional programs, not one worldwide release.
           </li>
           <li>
-            <strong>Mimikyu.</strong> The most fun design: a Pokémon dressed as Pikachu, on a Pikachu collaboration card.
-          </li>
-          <li>
-            <strong>Primarina.</strong> The odd one out, the only Generation 7 starter and the only blue card, which makes it the
-            design that stands out most in a full set.
+            <strong>Nowhere else, so far.</strong> Pokémon has not announced a Starbucks collaboration for any other country, and
+            no reissue of the cards has been announced.
           </li>
         </ul>
+        <p>
+          That makes these cards unique to China twice over: no other Starbucks gave out Pokémon cards, and Japan&rsquo;s
+          collaboration had none at all.
+        </p>
 
         <h2 id="two-sets">Two sets, two backs, two kinds of packaging</h2>
         <p>The two sets were packed differently in China, and that changes what you are buying:</p>

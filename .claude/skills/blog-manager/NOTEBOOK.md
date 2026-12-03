@@ -452,3 +452,9 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   (matters when buying), real or not, size/storage/grading, buying abroad. CUT: campaign calendar, stamp rally, store
   counts, drinks, merch list, "when and where". **Standing lesson for China news: write for overseas collectors.
   Lead with the cards/products and what they cost to get abroad; skip in-China logistics (stores, menus, routes).**
+- **Owner, 2026-12-03:** "you suck at describing images just what the pokemon are" + wants longitudinal context.
+  Removed all art descriptions (and the standouts section built on them); cards are named only. **Standing rule: do not
+  describe card art in posts; name the Pokémon.** Added "China's collab in context": Starbucks Japan's Pokémon collab
+  (Sep 30, 2026, 30th anniversary, 41 items, Pikachu Honey Cream Latte, no cards; sticker and postcard sets only),
+  China's separate range Dec 1, both among Pokémon 30th anniversary brand collabs (UNIQLO, Casetify, Adidas), no
+  other countries announced. No earlier Starbucks x Pokémon collab found anywhere (stated without a "first" claim).

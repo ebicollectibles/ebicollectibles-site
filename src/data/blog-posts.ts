@@ -645,7 +645,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/starbucks-china-pokemon-lenticular-cards',
     title: 'Starbucks China Pokémon Lenticular Cards: All 11 Designs and How to Get Them',
     excerpt:
-      'All 11 Starbucks China Pokémon lenticular cards up close, from Pikachu and Eevee to Mew and Gengar: the art, what each slogan means, our standouts, how to tell the two sets apart and how to get them outside China.',
+      'All 11 Starbucks China Pokémon lenticular cards, from Pikachu and Eevee to Mew and Gengar: what each slogan means, how China’s collab differs from Starbucks Japan’s, the two sets and how to get them outside China.',
     seoTitle: 'Starbucks China Pokémon Cards: All 11 Designs, How to Get Them',
     seoDescription:
       'All 11 Starbucks China Pokémon lenticular cards: Pikachu, Gengar, Mew and more, slogans translated, the two sets, card size and how to buy them abroad.',
