@@ -46,8 +46,8 @@ interface ShopLink {
 const isChinese = (p: Product) => p.category === 'Chinese Pokémon Products'
 const isJapanese = (p: Product) => p.category === 'Japanese Pokémon Products'
 
-// The quick-browse row at the top: every main way into the shop, each with
-// its live count. A link with nothing in it drops out.
+// The quick-browse row at the top: every main way into the shop. A link
+// with nothing in it right now drops out.
 const SHOP_LINKS: ShopLink[] = [
   { key: 'cn-box', label: 'Chinese booster boxes', search: { category: 'Chinese Pokémon Products', subcategory: 'Booster Box' }, match: (p) => isChinese(p) && p.subcategory === 'Booster Box' },
   { key: 'jp', label: 'Japanese', search: { category: 'Japanese Pokémon Products' }, match: isJapanese },
@@ -70,18 +70,12 @@ function ShopBy({ eligible, all }: { eligible: Product[]; all: Product[] }) {
             <li key={l.key}>
               <Link to="/shop" search={l.search as never} className={`hp2-chip${l.key === 'sale' ? ' hp2-chip--sale' : ''}`}>
                 {l.label}
-                <span className="hp2-chip-n">{l.count}</span>
               </Link>
             </li>
           ))}
           <li>
             <Link to="/shop" className="hp2-chip hp2-chip--all">
               Shop all
-            </Link>
-          </li>
-          <li>
-            <Link to="/sets" className="hp2-chip hp2-chip--all">
-              Set lists
             </Link>
           </li>
         </ul>

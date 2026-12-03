@@ -53,9 +53,7 @@
 /* Shop-by row at the top of the homepage (ShopBy in HomeV2.tsx) */
 .hp2-shopby { padding: 28px 0 0; }
 .hp2-shopby-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.hp2-chip-n { margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; color: var(--hp2-slate); }
 .hp2-chip--sale { border-color: var(--hp2-rust); color: var(--hp2-rust); }
-.hp2-chip--sale .hp2-chip-n { color: var(--hp2-rust); }
 .hp2-chip--all { background: var(--hp2-ink); border-color: var(--hp2-ink); color: #fff; }
 .hp2-chip--all:hover { background: #2a3546; }
 
