@@ -7,11 +7,10 @@ import { HOLIDAY_SHIPPING_NOTICE, SHIPPING_HANDLING_MAX_DAYS, SHIPPING_HANDLING_
 import { FLAT_SHIPPING_RATE, formatMoney, isOnSale, rankProducts, type Product } from '~/lib/products'
 import { HomeRail, availability, percentOff, sortForRail } from './HomeRail'
 import { HomeGuides } from './HomeGuides'
-import { HomeFeatured } from './HomeFeatured'
 import { HomeContest } from './HomeContest'
 
 // Homepage body (routes/index.tsx). Order, top to bottom: sale banner (in
-// the route), the promotion, the featured pre-orders and deal, best sellers,
+// the route), the promotion, best sellers,
 // the non-card categories, the biggest markdowns, new & upcoming, pre-orders,
 // the trust strip, the blog, and the restock email band (in the route).
 // Everything product-related is worked out from the live catalog.
@@ -192,10 +191,9 @@ export function HomeV2({ products, live }: { products: Product[]; live: Record<s
 
   return (
     <div className="hp2">
-      {/* Leads with the featured pre-orders and deal, then the sale (owner's call,
-          Nov 2026: a calmer top that points people at what to buy). */}
+      {/* Leads straight into the product rails, no featured cards on top
+          (owner's call, Dec 2026: simpler and easier to browse). */}
       <HomeContest />
-      <HomeFeatured products={products} />
       <HomeRail
         id="best"
         eyebrow="What collectors buy"
