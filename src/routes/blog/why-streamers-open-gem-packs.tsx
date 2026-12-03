@@ -152,7 +152,7 @@ function WhyStreamersPost() {
       <BlogPostLayout
         updated={status.liveAt}
         post={post}
-        lede="Every Gem Vol. 6 pack has a Rare or better. Zero bricks, ever. That one fact is why Whatnot and TikTok Live sellers rip Chinese Gem Packs and hand them out as giveaways: four holos on camera every time, plus a Chinese Exclusive Applin that lands about once in 387 packs. Here is the room psychology, the giveaway math, the real odds and what to know before you bid or go live."
+        lede="Every Gem Vol. 6 pack has a Rare or better, so no pack bricks on camera. That one fact is why Whatnot and TikTok Live sellers rip Chinese Gem Packs and hand them out as giveaways: four holos on camera every time, plus a Chinese Exclusive Applin that turns up about once in 387 packs. This guide covers why it works in a live room, what a giveaway costs a seller, the real odds, and what to check before you bid or go live."
         cta={{
           heading: 'Gem Pack boxes for your stream',
           body: 'Sealed Simplified Chinese Gem Pack boxes: 18 packs, every card holo, a Rare or better in every pack.',
@@ -165,8 +165,8 @@ function WhyStreamersPost() {
         <p>
           Sit in any Pokémon show on Whatnot or TikTok Live long enough and someone will rip a small four-card pack with{' '}
           <Zh>宝可梦</Zh> across the top. That is a Simplified Chinese Gem Pack, and on a lot of streams it is the pack that gets
-          handed out as the giveaway. Gem Vol. 6, the Applin set, is the one you will see most. The reason is not hype. It is how a
-          live room works, and the math behind a giveaway. Platform rules quoted here were last checked on December 3, 2026.
+          handed out as the giveaway. Gem Vol. 6, the Applin set, is the one you will see most. The reasons are practical: how a live
+          room holds attention, and what a giveaway costs. Platform rules quoted here were last checked on December 3, 2026.
         </p>
 
         <nav className="toc" aria-label="In this guide">
@@ -205,8 +205,8 @@ function WhyStreamersPost() {
 
         <h2 id="room">What a live room needs from a pack</h2>
         <p>
-          A live show sells on energy. The room stays full when something worth reacting to happens every minute or two, and every
-          viewer who leaves is a bidder gone. Packs get judged on stream by different rules than packs at home:
+          A live show sells while people are watching. They stay when something worth reacting to happens every minute or two, and
+          every viewer who leaves is one less bidder. So a pack on stream is judged differently from a pack opened at home:
         </p>
         <ol>
           <li>
@@ -228,9 +228,10 @@ function WhyStreamersPost() {
           </li>
           <li>
             <strong>Something English packs cannot give.</strong> Chinese Exclusives are a reason to watch this stream and not the
-            next one. &ldquo;Anyone hit the Applin yet?&rdquo; is a conversation that runs all night.
+            next one. &ldquo;Anyone hit the Applin yet?&rdquo; is a question chat keeps asking all night.
           </li>
         </ol>
+        <p>The test: if the worst pack in the box were the one you opened for a giveaway winner, would the room still react?</p>
 
         <h2 id="why-giveaway">Why Gem 6 is the giveaway pack</h2>
         <p>
@@ -293,8 +294,8 @@ function WhyStreamersPost() {
           </li>
         </ul>
         <p>
-          Seasoned sellers put it simply: a dollar spent giving a buyer a good moment is a dollar that brings them back next week.
-          Gem Packs make that dollar go further than almost anything else in Pokémon.
+          Price a giveaway by what it brings back, not by what the pack is worth. A pack that keeps ten people in the room for the next
+          auction has paid for itself, and a pack that ends in a brick on camera has not.
         </p>
 
         <h2 id="gem-6">Gem Vol. 6 in 60 seconds</h2>
@@ -397,8 +398,8 @@ function WhyStreamersPost() {
         </p>
         <p>
           Two things follow. First, about one box in four comes up with no full art at all. That is not a bad box or a searched box;
-          it is the math, and a stream that promises a full art in every box is not reading the chart. Second, Applin is a long shot even across a case. When it lands live, it is a real event, and
-          that is exactly why chat stays for it. Our <Link to="/blog/chinese-gem-pack-hit-rates">Gem Pack hit rates guide</Link> has
+          it is the math, and a stream that promises a full art in every box is not reading the chart. Second, Applin is a long shot even across a case, which is why chat stays when someone is
+          ripping for it. Our <Link to="/blog/chinese-gem-pack-hit-rates">Gem Pack hit rates guide</Link> has
           the full charts for every volume.
         </p>
 
@@ -430,7 +431,7 @@ function WhyStreamersPost() {
         <ul>
           <li>
             <strong>Price a pack at its floor, not its ceiling.</strong> Most packs give you a ★ Rare and three lower holos. A full
-            art is a bonus that turns up about once in 14 packs. Bid on that basis and you will never feel burned.
+            art is a bonus that turns up about once in 14 packs. Bid what the floor is worth to you.
           </li>
           <li>
             <strong>Set a limit before the auction starts.</strong> Live bidding is built to be exciting, and the timer resets when
@@ -438,11 +439,12 @@ function WhyStreamersPost() {
             as the cheapest way to own a specific card: if you want one card, buying the single is almost always cheaper.
           </li>
           <li>
-            <strong>Watch the seal.</strong> The box should be shown sealed and opened on camera, with packs pulled straight from it.
-            A host pulling single packs from a loose pile is a reason to ask questions.
+            <strong>Watch the box, not just the pack.</strong> You should see the sealed box opened on camera and your pack taken
+            straight from it. If packs come from a loose pile off screen, ask where they came from before you bid.
           </li>
           <li>
-            <strong>Know the call.</strong> The full art is always numbered 07 and marked ★★★. ★★ is a Double Rare, not a full art.
+            <strong>Know the call.</strong> A full art is always numbered 07 and marked ★★★. ★★ is a Double Rare, not a full art, so
+            ask to see the number if a host calls a hit fast.
           </li>
           <li>
             <strong>Check your hit.</strong> Look the number up on the <Link to="/sets/chinese/gem-vol-6">Gem Vol. 6 card list</Link>{' '}
@@ -457,19 +459,19 @@ function WhyStreamersPost() {
         <h2 id="sellers">Running Gem Packs on stream</h2>
         <ul>
           <li>
-            <strong>Set expectations on air.</strong> Say the odds out loud: a Rare every pack, a full art about once in 14 packs, no
-            full art promised per box. Rooms trust hosts who do, and trust is what brings buyers back next week.
+            <strong>Say the odds on air.</strong> A Rare every pack, a full art about once in 14 packs, no full art promised per box.
+            Say it at the start of each segment, not only when someone asks.
           </li>
           <li>
-            <strong>Light for holo.</strong> All-holo cards wash out under a ring light pointed straight at them. Diffuse the light or
-            angle the card slightly, and hold a hit still for a beat so the clip is usable.
+            <strong>Light for holo.</strong> Mount the camera overhead and light from two sides at an angle, over a plain dark mat. One
+            light straight above bounces off every holo. Hold each hit still for two seconds so the clip is usable.
           </li>
           <li>
-            <strong>Call the number.</strong> &ldquo;07, that&rsquo;s the full art&rdquo; lands instantly with a room that knows the
-            set. Teach new viewers once per show and the regulars will start calling it for you.
+            <strong>Call the number, then show it.</strong> Read the card number out loud and hold it to the camera. Explain the 07 rule
+            once per show for new viewers.
           </li>
           <li>
-            <strong>Sleeve and toploader hits on camera.</strong> It shows care, and the buyer sees how their card was handled.
+            <strong>Sleeve and toploader hits on camera.</strong> The buyer sees how their card was handled before it ships.
           </li>
           <li>
             <strong>Rotate volumes.</strong> Every volume has its own Chinese Exclusive, from Ponyta in Vol. 4 to Misty&rsquo;s Psyduck
@@ -481,8 +483,8 @@ function WhyStreamersPost() {
             cannot take, run it as a buy-it-now or set a real starting price.
           </li>
           <li>
-            <strong>Open from sealed boxes only.</strong> Show the sealed box and open it on camera at the start of the show. It answers the
-            &ldquo;searched packs?&rdquo; question before anyone types it.
+            <strong>Open from sealed boxes only.</strong> Show the sealed box and open it on camera at the start of the show. Keep the box in frame
+            while you pull from it. That answers &ldquo;searched packs?&rdquo; before anyone types it.
           </li>
         </ul>
 

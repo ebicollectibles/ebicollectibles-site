@@ -412,3 +412,19 @@ as expert, now standing practice for practical/industry posts:
 7. Buyer-side candour: set a limit, treat rips as entertainment, the single is cheaper for one specific card.
 Applied to why-streamers-open-gem-packs (draft): new giveaway math section, box-variance rows, $1-start advice,
 "wrong call" section, slang table, 2 more FAQs. Box spread assumes independent packs (P0 26%, P1 36%, P2+ 38%).
+
+## Voice guide from studying how top guides write (2026-12-03, owner: "Learn how they write")
+
+Measured five ranking pages (two Underpriced guides, Vendoo's Whatnot guide, the Swindon Post buyer guide, a Whatnot
+seller case study) against our streamer post. Sentence length matched already (their median 11 to 15 words, ours 12;
+about a quarter of sentences 8 words or fewer). The differences, now house style for practical guides:
+- **Calm, not hype.** No "zero, ever", "real event", "never feel burned". State the fact and stop.
+- **Advice as commands to the reader.** "Mount the camera overhead", "Bid what the floor is worth to you", not
+  "hosts should" / "viewers can".
+- **Concrete physical detail.** Overhead camera, two angled lights, dark mat, keep the box in frame, hold the hit two
+  seconds, sleeve and toploader on camera. Nouns a reader can act on.
+- **One-line rules in "X, not Y" form.** "Price the pack at its floor, not its ceiling." "Watch the box, not just the pack."
+- **End a section with a one-line test.** "The test: if the worst pack were the giveaway, would the room still react?"
+- **Name the real risk plainly**, then the fix.
+- **Date platform rules** and describe structures (fees) rather than numbers that change.
+Applied to why-streamers-open-gem-packs (draft) the same day.
