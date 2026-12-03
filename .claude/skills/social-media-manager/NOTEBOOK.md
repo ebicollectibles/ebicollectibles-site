@@ -23,6 +23,7 @@ every session; update it and commit after every piece of work.
   | Tue 12/1 09:00 | Black Bolt top 5 (hype) | 447493527 | 447493635 | 447493889 | 447494028 |
 - Scheduled 12/1 review: Myths 12/1 18:00 (IG 450030021, TT 450030125, BS 450030235, YT 450030341); Psyduck ladder 12/2 03:00 (450030389/450030482/450030596, YT 450030712); Slim or jumbo 12/2 09:00 (450030769/450030868/450031021, YT 450031160). Bluesky Black Bolt repost 12/1 12:45 = 450028131. POV (446287937/446287990/446288038, Short short-pov.mp4 in Drive id 1yAj7K1gAo_y5t4MQu5rU4QI-6FfozF0Y) is the last approved post: default for 12/2 18:00.
 - 12/2 review scheduled: POV 12/2 18:00 PT (IG 451581378, BS 451581497, YT 451581631). Re-used approved Shorts as IG Reels: Pikachu 12/3 03:00 (451581713, no Black Friday line), Gem 7 12/3 09:00 (451581759). The approved pool is now EMPTY: no new concept goes out until the owner picks one.
+- 12/3 review: re-used approved Shorts as IG Reels: Black Bolt 12/3 18:00 PT = 453162905, Myths 12/4 09:00 PT = 453162977. YouTube and Bluesky get no third post today: no approved concept is left.
 - Owner approved "Pikachu release day" (12/2). Deck pikr (Release news pillar; facts from /blog/pikachu-gift-box-release-news: releases Dec 4, ships the week after). Fri 12/4 03:00 PT: IG 452035840, BS 452035901, YT 452035960 (short-pikachu-release.mp4, Drive 13gS_xpRa0TdubkvjnpkyhP4n0IwAegov). TikTok notify Fri 08:00 = 452036027 (replaced Myths, which moved to Sat 12/5 08:00 = 452036065).
 - Still drafts, the pool for later slots: Myths 447053791/447053835/447053906;
   Psyduck ladder 446287814/446287848/446287902; POV 446287937/446287990/446288038;
@@ -48,13 +49,12 @@ every session; update it and commit after every piece of work.
   With almost no followers, read early results as "did anyone see it", not
   as which post is better.
 
-### Scoreboard (newest first; checked 12/2 12:24 PT)
-YouTube Shorts views: Pikachu Gift Box **104**, BF "last chance" 54, BF "final
-day" 9 (the rest not synced yet). Owner's older long videos: 2 and 6.
-IG carousels: 2 to 9 views each (Black Bolt top 5 best at 9), reach 1, no
-saves or shares. Bluesky: 2 to 3 likes and 0 to 1 reposts each, steady (myths
-3/1 and slim or jumbo 2/1 best). TikTok: none live (owner did not approve the
-notifications); re-fed Thu/Fri. Orders: none from social utm yet.
+### Scoreboard (newest first; checked 12/3 12:25 PT)
+YouTube: Pikachu Short still the leader at 104 views; the Shorts from 12/1 on
+are not synced yet. IG carousels: 2 to 10 views (Black Bolt 10, POV 6). IG
+Reels (Pikachu 03:00, Gem 7 09:00 today): stats not synced yet. Bluesky:
+steady at 2 to 3 likes and 0 to 1 reposts. TikTok: Metricool shows no rows.
+The Black Friday posts the owner was going to delete are all still live.
 
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
