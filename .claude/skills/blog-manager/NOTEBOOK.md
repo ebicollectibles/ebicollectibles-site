@@ -513,3 +513,7 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   **Standing rule: in banners, summaries, ledes and announcements, name the big Pokémon instead of logistics
   (channels, pack types).** Avoid repeating "led by". Starbucks banner v8 subtitle: "11 designs, including Pikachu,
   Gengar, Mew, Eevee and Psyduck." (scratchpad sb_subtitle.py redraws a banner subtitle in place).
+- **WENT LIVE 2026-12-03 18:36 UTC on owner's instruction ("Go live with blog after"):** starbucks-china-pokemon-
+  lenticular-cards. Checked first: share image v8 served (1200x630 JPEG), og/twitter tags correct; after: robots
+  index,follow, listed on /blog and in the sitemap. Live count this week: 1 (previous live Nov 29).
+- Bait method and announcement tone added to SKILL.md standing orders.

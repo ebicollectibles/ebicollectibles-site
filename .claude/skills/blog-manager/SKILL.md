@@ -86,6 +86,15 @@ left off.
   pages never go live in a batch. Details: "Quality guardrails" in the
   notebook.
 
+- Bait method (2026-12-03): wherever a reader first meets a post (banner
+  subtitle, title, summary, lede, social or Discord announcement), name the
+  big Pokémon in it ("including Pikachu, Gengar, Mew, Eevee and Psyduck")
+  instead of logistics such as sales channels or pack types. Logistics go
+  lower in the body, only where they help a buyer. Do not repeat "led by".
+- Announcements (Discord, social news drafts) read as plain news: no
+  marketing, not store specific, no emojis, and links as clickable text,
+  never a long raw URL. The post body may point to our listings.
+
 ## Reporting
 
 End each piece of work with a short report for the owner: what you did, links
