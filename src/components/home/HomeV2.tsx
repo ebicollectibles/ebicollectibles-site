@@ -1,6 +1,5 @@
 import * as React from 'react'
 import { Link } from '@tanstack/react-router'
-import { ProductCard } from '~/components/ProductCard'
 import { ResponsiveImage } from '~/components/ResponsiveImage'
 import { SHOW_ACRYLICS } from '~/lib/feature-flags'
 import { HOLIDAY_SHIPPING_NOTICE, SHIPPING_HANDLING_MAX_DAYS, SHIPPING_HANDLING_MIN_DAYS } from '~/lib/policy'
@@ -11,7 +10,7 @@ import { HomeContest } from './HomeContest'
 
 // Homepage body (routes/index.tsx). Order, top to bottom: sale banner (in
 // the route), the promotion, best sellers,
-// the non-card categories, the biggest markdowns, new & upcoming, pre-orders,
+// the non-card categories, the biggest markdowns, new & upcoming,
 // the trust strip, the blog, and the restock email band (in the route).
 // Everything product-related is worked out from the live catalog.
 
@@ -137,39 +136,6 @@ function MoreThanCards({ eligible }: { eligible: Product[] }) {
   )
 }
 
-function PreorderBand({ items }: { items: Product[] }) {
-  if (items.length === 0) return null
-  return (
-    <section className="hp2-section hp2-pre" aria-labelledby="hp2-pre">
-      <div className="hp2-wrap hp2-pre-in">
-        <div className="hp2-pre-copy">
-          <div className="hp2-eyebrow hp2-eyebrow--gold">Pre-orders &amp; coming soon</div>
-          <h2 id="hp2-pre">What's coming next</h2>
-          <p>
-            Pre-orders are charged in full at checkout and ship separately from in-stock items. Release dates come from the
-            manufacturer or distributor and can move.
-          </p>
-          <div className="hp2-pre-links">
-            <Link to="/shop" search={{ preorder: true }} className="hp2-btn-gold">
-              All pre-orders
-            </Link>
-            <Link to="/shipping-policy" className="hp2-link-on-dark">
-              How pre-orders ship
-            </Link>
-          </div>
-        </div>
-        <ul className="hp2-pre-cards" style={{ '--n': Math.min(items.length, 3) } as React.CSSProperties}>
-          {items.slice(0, 3).map((p) => (
-            <li key={p.id} className="hp2-cell">
-              <ProductCard product={p} variant="compact" />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
 export function HomeV2({ products, live }: { products: Product[]; live: Record<string, string> }) {
   const data = React.useMemo(() => {
     const eligible = eligibleFor(products)
@@ -179,14 +145,11 @@ export function HomeV2({ products, live }: { products: Product[]; live: Record<s
     const saleCount = eligible.filter((p) => isOnSale(p, products)).length
     // Admin's Best Selling order, minus anything sold out.
     const best = rankProducts(products, 'bestSellingRank').filter((p) => p.bestSellingRank != null && availability(p) < 2)
-    // Only pre-orders that can actually be placed; "opens soon" items stay out
-    // of the band so it never shows a row of disabled buttons.
-    const preorders = eligible.filter((p) => p.preorder && !p.comingSoon && !p.notSellable)
     // New & Upcoming as admin ranks it, without what the top of Best sellers
     // already shows. Pre-orders stay in (owner wants Aura Seeker leading it).
     const seen = new Set(best.slice(0, 8).map((p) => p.id))
     const fresh = rankProducts(products, 'newAndUpcomingRank').filter((p) => p.newAndUpcomingRank != null && (p.preorder || !seen.has(p.id)))
-    return { eligible, sale, saleCount, best, preorders, fresh }
+    return { eligible, sale, saleCount, best, fresh }
   }, [products])
 
   return (
@@ -222,7 +185,6 @@ export function HomeV2({ products, live }: { products: Product[]; live: Record<s
         products={data.fresh}
         seeAll={{ label: 'See all', to: '/new-and-upcoming' }}
       />
-      <PreorderBand items={data.preorders} />
       <TrustStrip />
       <HomeGuides live={live} />
     </div>
