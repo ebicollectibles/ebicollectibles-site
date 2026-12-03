@@ -476,3 +476,10 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   on all 11: old header erased (inpaint), "STARBUCKS®" re-set in Archivo wide 800, divider redrawn, the official
   Pokémon logo (Wikimedia SVG) converted to one-colour outline, plus 宝可梦 and TM, in each card's own ink colour at the
   original positions. Banner re-rendered as v5 (v4 removed). Script: scratchpad wm/fixwm.py.
+
+## Shop changes on owner's direct request (2026-12-03, outside blog scope)
+- Gem Vol. 7 Psyduck mini binder made sellable and visible in the shop grid again (DB: not_sellable=false,
+  hide_from_shop_grid=false; Square stock 13; its DropNotify alert is off, so nothing posted).
+- Gift-only note ("Only available free...") now hidden whenever the gift product is sellable on its own.
+- Free binder deal (1 per 5 Gem 7 boxes) ended: `active: false` in src/lib/promotions.ts. Tests use their own
+  switched-on copy. No blog post mentioned the deal.
