@@ -26,7 +26,7 @@ export const FREE_GIFT_PROMOS: FreeGiftPromo[] = [
     buyQty: 5,
     giftProductId: 'pokemon-chinese-gem-volume-7-psyduck-collector-binder',
     label: 'One free with every 5 Gem Vol 7 booster boxes, while supplies last',
-    active: true,
+    active: false,
   },
 ]
 
