@@ -289,7 +289,10 @@ than the names buyers use.
   Giveaway and be free. Use only in general terms; platform rules change.
 - Unverified, keep out: "guaranteed star-tier hit" wording beyond our own Rare-or-better fact; embossed-logo tells;
   resale prices.
-- Stock: Gem Vol. 6 boxes are sold out; only Gem Vol. 4 and Gem Vol. 2 are in stock (2026-12-02).
+- Stock: CORRECTED 2026-12-03. The 'sold out' note was wrong: it came from the site DB `products.stock` column, which is
+  stale and NOT what the shop shows for Square-linked items (the storefront overlays live Square counts). Square on
+  2026-12-03: Gem 6: 87, Gem 7: 47, Gem 4: 35, Gem 2: 21, Gem 5: 4, Gem 3: 3. **Always check stock in Square
+  (inventory batchGetcounts), never the DB column.**
 
 ## Posts in progress
 
