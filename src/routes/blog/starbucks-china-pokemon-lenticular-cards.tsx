@@ -179,7 +179,7 @@ function StarbucksLenticularCardsPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Starbucks China and Pokémon are giving away 11 Pokémon lenticular cards with designated drinks in mainland China, from December 1 to 30, 2026. Six come with in-store orders and five with delivery orders. The cards are not being released anywhere else, and they are coming to EBI Collectibles."
+        lede="Pokémon and Starbucks China are giving away 11 Pokémon lenticular cards, including Pikachu, Gengar, Mew, Eevee and Psyduck, with designated drinks in mainland China from December 1 to 30, 2026. The cards are not being released anywhere else, and they are coming to EBI Collectibles."
         cta={{
           heading: 'Get the Starbucks China Pokémon cards',
           body: 'We sell the Starbucks China lenticular cards, the China-only giveaway you cannot get from any Starbucks outside mainland China.',
@@ -195,9 +195,8 @@ function StarbucksLenticularCardsPost() {
           (<Zh>宝可梦光栅卡</Zh>), each showing one Pokémon and a Chinese slogan, given with designated drinks until December 30.
         </p>
         <p>
-          The set is split in two. Six cards, including Pikachu, come with in-store orders, one at random in a sealed gold foil pack.
-          The other five, including Gengar and Mew, come with delivery orders in purple packaging. Starbucks has announced no release outside mainland
-          China, so overseas the cards are only available second hand. EBI Collectibles has them: sealed in-store packs, every single
+          The 11 cards feature Pikachu, Gengar, Mew, Eevee, Psyduck, Charmander, Jigglypuff, Primarina, Meowth, Ditto and Mimikyu.
+          Starbucks has announced no release outside mainland China, so overseas the cards are only available second hand. EBI Collectibles has them: sealed in-store packs, every single
           card and the sealed delivery set, on our{' '}
           <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-lenticular-cards' }}>Starbucks China lenticular cards page</Link>.
         </p>
