@@ -501,3 +501,8 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   (like the Shanghai gold Pikachu post): dateline lead, who/what/when/where up top, short factual sections in prose
   (The 11 cards; Two sets, packed two ways; What the slogans say; Starbucks and Pokémon so far; Card details; Available
   outside China), no contents box, no buyer checklists or storage how-to. Banner now v7 (Gengar, logos above the fan).
+- **2026-12-03:** arrival signup added to the Starbucks post (BlogEmailSignup, source `blog-starbucks-lenticular-arrival`;
+  top-of-post link "Get an email when they arrive"). Owner asked for the "we'll email you when they arrive" promise.
+  When stock lands, email the subscribers tagged with that source.
+- **Standing rule (owner, 2026-12-03): never show a long raw link. Links are always clickable text**, in posts, social
+  drafts and Discord drafts alike (Discord: masked link `[text](url)`).
