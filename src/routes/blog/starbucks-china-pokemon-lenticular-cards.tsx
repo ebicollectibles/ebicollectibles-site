@@ -313,6 +313,9 @@ function StarbucksLenticularCardsPost() {
           the sealed delivery set of five. All are on our{' '}
           <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-lenticular-cards' }}>Starbucks China lenticular cards page</Link>.
         </p>
+
+        <h2 id="news-signup">More Pokémon China news</h2>
+        <p>Join our email list below to hear when the Starbucks China cards arrive, plus more news like this.</p>
         <div id="arrival-signup">
           <BlogEmailSignup
             heading="Get an email when they arrive"
@@ -321,10 +324,6 @@ function StarbucksLenticularCardsPost() {
             doneText="You're on the list. We'll email you when the Starbucks cards arrive."
           />
         </div>
-
-        <h2 id="news-signup">More Pokémon China news</h2>
-        <p>Join our email list below to get more news like this.</p>
-        <BlogEmailSignup heading="Get more news like this" body="Join our email list." source="blog-starbucks-lenticular-cards" doneText="You're on the list." />
 
         <h2 id="at-ebi">Pokémon from China at EBI Collectibles</h2>
         <p>
