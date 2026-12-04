@@ -301,6 +301,19 @@ function StarbucksLenticularCardsPost() {
           Trading Card Game cards: there is no HP, no attacks and no game text. Each measures about 68 × 95 mm, a little larger than a
           TCG card (63 × 88 mm), so standard penny sleeves do not fit, though the bare card fits a 3 × 4 inch toploader.
         </p>
+        <figure style={{ margin: '24px auto 28px' }}>
+          <img
+            src={`${SITE_URL}/assets/blog/starbucks-china/size-compare-gengar-v1.webp`}
+            alt="Size comparison at true scale: a standard 63 × 88 mm Gengar Pokémon card beside the larger 68 × 95 mm Starbucks China Gengar card, and the standard card laid on top showing the Starbucks card is 5 mm wider and 7 mm taller"
+            loading="lazy"
+            width={1600}
+            height={900}
+            style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 8 }}
+          />
+          <figcaption className="table-note" style={{ marginTop: 8, textAlign: 'center' }}>
+            A standard Gengar card next to the Starbucks China Gengar, at true relative scale.
+          </figcaption>
+        </figure>
         <p>
           Official Pikachu cards from China that can be played come in Simplified Chinese booster packs: every pack of the 30th
           Celebration set has a Pikachu. See our <Link to="/blog/30th-celebration-set-guide">30th Celebration set guide</Link>.
