@@ -24,6 +24,7 @@ every session; update it and commit after every piece of work.
 - Scheduled 12/1 review: Myths 12/1 18:00 (IG 450030021, TT 450030125, BS 450030235, YT 450030341); Psyduck ladder 12/2 03:00 (450030389/450030482/450030596, YT 450030712); Slim or jumbo 12/2 09:00 (450030769/450030868/450031021, YT 450031160). Bluesky Black Bolt repost 12/1 12:45 = 450028131. POV (446287937/446287990/446288038, Short short-pov.mp4 in Drive id 1yAj7K1gAo_y5t4MQu5rU4QI-6FfozF0Y) is the last approved post: default for 12/2 18:00.
 - 12/2 review scheduled: POV 12/2 18:00 PT (IG 451581378, BS 451581497, YT 451581631). Re-used approved Shorts as IG Reels: Pikachu 12/3 03:00 (451581713, no Black Friday line), Gem 7 12/3 09:00 (451581759). The approved pool is now EMPTY: no new concept goes out until the owner picks one.
 - 12/3 review: re-used approved Shorts as IG Reels: Black Bolt 12/3 18:00 PT = 453162905, Myths 12/4 09:00 PT = 453162977. YouTube and Bluesky get no third post today: no approved concept is left.
+- 12/4 review: IG Reels (safe-zone v2 videos): Psyduck ladder 12/4 18:00 = 454688040, Slim or jumbo 12/5 03:00 = 454688081, POV 12/5 09:00 = 454688132. All approved content is now used up on every platform; the next fresh post needs an owner-approved concept (pitched: Chinese Exclusive of the day).
 - Owner approved "Pikachu release day" (12/2). Deck pikr (Release news pillar; facts from /blog/pikachu-gift-box-release-news: releases Dec 4, ships the week after). Fri 12/4 03:00 PT: IG 452035840, BS 452035901, YT 452035960 (short-pikachu-release.mp4, Drive 13gS_xpRa0TdubkvjnpkyhP4n0IwAegov). TikTok notify Fri 08:00 = 452036027 (replaced Myths, which moved to Sat 12/5 08:00 = 452036065).
 - Still drafts, the pool for later slots: Myths 447053791/447053835/447053906;
   Psyduck ladder 446287814/446287848/446287902; POV 446287937/446287990/446288038;
@@ -49,23 +50,31 @@ every session; update it and commit after every piece of work.
   With almost no followers, read early results as "did anyone see it", not
   as which post is better.
 
-### Scoreboard (newest first; checked 12/3 12:25 PT)
-YouTube: Pikachu Short still the leader at 104 views; the Shorts from 12/1 on
-are not synced yet. IG carousels: 2 to 10 views (Black Bolt 10, POV 6). IG
-Reels (Pikachu 03:00, Gem 7 09:00 today): stats not synced yet. Bluesky:
-steady at 2 to 3 likes and 0 to 1 reposts. TikTok: Metricool shows no rows.
-The Black Friday posts the owner was going to delete are all still live.
+### Scoreboard (newest first; checked 12/4 12:24 PT)
+YouTube Shorts views: Psyduck odds **186**, myths 118, Pikachu 118, Black Bolt
+75, sale "last chance" 72, "last day" 11, "6 hours left" 2.
+IG Reels: Black Bolt **117** views / 93 reach (despite the overlay clash),
+Pikachu 40 / 34, Gem 7 9 / 8. IG carousels: 5 to 11 views, reach 1 to 3.
+Bluesky: flat at 2 to 3 likes and 0 to 1 reposts. TikTok: still no rows.
 
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
-| 12/3 | Same video as an IG REEL vs our IG carousels (Pikachu Reel 03:00 PT, Gem 7 Reel 09:00 PT) | IG views at 24h vs the 2 to 9 carousel median | 12/4 review | |
+| 12/5 | Edu odds Reel (Psyduck ladder 12/4 18:00, slim or jumbo, POV) vs hype Reel (Black Bolt 117) | IG Reel views at 24h | 12/6 review | |
+| 12/3 | Same video as an IG REEL vs our IG carousels (Pikachu Reel 03:00 PT, Gem 7 Reel 09:00 PT) | IG views at 24h vs the 2 to 9 carousel median | 12/4 review | WIN for Reels: 9 to 117 views vs 5 to 11 for carousels. Video first on IG from now on. |
 | 12/2 | YouTube Short title: question ("Slim or jumbo? ...") vs statement ("Your odds of pulling this Psyduck") | YouTube views at 24h | 12/3 review | |
 | 12/1 | Bluesky mystery hook (blurred card, reveal in the reply) vs plain sale posts | replies, likes, reposts on the Gem 7 and Black Bolt threads vs the sale posts' 1 to 3 likes | 12/2 review | |
 | 11/30 | Countdown hook ("6 hours left") vs "last day" hook, same deck | Bluesky likes/reposts, IG views, sale clicks | 12/1 review | |
 | 11/30 | YouTube Shorts (silent slideshow) as a 4th channel | does it get any views vs IG | 3 days | |
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-04 · Video wins on every platform. IG Reels reach 8 to 93 people vs
+  1 to 3 for carousels; YouTube Shorts get 75 to 186 views each. Default to
+  video (Reel + Short); carousels only for Bluesky and TikTok. Education is
+  holding its own: the Psyduck odds Short (186) beats every hype Short.
+- 2026-12-04 · Sale posts died once the deadline passed ("6 hours left" Short
+  got 2 views): time-boxed posts get no long tail.
 
 - 2026-12-03 · Owner screenshot of the Black Bolt Reel: "You need to
   improve". Instagram's username and "Original audio" line sat on top of the
