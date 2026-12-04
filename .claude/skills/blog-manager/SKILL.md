@@ -68,9 +68,21 @@ left off.
   owner first and goes out only once the owner approves it.
 - Never change checkout, prices, Square, products or anything outside the
   blog, its banners and its data, without the owner asking.
-- Never post to, ping or announce in the PokéNews Discord channel (or any
-  Discord) yourself, ever, including after a post goes live. Only the owner
-  decides what goes to PokéNews.
+- PokéNews Discord (updated by the owner, 2026-12-04): post to PokéNews only
+  when the owner explicitly says to post that specific item, one post at a
+  time. Never on your own initiative, never because a post went live, and
+  never to any other Discord channel. Prepare and show the mockup first;
+  post only after the owner's go-ahead for that post.
+  - Format (matches the Aura Seeker post of 2026-11-27): a single embed, no
+    message text. Linked title (the post's headline), a one-line intro, a
+    blank line, three bullets (big Pokémon names first), a blank line, a bold
+    "See ... →" masked link to the post, the post's share banner as the
+    image, and a footer "EBI Collectibles · <section>". No emojis, no store
+    pitch, no raw URLs.
+  - The webhook URL is a secret: it comes only from the environment's
+    secrets, never the chat, the repo or the notebook. Without it, hand the
+    owner the ready payload instead.
+  - Log every PokéNews post in the notebook (date, post, what was sent).
 
 ## Standing orders from the owner
 
