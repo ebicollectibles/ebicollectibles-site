@@ -67,6 +67,14 @@ The Black Friday posts the owner was going to delete are all still live.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-03 · Owner screenshot of the Black Bolt Reel: "You need to
+  improve". Instagram's username and "Original audio" line sat on top of the
+  headline. Reels and Shorts cover the top ~250px and bottom ~420px of a
+  1080x1920 frame. Video renders (VIDEO=1) now put the logo at 250 and the
+  body at 340 (safeB 440). Before any video goes out, view frame 1 with an IG
+  overlay mock. Also: silent Reels show "Original audio"; ask the owner
+  whether to attach an Instagram audio track they pick.
+
 - 2026-12-02 · Best post so far: the Pikachu Gift Box YouTube Short, 104
   views, about 2x the best sale Short and over 10x any IG carousel. The
   mascot product plus the "390 cards. One box." number hook wins. Lean into
