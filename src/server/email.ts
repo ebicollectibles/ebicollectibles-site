@@ -1137,7 +1137,7 @@ export async function sendShipmentEmail(order: ShipmentEmailData): Promise<Email
     : `Part of your order is on its way${order.firstName ? `, ${escapeHtml(order.firstName)}` : ''}!`
   const intro = order.isFinalShipment
     ? `Order #EBI-${order.orderNo} has shipped.`
-    : `This is one shipment from order #EBI-${order.orderNo} — the rest is still on its way separately.`
+    : `This package has part of order #EBI-${order.orderNo}. The rest of the order has not shipped yet.`
 
   const html = emailShell({
     badgeLabel,
@@ -1242,8 +1242,8 @@ export async function sendMarketplaceShipmentEmail(order: MarketplaceShipmentEma
       ? `Order ${escapeHtml(order.referenceId)} has shipped.`
       : "Here's what shipped and how to track it."
     : order.referenceId
-      ? `This is one shipment from order ${escapeHtml(order.referenceId)} — the rest is still on its way separately.`
-      : 'This is one shipment from your order — the rest is still on its way separately.'
+      ? `This package has part of order ${escapeHtml(order.referenceId)}. The rest of the order has not shipped yet.`
+      : 'This package has part of your order. The rest of the order has not shipped yet.'
 
   // Marketplace orders aren't site orders, so there's no order page to link
   // to: the main button goes straight to the carrier's tracking page, when
