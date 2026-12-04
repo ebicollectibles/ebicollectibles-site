@@ -74,6 +74,11 @@ The Black Friday posts the owner was going to delete are all still live.
   body at 340 (safeB 440). Before any video goes out, view frame 1 with an IG
   overlay mock. Also: silent Reels show "Original audio"; ask the owner
   whether to attach an Instagram audio track they pick.
+- 2026-12-03 · Owner: "Automatically pick a pokemon one for me for now".
+  Tried audioConfiguration "Pokémon Theme Jason Paige" on the myths Reel and
+  got 403: the IG audio catalog needs an IG Business account linked to a
+  Facebook Page. Reels stay silent until the owner links one (Meta Business
+  Suite) or picks the song in-app.
 
 - 2026-12-02 · Best post so far: the Pikachu Gift Box YouTube Short, 104
   views, about 2x the best sale Short and over 10x any IG carousel. The
