@@ -79,6 +79,11 @@ The Black Friday posts the owner was going to delete are all still live.
   got 403: the IG audio catalog needs an IG Business account linked to a
   Facebook Page. Reels stay silent until the owner links one (Meta Business
   Suite) or picks the song in-app.
+- 2026-12-03 · Owner: "Maybe lofi". Made an original lofi track in code
+  (build/lofi.py: Rhodes chords Fmaj7-Em7-Dm7-Cmaj7, 78 BPM, swung drums,
+  vinyl crackle; no samples, no AI). It is baked into the video file, so it
+  works without the IG audio catalog. Sample sent (shorts/myths-lofi.mp4).
+  Use it only once the owner OKs the sound.
 
 - 2026-12-02 · Best post so far: the Pikachu Gift Box YouTube Short, 104
   views, about 2x the best sale Short and over 10x any IG carousel. The
