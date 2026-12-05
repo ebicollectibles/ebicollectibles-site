@@ -2,13 +2,16 @@ import * as React from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { AdminNav } from '~/components/AdminNav'
 import { requireAdmin } from '~/server/admin-auth'
-import { adminEbayLookup, adminPriceTrackerData, type TrackerRow } from '~/server/price-tracker'
+import { adminEbayLookup, adminListWatchItems, adminPriceTrackerData, type TrackerRow } from '~/server/price-tracker'
 import type { EbaySnapshot } from '~/server/ebay'
-import { ChaseCardWatchlist, EbayListingsTable } from '~/components/PriceWatchlist'
+import { EbayListingsTable, Watchlist } from '~/components/PriceWatchlist'
 
 export const Route = createFileRoute('/admin/price-tracker')({
   beforeLoad: () => requireAdmin(),
-  loader: () => adminPriceTrackerData(),
+  loader: async () => {
+    const [tracker, watchItems] = await Promise.all([adminPriceTrackerData(), adminListWatchItems()])
+    return { ...tracker, watchItems }
+  },
   component: PriceTrackerPage,
 })
 
@@ -76,7 +79,8 @@ const shortDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateStrin
 type LookupState = { loading?: boolean; error?: string; snapshot?: EbaySnapshot }
 
 function PriceTrackerPage() {
-  const { rows, ebayConfigured } = Route.useLoaderData()
+  const { rows, ebayConfigured, watchItems } = Route.useLoaderData()
+  const [showProducts, setShowProducts] = React.useState(false)
   const [saved, setSaved] = React.useState<Saved>({})
   const [lookups, setLookups] = React.useState<Record<string, LookupState>>({})
   const [open, setOpen] = React.useState<string | null>(null)
@@ -119,18 +123,27 @@ function PriceTrackerPage() {
     <div style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 16px 64px' }}>
       <AdminNav />
       <h1 style={{ fontSize: 22, margin: '22px 0 4px' }}>Chinese price tracker</h1>
-      <h2 style={{ fontSize: 18, margin: '18px 0 4px' }}>Sealed products</h2>
-      <p style={{ fontSize: 13, color: '#5a6875', margin: '0 0 16px', maxWidth: 820 }}>
-        Our price and stock are live from Square. Sales are paid site and marketplace orders. eBay numbers are active
-        Buy It Now listings (new, US site), price plus shipping, looked up live when you click and never saved.
-      </p>
-
       {!ebayConfigured && (
-        <div style={{ border: '1px solid #e2b13c', background: '#fff8e6', padding: '10px 12px', fontSize: 13, marginBottom: 16 }}>
+        <div style={{ border: '1px solid #e2b13c', background: '#fff8e6', padding: '10px 12px', fontSize: 13, margin: '12px 0 16px' }}>
           eBay keys are not set yet. Add <code>EBAY_CLIENT_ID</code> and <code>EBAY_CLIENT_SECRET</code> as Worker secrets to
-          turn on the eBay columns.
+          turn on eBay checks.
         </div>
       )}
+
+      <Watchlist items={watchItems} ebayConfigured={ebayConfigured} />
+
+      <div style={{ marginTop: 36, borderTop: '1px solid #e3e6ea', paddingTop: 16 }}>
+        <button style={btn} onClick={() => setShowProducts(!showProducts)}>
+          {showProducts ? 'Hide all products' : 'Show all products (not tracked)'}
+        </button>
+      </div>
+
+      {showProducts && (
+      <>
+      <p style={{ fontSize: 13, color: '#5a6875', margin: '12px 0 16px', maxWidth: 820 }}>
+        Our price and stock are live from Square. Sales are paid site and marketplace orders. eBay numbers are a quick live
+        look at Buy It Now listings and are not part of the tracked index.
+      </p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginBottom: 12 }}>
         <input style={{ ...input, minWidth: 240 }} placeholder="Filter products" value={filter} onChange={(e) => setFilter(e.target.value)} />
@@ -253,8 +266,8 @@ function PriceTrackerPage() {
           </tbody>
         </table>
       </div>
-
-      <ChaseCardWatchlist ebayConfigured={ebayConfigured} />
+      </>
+      )}
     </div>
   )
 }

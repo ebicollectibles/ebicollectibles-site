@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { and, asc, eq, gte, ne, sql } from 'drizzle-orm'
 import { getDb } from '~/lib/db/client'
-import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, products } from '~/lib/db/schema'
+import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, priceWatchItems, products } from '~/lib/db/schema'
 import { assertAdmin } from './admin-auth'
 import { overlaySquareData } from './square'
 import { isEbayConfigured, searchEbayActive, type EbaySnapshot } from './ebay'
@@ -136,6 +136,78 @@ export const adminEbayLookup = createServerFn({ method: 'POST' })
       return { ok: true, snapshot: await searchEbayActive(data.query, { excludeWords: data.excludeWords, newOnly: data.newOnly }) }
     } catch (err) {
       console.error('eBay lookup failed:', err)
+      return { ok: false, error: err instanceof Error ? err.message : 'eBay lookup failed.' }
+    }
+  })
+
+// --- Watchlist (price_watch_items) ---
+
+const splitWords = (s: string) => s.split(',').map((w) => w.trim()).filter(Boolean)
+
+export const adminListWatchItems = createServerFn({ method: 'GET' }).handler(async () => {
+  await assertAdmin()
+  return getDb().select().from(priceWatchItems).orderBy(asc(priceWatchItems.createdAt))
+})
+
+const watchItemInput = z.object({
+  id: z.string().uuid().optional(),
+  name: z.string().trim().min(1).max(120),
+  setName: z.string().trim().max(120).default(''),
+  kind: z.enum(['card', 'sealed']).default('card'),
+  query: z.string().trim().min(3).max(200),
+  requiredWords: z.string().max(400).default(''),
+  excludeWords: z.string().max(600).default(''),
+  active: z.boolean().default(true),
+})
+
+export const adminSaveWatchItem = createServerFn({ method: 'POST' })
+  .validator(watchItemInput)
+  .handler(async ({ data }) => {
+    await assertAdmin()
+    const db = getDb()
+    const values = {
+      name: data.name,
+      setName: data.setName || null,
+      kind: data.kind,
+      query: data.query,
+      requiredWords: data.requiredWords,
+      excludeWords: data.excludeWords,
+      active: data.active,
+    }
+    if (data.id) {
+      await db.update(priceWatchItems).set({ ...values, updatedAt: new Date() }).where(eq(priceWatchItems.id, data.id))
+      return { id: data.id }
+    }
+    const [row] = await db.insert(priceWatchItems).values(values).returning({ id: priceWatchItems.id })
+    return { id: row.id }
+  })
+
+export const adminDeleteWatchItem = createServerFn({ method: 'POST' })
+  .validator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ data }) => {
+    await assertAdmin()
+    await getDb().delete(priceWatchItems).where(eq(priceWatchItems.id, data.id))
+    return { ok: true }
+  })
+
+// Live eBay check for one watch item using its saved search and filters.
+// Nothing from eBay is stored.
+export const adminCheckWatchItem = createServerFn({ method: 'POST' })
+  .validator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ data }): Promise<{ ok: true; snapshot: EbaySnapshot } | { ok: false; error: string }> => {
+    await assertAdmin()
+    if (!isEbayConfigured()) return { ok: false, error: 'eBay API keys are not set yet (EBAY_CLIENT_ID / EBAY_CLIENT_SECRET).' }
+    const [item] = await getDb().select().from(priceWatchItems).where(eq(priceWatchItems.id, data.id)).limit(1)
+    if (!item) return { ok: false, error: 'Watch item not found.' }
+    try {
+      const snapshot = await searchEbayActive(item.query, {
+        excludeWords: splitWords(item.excludeWords),
+        requiredWords: splitWords(item.requiredWords),
+        newOnly: item.kind === 'sealed',
+      })
+      return { ok: true, snapshot }
+    } catch (err) {
+      console.error('eBay watch item check failed:', err)
       return { ok: false, error: err instanceof Error ? err.message : 'eBay lookup failed.' }
     }
   })

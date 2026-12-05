@@ -72,39 +72,79 @@ export interface EbayListing {
   country: string | null
 }
 
+export const ALGO_VERSION = 'v1'
+
 export interface EbaySnapshot {
   query: string
+  algoVersion: string
   totalResults: number
+  // Listings eBay returned on this page, before our filters.
+  nRaw: number
+  // Listings left after filters, one-per-seller and outlier removal.
+  nClean: number
   shown: number
+  // Our price index (all on price + shipping, cleaned listings only):
+  // floor = 25th percentile, market = median.
+  floor: number | null
+  market: number | null
+  p25: number | null
+  p75: number | null
+  confidence: 'high' | 'medium' | 'low'
   lowest: number | null
   median: number | null
   average: number | null
+  // Cleaned listings, cheapest first.
   listings: EbayListing[]
   fetchedAt: string
 }
 
-function median(sorted: number[]): number | null {
-  if (sorted.length === 0) return null
-  const mid = Math.floor(sorted.length / 2)
-  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2
-}
-
 const round2 = (n: number) => Math.round(n * 100) / 100
 
-// Pure: turns a Browse API search response into the numbers the tracker
-// shows. Exported for tests.
+// Linear-interpolated percentile of an ascending array (p in 0..1).
+export function percentile(sorted: number[], p: number): number | null {
+  if (sorted.length === 0) return null
+  if (sorted.length === 1) return sorted[0]
+  const idx = (sorted.length - 1) * p
+  const lo = Math.floor(idx)
+  const hi = Math.ceil(idx)
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo)
+}
+
+export function confidenceFor(n: number): 'high' | 'medium' | 'low' {
+  return n >= 8 ? 'high' : n >= 4 ? 'medium' : 'low'
+}
+
+const words = (list?: string[]) => (list ?? []).map((w) => w.trim().toLowerCase()).filter(Boolean)
+
+// Pure: turns a Browse API search response into our price index (algorithm
+// v1). Exported for tests.
+//   1. Price + shipping, USD only.
+//   2. Title must contain every required word and none of the excluded ones.
+//   3. Seller feedback at least minFeedback % when eBay reports it.
+//   4. One listing per seller (their cheapest), so one seller can't set the price.
+//   5. Outliers: drop under 0.6x or over 1.75x the median, then Tukey fences
+//      (1.5x the interquartile range) when 4+ remain.
+//   6. floor = 25th percentile, market = median; confidence by count.
 export function summarizeEbaySearch(
   query: string,
   json: { total?: number; itemSummaries?: EbayItemSummary[] },
-  opts: { excludeWords?: string[] } = {},
+  opts: { excludeWords?: string[]; requiredWords?: string[]; minFeedback?: number } = {},
 ): EbaySnapshot {
-  const exclude = (opts.excludeWords ?? []).map((w) => w.trim().toLowerCase()).filter(Boolean)
-  const listings: EbayListing[] = []
-  for (const s of json.itemSummaries ?? []) {
+  const exclude = words(opts.excludeWords)
+  const required = words(opts.requiredWords)
+  const minFeedback = opts.minFeedback ?? 98
+  const raw = json.itemSummaries ?? []
+
+  let listings: EbayListing[] = []
+  for (const s of raw) {
     const price = Number(s.price?.value)
     if (!s.itemId || !s.title || !Number.isFinite(price) || (s.price?.currency && s.price.currency !== 'USD')) continue
     const title = s.title
-    if (exclude.some((w) => title.toLowerCase().includes(w))) continue
+    const lower = title.toLowerCase()
+    if (exclude.some((w) => lower.includes(w))) continue
+    if (!required.every((w) => lower.includes(w))) continue
+    const fb = s.seller?.feedbackPercentage === undefined ? null : Number(s.seller.feedbackPercentage)
+    if (fb !== null && Number.isFinite(fb) && fb < minFeedback) continue
     const shipRaw = s.shippingOptions?.[0]?.shippingCost?.value
     const shipping = shipRaw === undefined ? null : Number(shipRaw)
     const ship = shipping !== null && Number.isFinite(shipping) ? shipping : null
@@ -122,14 +162,47 @@ export function summarizeEbaySearch(
       country: s.itemLocation?.country ?? null,
     })
   }
+
+  // One per seller: keep each seller's cheapest.
   listings.sort((a, b) => a.total - b.total)
+  const seen = new Set<string>()
+  listings = listings.filter((l) => {
+    if (!l.seller) return true
+    if (seen.has(l.seller)) return false
+    seen.add(l.seller)
+    return true
+  })
+
+  // Outliers around the median.
+  const m = percentile(listings.map((l) => l.total), 0.5)
+  if (m !== null) listings = listings.filter((l) => l.total >= 0.6 * m && l.total <= 1.75 * m)
+  if (listings.length >= 4) {
+    const t = listings.map((l) => l.total)
+    const q1 = percentile(t, 0.25) as number
+    const q3 = percentile(t, 0.75) as number
+    const iqr = q3 - q1
+    listings = listings.filter((l) => l.total >= q1 - 1.5 * iqr && l.total <= q3 + 1.5 * iqr)
+  }
+
   const totals = listings.map((l) => l.total)
+  const p25 = percentile(totals, 0.25)
+  const med = percentile(totals, 0.5)
+  const p75 = percentile(totals, 0.75)
+  const r = (n: number | null) => (n === null ? null : round2(n))
   return {
     query,
-    totalResults: json.total ?? listings.length,
+    algoVersion: ALGO_VERSION,
+    totalResults: json.total ?? raw.length,
+    nRaw: raw.length,
+    nClean: listings.length,
     shown: listings.length,
+    floor: r(p25),
+    market: r(med),
+    p25: r(p25),
+    p75: r(p75),
+    confidence: confidenceFor(listings.length),
     lowest: totals[0] ?? null,
-    median: median(totals) === null ? null : round2(median(totals) as number),
+    median: r(med),
     average: totals.length ? round2(totals.reduce((a, b) => a + b, 0) / totals.length) : null,
     listings,
     fetchedAt: new Date().toISOString(),
@@ -142,7 +215,7 @@ export function summarizeEbaySearch(
 // results. Nothing is stored.
 export async function searchEbayActive(
   query: string,
-  opts: { excludeWords?: string[]; newOnly?: boolean } = {},
+  opts: { excludeWords?: string[]; requiredWords?: string[]; newOnly?: boolean } = {},
 ): Promise<EbaySnapshot> {
   const token = await getAppToken()
   const filters = ['buyingOptions:{FIXED_PRICE}', 'priceCurrency:USD']

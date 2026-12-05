@@ -1,60 +1,94 @@
 import { describe, expect, it } from 'vitest'
-import { summarizeEbaySearch } from './ebay'
+import { confidenceFor, percentile, summarizeEbaySearch } from './ebay'
 
-const item = (id: string, title: string, price: string, ship?: string, currency = 'USD') => ({
-  itemId: id,
-  title,
-  price: { value: price, currency },
-  shippingOptions: ship === undefined ? undefined : [{ shippingCost: { value: ship } }],
-  itemWebUrl: `https://www.ebay.com/itm/${id}`,
-  seller: { username: 'seller', feedbackPercentage: '99.8' },
-  itemLocation: { country: 'US' },
+let n = 0
+const item = (title: string, price: string, opts: { ship?: string; currency?: string; seller?: string; feedback?: string } = {}) => {
+  n += 1
+  return {
+    itemId: `i${n}`,
+    title,
+    price: { value: price, currency: opts.currency ?? 'USD' },
+    shippingOptions: opts.ship === undefined ? undefined : [{ shippingCost: { value: opts.ship } }],
+    itemWebUrl: `https://www.ebay.com/itm/i${n}`,
+    seller: { username: opts.seller ?? `seller${n}`, feedbackPercentage: opts.feedback ?? '99.8' },
+    itemLocation: { country: 'US' },
+  }
+}
+
+describe('percentile', () => {
+  it('interpolates', () => {
+    expect(percentile([10, 20, 30, 40], 0.5)).toBe(25)
+    expect(percentile([10, 20, 30, 40, 50], 0.25)).toBe(20)
+    expect(percentile([], 0.5)).toBeNull()
+    expect(percentile([7], 0.9)).toBe(7)
+  })
 })
 
-describe('summarizeEbaySearch', () => {
-  it('sorts by price plus shipping and computes lowest, median and average', () => {
+describe('confidenceFor', () => {
+  it('buckets by count', () => {
+    expect(confidenceFor(8)).toBe('high')
+    expect(confidenceFor(4)).toBe('medium')
+    expect(confidenceFor(3)).toBe('low')
+  })
+})
+
+describe('summarizeEbaySearch (algorithm v1)', () => {
+  it('uses price plus shipping and computes floor and market', () => {
     const snap = summarizeEbaySearch('q', {
       total: 12,
-      itemSummaries: [item('a', 'Box A', '50.00', '5.00'), item('b', 'Box B', '45.00', '0.00'), item('c', 'Box C', '60.00')],
+      itemSummaries: [item('Box A', '50.00', { ship: '5.00' }), item('Box B', '45.00', { ship: '0.00' }), item('Box C', '60.00')],
     })
-    expect(snap.listings.map((l) => l.itemId)).toEqual(['b', 'a', 'c'])
+    expect(snap.listings.map((l) => l.total)).toEqual([45, 55, 60])
+    expect(snap.market).toBe(55)
+    expect(snap.floor).toBe(50)
     expect(snap.lowest).toBe(45)
-    expect(snap.median).toBe(55)
-    expect(snap.average).toBe(53.33)
     expect(snap.totalResults).toBe(12)
-    expect(snap.listings[2].shipping).toBeNull()
+    expect(snap.nRaw).toBe(3)
+    expect(snap.nClean).toBe(3)
+    expect(snap.confidence).toBe('low')
+    expect(snap.algoVersion).toBe('v1')
   })
 
-  it('uses the middle two for an even count', () => {
+  it('keeps only the cheapest listing per seller', () => {
     const snap = summarizeEbaySearch('q', {
-      itemSummaries: [item('a', 'A', '10'), item('b', 'B', '20'), item('c', 'C', '30'), item('d', 'D', '40')],
+      itemSummaries: [item('A', '40', { seller: 'big' }), item('B', '42', { seller: 'big' }), item('C', '44', { seller: 'other' })],
     })
-    expect(snap.median).toBe(25)
+    expect(snap.listings.map((l) => l.total)).toEqual([40, 44])
   })
 
-  it('drops excluded titles, non-USD prices and broken rows', () => {
+  it('needs every required word and drops excluded words, low feedback and non-USD', () => {
     const snap = summarizeEbaySearch(
       'q',
       {
         itemSummaries: [
-          item('a', 'Chinese Gem Pack Box', '40'),
-          item('b', 'EMPTY box only', '5'),
-          item('c', 'Japanese box', '90'),
-          item('d', 'Box in GBP', '30', '0', 'GBP'),
-          { itemId: 'e', title: 'No price' },
+          item('Ponyta 0107 Chinese Gem Pack 4', '20'),
+          item('Ponyta Japanese', '18'),
+          item('Ponyta Chinese PSA 10', '90'),
+          item('Rapidash Chinese', '15'),
+          item('Ponyta Chinese', '21', { feedback: '95.0' }),
+          item('Ponyta Chinese GBP', '19', { currency: 'GBP' }),
         ],
       },
-      { excludeWords: ['empty', ' JAPANESE '] },
+      { requiredWords: ['ponyta', ' CHINESE '], excludeWords: ['psa', 'japanese'] },
     )
-    expect(snap.listings.map((l) => l.itemId)).toEqual(['a'])
-    expect(snap.shown).toBe(1)
+    expect(snap.listings.map((l) => l.title)).toEqual(['Ponyta 0107 Chinese Gem Pack 4'])
+  })
+
+  it('removes outliers around the median', () => {
+    const prices = ['20', '21', '22', '22', '23', '24', '25', '5', '200']
+    const snap = summarizeEbaySearch('q', { itemSummaries: prices.map((p) => item('Card', p)) })
+    expect(snap.listings.map((l) => l.total)).toEqual([20, 21, 22, 22, 23, 24, 25])
+    expect(snap.nRaw).toBe(9)
+    expect(snap.nClean).toBe(7)
+    expect(snap.market).toBe(22)
+    expect(snap.confidence).toBe('medium')
   })
 
   it('handles no results', () => {
     const snap = summarizeEbaySearch('q', {})
-    expect(snap.lowest).toBeNull()
-    expect(snap.median).toBeNull()
-    expect(snap.average).toBeNull()
+    expect(snap.floor).toBeNull()
+    expect(snap.market).toBeNull()
     expect(snap.listings).toEqual([])
+    expect(snap.confidence).toBe('low')
   })
 })

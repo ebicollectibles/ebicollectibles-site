@@ -1,10 +1,11 @@
 import * as React from 'react'
-import { adminEbayLookup } from '~/server/price-tracker'
+import { useRouter } from '@tanstack/react-router'
+import { adminCheckWatchItem, adminDeleteWatchItem, adminSaveWatchItem } from '~/server/price-tracker'
 import type { EbaySnapshot } from '~/server/ebay'
 
-// Chase-card watchlist for /admin/price-tracker. The list of cards and their
-// eBay searches is our own setting, kept in this browser's localStorage.
-// eBay results are fetched live per click and never stored.
+// Watchlist for /admin/price-tracker. Items and their eBay searches are our
+// own settings, saved in price_watch_items. eBay results are fetched live
+// per click and never stored.
 
 const mono = "'IBM Plex Mono', monospace"
 export const thStyle: React.CSSProperties = {
@@ -73,133 +74,143 @@ export function EbayListingsTable({ snap }: { snap: EbaySnapshot }) {
   )
 }
 
-export interface WatchCard {
+export interface WatchItem {
   id: string
   name: string
-  setName: string
+  setName: string | null
+  kind: string
   query: string
-  exclude: string
+  requiredWords: string
+  excludeWords: string
+  active: boolean
 }
 
-// Raw (ungraded) by default; for a graded price make a separate entry with
+// Raw (ungraded) by default; for a graded price add a separate item with
 // e.g. "psa 10" in the search and psa removed from the leave-out list.
 export const CARD_DEFAULT_EXCLUDE = 'psa, bgs, cgc, ace, graded, slab, proxy, custom, japanese, english, korean, lot, bundle'
-const CARDS_KEY = 'ebi-price-tracker-cards-v1'
-
-function loadCards(): WatchCard[] {
-  try {
-    const v = JSON.parse(localStorage.getItem(CARDS_KEY) || '[]')
-    return Array.isArray(v) ? (v as WatchCard[]) : []
-  } catch {
-    return []
-  }
-}
-function saveCards(cards: WatchCard[]) {
-  try {
-    localStorage.setItem(CARDS_KEY, JSON.stringify(cards))
-  } catch {
-    /* storage unavailable */
-  }
-}
 
 type LookupState = { loading?: boolean; error?: string; snapshot?: EbaySnapshot }
-const blank = { name: '', setName: '', query: '', exclude: CARD_DEFAULT_EXCLUDE }
+type Form = { id?: string; name: string; setName: string; kind: 'card' | 'sealed'; query: string; requiredWords: string; excludeWords: string }
+const blank: Form = { name: '', setName: '', kind: 'card', query: '', requiredWords: '', excludeWords: CARD_DEFAULT_EXCLUDE }
 
-export function ChaseCardWatchlist({ ebayConfigured }: { ebayConfigured: boolean }) {
-  const [cards, setCards] = React.useState<WatchCard[]>([])
+const confColor = { high: '#3f7a63', medium: '#9a6b00', low: '#b3261e' } as const
+
+export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayConfigured: boolean }) {
+  const router = useRouter()
   const [lookups, setLookups] = React.useState<Record<string, LookupState>>({})
-  const [form, setForm] = React.useState(blank)
-  const [editing, setEditing] = React.useState<string | null>(null)
+  const [form, setForm] = React.useState<Form | null>(null)
   const [open, setOpen] = React.useState<string | null>(null)
+  const [saving, setSaving] = React.useState(false)
+  const [error, setError] = React.useState<string | null>(null)
 
-  React.useEffect(() => setCards(loadCards()), [])
-  const persist = (next: WatchCard[]) => {
-    setCards(next)
-    saveCards(next)
-  }
-
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault()
+    if (!form) return
     const name = form.name.trim()
     if (!name) return
     const query = form.query.trim() || `pokemon ${form.setName} ${name} chinese`.replace(/\s+/g, ' ').trim()
-    if (editing) {
-      persist(cards.map((c) => (c.id === editing ? { ...c, ...form, name, query } : c)))
-    } else {
-      persist([...cards, { id: crypto.randomUUID(), ...form, name, query }])
+    setSaving(true)
+    setError(null)
+    try {
+      await adminSaveWatchItem({ data: { ...form, name, query, active: true } })
+      setForm(null)
+      await router.invalidate()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save.')
+    } finally {
+      setSaving(false)
     }
-    setForm(blank)
-    setEditing(null)
   }
 
-  async function check(c: WatchCard) {
-    setLookups((l) => ({ ...l, [c.id]: { ...l[c.id], loading: true, error: undefined } }))
-    const res = await adminEbayLookup({
-      data: { query: c.query, excludeWords: c.exclude.split(',').map((w) => w.trim()).filter(Boolean), newOnly: false },
-    }).catch((e: unknown) => ({ ok: false as const, error: e instanceof Error ? e.message : 'Lookup failed' }))
-    setLookups((l) => ({ ...l, [c.id]: res.ok ? { snapshot: res.snapshot } : { error: res.error } }))
+  async function check(id: string) {
+    setLookups((l) => ({ ...l, [id]: { ...l[id], loading: true, error: undefined } }))
+    const res = await adminCheckWatchItem({ data: { id } }).catch((e: unknown) => ({
+      ok: false as const,
+      error: e instanceof Error ? e.message : 'Lookup failed',
+    }))
+    setLookups((l) => ({ ...l, [id]: res.ok ? { snapshot: res.snapshot } : { error: res.error } }))
   }
 
-  async function checkAll() {
-    for (const c of cards) await check(c)
+  async function remove(item: WatchItem) {
+    if (!confirm(`Stop tracking ${item.name}?`)) return
+    await adminDeleteWatchItem({ data: { id: item.id } })
+    await router.invalidate()
   }
+
+  const field = (label: string, key: keyof Form, placeholder = '', flex = '1 1 180px') => (
+    <label style={{ fontSize: 12, flex }}>
+      {label}
+      <input
+        style={{ ...inputStyle, width: '100%', display: 'block', marginTop: 4 }}
+        placeholder={placeholder}
+        value={(form?.[key] as string) ?? ''}
+        onChange={(e) => form && setForm({ ...form, [key]: e.target.value })}
+      />
+    </label>
+  )
 
   return (
-    <section style={{ marginTop: 36 }}>
-      <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>Chase cards</h2>
-      <p style={{ fontSize: 13, color: '#5a6875', margin: '0 0 12px', maxWidth: 820 }}>
-        Singles to watch, such as a Gem pack chase card. Raw (ungraded) by default: graded slabs are left out. For a PSA 10
-        price, add a second entry with &quot;psa 10&quot; in the search and psa taken out of the leave-out list. This list is
-        saved in this browser.
+    <section style={{ marginTop: 8 }}>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', margin: '0 0 10px' }}>
+        <h2 style={{ fontSize: 18, margin: 0 }}>Tracking</h2>
+        {!form && (
+          <button style={btnStyle} onClick={() => setForm(blank)}>
+            Add item
+          </button>
+        )}
+      </div>
+      <p style={{ fontSize: 13, color: '#5a6875', margin: '0 0 12px', maxWidth: 860 }}>
+        Floor is the 25th percentile and Market the median of cleaned eBay Buy It Now listings (price + shipping): titles must
+        have every required word and none of the leave-out words, sellers 98%+ feedback, one listing per seller, outliers
+        removed. Confidence: high 8+ listings, medium 4 to 7, low under 4. Asking prices, checked live, not saved.
       </p>
 
-      <form onSubmit={submit} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'flex-end', marginBottom: 12 }}>
-        <label style={{ fontSize: 12, flex: '1 1 180px' }}>
-          Card
-          <input style={{ ...inputStyle, width: '100%', display: 'block', marginTop: 4 }} placeholder="Ponyta" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-        </label>
-        <label style={{ fontSize: 12, flex: '1 1 160px' }}>
-          Set
-          <input style={{ ...inputStyle, width: '100%', display: 'block', marginTop: 4 }} placeholder="Gem Pack 4" value={form.setName} onChange={(e) => setForm({ ...form, setName: e.target.value })} />
-        </label>
-        <label style={{ fontSize: 12, flex: '2 1 260px' }}>
-          eBay search (blank = card + set + chinese)
-          <input style={{ ...inputStyle, width: '100%', display: 'block', marginTop: 4 }} value={form.query} onChange={(e) => setForm({ ...form, query: e.target.value })} />
-        </label>
-        <label style={{ fontSize: 12, flex: '2 1 260px' }}>
-          Leave out titles with
-          <input style={{ ...inputStyle, width: '100%', display: 'block', marginTop: 4 }} value={form.exclude} onChange={(e) => setForm({ ...form, exclude: e.target.value })} />
-        </label>
-        <button type="submit" style={btnStyle}>
-          {editing ? 'Save' : 'Add card'}
-        </button>
-        {editing && (
-          <button type="button" style={btnStyle} onClick={() => (setEditing(null), setForm(blank))}>
+      {form && (
+        <form onSubmit={submit} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'flex-end', marginBottom: 14, background: '#f7f8fa', padding: 12 }}>
+          {field('Name', 'name', 'Ponyta 0107/07')}
+          {field('Set', 'setName', 'Gem Pack Vol. 4')}
+          <label style={{ fontSize: 12, flex: '0 1 120px' }}>
+            Type
+            <select
+              style={{ ...inputStyle, width: '100%', display: 'block', marginTop: 4 }}
+              value={form.kind}
+              onChange={(e) => setForm({ ...form, kind: e.target.value as 'card' | 'sealed' })}
+            >
+              <option value="card">Card</option>
+              <option value="sealed">Sealed</option>
+            </select>
+          </label>
+          {field('eBay search (blank = name + set + chinese)', 'query', '', '2 1 280px')}
+          {field('Required words (comma separated)', 'requiredWords', 'ponyta, chinese', '1 1 200px')}
+          {field('Leave out titles with', 'excludeWords', '', '2 1 280px')}
+          <button type="submit" style={btnStyle} disabled={saving}>
+            {saving ? 'Saving…' : form.id ? 'Save' : 'Add'}
+          </button>
+          <button type="button" style={btnStyle} onClick={() => setForm(null)}>
             Cancel
           </button>
-        )}
-        {cards.length > 0 && (
-          <button type="button" style={btnStyle} disabled={!ebayConfigured} onClick={checkAll}>
-            Check eBay for {cards.length}
-          </button>
-        )}
-      </form>
+          {error && <div style={{ color: '#b3261e', fontSize: 12, width: '100%' }}>{error}</div>}
+        </form>
+      )}
 
-      {cards.length > 0 && (
+      {items.length === 0 ? (
+        <div style={{ fontSize: 13, color: '#5a6875' }}>Nothing tracked yet.</div>
+      ) : (
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 760 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 820 }}>
             <thead>
               <tr>
-                <th style={thStyle}>Card</th>
-                <th style={thStyle}>Search</th>
-                <th style={{ ...thStyle, textAlign: 'right' }}>eBay low</th>
-                <th style={{ ...thStyle, textAlign: 'right' }}>eBay median</th>
-                <th style={{ ...thStyle, textAlign: 'right' }}>Listings</th>
+                <th style={thStyle}>Item</th>
+                <th style={{ ...thStyle, textAlign: 'right' }}>Floor</th>
+                <th style={{ ...thStyle, textAlign: 'right' }}>Market</th>
+                <th style={{ ...thStyle, textAlign: 'right' }}>Range (p25 to p75)</th>
+                <th style={thStyle}>Confidence</th>
+                <th style={{ ...thStyle, textAlign: 'right' }}>Listings used</th>
                 <th style={thStyle} />
               </tr>
             </thead>
             <tbody>
-              {cards.map((c) => {
+              {items.map((c) => {
                 const l = lookups[c.id] ?? {}
                 const snap = l.snapshot
                 return (
@@ -207,51 +218,59 @@ export function ChaseCardWatchlist({ ebayConfigured }: { ebayConfigured: boolean
                     <tr>
                       <td style={tdStyle}>
                         <div style={{ fontWeight: 600 }}>{c.name}</div>
-                        <div style={{ fontSize: 11.5, color: '#5a6875' }}>{c.setName}</div>
+                        <div style={{ fontSize: 11.5, color: '#5a6875' }}>
+                          {[c.setName, c.kind === 'sealed' ? 'Sealed' : 'Card, raw'].filter(Boolean).join(' · ')}
+                        </div>
+                        <div style={{ fontSize: 11.5, color: '#5a6875' }}>Search: {c.query}</div>
                       </td>
-                      <td style={{ ...tdStyle, fontSize: 12, color: '#5a6875' }}>{c.query}</td>
-                      <td style={numStyle}>{l.loading ? '…' : money(snap?.lowest)}</td>
-                      <td style={numStyle}>{l.loading ? '…' : money(snap?.median)}</td>
-                      <td style={numStyle}>{snap ? snap.shown : '—'}</td>
+                      <td style={numStyle}>{l.loading ? '…' : money(snap?.floor)}</td>
+                      <td style={{ ...numStyle, fontWeight: 700 }}>{l.loading ? '…' : money(snap?.market)}</td>
+                      <td style={numStyle}>{snap ? `${money(snap.p25)} to ${money(snap.p75)}` : '—'}</td>
+                      <td style={{ ...tdStyle, color: snap ? confColor[snap.confidence] : undefined, textTransform: 'capitalize' }}>
+                        {snap ? snap.confidence : '—'}
+                      </td>
+                      <td style={numStyle}>{snap ? `${snap.nClean} of ${snap.nRaw}` : '—'}</td>
                       <td style={{ ...tdStyle, whiteSpace: 'nowrap' }}>
-                        <button style={btnStyle} disabled={!ebayConfigured || l.loading} onClick={() => check(c)}>
-                          eBay
+                        <button style={btnStyle} disabled={!ebayConfigured || l.loading} onClick={() => check(c.id)}>
+                          Check eBay
                         </button>{' '}
-                        <button style={btnStyle} onClick={() => setOpen(open === c.id ? null : c.id)}>
+                        <button style={btnStyle} disabled={!snap} onClick={() => setOpen(open === c.id ? null : c.id)}>
                           {open === c.id ? 'Hide' : 'Listings'}
                         </button>{' '}
                         <button
                           style={btnStyle}
-                          onClick={() => {
-                            setEditing(c.id)
-                            setForm({ name: c.name, setName: c.setName, query: c.query, exclude: c.exclude })
-                          }}
+                          onClick={() =>
+                            setForm({
+                              id: c.id,
+                              name: c.name,
+                              setName: c.setName ?? '',
+                              kind: c.kind === 'sealed' ? 'sealed' : 'card',
+                              query: c.query,
+                              requiredWords: c.requiredWords,
+                              excludeWords: c.excludeWords,
+                            })
+                          }
                         >
                           Edit
                         </button>{' '}
-                        <button
-                          style={btnStyle}
-                          onClick={() => {
-                            if (confirm(`Remove ${c.name}?`)) persist(cards.filter((x) => x.id !== c.id))
-                          }}
-                        >
+                        <button style={btnStyle} onClick={() => remove(c)}>
                           Remove
                         </button>
                       </td>
                     </tr>
                     {l.error && (
                       <tr>
-                        <td colSpan={6} style={{ ...tdStyle, color: '#b3261e', fontSize: 12 }}>
+                        <td colSpan={7} style={{ ...tdStyle, color: '#b3261e', fontSize: 12 }}>
                           {l.error}
                         </td>
                       </tr>
                     )}
                     {open === c.id && snap && (
                       <tr>
-                        <td colSpan={6} style={{ ...tdStyle, background: '#f7f8fa' }}>
+                        <td colSpan={7} style={{ ...tdStyle, background: '#f7f8fa' }}>
                           <div style={{ fontSize: 12, color: '#5a6875', marginBottom: 8 }}>
-                            {snap.shown} listings shown of {snap.totalResults} matches, average {money(snap.average)} · checked{' '}
-                            {new Date(snap.fetchedAt).toLocaleTimeString()}
+                            {snap.nClean} listings used of {snap.nRaw} on the page ({snap.totalResults} total matches on eBay) ·
+                            algorithm {snap.algoVersion} · checked {new Date(snap.fetchedAt).toLocaleTimeString()}
                           </div>
                           <EbayListingsTable snap={snap} />
                         </td>
