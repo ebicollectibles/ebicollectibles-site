@@ -7,6 +7,7 @@ import { handleSitemapRequest } from './server/sitemap'
 import { CSP_REPORT_ONLY, CSP_REPORT_PATH, handleCspReport } from './server/csp'
 import { REMOVED_PAGE_HTML, isRemovedOldSetPath } from './lib/old-set-paths'
 import { handleOneClickUnsubscribe } from './server/unsubscribe'
+import { EBAY_DELETION_PATH, handleEbayAccountDeletion } from './server/ebay-account-deletion'
 
 const startFetch = createStartHandler(defaultStreamHandler)
 
@@ -86,6 +87,11 @@ const entry: ServerEntry = {
     }
     if (request.method === 'POST' && url.pathname === '/api/webhooks/resend') {
       return handleResendWebhook(request)
+    }
+    // eBay Marketplace Account Deletion notices (GET challenge + POST
+    // notices). See server/ebay-account-deletion.ts.
+    if (url.pathname === EBAY_DELETION_PATH) {
+      return handleEbayAccountDeletion(request)
     }
     // Google Search Console ownership check. Served from here and not as a
     // static file because static .html files are redirected to their
