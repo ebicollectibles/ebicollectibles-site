@@ -128,12 +128,12 @@ export const adminPriceTrackerData = createServerFn({ method: 'GET' }).handler(a
 })
 
 export const adminEbayLookup = createServerFn({ method: 'POST' })
-  .validator(z.object({ query: z.string().trim().min(3).max(200), excludeWords: z.array(z.string().max(40)).max(20).default([]) }))
+  .validator(z.object({ query: z.string().trim().min(3).max(200), excludeWords: z.array(z.string().max(40)).max(20).default([]), newOnly: z.boolean().default(true) }))
   .handler(async ({ data }): Promise<{ ok: true; snapshot: EbaySnapshot } | { ok: false; error: string }> => {
     await assertAdmin()
     if (!isEbayConfigured()) return { ok: false, error: 'eBay API keys are not set yet (EBAY_CLIENT_ID / EBAY_CLIENT_SECRET).' }
     try {
-      return { ok: true, snapshot: await searchEbayActive(data.query, { excludeWords: data.excludeWords }) }
+      return { ok: true, snapshot: await searchEbayActive(data.query, { excludeWords: data.excludeWords, newOnly: data.newOnly }) }
     } catch (err) {
       console.error('eBay lookup failed:', err)
       return { ok: false, error: err instanceof Error ? err.message : 'eBay lookup failed.' }

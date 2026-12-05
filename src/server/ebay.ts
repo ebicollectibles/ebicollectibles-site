@@ -136,13 +136,20 @@ export function summarizeEbaySearch(
   }
 }
 
-// Live search of active fixed-price, new-condition listings on eBay US.
-// Sorted by price; up to 50 results. Nothing is stored.
-export async function searchEbayActive(query: string, opts: { excludeWords?: string[] } = {}): Promise<EbaySnapshot> {
+// Live search of active fixed-price listings on eBay US. Sealed product is
+// limited to new condition; single cards are not (eBay lists cards as
+// graded/ungraded rather than new/used). Sorted by price; up to 50
+// results. Nothing is stored.
+export async function searchEbayActive(
+  query: string,
+  opts: { excludeWords?: string[]; newOnly?: boolean } = {},
+): Promise<EbaySnapshot> {
   const token = await getAppToken()
+  const filters = ['buyingOptions:{FIXED_PRICE}', 'priceCurrency:USD']
+  if (opts.newOnly !== false) filters.push('conditions:{NEW}')
   const params = new URLSearchParams({
     q: query,
-    filter: 'buyingOptions:{FIXED_PRICE},conditions:{NEW},priceCurrency:USD',
+    filter: filters.join(','),
     sort: 'price',
     limit: '50',
   })

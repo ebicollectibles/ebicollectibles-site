@@ -4,6 +4,7 @@ import { AdminNav } from '~/components/AdminNav'
 import { requireAdmin } from '~/server/admin-auth'
 import { adminEbayLookup, adminPriceTrackerData, type TrackerRow } from '~/server/price-tracker'
 import type { EbaySnapshot } from '~/server/ebay'
+import { ChaseCardWatchlist, EbayListingsTable } from '~/components/PriceWatchlist'
 
 export const Route = createFileRoute('/admin/price-tracker')({
   beforeLoad: () => requireAdmin(),
@@ -118,6 +119,7 @@ function PriceTrackerPage() {
     <div style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 16px 64px' }}>
       <AdminNav />
       <h1 style={{ fontSize: 22, margin: '22px 0 4px' }}>Chinese price tracker</h1>
+      <h2 style={{ fontSize: 18, margin: '18px 0 4px' }}>Sealed products</h2>
       <p style={{ fontSize: 13, color: '#5a6875', margin: '0 0 16px', maxWidth: 820 }}>
         Our price and stock are live from Square. Sales are paid site and marketplace orders. eBay numbers are active
         Buy It Now listings (new, US site), price plus shipping, looked up live when you click and never saved.
@@ -241,42 +243,7 @@ function PriceTrackerPage() {
                           {snap &&
                             ` · eBay: ${snap.shown} listings shown of ${snap.totalResults} matches, average ${money(snap.average)} · checked ${new Date(snap.fetchedAt).toLocaleTimeString()}`}
                         </div>
-                        {snap && snap.listings.length > 0 && (
-                          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                            <thead>
-                              <tr>
-                                <th style={th}>Listing</th>
-                                <th style={{ ...th, textAlign: 'right' }}>Price</th>
-                                <th style={{ ...th, textAlign: 'right' }}>Ship</th>
-                                <th style={{ ...th, textAlign: 'right' }}>Total</th>
-                                <th style={th}>Seller</th>
-                                <th style={th}>From</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {snap.listings.slice(0, 15).map((x) => (
-                                <tr key={x.itemId}>
-                                  <td style={td}>
-                                    <a href={x.url} target="_blank" rel="noreferrer" style={{ color: '#131b28' }}>
-                                      {x.title}
-                                    </a>
-                                  </td>
-                                  <td style={num}>{money(x.price)}</td>
-                                  <td style={num}>{x.shipping === null ? '—' : x.shipping === 0 ? 'Free' : money(x.shipping)}</td>
-                                  <td style={num}>{money(x.total)}</td>
-                                  <td style={{ ...td, fontSize: 12 }}>
-                                    {x.seller ?? '—'}
-                                    {x.sellerFeedback ? ` (${x.sellerFeedback}%)` : ''}
-                                  </td>
-                                  <td style={{ ...td, fontSize: 12 }}>{x.country ?? '—'}</td>
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        )}
-                        {snap && snap.listings.length === 0 && (
-                          <div style={{ fontSize: 13 }}>No matching listings. Try a shorter search.</div>
-                        )}
+                        {snap && <EbayListingsTable snap={snap} />}
                       </td>
                     </tr>
                   )}
@@ -286,6 +253,8 @@ function PriceTrackerPage() {
           </tbody>
         </table>
       </div>
+
+      <ChaseCardWatchlist ebayConfigured={ebayConfigured} />
     </div>
   )
 }
