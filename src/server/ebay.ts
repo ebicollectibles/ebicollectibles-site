@@ -80,6 +80,9 @@ interface EbayItemSummary {
   seller?: { username?: string; feedbackPercentage?: string; feedbackScore?: number }
   itemLocation?: { country?: string }
   buyingOptions?: string[]
+  conditionId?: string
+  itemGroupHref?: string
+  itemGroupType?: string
 }
 
 export interface EbayListing {
@@ -94,9 +97,24 @@ export interface EbayListing {
   seller: string | null
   sellerFeedback: string | null
   country: string | null
+  // Position in eBay's own results (1 = first). 0 when not tracked.
+  rank: number
+  // How much this listing counts toward the market price.
+  weight: number
+  // Seller accepts offers, so the real selling price may be lower.
+  bestOffer: boolean
 }
 
-export const ALGO_VERSION = 'v1'
+// A listing eBay returned that we did not count, and why.
+export interface SkippedListing {
+  rank: number
+  title: string
+  url: string
+  total: number | null
+  reason: string
+}
+
+export const ALGO_VERSION = 'v2'
 
 export interface EbaySnapshot {
   query: string
@@ -117,8 +135,13 @@ export interface EbaySnapshot {
   lowest: number | null
   median: number | null
   average: number | null
-  // Cleaned listings, cheapest first.
+  highest: number | null
+  // How tightly the counted prices agree: (p75 - p25) / market.
+  spread: 'tight' | 'moderate' | 'wide' | null
+  // Counted listings (shopper view: in eBay's order; otherwise cheapest first).
   listings: EbayListing[]
+  // Shopper view only: what was passed over, in eBay's order.
+  skipped: SkippedListing[]
   fetchedAt: string
 }
 
@@ -163,12 +186,12 @@ function hasRequired(lowerTitle: string, entry: string): boolean {
 //   5. Outliers: drop under 0.6x or over 1.75x the median, then Tukey fences
 //      (1.5x the interquartile range) when 4+ remain.
 //   6. floor = 25th percentile, market = median; confidence by count.
-// With opts.topN, steps 4 and 5 are skipped: the first N passing listings in
-// eBay's own order are used and market is their median.
+// Used for the quick all-products look. Tracked items use
+// summarizeShopperView below.
 export function summarizeEbaySearch(
   query: string,
   json: { total?: number; itemSummaries?: EbayItemSummary[] },
-  opts: { excludeWords?: string[]; requiredWords?: string[]; minFeedback?: number; topN?: number } = {},
+  opts: { excludeWords?: string[]; requiredWords?: string[]; minFeedback?: number } = {},
 ): EbaySnapshot {
   const exclude = words(opts.excludeWords)
   const required = words(opts.requiredWords)
@@ -200,35 +223,31 @@ export function summarizeEbaySearch(
       seller: s.seller?.username ?? null,
       sellerFeedback: s.seller?.feedbackPercentage ?? null,
       country: s.itemLocation?.country ?? null,
+      rank: 0,
+      weight: 1,
+      bestOffer: (s.buyingOptions ?? []).includes('BEST_OFFER'),
     })
   }
 
-  if (opts.topN) {
-    // "What a shopper sees" mode: keep eBay's own order (Best Match) and
-    // take the first N listings that passed the title and seller filters.
-    // No one-per-seller or outlier trimming; the median handles stragglers.
-    listings = listings.slice(0, opts.topN)
-  } else {
-    // One per seller: keep each seller's cheapest.
-    listings.sort((a, b) => a.total - b.total)
-    const seen = new Set<string>()
-    listings = listings.filter((l) => {
-      if (!l.seller) return true
-      if (seen.has(l.seller)) return false
-      seen.add(l.seller)
-      return true
-    })
+  // One per seller: keep each seller's cheapest.
+  listings.sort((a, b) => a.total - b.total)
+  const seen = new Set<string>()
+  listings = listings.filter((l) => {
+    if (!l.seller) return true
+    if (seen.has(l.seller)) return false
+    seen.add(l.seller)
+    return true
+  })
 
-    // Outliers around the median.
-    const m = percentile(listings.map((l) => l.total), 0.5)
-    if (m !== null) listings = listings.filter((l) => l.total >= 0.6 * m && l.total <= 1.75 * m)
-    if (listings.length >= 4) {
-      const t = listings.map((l) => l.total)
-      const q1 = percentile(t, 0.25) as number
-      const q3 = percentile(t, 0.75) as number
-      const iqr = q3 - q1
-      listings = listings.filter((l) => l.total >= q1 - 1.5 * iqr && l.total <= q3 + 1.5 * iqr)
-    }
+  // Outliers around the median.
+  const m = percentile(listings.map((l) => l.total), 0.5)
+  if (m !== null) listings = listings.filter((l) => l.total >= 0.6 * m && l.total <= 1.75 * m)
+  if (listings.length >= 4) {
+    const t = listings.map((l) => l.total)
+    const q1 = percentile(t, 0.25) as number
+    const q3 = percentile(t, 0.75) as number
+    const iqr = q3 - q1
+    listings = listings.filter((l) => l.total >= q1 - 1.5 * iqr && l.total <= q3 + 1.5 * iqr)
   }
 
   const totals = listings.map((l) => l.total).sort((x, y) => x - y)
@@ -251,15 +270,185 @@ export function summarizeEbaySearch(
     lowest: totals[0] ?? null,
     median: r(med),
     average: totals.length ? round2(totals.reduce((a, b) => a + b, 0) / totals.length) : null,
+    highest: totals.length ? totals[totals.length - 1] : null,
+    spread: spreadFor(p25, med, p75),
     listings,
+    skipped: [],
+    fetchedAt: new Date().toISOString(),
+  }
+}
+
+function spreadFor(p25: number | null, med: number | null, p75: number | null): 'tight' | 'moderate' | 'wide' | null {
+  if (p25 === null || med === null || p75 === null || med <= 0) return null
+  const rel = (p75 - p25) / med
+  return rel < 0.15 ? 'tight' : rel < 0.35 ? 'moderate' : 'wide'
+}
+
+// Weighted median: the price where half the total weight sits at or below.
+export function weightedMedian(points: Array<{ value: number; weight: number }>): number | null {
+  const pts = points.filter((p) => p.weight > 0).sort((a, b) => a.value - b.value)
+  if (pts.length === 0) return null
+  const half = pts.reduce((t, p) => t + p.weight, 0) / 2
+  let cum = 0
+  for (let i = 0; i < pts.length; i++) {
+    cum += pts[i].weight
+    if (cum > half) return pts[i].value
+    if (cum === half) return i + 1 < pts.length ? (pts[i].value + pts[i + 1].value) / 2 : pts[i].value
+  }
+  return pts[pts.length - 1].value
+}
+
+// Pure: "shopper view" market price (algorithm v2). Exported for tests.
+//
+// Reads eBay's results in eBay's own Best Match order. The Browse API order
+// is the organic ranking: paid "Sponsored" placements a shopper sees on the
+// site are the same listings pushed up for a fee, and that paid position is
+// not a price signal, so the organic order is the better basis.
+//
+//   1. Walk the results in order and skip anything that is not the exact
+//      item: leave-out word in the title, a required word missing, a
+//      multi-option listing (its price is for an unknown option), an
+//      auction, a graded card (cards only), no photo, seller under 98%
+//      feedback or under 10 feedback. Every skip is kept with its reason.
+//   2. One listing per seller: the one eBay ranks highest.
+//   3. Drop prices far from the rest: under half or over double the median
+//      of the first topN candidates.
+//   4. Count the first topN (default 20, about what a shopper scrolls).
+//      The first 10 count double: that is what most shoppers actually see.
+//   5. market = weighted median of price + shipping.
+export function summarizeShopperView(
+  query: string,
+  json: { total?: number; itemSummaries?: EbayItemSummary[] },
+  opts: {
+    excludeWords?: string[]
+    requiredWords?: string[]
+    minFeedback?: number
+    minFeedbackScore?: number
+    topN?: number
+    rejectGraded?: boolean
+  } = {},
+): EbaySnapshot {
+  const exclude = words(opts.excludeWords)
+  const required = words(opts.requiredWords)
+  const minFeedback = opts.minFeedback ?? 98
+  const minScore = opts.minFeedbackScore ?? 10
+  const topN = opts.topN ?? 20
+  const raw = json.itemSummaries ?? []
+  const skipped: SkippedListing[] = []
+  let candidates: EbayListing[] = []
+
+  raw.forEach((s, i) => {
+    const rank = i + 1
+    const price = Number(s.price?.value)
+    const title = s.title ?? ''
+    const url = s.itemWebUrl ?? (s.itemId ? `https://www.ebay.com/itm/${s.itemId}` : '')
+    const shipRaw = s.shippingOptions?.[0]?.shippingCost?.value
+    const shipNum = shipRaw === undefined ? null : Number(shipRaw)
+    const ship = shipNum !== null && Number.isFinite(shipNum) ? shipNum : null
+    const total = Number.isFinite(price) ? round2(price + (ship ?? 0)) : null
+    const skip = (reason: string) => skipped.push({ rank, title, url, total, reason })
+
+    if (!s.itemId || !title) return
+    if (total === null || (s.price?.currency && s.price.currency !== 'USD')) return skip('Not priced in USD')
+    const lower = title.toLowerCase()
+    const bad = exclude.find((w) => hasWord(lower, w))
+    if (bad) return skip(`Title has "${bad}"`)
+    const missing = required.find((w) => !hasRequired(lower, w))
+    if (missing) return skip(`Title is missing "${missing.split('|').join('" or "')}"`)
+    if (s.itemGroupHref || s.itemGroupType) return skip('Multi-option listing (price is for an unknown option)')
+    const buying = s.buyingOptions ?? []
+    if (buying.includes('AUCTION')) return skip('Auction')
+    if (opts.rejectGraded && /graded/i.test(s.condition ?? '') && !/ungraded/i.test(s.condition ?? '')) return skip('Graded card')
+    if (!s.image?.imageUrl) return skip('No photo')
+    const fb = s.seller?.feedbackPercentage === undefined ? null : Number(s.seller.feedbackPercentage)
+    if (fb !== null && Number.isFinite(fb) && fb < minFeedback) return skip(`Seller feedback under ${minFeedback}%`)
+    const score = s.seller?.feedbackScore
+    if (typeof score === 'number' && score < minScore) return skip(`New seller (under ${minScore} feedback)`)
+
+    candidates.push({
+      itemId: s.itemId,
+      title,
+      price,
+      shipping: ship,
+      total,
+      url,
+      imageUrl: s.image.imageUrl,
+      condition: s.condition ?? null,
+      seller: s.seller?.username ?? null,
+      sellerFeedback: s.seller?.feedbackPercentage ?? null,
+      country: s.itemLocation?.country ?? null,
+      rank,
+      weight: 1,
+      bestOffer: buying.includes('BEST_OFFER'),
+    })
+  })
+
+  // One per seller: the listing eBay ranks highest.
+  const firstBySeller = new Map<string, number>()
+  candidates = candidates.filter((l) => {
+    if (!l.seller) return true
+    const first = firstBySeller.get(l.seller)
+    if (first !== undefined) {
+      skipped.push({ rank: l.rank, title: l.title, url: l.url, total: l.total, reason: `Same seller as #${first}` })
+      return false
+    }
+    firstBySeller.set(l.seller, l.rank)
+    return true
+  })
+
+  // Prices far from the rest.
+  const ref = percentile(
+    candidates
+      .slice(0, topN)
+      .map((l) => l.total)
+      .sort((x, y) => x - y),
+    0.5,
+  )
+  if (ref !== null && candidates.length >= 3) {
+    candidates = candidates.filter((l) => {
+      if (l.total >= 0.5 * ref && l.total <= 2 * ref) return true
+      skipped.push({ rank: l.rank, title: l.title, url: l.url, total: l.total, reason: 'Price far from the rest' })
+      return false
+    })
+  }
+
+  const listings = candidates.slice(0, topN).map((l, i) => ({ ...l, weight: i < 10 ? 2 : 1 }))
+  skipped.sort((a, b) => a.rank - b.rank)
+
+  const totals = listings.map((l) => l.total).sort((x, y) => x - y)
+  const p25 = percentile(totals, 0.25)
+  const p75 = percentile(totals, 0.75)
+  const market = weightedMedian(listings.map((l) => ({ value: l.total, weight: l.weight })))
+  const r = (n: number | null) => (n === null ? null : round2(n))
+  return {
+    query,
+    algoVersion: ALGO_VERSION,
+    totalResults: json.total ?? raw.length,
+    nRaw: raw.length,
+    nClean: listings.length,
+    shown: listings.length,
+    floor: r(p25),
+    market: r(market),
+    p25: r(p25),
+    p75: r(p75),
+    confidence: listings.length >= 10 ? 'high' : listings.length >= 5 ? 'medium' : 'low',
+    lowest: totals[0] ?? null,
+    median: r(percentile(totals, 0.5)),
+    average: totals.length ? round2(totals.reduce((a, b) => a + b, 0) / totals.length) : null,
+    highest: totals.length ? totals[totals.length - 1] : null,
+    spread: spreadFor(p25, market, p75),
+    listings,
+    skipped: skipped.slice(0, 60),
     fetchedAt: new Date().toISOString(),
   }
 }
 
 // Live search of active fixed-price listings on eBay US. Sealed product is
 // limited to new condition; single cards are not (eBay lists cards as
-// graded/ungraded rather than new/used). Sorted by price; up to 50
-// results. Nothing is stored.
+// graded/ungraded rather than new/used). Nothing is stored.
+//   - default: cheapest first, up to 50, summarised by summarizeEbaySearch.
+//   - opts.topN: eBay's default Best Match order, up to 200, summarised by
+//     summarizeShopperView.
 export async function searchEbayActive(
   query: string,
   opts: { excludeWords?: string[]; requiredWords?: string[]; newOnly?: boolean; topN?: number } = {},
@@ -270,15 +459,18 @@ export async function searchEbayActive(
   const params = new URLSearchParams({
     q: query,
     filter: filters.join(','),
-    limit: opts.topN ? '100' : '50',
+    limit: opts.topN ? '200' : '50',
   })
-  // With topN we want eBay's default order (Best Match, what a shopper
-  // sees), so no sort is sent; otherwise cheapest first.
   if (!opts.topN) params.set('sort', 'price')
+  // Tells eBay the shopper is in the US so shipping costs come back the way
+  // a US buyer would see them. Uses the shop's own ship-from ZIP when set.
+  const zip = (process.env.SHIP_FROM_ZIP ?? '').trim().slice(0, 5)
+  const location = /^\d{5}$/.test(zip) ? `country=US,zip=${zip}` : 'country=US'
   const res = await fetch(`${SEARCH_URL}?${params.toString()}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       'X-EBAY-C-MARKETPLACE-ID': 'EBAY_US',
+      'X-EBAY-C-ENDUSERCTX': `contextualLocation=${encodeURIComponent(location)}`,
       Accept: 'application/json',
     },
   })
@@ -287,5 +479,13 @@ export async function searchEbayActive(
     const text = await res.text().catch(() => '')
     throw new Error(`eBay search failed (${res.status}): ${text.slice(0, 200)}`)
   }
-  return summarizeEbaySearch(query, await res.json(), opts)
+  const json = await res.json()
+  return opts.topN
+    ? summarizeShopperView(query, json, {
+        excludeWords: opts.excludeWords,
+        requiredWords: opts.requiredWords,
+        topN: opts.topN,
+        rejectGraded: opts.newOnly === false,
+      })
+    : summarizeEbaySearch(query, json, opts)
 }

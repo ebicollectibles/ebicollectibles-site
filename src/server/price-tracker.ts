@@ -142,9 +142,9 @@ export const adminEbayLookup = createServerFn({ method: 'POST' })
 
 // --- Watchlist (price_watch_items) ---
 
-// Market price for a watch item = median of the first this-many qualifying
-// listings in eBay's Best Match order (what a shopper sees first).
-const WATCH_TOP_N = 10
+// Market price for a watch item is worked out from the first this-many
+// qualifying listings in eBay's Best Match order (see summarizeShopperView).
+const WATCH_TOP_N = 20
 
 const splitWords = (s: string) => s.split(',').map((w) => w.trim()).filter(Boolean)
 

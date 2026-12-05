@@ -37,32 +37,41 @@ export const money = (n: number | null | undefined) => (n === null || n === unde
 
 export function EbayListingsTable({ snap }: { snap: EbaySnapshot }) {
   if (snap.listings.length === 0) return <div style={{ fontSize: 13 }}>No matching listings. Try a shorter search.</div>
+  const ranked = snap.listings.some((x) => x.rank > 0)
   return (
     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
       <thead>
         <tr>
-          <th style={thStyle}>#</th>
+          <th style={thStyle}>{ranked ? 'eBay #' : '#'}</th>
+          <th style={thStyle} />
           <th style={thStyle}>Listing</th>
           <th style={{ ...thStyle, textAlign: 'right' }}>Price</th>
           <th style={{ ...thStyle, textAlign: 'right' }}>Ship</th>
           <th style={{ ...thStyle, textAlign: 'right' }}>Total</th>
+          {ranked && <th style={thStyle}>Counts</th>}
           <th style={thStyle}>Condition</th>
           <th style={thStyle}>Seller</th>
           <th style={thStyle}>From</th>
         </tr>
       </thead>
       <tbody>
-        {snap.listings.slice(0, 15).map((x, i) => (
+        {snap.listings.slice(0, 20).map((x, i) => (
           <tr key={x.itemId}>
-            <td style={{ ...tdStyle, color: '#5a6875' }}>{i + 1}</td>
+            <td style={{ ...tdStyle, color: '#5a6875' }}>{ranked ? x.rank : i + 1}</td>
+            <td style={tdStyle}>
+              {/* Shown live from eBay, never saved. */}
+              {x.imageUrl && <img src={x.imageUrl} alt="" width={44} height={44} loading="lazy" referrerPolicy="no-referrer" style={{ objectFit: 'cover', display: 'block' }} />}
+            </td>
             <td style={tdStyle}>
               <a href={x.url} target="_blank" rel="noreferrer" style={{ color: '#131b28' }}>
                 {x.title}
               </a>
+              {x.bestOffer && <span style={{ fontSize: 11, color: '#9a6b00', marginLeft: 6, whiteSpace: 'nowrap' }}>takes offers</span>}
             </td>
             <td style={numStyle}>{money(x.price)}</td>
-            <td style={numStyle}>{x.shipping === null ? '—' : x.shipping === 0 ? 'Free' : money(x.shipping)}</td>
-            <td style={numStyle}>{money(x.total)}</td>
+            <td style={numStyle}>{x.shipping === null ? '?' : x.shipping === 0 ? 'Free' : money(x.shipping)}</td>
+            <td style={{ ...numStyle, fontWeight: 600 }}>{money(x.total)}</td>
+            {ranked && <td style={{ ...tdStyle, fontSize: 12 }}>{x.weight > 1 ? 'Double' : 'Once'}</td>}
             <td style={{ ...tdStyle, fontSize: 12 }}>{x.condition ?? '—'}</td>
             <td style={{ ...tdStyle, fontSize: 12 }}>
               {x.seller ?? '—'}
@@ -73,6 +82,44 @@ export function EbayListingsTable({ snap }: { snap: EbaySnapshot }) {
         ))}
       </tbody>
     </table>
+  )
+}
+
+export function SkippedListingsTable({ snap }: { snap: EbaySnapshot }) {
+  const [show, setShow] = React.useState(false)
+  if (snap.skipped.length === 0) return null
+  return (
+    <div style={{ marginTop: 12 }}>
+      <button style={btnStyle} onClick={() => setShow(!show)}>
+        {show ? 'Hide' : 'Show'} {snap.skipped.length} skipped listing{snap.skipped.length === 1 ? '' : 's'} and why
+      </button>
+      {show && (
+        <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 8 }}>
+          <thead>
+            <tr>
+              <th style={thStyle}>eBay #</th>
+              <th style={thStyle}>Listing</th>
+              <th style={{ ...thStyle, textAlign: 'right' }}>Total</th>
+              <th style={thStyle}>Why skipped</th>
+            </tr>
+          </thead>
+          <tbody>
+            {snap.skipped.map((x) => (
+              <tr key={`${x.rank}-${x.reason}`}>
+                <td style={{ ...tdStyle, color: '#5a6875' }}>{x.rank}</td>
+                <td style={tdStyle}>
+                  <a href={x.url} target="_blank" rel="noreferrer" style={{ color: '#5a6875' }}>
+                    {x.title}
+                  </a>
+                </td>
+                <td style={numStyle}>{money(x.total)}</td>
+                <td style={{ ...tdStyle, fontSize: 12 }}>{x.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
   )
 }
 
@@ -90,6 +137,9 @@ export interface WatchItem {
 // Raw (ungraded) by default; for a graded price add a separate item with
 // e.g. "psa 10" in the search and psa removed from the leave-out list.
 export const CARD_DEFAULT_EXCLUDE = 'psa, bgs, cgc, ace, graded, slab, proxy, custom, japanese, english, korean, lot, bundle'
+
+const spreadLabel = { tight: 'closely', moderate: 'fairly well', wide: 'poorly' } as const
+const spreadColor = { tight: '#3f7a63', moderate: '#9a6b00', wide: '#b3261e' } as const
 
 type LookupState = { loading?: boolean; error?: string; snapshot?: EbaySnapshot }
 type Form = { id?: string; name: string; setName: string; kind: 'card' | 'sealed'; query: string; requiredWords: string; excludeWords: string }
@@ -160,9 +210,10 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
         )}
       </div>
       <p style={{ fontSize: 13, color: '#5a6875', margin: '0 0 12px', maxWidth: 860 }}>
-        Market price is the middle price (median, price + shipping) of the first 10 Buy It Now listings eBay shows for the
-        search, in eBay&apos;s own Best Match order, after dropping titles with leave-out words or missing a required word.
-        These are asking prices, checked live and not saved.
+        Market price comes from the first 20 matching Buy It Now listings in eBay&apos;s own order (price + shipping to a US
+        buyer). Listings that are not the exact item are skipped with a reason, each seller counts once, prices far from the
+        rest are dropped, and the first 10 count double. eBay&apos;s order here is the unpaid ranking, so sponsored placement
+        does not move the price. Asking prices, checked live, not saved.
       </p>
 
       {form && (
@@ -222,10 +273,19 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
                       </td>
                       <td style={{ ...numStyle, fontWeight: 700, fontSize: 18 }}>{l.loading ? '…' : money(snap?.market)}</td>
                       <td style={{ ...tdStyle, fontSize: 12, color: '#5a6875' }}>
-                        {snap
-                          ? `${snap.nClean} listing${snap.nClean === 1 ? '' : 's'}, ${money(snap.lowest)} to ${money(snap.listings.length ? Math.max(...snap.listings.map((x) => x.total)) : null)}`
-                          : '—'}
-                        {snap && snap.nClean < 10 && <div style={{ color: '#9a6b00' }}>Fewer than 10 matched</div>}
+                        {snap ? (
+                          <>
+                            {snap.nClean} listing{snap.nClean === 1 ? '' : 's'}, {money(snap.lowest)} to {money(snap.highest)}
+                            <div>
+                              Prices agree: <span style={{ color: spreadColor[snap.spread ?? 'wide'] }}>{spreadLabel[snap.spread ?? 'wide']}</span>
+                              {' · '}
+                              {snap.skipped.length} skipped
+                            </div>
+                            {snap.nClean < 5 && <div style={{ color: '#b3261e' }}>Too few listings to trust</div>}
+                          </>
+                        ) : (
+                          '—'
+                        )}
                       </td>
                       <td style={{ ...tdStyle, whiteSpace: 'nowrap' }}>
                         <button style={btnStyle} disabled={!ebayConfigured || l.loading} onClick={() => check(c.id)}>
@@ -266,10 +326,11 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
                       <tr>
                         <td colSpan={4} style={{ ...tdStyle, background: '#f7f8fa' }}>
                           <div style={{ fontSize: 12, color: '#5a6875', marginBottom: 8 }}>
-                            First {snap.nClean} matching listings in eBay&apos;s order ({snap.totalResults} total matches on eBay) ·
+                            {snap.nClean} listings counted of the first {snap.nRaw} eBay returned ({snap.totalResults} total matches) ·
                             checked {new Date(snap.fetchedAt).toLocaleTimeString()}
                           </div>
                           <EbayListingsTable snap={snap} />
+                          <SkippedListingsTable snap={snap} />
                         </td>
                       </tr>
                     )}

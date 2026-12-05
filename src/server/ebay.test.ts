@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { confidenceFor, percentile, summarizeEbaySearch } from './ebay'
+import { confidenceFor, percentile, summarizeEbaySearch, summarizeShopperView, weightedMedian } from './ebay'
 
 let n = 0
 const item = (title: string, price: string, opts: { ship?: string; currency?: string; seller?: string; feedback?: string } = {}) => {
@@ -10,6 +10,7 @@ const item = (title: string, price: string, opts: { ship?: string; currency?: st
     price: { value: price, currency: opts.currency ?? 'USD' },
     shippingOptions: opts.ship === undefined ? undefined : [{ shippingCost: { value: opts.ship } }],
     itemWebUrl: `https://www.ebay.com/itm/i${n}`,
+    image: { imageUrl: `https://i.ebayimg.com/i${n}.jpg` },
     seller: { username: opts.seller ?? `seller${n}`, feedbackPercentage: opts.feedback ?? '99.8' },
     itemLocation: { country: 'US' },
   }
@@ -46,7 +47,7 @@ describe('summarizeEbaySearch (algorithm v1)', () => {
     expect(snap.nRaw).toBe(3)
     expect(snap.nClean).toBe(3)
     expect(snap.confidence).toBe('low')
-    expect(snap.algoVersion).toBe('v1')
+    expect(snap.algoVersion).toBe('v2')
   })
 
   it('keeps only the cheapest listing per seller', () => {
@@ -102,14 +103,90 @@ describe('ebayKeyHints', () => {
   })
 })
 
-describe('summarizeEbaySearch topN (shopper view)', () => {
-  it('keeps eBay order, takes the first N that pass, and uses their median', () => {
-    const prices = ['30', '22', '500', '25', '21', '24', '26', '23', '27', '28', '5', '6']
-    const items = prices.map((p, i) => item(i === 2 ? 'Ponyta PSA 10' : 'Ponyta raw', p, { seller: 'same' }))
-    const snap = summarizeEbaySearch('q', { itemSummaries: items }, { excludeWords: ['psa'], topN: 10 })
-    expect(snap.listings.map((l) => l.total)).toEqual([30, 22, 25, 21, 24, 26, 23, 27, 28, 5])
-    expect(snap.nClean).toBe(10)
-    expect(snap.market).toBe(24.5)
+describe('weightedMedian', () => {
+  it('finds the price where half the weight sits', () => {
+    expect(weightedMedian([])).toBeNull()
+    expect(weightedMedian([{ value: 10, weight: 1 }, { value: 20, weight: 1 }, { value: 30, weight: 1 }])).toBe(20)
+    expect(weightedMedian([{ value: 10, weight: 1 }, { value: 20, weight: 1 }])).toBe(15)
+    // The heavy listing pulls the answer to itself.
+    expect(weightedMedian([{ value: 10, weight: 2 }, { value: 20, weight: 1 }, { value: 30, weight: 1 }])).toBe(15)
+    expect(weightedMedian([{ value: 10, weight: 3 }, { value: 20, weight: 1 }, { value: 30, weight: 1 }])).toBe(10)
+  })
+})
+
+describe('summarizeShopperView (algorithm v2)', () => {
+  it('keeps eBay order, counts the first 10 double and the next 10 once', () => {
+    // 25 good listings priced 100..124 in eBay order.
+    const items = Array.from({ length: 25 }, (_, i) => item('Ponyta raw', String(100 + i)))
+    const snap = summarizeShopperView('q', { itemSummaries: items }, { topN: 20 })
+    expect(snap.listings.map((l) => l.rank)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1))
+    expect(snap.listings.slice(0, 10).every((l) => l.weight === 2)).toBe(true)
+    expect(snap.listings.slice(10).every((l) => l.weight === 1)).toBe(true)
+    // Weights: 100..109 x2 (20), 110..119 x1 (10). Half of 30 = 15, reached inside 107.
+    expect(snap.market).toBe(107)
+    expect(snap.nClean).toBe(20)
+    expect(snap.confidence).toBe('high')
+    expect(snap.algoVersion).toBe('v2')
+  })
+
+  it('skips with a reason: wrong title, multi-option, auction, graded, no photo, weak seller', () => {
+    const good = item('Ponyta 0107/07 Gem Pack 4', '100')
+    const excluded = item('Ponyta 0107/07 Gem Pack 4 PSA 10', '300')
+    const missing = item('Ponyta 0106/07 Gem Pack 4', '5')
+    const multi = { ...item('Ponyta 0107/07 Gem Pack 4 choose', '3'), itemGroupType: 'SELLER_DEFINED_VARIATIONS' }
+    const auction = { ...item('Ponyta 0107/07 Gem Pack 4', '50'), buyingOptions: ['AUCTION', 'FIXED_PRICE'] }
+    const graded = { ...item('Ponyta 0107/07 Gem Pack 4', '250'), condition: 'Graded' }
+    const ungraded = { ...item('Ponyta 0107/07 Gem Pack 4', '104'), condition: 'Ungraded' }
+    const noPhoto = { ...item('Ponyta 0107/07 Gem Pack 4', '90'), image: undefined }
+    const lowFb = item('Ponyta 0107/07 Gem Pack 4', '80', { feedback: '91.0' })
+    const newSeller = { ...item('Ponyta 0107/07 Gem Pack 4', '70'), seller: { username: 'newbie', feedbackPercentage: '100.0', feedbackScore: 2 } }
+    const snap = summarizeShopperView(
+      'q',
+      { itemSummaries: [good, excluded, missing, multi, auction, graded, ungraded, noPhoto, lowFb, newSeller] },
+      { requiredWords: ['ponyta', '0107|07/07|01 07'], excludeWords: ['psa'], rejectGraded: true },
+    )
+    expect(snap.listings.map((l) => l.total)).toEqual([100, 104])
+    expect(snap.skipped.map((x) => x.reason)).toEqual([
+      'Title has "psa"',
+      'Title is missing "0107" or "07/07" or "01 07"',
+      'Multi-option listing (price is for an unknown option)',
+      'Auction',
+      'Graded card',
+      'No photo',
+      'Seller feedback under 98%',
+      'New seller (under 10 feedback)',
+    ])
+    expect(snap.skipped.map((x) => x.rank)).toEqual([2, 3, 4, 5, 6, 8, 9, 10])
+  })
+
+  it('keeps one listing per seller: the one eBay ranks highest', () => {
+    const snap = summarizeShopperView('q', {
+      itemSummaries: [item('A', '100', { seller: 'big' }), item('B', '90', { seller: 'big' }), item('C', '110', { seller: 'other' })],
+    })
+    expect(snap.listings.map((l) => l.total)).toEqual([100, 110])
+    expect(snap.skipped[0].reason).toBe('Same seller as #1')
+  })
+
+  it('drops prices far from the rest and backfills from lower down', () => {
+    const prices = ['100', '105', '20', '110', '400', '95', '102']
+    const snap = summarizeShopperView('q', { itemSummaries: prices.map((p) => item('Card', p)) }, { topN: 5 })
+    expect(snap.listings.map((l) => l.total)).toEqual([100, 105, 110, 95, 102])
+    expect(snap.skipped.map((x) => [x.rank, x.reason])).toEqual([
+      [3, 'Price far from the rest'],
+      [5, 'Price far from the rest'],
+    ])
+    expect(snap.lowest).toBe(95)
+    expect(snap.highest).toBe(110)
+    expect(snap.spread).toBe('tight')
+  })
+
+  it('flags best-offer listings and handles no results', () => {
+    const snap = summarizeShopperView('q', { itemSummaries: [{ ...item('A', '50'), buyingOptions: ['FIXED_PRICE', 'BEST_OFFER'] }] })
+    expect(snap.listings[0].bestOffer).toBe(true)
+    const empty = summarizeShopperView('q', {})
+    expect(empty.market).toBeNull()
+    expect(empty.listings).toEqual([])
+    expect(empty.skipped).toEqual([])
   })
 })
 
@@ -132,11 +209,12 @@ describe('title matching for the Gem 4 Ponyta chase', () => {
     'Eevee 0407/07 Chinese Gem Pack Vol 4 Full Art',
   ]
   it('keeps only the raw 0107/07 Ponyta', () => {
-    const snap = summarizeEbaySearch(
+    const snap = summarizeShopperView(
       'q',
       { itemSummaries: [...pass, ...fail].map((t) => item(t, '100')) },
-      { requiredWords: required, excludeWords: exclude, topN: 10 },
+      { requiredWords: required, excludeWords: exclude, rejectGraded: true },
     )
     expect(snap.listings.map((l) => l.title)).toEqual(pass)
+    expect(snap.skipped).toHaveLength(fail.length)
   })
 })
