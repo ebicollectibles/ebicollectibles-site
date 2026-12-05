@@ -101,3 +101,42 @@ describe('ebayKeyHints', () => {
     expect(ebayKeyHints('Ebi-Track-PRD-1234-5678', 'PRD-abcd-1234').join(' ')).toMatch(/switched the keyset on/)
   })
 })
+
+describe('summarizeEbaySearch topN (shopper view)', () => {
+  it('keeps eBay order, takes the first N that pass, and uses their median', () => {
+    const prices = ['30', '22', '500', '25', '21', '24', '26', '23', '27', '28', '5', '6']
+    const items = prices.map((p, i) => item(i === 2 ? 'Ponyta PSA 10' : 'Ponyta raw', p, { seller: 'same' }))
+    const snap = summarizeEbaySearch('q', { itemSummaries: items }, { excludeWords: ['psa'], topN: 10 })
+    expect(snap.listings.map((l) => l.total)).toEqual([30, 22, 25, 21, 24, 26, 23, 27, 28, 5])
+    expect(snap.nClean).toBe(10)
+    expect(snap.market).toBe(24.5)
+  })
+})
+
+describe('title matching for the Gem 4 Ponyta chase', () => {
+  const required = ['ponyta', 'gem|cbb4c', '0107|07/07|01 07']
+  const exclude = ['psa', 'cgc', 'ace', 'graded', 'lot', 'sealed', 'packs', 'japanese']
+  const pass = [
+    'Ponyta 0107/07 SAR Chinese Exclusive Gem Pack Vol. 4 Full Art Holo NM [US Ship]',
+    'Pokemon Chinese Gem Pack Vol.4 Ponyta Exclusive CBB4C-01 07/07 Extended Art Case',
+    '2026 Pokemon S-Chinese exclusive Card Gem Pack Vol.4 ponyta CBB4C-0107/07 NM',
+    '2026 Pokémon TCG Exclusive Chinese Gem Vol.4 Ponyta CBB4C 01 07 Holo Card',
+    'Ponyta 01 07/07 - Pokémon TCG Gem Pack Vol 4 NM Chinese Exclusive Full Art Ungraded',
+  ]
+  const fail = [
+    'Ponyta 0106/07 Chinese Gem Pack Vol 4 Double Rare',
+    'Ponyta 0101/07 Gem Pack Vol.4 Common',
+    'Ponyta 0107/07 Gem Pack Vol 4 PSA 10',
+    'Ponyta 0107/07 Gem Pack Vol 4 CGC 10 Graded',
+    '3 Sealed Gem Pack Vol 4 Packs Ponyta 0107/07 not included',
+    'Eevee 0407/07 Chinese Gem Pack Vol 4 Full Art',
+  ]
+  it('keeps only the raw 0107/07 Ponyta', () => {
+    const snap = summarizeEbaySearch(
+      'q',
+      { itemSummaries: [...pass, ...fail].map((t) => item(t, '100')) },
+      { requiredWords: required, excludeWords: exclude, topN: 10 },
+    )
+    expect(snap.listings.map((l) => l.title)).toEqual(pass)
+  })
+})
