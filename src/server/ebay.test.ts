@@ -92,3 +92,12 @@ describe('summarizeEbaySearch (algorithm v1)', () => {
     expect(snap.confidence).toBe('low')
   })
 })
+
+describe('ebayKeyHints', () => {
+  it('spots sandbox, swapped and malformed keys', async () => {
+    const { ebayKeyHints } = await import('./ebay')
+    expect(ebayKeyHints('Ebi-Track-SBX-1234-5678', 'SBX-abcd').join(' ')).toMatch(/Sandbox/)
+    expect(ebayKeyHints('PRD-abcd', 'Ebi-Track-PRD-1234').join(' ')).toMatch(/swapped/)
+    expect(ebayKeyHints('Ebi-Track-PRD-1234-5678', 'PRD-abcd-1234').join(' ')).toMatch(/switched the keyset on/)
+  })
+})

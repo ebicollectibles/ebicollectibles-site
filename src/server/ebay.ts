@@ -15,16 +15,39 @@ const SCOPE = 'https://api.ebay.com/oauth/api_scope'
 
 let cachedToken: { token: string; expiresAt: number } | null = null
 
+// Secrets pasted into a dashboard often pick up spaces, line breaks or
+// quotes; strip them so a copy-paste slip doesn't break auth.
+function cleanSecret(v: string | undefined): string {
+  return (v ?? '').trim().replace(/^['"]|['"]$/g, '').trim()
+}
+
 export function isEbayConfigured(): boolean {
-  return !!process.env.EBAY_CLIENT_ID && !!process.env.EBAY_CLIENT_SECRET
+  return !!cleanSecret(process.env.EBAY_CLIENT_ID) && !!cleanSecret(process.env.EBAY_CLIENT_SECRET)
+}
+
+// Format hints only (never the values themselves) for when eBay rejects
+// the keys. Production App IDs contain "-PRD-", Production Cert IDs start
+// with "PRD-"; Sandbox ones use "SBX".
+export function ebayKeyHints(id: string, secret: string): string[] {
+  const hints: string[] = []
+  if (/SBX/i.test(id) || /^SBX-/i.test(secret)) hints.push('These look like Sandbox keys. Use the Production keyset.')
+  if (!/-PRD-/i.test(id)) hints.push('EBAY_CLIENT_ID does not look like a Production App ID (it should contain "-PRD-").')
+  if (!/^PRD-/i.test(secret)) hints.push('EBAY_CLIENT_SECRET does not look like a Production Cert ID (it should start with "PRD-").')
+  if (/^PRD-/i.test(id) && /-PRD-/i.test(secret)) hints.push('The two keys look swapped.')
+  if (hints.length === 0) {
+    hints.push(
+      'Both keys look like Production keys, so eBay may not have switched the keyset on yet (check the Marketplace Account Deletion notice on the keyset), or one key was copied incompletely.',
+    )
+  }
+  return hints
 }
 
 async function getAppToken(): Promise<string> {
   const now = Date.now()
   if (cachedToken && cachedToken.expiresAt - 60_000 > now) return cachedToken.token
 
-  const id = process.env.EBAY_CLIENT_ID
-  const secret = process.env.EBAY_CLIENT_SECRET
+  const id = cleanSecret(process.env.EBAY_CLIENT_ID)
+  const secret = cleanSecret(process.env.EBAY_CLIENT_SECRET)
   if (!id || !secret) throw new Error('eBay API keys are not set (EBAY_CLIENT_ID / EBAY_CLIENT_SECRET).')
 
   const res = await fetch(TOKEN_URL, {
@@ -37,7 +60,8 @@ async function getAppToken(): Promise<string> {
   })
   if (!res.ok) {
     const text = await res.text().catch(() => '')
-    throw new Error(`eBay token request failed (${res.status}): ${text.slice(0, 200)}`)
+    const hint = res.status === 401 ? ` ${ebayKeyHints(id, secret).join(' ')}` : ''
+    throw new Error(`eBay token request failed (${res.status}): ${text.slice(0, 200)}${hint}`)
   }
   const json = (await res.json()) as { access_token?: string; expires_in?: number }
   if (!json.access_token) throw new Error('eBay token response had no access_token.')
