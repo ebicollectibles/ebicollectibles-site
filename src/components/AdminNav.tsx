@@ -47,6 +47,9 @@ export function AdminNav() {
       <Link to="/admin/marketplace-orders" style={navLinkStyle}>
         Marketplace
       </Link>
+      <Link to="/admin/price-tracker" style={navLinkStyle}>
+        Price Tracker
+      </Link>
       <Link to="/admin/customers" style={navLinkStyle}>
         Customers
       </Link>

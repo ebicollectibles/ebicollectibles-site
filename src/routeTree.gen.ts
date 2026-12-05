@@ -44,6 +44,7 @@ import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminMarketplaceOrdersRouteImport } from './routes/admin/marketplace-orders'
 import { Route as AdminNewAndUpcomingRouteImport } from './routes/admin/new-and-upcoming'
 import { Route as AdminNotifyMeRouteImport } from './routes/admin/notify-me'
+import { Route as AdminPriceTrackerRouteImport } from './routes/admin/price-tracker'
 import { Route as AdminSecurityRouteImport } from './routes/admin/security'
 import { Route as AdminShopOrderRouteImport } from './routes/admin/shop-order'
 import { Route as AdminSubscribersRouteImport } from './routes/admin/subscribers'
@@ -465,6 +466,11 @@ const AdminNewAndUpcomingRoute = AdminNewAndUpcomingRouteImport.update({
 const AdminNotifyMeRoute = AdminNotifyMeRouteImport.update({
   id: '/admin/notify-me',
   path: '/admin/notify-me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPriceTrackerRoute = AdminPriceTrackerRouteImport.update({
+  id: '/admin/price-tracker',
+  path: '/admin/price-tracker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminSecurityRoute = AdminSecurityRouteImport.update({
@@ -1932,6 +1938,7 @@ export interface FileRoutesByFullPath {
   '/admin/marketplace-orders': typeof AdminMarketplaceOrdersRoute
   '/admin/new-and-upcoming': typeof AdminNewAndUpcomingRoute
   '/admin/notify-me': typeof AdminNotifyMeRoute
+  '/admin/price-tracker': typeof AdminPriceTrackerRoute
   '/admin/security': typeof AdminSecurityRoute
   '/admin/shop-order': typeof AdminShopOrderRoute
   '/admin/subscribers': typeof AdminSubscribersRoute
@@ -2216,6 +2223,7 @@ export interface FileRoutesByTo {
   '/admin/marketplace-orders': typeof AdminMarketplaceOrdersRoute
   '/admin/new-and-upcoming': typeof AdminNewAndUpcomingRoute
   '/admin/notify-me': typeof AdminNotifyMeRoute
+  '/admin/price-tracker': typeof AdminPriceTrackerRoute
   '/admin/security': typeof AdminSecurityRoute
   '/admin/shop-order': typeof AdminShopOrderRoute
   '/admin/subscribers': typeof AdminSubscribersRoute
@@ -2501,6 +2509,7 @@ export interface FileRoutesById {
   '/admin/marketplace-orders': typeof AdminMarketplaceOrdersRoute
   '/admin/new-and-upcoming': typeof AdminNewAndUpcomingRoute
   '/admin/notify-me': typeof AdminNotifyMeRoute
+  '/admin/price-tracker': typeof AdminPriceTrackerRoute
   '/admin/security': typeof AdminSecurityRoute
   '/admin/shop-order': typeof AdminShopOrderRoute
   '/admin/subscribers': typeof AdminSubscribersRoute
@@ -2787,6 +2796,7 @@ export interface FileRouteTypes {
     | '/admin/marketplace-orders'
     | '/admin/new-and-upcoming'
     | '/admin/notify-me'
+    | '/admin/price-tracker'
     | '/admin/security'
     | '/admin/shop-order'
     | '/admin/subscribers'
@@ -3071,6 +3081,7 @@ export interface FileRouteTypes {
     | '/admin/marketplace-orders'
     | '/admin/new-and-upcoming'
     | '/admin/notify-me'
+    | '/admin/price-tracker'
     | '/admin/security'
     | '/admin/shop-order'
     | '/admin/subscribers'
@@ -3355,6 +3366,7 @@ export interface FileRouteTypes {
     | '/admin/marketplace-orders'
     | '/admin/new-and-upcoming'
     | '/admin/notify-me'
+    | '/admin/price-tracker'
     | '/admin/security'
     | '/admin/shop-order'
     | '/admin/subscribers'
@@ -3640,6 +3652,7 @@ export interface RootRouteChildren {
   AdminMarketplaceOrdersRoute: typeof AdminMarketplaceOrdersRoute
   AdminNewAndUpcomingRoute: typeof AdminNewAndUpcomingRoute
   AdminNotifyMeRoute: typeof AdminNotifyMeRoute
+  AdminPriceTrackerRoute: typeof AdminPriceTrackerRoute
   AdminSecurityRoute: typeof AdminSecurityRoute
   AdminShopOrderRoute: typeof AdminShopOrderRoute
   AdminSubscribersRoute: typeof AdminSubscribersRoute
@@ -4136,6 +4149,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/notify-me'
       fullPath: '/admin/notify-me'
       preLoaderRoute: typeof AdminNotifyMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/price-tracker': {
+      id: '/admin/price-tracker'
+      path: '/admin/price-tracker'
+      fullPath: '/admin/price-tracker'
+      preLoaderRoute: typeof AdminPriceTrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/security': {
@@ -5904,6 +5924,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminMarketplaceOrdersRoute: AdminMarketplaceOrdersRoute,
   AdminNewAndUpcomingRoute: AdminNewAndUpcomingRoute,
   AdminNotifyMeRoute: AdminNotifyMeRoute,
+  AdminPriceTrackerRoute: AdminPriceTrackerRoute,
   AdminSecurityRoute: AdminSecurityRoute,
   AdminShopOrderRoute: AdminShopOrderRoute,
   AdminSubscribersRoute: AdminSubscribersRoute,
