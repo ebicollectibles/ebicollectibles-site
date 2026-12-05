@@ -38,7 +38,7 @@ export const CS6_5: SwshBlogSet = {
   headlineNote:
     "Hatterene VMAX is the Special Art Rare Pokémon, Regidrago V has a full art and an alternate art, and Gardenia's Vigor prints at four rarities, up to a Special Art Rare and a rainbow. Articuno is the Chinese Exclusive.",
   take:
-    "Victory Stars is the last enhanced pack set of the series, led by a Hatterene VMAX Special Art Rare, with Regidrago and Alolan Vulpix VSTAR among its rainbow cards. One Chinese Exclusive and a short card list make it a neat set to finish.",
+    "Victory Stars is the last enhanced pack set of the series, with a Hatterene VMAX Special Art Rare at the top, with Regidrago and Alolan Vulpix VSTAR among its rainbow cards. One Chinese Exclusive and a short card list make it a neat set to finish.",
   ladderNames: [
     'Regidrago V',
     'Regidrago VSTAR',

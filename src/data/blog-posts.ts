@@ -65,7 +65,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-pokemon-cards-for-beginners',
     title: 'Chinese Pokémon Cards for Beginners: Where to Start (2026)',
     excerpt:
-      'New to Chinese Pokémon cards? What they are, which box to open first and why we start beginners on Gem Packs: 4 holo cards a pack and a guaranteed Rare or better in every one. Plus how to read your pulls and spot a fake.',
+      'New to Chinese Pokémon cards? What they are, which box to open first and why we start beginners on Gem Packs: 4 holo cards a pack, a guaranteed Rare or better in every one, and chase cards like Misty\'s Psyduck and Applin. Plus how to read your pulls and spot a fake.',
     seoTitle: 'Chinese Pokémon Cards for Beginners: Where to Start in 2026',
     seoDescription:
       'Chinese Pokémon cards for beginners: Gem Pack vs slim vs jumbo boxes, guaranteed hits, the best first box, reading your pulls and spotting fakes.',
@@ -97,7 +97,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-pokemon-sword-shield-sets-in-order',
     title: 'Every Simplified Chinese Sword & Shield Pokémon Set in Order (2023–2024)',
     excerpt:
-      'A release timeline of the Simplified Chinese Pokémon TCG Sword & Shield era, from Dynamax Clash in 2023 to Victory Stars in 2024: main expansions and enhanced pack sets, with dates, set codes and card counts.',
+      'A release timeline of the Simplified Chinese Pokémon TCG Sword & Shield era, from Dynamax Clash in 2023 to Victory Stars in 2024, home to Charizard VMAX, Umbreon VMAX and Radiant Charizard: main expansions and enhanced pack sets, with dates, set codes and card counts.',
     seoTitle: 'Chinese Sword & Shield Pokémon Sets in Order (CS1a–CS6.5)',
     seoDescription:
       'Simplified Chinese Sword & Shield Pokémon TCG sets in release order, CS1a to CS6.5: dates, set codes, card counts and Chinese Exclusives for every set.',
@@ -114,7 +114,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-exclusive-pokemon-cards',
     title: 'Every Chinese Exclusive Pokémon Card, Set by Set',
     excerpt:
-      'Every card our Simplified Chinese set lists mark as a Chinese Exclusive, grouped by set and newest first, with card numbers, rarities and a link to each card.',
+      'Every card our Simplified Chinese set lists mark as a Chinese Exclusive, including Misty\'s Psyduck, Applin, Ponyta and Captain Pikachu, grouped by set and newest first, with card numbers, rarities and a link to each card.',
     seoTitle: 'Chinese Exclusive Pokémon Cards: Full List by Set',
     seoDescription:
       'Every Chinese Exclusive Pokémon card in the Simplified Chinese TCG, set by set: Gem Packs, CSV main sets and Collect 151, with numbers, rarities and images.',
@@ -451,7 +451,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-coin-set-release-news',
     title: "Chinese Eevee and Friends Coin Set: A Terastal Gathering Pack, a Holo Card and a Coin, 9 Versions",
     excerpt:
-      "Pokémon China's Eevee and Friends Coin Set released on June 12, 2026, with Terastal Gathering. This post covers what is in it: one Terastal Gathering pack, a holo card and a coin in nine versions, with the official 1% gold hidden coin rate.",
+      "Pokémon China's Eevee and Friends Coin Set released on June 12, 2026, with Terastal Gathering. This post covers what is in it: one Terastal Gathering pack, a holo card and a coin in nine versions, from Eevee to Umbreon and Sylveon, with the official 1% gold hidden coin rate.",
     seoTitle: "Chinese Eevee Coin Set: Contents, 9 Versions & Gold Hidden Coin",
     seoDescription:
       "The Chinese Eevee and Friends Coin Set: 1 Terastal Gathering pack, a matching holo card and 1 of 10 coins per Pokémon, with the 1% gold coin rate.",
@@ -467,7 +467,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-collection-gift-box-release-news',
     title: "Chinese Eevee and Friends Collection Goods Gift Box: 2 Terastal Gathering Packs, a Damage Counter Box and a Magnet",
     excerpt:
-      "Pokémon China's Eevee and Friends Collection Goods Gift Box released on June 12, 2026, with Terastal Gathering. This post covers what is in it: two Terastal Gathering packs and a matching damage counter box and metal magnet, in nine versions, with the official hidden and super hidden rates.",
+      "Pokémon China's Eevee and Friends Collection Goods Gift Box released on June 12, 2026, with Terastal Gathering. This post covers what is in it: two Terastal Gathering packs and a matching damage counter box and metal magnet, in nine versions from Eevee to Umbreon and Sylveon, with the official hidden and super hidden rates.",
     seoTitle: "Chinese Eevee Collection Goods Gift Box: Contents & Hidden Odds",
     seoDescription:
       "The Chinese Eevee and Friends Collection Goods Gift Box: 2 Terastal Gathering packs, a damage counter box and a magnet, 7.5% hidden and 2.5% super hidden.",
@@ -499,7 +499,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-set-gift-box-release-news',
     title: "Chinese Eevee and Friends Set Gift Box: 8 Terastal Gathering Packs, a Binder and 64 Sleeves, 9 Versions",
     excerpt:
-      "Pokémon China's Eevee and Friends Set Gift Box released on June 12, 2026, with Terastal Gathering, in nine versions. This post covers what is in each one: 8 Terastal Gathering packs, a collection binder and 64 sleeves in that Pokémon's design.",
+      "Pokémon China's Eevee and Friends Set Gift Box released on June 12, 2026, with Terastal Gathering, in nine versions. This post covers what is in each one: 8 Terastal Gathering packs, a collection binder and 64 sleeves in that Pokémon's design, from Eevee to Umbreon and Sylveon.",
     seoTitle: "Chinese Eevee Set Gift Box: Binder, Sleeves & 8 Packs",
     seoDescription:
       "The Chinese Eevee and Friends Set Gift Box: 8 Terastal Gathering packs, a binder and 64 sleeves for Eevee or any of its 8 evolutions. All 9 versions.",
@@ -2034,7 +2034,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-clash-thunder-release-news',
     title: 'Dynamax Clash: Thunder (CS1a) Set Overview: Pikachu VMAX, Packs and Every Rarity',
     excerpt:
-      'Dynamax Clash: Thunder (CS1aC) is the Water, Lightning, Psychic and Fighting half of Dynamax Clash, which started the Simplified Chinese Sword & Shield series on May 19, 2023. How it was sold, its 217 cards and every rarity.',
+      'Dynamax Clash: Thunder (CS1aC) is the Water, Lightning, Psychic and Fighting half of Dynamax Clash, which started the Simplified Chinese Sword & Shield series on May 19, 2023. The headline card is Pikachu VMAX. How it was sold, its 217 cards and every rarity.',
     seoTitle: 'Pokémon Dynamax Clash: Thunder (CS1aC) Set Overview',
     seoDescription:
       'Simplified Chinese Dynamax Clash: Thunder (CS1aC), May 19, 2023: 5-card and 25-card packs, 217 cards, every rarity and the English sets its cards come from.',
@@ -2066,7 +2066,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-clash-thunder-set-guide',
     title: 'Dynamax Clash: Thunder Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Dynamax Clash: Thunder (CS1aC), from the gold Ultra Rares and rainbow Hyper Rares to the Shiny cards, plus how the numbers work and the 329-card master set.',
+      'Every secret card in Dynamax Clash: Thunder (CS1aC), including Pikachu VMAX, from the gold Ultra Rares and rainbow Hyper Rares to the Shiny cards, plus how the numbers work and the 329-card master set.',
     seoTitle: 'Dynamax Clash: Thunder (CS1aC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Dynamax Clash: Thunder (CS1aC) set guide: every Ultra Rare, Hyper Rare, Super Rare and Shiny card, the numbering and the 329-card master set.',
@@ -2082,7 +2082,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-clash-flame-release-news',
     title: 'Dynamax Clash: Flame (CS1b) Set Overview: Cinderace VMAX, Packs and Every Rarity',
     excerpt:
-      'Dynamax Clash: Flame (CS1bC) is the Grass, Fire, Darkness and Metal half of Dynamax Clash, released in mainland China on May 19, 2023. How it was sold, its 199 cards and every rarity.',
+      'Dynamax Clash: Flame (CS1bC) is the Grass, Fire, Darkness and Metal half of Dynamax Clash, released in mainland China on May 19, 2023. Headline cards include Cinderace VMAX, Zacian V and Zamazenta V. How it was sold, its 199 cards and every rarity.',
     seoTitle: 'Pokémon Dynamax Clash: Flame (CS1bC) Set Overview',
     seoDescription:
       'Simplified Chinese Dynamax Clash: Flame (CS1bC), May 19, 2023: 5-card and 25-card packs, 199 cards, every rarity and the English sets its cards come from.',
@@ -2114,7 +2114,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-clash-flame-set-guide',
     title: 'Dynamax Clash: Flame Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Dynamax Clash: Flame (CS1bC), from the gold Ultra Rares and rainbow Hyper Rares to the Shiny cards, plus how the numbers work and the 315-card master set.',
+      'Every secret card in Dynamax Clash: Flame (CS1bC), including Cinderace VMAX, Zacian V and Zamazenta V, from the gold Ultra Rares and rainbow Hyper Rares to the Shiny cards, plus how the numbers work and the 315-card master set.',
     seoTitle: 'Dynamax Clash: Flame (CS1bC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Dynamax Clash: Flame (CS1bC) set guide: every Ultra Rare, Hyper Rare, Super Rare and Shiny card, the numbering and the 315-card master set.',
@@ -2130,7 +2130,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-tactics-release-news',
     title: 'Dynamax Tactics (CS1.5) Set Overview: Dragapult VMAX, Packs and Every Rarity',
     excerpt:
-      'Dynamax Tactics (CS1.5C) is the Simplified Chinese enhanced pack set that followed Dynamax Clash, released on June 28, 2023. How it was sold, its 96 cards and every rarity.',
+      'Dynamax Tactics (CS1.5C) is the Simplified Chinese enhanced pack set that followed Dynamax Clash, released on June 28, 2023. Headline cards include Dragapult VMAX and Galarian Perrserker. How it was sold, its 96 cards and every rarity.',
     seoTitle: 'Pokémon Dynamax Tactics (CS1.5C) Set Overview',
     seoDescription:
       'Simplified Chinese Dynamax Tactics (CS1.5C), June 28, 2023: 6-card enhanced packs, 96 cards, every rarity and the English sets its cards come from.',
@@ -2162,7 +2162,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-tactics-set-guide',
     title: 'Dynamax Tactics Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Dynamax Tactics (CS1.5C), from the gold Ultra Rares and rainbow Hyper Rares to the Shiny cards, plus how the numbers work and the 141-card master set.',
+      'Every secret card in Dynamax Tactics (CS1.5C), including Dragapult VMAX and Galarian Perrserker, from the gold Ultra Rares and rainbow Hyper Rares to the Shiny cards, plus how the numbers work and the 141-card master set.',
     seoTitle: 'Dynamax Tactics (CS1.5C) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Dynamax Tactics (CS1.5C) set guide: every Ultra Rare, Hyper Rare, Super Rare and Shiny card, the numbering and the 141-card master set.',
@@ -2178,7 +2178,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/vivid-portrayals-obsidian-release-news',
     title: 'Vivid Portrayals: Obsidian (CS2a) Set Overview: Charizard VMAX, Packs and Every Rarity',
     excerpt:
-      'Vivid Portrayals: Obsidian (CS2aC) is the Grass, Fire, Fighting and Metal half of Vivid Portrayals, released in mainland China on August 18, 2023. How it was sold, its 143 cards and every rarity.',
+      'Vivid Portrayals: Obsidian (CS2aC) is the Grass, Fire, Fighting and Metal half of Vivid Portrayals, released in mainland China on August 18, 2023. Headline cards include Charizard VMAX, Snorlax and Rayquaza. How it was sold, its 143 cards and every rarity.',
     seoTitle: 'Pokémon Vivid Portrayals: Obsidian (CS2aC) Set Overview',
     seoDescription:
       'Simplified Chinese Vivid Portrayals: Obsidian (CS2aC), August 18, 2023: 5-card and 25-card packs, 143 cards, every rarity and the English sets its cards come from.',
@@ -2210,7 +2210,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/vivid-portrayals-obsidian-set-guide',
     title: 'Vivid Portrayals: Obsidian Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Vivid Portrayals: Obsidian (CS2aC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 241-card master set.',
+      'Every secret card in Vivid Portrayals: Obsidian (CS2aC), including Charizard VMAX, Snorlax and Rayquaza, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 241-card master set.',
     seoTitle: 'Vivid Portrayals: Obsidian (CS2aC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Vivid Portrayals: Obsidian (CS2aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 241-card master set.',
@@ -2226,7 +2226,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/vivid-portrayals-indigo-release-news',
     title: 'Vivid Portrayals: Indigo (CS2b) Set Overview: Eternatus VMAX, Packs and Every Rarity',
     excerpt:
-      'Vivid Portrayals: Indigo (CS2bC) is the Water, Lightning, Psychic and Darkness half of Vivid Portrayals, released in mainland China on August 18, 2023. How it was sold, its 143 cards and every rarity.',
+      'Vivid Portrayals: Indigo (CS2bC) is the Water, Lightning, Psychic and Darkness half of Vivid Portrayals, released in mainland China on August 18, 2023. Headline cards include Eternatus VMAX, Crobat VMAX and Zacian. How it was sold, its 143 cards and every rarity.',
     seoTitle: 'Pokémon Vivid Portrayals: Indigo (CS2bC) Set Overview',
     seoDescription:
       'Simplified Chinese Vivid Portrayals: Indigo (CS2bC), August 18, 2023: 5-card and 25-card packs, 143 cards, every rarity and the English sets its cards come from.',
@@ -2258,7 +2258,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/vivid-portrayals-indigo-set-guide',
     title: 'Vivid Portrayals: Indigo Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Vivid Portrayals: Indigo (CS2bC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 241-card master set.',
+      'Every secret card in Vivid Portrayals: Indigo (CS2bC), including Eternatus VMAX, Crobat VMAX and Zacian, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 241-card master set.',
     seoTitle: 'Vivid Portrayals: Indigo (CS2bC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Vivid Portrayals: Indigo (CS2bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 241-card master set.',
@@ -2274,7 +2274,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brilliant-counterattack-release-news',
     title: 'Brilliant Counterattack (CS2.5) Set Overview: Togekiss VMAX, Packs and Every Rarity',
     excerpt:
-      'Brilliant Counterattack (CS2.5C) is the Simplified Chinese enhanced pack set that followed Vivid Portrayals, released on September 29, 2023. How it was sold, its 79 cards and every rarity.',
+      'Brilliant Counterattack (CS2.5C) is the Simplified Chinese enhanced pack set that followed Vivid Portrayals, released on September 29, 2023. Headline cards include Togekiss VMAX, Aegislash VMAX and Ditto VMAX. How it was sold, its 79 cards and every rarity.',
     seoTitle: 'Pokémon Brilliant Counterattack (CS2.5C) Set Overview',
     seoDescription:
       'Simplified Chinese Brilliant Counterattack (CS2.5C), September 29, 2023: 6-card enhanced packs, 79 cards, every rarity and the English sets its cards come from.',
@@ -2306,7 +2306,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brilliant-counterattack-set-guide',
     title: 'Brilliant Counterattack Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Brilliant Counterattack (CS2.5C), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 126-card master set.',
+      'Every secret card in Brilliant Counterattack (CS2.5C), including Togekiss VMAX, Aegislash VMAX and Ditto VMAX, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 126-card master set.',
     seoTitle: 'Brilliant Counterattack (CS2.5C) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Brilliant Counterattack (CS2.5C) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 126-card master set.',
@@ -2322,7 +2322,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/primordial-arts-overgrow-release-news',
     title: 'Primordial Arts: Overgrow (CS3a) Set Overview: Venusaur VMAX, Packs and Every Rarity',
     excerpt:
-      'Primordial Arts: Overgrow (CS3aC) is the Single Strike half of Primordial Arts, released in mainland China on November 17, 2023. How it was sold, its 184 cards and every rarity.',
+      'Primordial Arts: Overgrow (CS3aC) is the Single Strike half of Primordial Arts, released in mainland China on November 17, 2023. Headline cards include Venusaur VMAX, Single Strike Urshifu VMAX and Shadow Rider Calyrex VMAX. How it was sold, its 184 cards and every rarity.',
     seoTitle: 'Pokémon Primordial Arts: Overgrow (CS3aC) Set Overview',
     seoDescription:
       'Simplified Chinese Primordial Arts: Overgrow (CS3aC), November 17, 2023: 5-card and 25-card packs, 184 cards, every rarity and the English sets its cards come from.',
@@ -2354,7 +2354,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/primordial-arts-overgrow-set-guide',
     title: 'Primordial Arts: Overgrow Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Primordial Arts: Overgrow (CS3aC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 290-card master set.',
+      'Every secret card in Primordial Arts: Overgrow (CS3aC), including Venusaur VMAX, Single Strike Urshifu VMAX and Shadow Rider Calyrex VMAX, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 290-card master set.',
     seoTitle: 'Primordial Arts: Overgrow (CS3aC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Primordial Arts: Overgrow (CS3aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 290-card master set.',
@@ -2370,7 +2370,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/primordial-arts-torrent-release-news',
     title: 'Primordial Arts: Torrent (CS3b) Set Overview: Blastoise VMAX, Packs and Every Rarity',
     excerpt:
-      'Primordial Arts: Torrent (CS3bC) is the Rapid Strike half of Primordial Arts, released in mainland China on November 17, 2023. How it was sold, its 179 cards and every rarity.',
+      'Primordial Arts: Torrent (CS3bC) is the Rapid Strike half of Primordial Arts, released in mainland China on November 17, 2023. Headline cards include Blastoise VMAX, Rapid Strike Urshifu VMAX and Ice Rider Calyrex VMAX. How it was sold, its 179 cards and every rarity.',
     seoTitle: 'Pokémon Primordial Arts: Torrent (CS3bC) Set Overview',
     seoDescription:
       'Simplified Chinese Primordial Arts: Torrent (CS3bC), November 17, 2023: 5-card and 25-card packs, 179 cards, every rarity and the English sets its cards come from.',
@@ -2402,7 +2402,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/primordial-arts-torrent-set-guide',
     title: 'Primordial Arts: Torrent Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Primordial Arts: Torrent (CS3bC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 283-card master set.',
+      'Every secret card in Primordial Arts: Torrent (CS3bC), including Blastoise VMAX, Rapid Strike Urshifu VMAX and Ice Rider Calyrex VMAX, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 283-card master set.',
     seoTitle: 'Primordial Arts: Torrent (CS3bC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Primordial Arts: Torrent (CS3bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 283-card master set.',
@@ -2418,7 +2418,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/scorching-skies-release-news',
     title: 'Scorching Skies (CS3.5) Set Overview: Victini VMAX, Packs and Every Rarity',
     excerpt:
-      'Scorching Skies (CS3.5C) is the Simplified Chinese enhanced pack set that followed Primordial Arts, released on January 5, 2024. How it was sold, its 90 cards and every rarity.',
+      'Scorching Skies (CS3.5C) is the Simplified Chinese enhanced pack set that followed Primordial Arts, released on January 5, 2024. Headline cards include Victini VMAX, Galarian Moltres V and Empoleon V. How it was sold, its 90 cards and every rarity.',
     seoTitle: 'Pokémon Scorching Skies (CS3.5C) Set Overview',
     seoDescription:
       'Simplified Chinese Scorching Skies (CS3.5C), January 5, 2024: 6-card enhanced packs, 90 cards, every rarity and the English sets its cards come from.',
@@ -2450,7 +2450,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/scorching-skies-set-guide',
     title: 'Scorching Skies Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Scorching Skies (CS3.5C), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 147-card master set.',
+      'Every secret card in Scorching Skies (CS3.5C), including Victini VMAX, Galarian Moltres V and Empoleon V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 147-card master set.',
     seoTitle: 'Scorching Skies (CS3.5C) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Scorching Skies (CS3.5C) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 147-card master set.',
@@ -2466,7 +2466,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/nine-colors-gathering-friends-release-news',
     title: 'Nine Colors Gathering: Friends (CS4a) Set Overview: Umbreon VMAX, Packs and Every Rarity',
     excerpt:
-      'Nine Colors Gathering: Friends (CS4aC) is the Eevee half of Nine Colors Gathering, released in mainland China on March 1, 2024. How it was sold, its 184 cards and every rarity.',
+      'Nine Colors Gathering: Friends (CS4aC) is the Eevee half of Nine Colors Gathering, released in mainland China on March 1, 2024. Headline cards include Umbreon VMAX, Sylveon VMAX and Leafeon VMAX. How it was sold, its 184 cards and every rarity.',
     seoTitle: 'Pokémon Nine Colors Gathering: Friends (CS4aC) Set Overview',
     seoDescription:
       'Simplified Chinese Nine Colors Gathering: Friends (CS4aC), March 1, 2024: 5-card and 25-card packs, 184 cards, every rarity and where its cards come from.',
@@ -2498,7 +2498,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/nine-colors-gathering-friends-set-guide',
     title: 'Nine Colors Gathering: Friends Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Nine Colors Gathering: Friends (CS4aC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 295-card master set.',
+      'Every secret card in Nine Colors Gathering: Friends (CS4aC), including Umbreon VMAX, Sylveon VMAX and Leafeon VMAX, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 295-card master set.',
     seoTitle: 'Nine Colors Gathering: Friends (CS4aC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Nine Colors Gathering: Friends (CS4aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 295-card master set.',
@@ -2514,7 +2514,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/nine-colors-gathering-origin-release-news',
     title: 'Nine Colors Gathering: Origin (CS4b) Set Overview: Mew VMAX, Packs and Every Rarity',
     excerpt:
-      'Nine Colors Gathering: Origin (CS4bC) is the Fusion Strike half of Nine Colors Gathering, released in mainland China on March 1, 2024. How it was sold, its 177 cards and every rarity.',
+      'Nine Colors Gathering: Origin (CS4bC) is the Fusion Strike half of Nine Colors Gathering, released in mainland China on March 1, 2024. Headline cards include Mew VMAX, Rayquaza VMAX and Genesect V. How it was sold, its 177 cards and every rarity.',
     seoTitle: 'Pokémon Nine Colors Gathering: Origin (CS4bC) Set Overview',
     seoDescription:
       'Simplified Chinese Nine Colors Gathering: Origin (CS4bC), March 1, 2024: 5-card and 25-card packs, 177 cards, every rarity and where its cards come from.',
@@ -2546,7 +2546,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/nine-colors-gathering-origin-set-guide',
     title: 'Nine Colors Gathering: Origin Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Nine Colors Gathering: Origin (CS4bC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 288-card master set.',
+      'Every secret card in Nine Colors Gathering: Origin (CS4bC), including Mew VMAX, Rayquaza VMAX and Genesect V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 288-card master set.',
     seoTitle: 'Nine Colors Gathering: Origin (CS4bC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Nine Colors Gathering: Origin (CS4bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 288-card master set.',
@@ -2562,7 +2562,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/final-flame-dance-release-news',
     title: 'Final Flame Dance (CS4.5) Set Overview: Inteleon VMAX, Packs and Every Rarity',
     excerpt:
-      'Final Flame Dance (CS4.5C) is the Simplified Chinese enhanced pack set that followed Nine Colors Gathering, released on April 26, 2024. How it was sold, its 83 cards and every rarity.',
+      'Final Flame Dance (CS4.5C) is the Simplified Chinese enhanced pack set that followed Nine Colors Gathering, released on April 26, 2024. Headline cards include Inteleon VMAX, Dragonite V and Noivern V. How it was sold, its 83 cards and every rarity.',
     seoTitle: 'Pokémon Final Flame Dance (CS4.5C) Set Overview',
     seoDescription:
       'Simplified Chinese Final Flame Dance (CS4.5C), April 26, 2024: 6-card enhanced packs, 83 cards, every rarity and the English sets its cards come from.',
@@ -2594,7 +2594,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/final-flame-dance-set-guide',
     title: 'Final Flame Dance Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Final Flame Dance (CS4.5C), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 136-card master set.',
+      'Every secret card in Final Flame Dance (CS4.5C), including Inteleon VMAX, Dragonite V and Noivern V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 136-card master set.',
     seoTitle: 'Final Flame Dance (CS4.5C) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Final Flame Dance (CS4.5C) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 136-card master set.',
@@ -2610,7 +2610,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brave-stars-charm-release-news',
     title: 'Brave Stars: Charm (CS5a) Set Overview: Hisuian Typhlosion VSTAR, Packs and Every Rarity',
     excerpt:
-      'Brave Stars: Charm (CS5aC) is the Fire, Lightning, Psychic and Darkness half of Brave Stars, released in mainland China on June 18, 2024. How it was sold, its 176 cards and every rarity.',
+      'Brave Stars: Charm (CS5aC) is the Fire, Lightning, Psychic and Darkness half of Brave Stars, released in mainland China on June 18, 2024. Headline cards include Hisuian Typhlosion VSTAR, Charizard V and Arceus VSTAR. How it was sold, its 176 cards and every rarity.',
     seoTitle: 'Pokémon Brave Stars: Charm (CS5aC) Set Overview',
     seoDescription:
       'Simplified Chinese Brave Stars: Charm (CS5aC), June 18, 2024: 5-card and 25-card packs, 176 cards, every rarity and the English sets its cards come from.',
@@ -2642,7 +2642,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brave-stars-charm-set-guide',
     title: 'Brave Stars: Charm Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Brave Stars: Charm (CS5aC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 275-card master set.',
+      'Every secret card in Brave Stars: Charm (CS5aC), including Hisuian Typhlosion VSTAR, Charizard V and Arceus VSTAR, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 275-card master set.',
     seoTitle: 'Brave Stars: Charm (CS5aC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Brave Stars: Charm (CS5aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 275-card master set.',
@@ -2658,7 +2658,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brave-stars-brave-release-news',
     title: 'Brave Stars: Brave (CS5b) Set Overview: Lucario VSTAR, Packs and Every Rarity',
     excerpt:
-      'Brave Stars: Brave (CS5bC) is the Grass, Water, Fighting and Metal half of Brave Stars, released in mainland China on June 18, 2024. How it was sold, its 178 cards and every rarity.',
+      'Brave Stars: Brave (CS5bC) is the Grass, Water, Fighting and Metal half of Brave Stars, released in mainland China on June 18, 2024. Headline cards include Lucario VSTAR, Suicune V and Lumineon V. How it was sold, its 178 cards and every rarity.',
     seoTitle: 'Pokémon Brave Stars: Brave (CS5bC) Set Overview',
     seoDescription:
       'Simplified Chinese Brave Stars: Brave (CS5bC), June 18, 2024: 5-card and 25-card packs, 178 cards, every rarity and the English sets its cards come from.',
@@ -2690,7 +2690,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brave-stars-brave-set-guide',
     title: 'Brave Stars: Brave Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Brave Stars: Brave (CS5bC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 280-card master set.',
+      'Every secret card in Brave Stars: Brave (CS5bC), including Lucario VSTAR, Suicune V and Lumineon V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 280-card master set.',
     seoTitle: 'Brave Stars: Brave (CS5bC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Brave Stars: Brave (CS5bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 280-card master set.',
@@ -2706,7 +2706,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-glory-release-news',
     title: 'Shadow of Glory (CS5.5) Set Overview: Hisuian Zoroark VSTAR, Packs and Every Rarity',
     excerpt:
-      'Shadow of Glory (CS5.5C) is the Simplified Chinese enhanced pack set that followed Brave Stars, released on August 2, 2024. How it was sold, its 89 cards and every rarity.',
+      'Shadow of Glory (CS5.5C) is the Simplified Chinese enhanced pack set that followed Brave Stars, released on August 2, 2024. Headline cards include Hisuian Zoroark VSTAR, Radiant Charizard and Radiant Blastoise. How it was sold, its 89 cards and every rarity.',
     seoTitle: 'Pokémon Shadow of Glory (CS5.5C) Set Overview',
     seoDescription:
       'Simplified Chinese Shadow of Glory (CS5.5C), August 2, 2024: 6-card enhanced packs, 89 cards, every rarity and the English sets its cards come from.',
@@ -2738,7 +2738,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-glory-set-guide',
     title: 'Shadow of Glory Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Shadow of Glory (CS5.5C), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 143-card master set.',
+      'Every secret card in Shadow of Glory (CS5.5C), including Hisuian Zoroark VSTAR, Radiant Charizard and Radiant Blastoise, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 143-card master set.',
     seoTitle: 'Shadow of Glory (CS5.5C) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Shadow of Glory (CS5.5C) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 143-card master set.',
@@ -2754,7 +2754,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-the-blue-sea-roar-release-news',
     title: 'Shadow of the Blue Sea: Roar (CS6a) Set Overview: Lugia V, Packs and Every Rarity',
     excerpt:
-      'Shadow of the Blue Sea: Roar (CS6aC) is the Grass, Fire, Lightning and Metal half of Shadow of the Blue Sea, released in mainland China on September 20, 2024. How it was sold, its 169 cards and every rarity.',
+      'Shadow of the Blue Sea: Roar (CS6aC) is the Grass, Fire, Lightning and Metal half of Shadow of the Blue Sea, released in mainland China on September 20, 2024. Headline cards include Lugia V, Raikou V and Entei V. How it was sold, its 169 cards and every rarity.',
     seoTitle: 'Pokémon Shadow of the Blue Sea: Roar (CS6aC) Set Overview',
     seoDescription:
       'Simplified Chinese Shadow of the Blue Sea: Roar (CS6aC), September 20, 2024: 5-card and 25-card packs, 169 cards, every rarity and where its cards come from.',
@@ -2786,7 +2786,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-the-blue-sea-roar-set-guide',
     title: 'Shadow of the Blue Sea: Roar Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Shadow of the Blue Sea: Roar (CS6aC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 277-card master set.',
+      'Every secret card in Shadow of the Blue Sea: Roar (CS6aC), including Lugia V, Raikou V and Entei V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 277-card master set.',
     seoTitle: 'Shadow of the Blue Sea: Roar (CS6aC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Shadow of the Blue Sea: Roar (CS6aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 277-card master set.',
@@ -2802,7 +2802,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-the-blue-sea-banish-release-news',
     title: 'Shadow of the Blue Sea: Banish (CS6b) Set Overview: Giratina V, Packs and Every Rarity',
     excerpt:
-      'Shadow of the Blue Sea: Banish (CS6bC) is the Water, Psychic, Fighting and Darkness half of Shadow of the Blue Sea, released in mainland China on September 20, 2024. How it was sold, its 172 cards and every rarity.',
+      'Shadow of the Blue Sea: Banish (CS6bC) is the Water, Psychic, Fighting and Darkness half of Shadow of the Blue Sea, released in mainland China on September 20, 2024. Headline cards include Giratina V, Regigigas VSTAR and Drapion V. How it was sold, its 172 cards and every rarity.',
     seoTitle: 'Pokémon Shadow of the Blue Sea: Banish (CS6bC) Set Overview',
     seoDescription:
       'Simplified Chinese Shadow of the Blue Sea: Banish (CS6bC), September 20, 2024: 5-card and 25-card packs, 172 cards, every rarity and where its cards come from.',
@@ -2834,7 +2834,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-the-blue-sea-banish-set-guide',
     title: 'Shadow of the Blue Sea: Banish Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Shadow of the Blue Sea: Banish (CS6bC), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 282-card master set.',
+      'Every secret card in Shadow of the Blue Sea: Banish (CS6bC), including Giratina V, Regigigas VSTAR and Drapion V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 282-card master set.',
     seoTitle: 'Shadow of the Blue Sea: Banish (CS6bC) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Shadow of the Blue Sea: Banish (CS6bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 282-card master set.',
@@ -2850,7 +2850,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/victory-stars-release-news',
     title: 'Victory Stars (CS6.5) Set Overview: Hatterene VMAX, Packs and Every Rarity',
     excerpt:
-      'Victory Stars (CS6.5C) is the Simplified Chinese enhanced pack set that followed Shadow of the Blue Sea, released on November 15, 2024. How it was sold, its 96 cards and every rarity.',
+      'Victory Stars (CS6.5C) is the Simplified Chinese enhanced pack set that followed Shadow of the Blue Sea, released on November 15, 2024. Headline cards include Hatterene VMAX, Regidrago V and Alolan Vulpix VSTAR. How it was sold, its 96 cards and every rarity.',
     seoTitle: 'Pokémon Victory Stars (CS6.5C) Set Overview',
     seoDescription:
       'Simplified Chinese Victory Stars (CS6.5C), November 15, 2024: 6-card enhanced packs, 96 cards, every rarity and the English sets its cards come from.',
@@ -2882,7 +2882,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/victory-stars-set-guide',
     title: 'Victory Stars Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Victory Stars (CS6.5C), from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 153-card master set.',
+      'Every secret card in Victory Stars (CS6.5C), including Hatterene VMAX, Regidrago V and Alolan Vulpix VSTAR, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 153-card master set.',
     seoTitle: 'Victory Stars (CS6.5C) Set Guide: Secret Cards',
     seoDescription:
       'Pokémon TCG Victory Stars (CS6.5C) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 153-card master set.',

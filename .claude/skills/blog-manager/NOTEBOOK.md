@@ -522,3 +522,13 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
 - 2026-12-03 (live post, owner OK "Go live"): added "promo" for search: SEO title "Starbucks China Pokémon Promo Cards: All 11 Lenticular Designs", SEO description, body ("lenticular promo cards"), and the 14 product rows renamed to "…Lenticular Promo Card(s)…" (Square item name unchanged). Headline left as approved.
 - 2026-12-03 (live post, owner "Do your suggestions"): slogans and names redrawn on Pikachu, Psyduck, Charmander, Eevee, Meowth, Mimikyu, Gengar (wm/cardtext.py, drawn corner brackets); blog images bumped to -v3; product photos for those 7 re-badged as *-v2-product-photo-badged.webp; headline now "Pokémon and Starbucks China Give Away 11 Lenticular Cards"; Square item renamed to match the listing (promo).
 - 2026-12-04 (live post, owner request): true-scale size comparison (standard Gem Vol. 3 Gengar 0307/07 vs Starbucks Gengar) added to Card details (size-compare-gengar-v1.webp); square badged version added to the listing gallery; branded 1080x1350 share infographic made (not on site). Size 68x95 mm is from a collector source, not an official spec.
+
+## Draft improvement pass (2026-12-05, owner: "do an improvement pass on my current drafts")
+80 drafts (26 standalone, 54 Sword & Shield template posts). Nothing turned live.
+- Rule check across all drafts (scratchpad lint.py): no em dashes, yuan prices, promises, raw URLs or third-party
+  sources in visible text; "first" hits are sequence facts only ("first of four releases"), kept.
+- Bait method applied to summaries: 36 Sword & Shield release-news/set-guide excerpts now name each set's top
+  Pokémon, taken from the set's own `headline` card list (Pokémon only, no Trainers); Chinese Exclusives list,
+  beginner guide, Sword & Shield timeline and three Eevee products now name star Pokémon. Every name checked
+  against repo data.
+- "led by" trimmed in 5 drafts (streamer post, Storm Emeralda x2, cs6-5, cs2b take).

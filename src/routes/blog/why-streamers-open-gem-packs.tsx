@@ -194,7 +194,7 @@ function WhyStreamersPost() {
             in the winner&rsquo;s order is the cheapest win a seller can hand out.
           </li>
           <li>
-            <strong>A chase chat understands.</strong> 28 full arts, about 1 in 14 packs, led by an Applin full art that exists only in
+            <strong>A chase chat understands.</strong> 28 full arts, about 1 in 14 packs, topped by an Applin full art that exists only in
             Simplified Chinese.
           </li>
           <li>

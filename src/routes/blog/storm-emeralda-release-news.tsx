@@ -67,7 +67,7 @@ const TOC = [
 const FAQ = [
   {
     q: 'What is Storm Emeralda?',
-    a: 'A Japanese Pokémon TCG expansion in the MEGA series, set code M6. Its Japanese name is 拡張パック「ストームエメラルダ」. It has 113 cards and is led by Mega Rayquaza ex.',
+    a: 'A Japanese Pokémon TCG expansion in the MEGA series, set code M6. Its Japanese name is 拡張パック「ストームエメラルダ」. It has 113 cards, with Mega Rayquaza ex.',
   },
   {
     q: 'When did Storm Emeralda release in Japan?',
@@ -193,7 +193,7 @@ function StormEmeraldaPost() {
           <Ja>拡張パック「ストームエメラルダ」</Ja>, and it released in Japan on Friday, July 31, 2026.
         </p>
         <p>
-          The set is led by Mega Rayquaza ex, which is on the front of the booster pack and the box. Its attack shares the set's name.
+          Mega Rayquaza ex is the set's star. It is on the front of the booster pack and the box. Its attack shares the set's name.
           The set has 113 cards: a 76-card main set and 37 secret rares, including a Special Art Rare and a gold Mega Ultra Rare of
           Mega Rayquaza ex.
         </p>
