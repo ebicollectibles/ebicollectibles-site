@@ -24,6 +24,7 @@ every session; update it and commit after every piece of work.
 - Scheduled 12/1 review: Myths 12/1 18:00 (IG 450030021, TT 450030125, BS 450030235, YT 450030341); Psyduck ladder 12/2 03:00 (450030389/450030482/450030596, YT 450030712); Slim or jumbo 12/2 09:00 (450030769/450030868/450031021, YT 450031160). Bluesky Black Bolt repost 12/1 12:45 = 450028131. POV (446287937/446287990/446288038, Short short-pov.mp4 in Drive id 1yAj7K1gAo_y5t4MQu5rU4QI-6FfozF0Y) is the last approved post: default for 12/2 18:00.
 - 12/2 review scheduled: POV 12/2 18:00 PT (IG 451581378, BS 451581497, YT 451581631). Re-used approved Shorts as IG Reels: Pikachu 12/3 03:00 (451581713, no Black Friday line), Gem 7 12/3 09:00 (451581759). The approved pool is now EMPTY: no new concept goes out until the owner picks one.
 - 12/3 review: re-used approved Shorts as IG Reels: Black Bolt 12/3 18:00 PT = 453162905, Myths 12/4 09:00 PT = 453162977. YouTube and Bluesky get no third post today: no approved concept is left.
+- 12/5 review: Pikachu release Reel 12/5 18:00 PT (re-used approved video v2). Nothing approved left for 12/6: pitched "3 more myths" (repeat the winner) and Chinese Exclusive of the day.
 - 12/4 review: IG Reels (safe-zone v2 videos): Psyduck ladder 12/4 18:00 = 454688040, Slim or jumbo 12/5 03:00 = 454688081, POV 12/5 09:00 = 454688132. All approved content is now used up on every platform; the next fresh post needs an owner-approved concept (pitched: Chinese Exclusive of the day).
 - Owner approved "Pikachu release day" (12/2). Deck pikr (Release news pillar; facts from /blog/pikachu-gift-box-release-news: releases Dec 4, ships the week after). Fri 12/4 03:00 PT: IG 452035840, BS 452035901, YT 452035960 (short-pikachu-release.mp4, Drive 13gS_xpRa0TdubkvjnpkyhP4n0IwAegov). TikTok notify Fri 08:00 = 452036027 (replaced Myths, which moved to Sat 12/5 08:00 = 452036065).
 - Still drafts, the pool for later slots: Myths 447053791/447053835/447053906;
@@ -50,12 +51,12 @@ every session; update it and commit after every piece of work.
   With almost no followers, read early results as "did anyone see it", not
   as which post is better.
 
-### Scoreboard (newest first; checked 12/4 12:24 PT)
-YouTube Shorts views: Psyduck odds **186**, myths 118, Pikachu 118, Black Bolt
-75, sale "last chance" 72, "last day" 11, "6 hours left" 2.
-IG Reels: Black Bolt **117** views / 93 reach (despite the overlay clash),
-Pikachu 40 / 34, Gem 7 9 / 8. IG carousels: 5 to 11 views, reach 1 to 3.
-Bluesky: flat at 2 to 3 likes and 0 to 1 reposts. TikTok: still no rows.
+### Scoreboard (newest first; checked 12/5 12:24 PT)
+YouTube Shorts: **myths 345**, Gem 7 Psyduck 196, Psyduck odds 146, Pikachu
+119, POV 117, Black Bolt 83, sale 73/11/2, slim or jumbo 56.
+IG Reels: Black Bolt 118 / 95 reach, Pikachu 44, myths 20, Gem 7 9, Psyduck
+odds 8 (fresh). Bluesky flat (2 likes, 1 repost). TikTok: no rows.
+Hype vs edu so far (YouTube): edu Shorts median 146, hype median 101.
 
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
@@ -68,6 +69,11 @@ Bluesky: flat at 2 to 3 likes and 0 to 1 reposts. TikTok: still no rows.
 | 11/30 | YouTube Shorts (silent slideshow) as a 4th channel | does it get any views vs IG | 3 days | |
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-05 · The myth-busting Short is our best post by far (345 views,
+  about 3x the median). A myth stamped FALSE, plus a share line aimed at a
+  friend who is wrong, is the format to repeat. Education is beating hype
+  on YouTube (median 146 vs 101). On IG, hype (Black Bolt 118) still leads.
 
 - 2026-12-04 · Video wins on every platform. IG Reels reach 8 to 93 people vs
   1 to 3 for carousels; YouTube Shorts get 75 to 186 views each. Default to
