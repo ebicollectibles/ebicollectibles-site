@@ -955,3 +955,56 @@ export const blogPostStatus = pgTable('blog_post_status', {
   liveAt: timestamp('live_at', { withTimezone: true }),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
+
+// --- Internal price index (/admin/price-tracker) ---
+// Only our own settings and our own computed statistics live here. eBay
+// listing content (titles, links, sellers, photos) is never stored; see
+// src/server/ebay.ts and research notes on the eBay API licence.
+
+// What to track: a chase single, or a sealed product (optionally linked to
+// one of our products), each with its own eBay search and filters.
+export const priceWatchItems = pgTable(
+  'price_watch_items',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    name: text('name').notNull(),
+    setName: text('set_name'),
+    // 'card' searches any condition with graded slabs left out by default;
+    // 'sealed' searches new condition only.
+    kind: text('kind').notNull().default('card'),
+    productId: text('product_id').references(() => products.id, { onDelete: 'set null' }),
+    query: text('query').notNull(),
+    // Comma-separated; a title must contain all required words and none of
+    // the excluded ones.
+    requiredWords: text('required_words').notNull().default(''),
+    excludeWords: text('exclude_words').notNull().default(''),
+    active: boolean('active').notNull().default(true),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('price_watch_items_product_id_idx').on(table.productId)],
+)
+
+// One row per run per watch item: our derived numbers only.
+export const priceSnapshots = pgTable(
+  'price_snapshots',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    watchItemId: uuid('watch_item_id')
+      .notNull()
+      .references(() => priceWatchItems.id, { onDelete: 'cascade' }),
+    takenAt: timestamp('taken_at', { withTimezone: true }).notNull().defaultNow(),
+    // 'asking' (active Buy It Now) or 'sold' (Marketplace Insights, once approved).
+    source: text('source').notNull().default('asking'),
+    algoVersion: text('algo_version').notNull(),
+    nRaw: integer('n_raw').notNull(),
+    nClean: integer('n_clean').notNull(),
+    floor: numeric('floor', { precision: 10, scale: 2, mode: 'number' }),
+    market: numeric('market', { precision: 10, scale: 2, mode: 'number' }),
+    p25: numeric('p25', { precision: 10, scale: 2, mode: 'number' }),
+    p75: numeric('p75', { precision: 10, scale: 2, mode: 'number' }),
+    // 'high' (8+ cleaned listings), 'medium' (4-7), 'low' (under 4).
+    confidence: text('confidence').notNull(),
+  },
+  (table) => [index('price_snapshots_watch_item_taken_at_idx').on(table.watchItemId, table.takenAt)],
+)

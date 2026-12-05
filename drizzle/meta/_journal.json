@@ -533,6 +533,13 @@
       "when": 1795394160620,
       "tag": "0075_email_events_refund_event_id",
       "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1796507641542,
+      "tag": "0076_price_index",
+      "breakpoints": true
     }
   ]
 }
