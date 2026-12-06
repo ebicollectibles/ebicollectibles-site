@@ -216,3 +216,43 @@ export const adminCheckWatchItem = createServerFn({ method: 'POST' })
       return { ok: false, error: err instanceof Error ? err.message : 'eBay lookup failed.' }
     }
   })
+
+// --- Unlisted read-only view (/price-tracker) ---
+// Anyone with the link can look, nobody can change anything. A result is
+// kept in memory for a few minutes so repeat visits do not each call eBay;
+// it is never written anywhere.
+
+const PUBLIC_CACHE_MS = 15 * 60 * 1000
+const publicCache = new Map<string, { at: number; snapshot: EbaySnapshot }>()
+
+export const publicListWatchItems = createServerFn({ method: 'GET' }).handler(async () => {
+  const items = await getDb().select().from(priceWatchItems).where(eq(priceWatchItems.active, true)).orderBy(asc(priceWatchItems.createdAt))
+  return { items, ebayConfigured: isEbayConfigured() }
+})
+
+export const publicCheckWatchItem = createServerFn({ method: 'POST' })
+  .validator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ data }): Promise<{ ok: true; snapshot: EbaySnapshot } | { ok: false; error: string }> => {
+    if (!isEbayConfigured()) return { ok: false, error: 'Prices are not available right now.' }
+    const hit = publicCache.get(data.id)
+    if (hit && Date.now() - hit.at < PUBLIC_CACHE_MS) return { ok: true, snapshot: hit.snapshot }
+    const [item] = await getDb()
+      .select()
+      .from(priceWatchItems)
+      .where(and(eq(priceWatchItems.id, data.id), eq(priceWatchItems.active, true)))
+      .limit(1)
+    if (!item) return { ok: false, error: 'Item not found.' }
+    try {
+      const snapshot = await searchEbayActive(item.query, {
+        excludeWords: splitWords(item.excludeWords),
+        requiredWords: splitWords(item.requiredWords),
+        newOnly: item.kind === 'sealed',
+        topN: WATCH_TOP_N,
+      })
+      publicCache.set(data.id, { at: Date.now(), snapshot })
+      return { ok: true, snapshot }
+    } catch (err) {
+      console.error('Public eBay check failed:', err)
+      return { ok: false, error: 'Could not reach eBay. Try again in a few minutes.' }
+    }
+  })

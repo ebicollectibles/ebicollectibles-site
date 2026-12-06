@@ -19,6 +19,7 @@ import { Route as EmailPreferencesRouteImport } from './routes/email-preferences
 import { Route as HomePreviewRouteImport } from './routes/home-preview'
 import { Route as NewAndUpcomingRouteImport } from './routes/new-and-upcoming'
 import { Route as PreviewWhileYouWaitRouteImport } from './routes/preview-while-you-wait'
+import { Route as PriceTrackerRouteImport } from './routes/price-tracker'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
@@ -341,6 +342,11 @@ const NewAndUpcomingRoute = NewAndUpcomingRouteImport.update({
 const PreviewWhileYouWaitRoute = PreviewWhileYouWaitRouteImport.update({
   id: '/preview-while-you-wait',
   path: '/preview-while-you-wait',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PriceTrackerRoute = PriceTrackerRouteImport.update({
+  id: '/price-tracker',
+  path: '/price-tracker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -1915,6 +1921,7 @@ export interface FileRoutesByFullPath {
   '/home-preview': typeof HomePreviewRoute
   '/new-and-upcoming': typeof NewAndUpcomingRoute
   '/preview-while-you-wait': typeof PreviewWhileYouWaitRoute
+  '/price-tracker': typeof PriceTrackerRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
@@ -2200,6 +2207,7 @@ export interface FileRoutesByTo {
   '/home-preview': typeof HomePreviewRoute
   '/new-and-upcoming': typeof NewAndUpcomingRoute
   '/preview-while-you-wait': typeof PreviewWhileYouWaitRoute
+  '/price-tracker': typeof PriceTrackerRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
@@ -2486,6 +2494,7 @@ export interface FileRoutesById {
   '/home-preview': typeof HomePreviewRoute
   '/new-and-upcoming': typeof NewAndUpcomingRoute
   '/preview-while-you-wait': typeof PreviewWhileYouWaitRoute
+  '/price-tracker': typeof PriceTrackerRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
@@ -2773,6 +2782,7 @@ export interface FileRouteTypes {
     | '/home-preview'
     | '/new-and-upcoming'
     | '/preview-while-you-wait'
+    | '/price-tracker'
     | '/privacy'
     | '/refund-policy'
     | '/shipping-policy'
@@ -3058,6 +3068,7 @@ export interface FileRouteTypes {
     | '/home-preview'
     | '/new-and-upcoming'
     | '/preview-while-you-wait'
+    | '/price-tracker'
     | '/privacy'
     | '/refund-policy'
     | '/shipping-policy'
@@ -3343,6 +3354,7 @@ export interface FileRouteTypes {
     | '/home-preview'
     | '/new-and-upcoming'
     | '/preview-while-you-wait'
+    | '/price-tracker'
     | '/privacy'
     | '/refund-policy'
     | '/shipping-policy'
@@ -3629,6 +3641,7 @@ export interface RootRouteChildren {
   HomePreviewRoute: typeof HomePreviewRoute
   NewAndUpcomingRoute: typeof NewAndUpcomingRoute
   PreviewWhileYouWaitRoute: typeof PreviewWhileYouWaitRoute
+  PriceTrackerRoute: typeof PriceTrackerRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   ShippingPolicyRoute: typeof ShippingPolicyRoute
@@ -3974,6 +3987,13 @@ declare module '@tanstack/react-router' {
       path: '/preview-while-you-wait'
       fullPath: '/preview-while-you-wait'
       preLoaderRoute: typeof PreviewWhileYouWaitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/price-tracker': {
+      id: '/price-tracker'
+      path: '/price-tracker'
+      fullPath: '/price-tracker'
+      preLoaderRoute: typeof PriceTrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -5901,6 +5921,7 @@ const rootRouteChildren: RootRouteChildren = {
   HomePreviewRoute: HomePreviewRoute,
   NewAndUpcomingRoute: NewAndUpcomingRoute,
   PreviewWhileYouWaitRoute: PreviewWhileYouWaitRoute,
+  PriceTrackerRoute: PriceTrackerRoute,
   PrivacyRoute: PrivacyRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   ShippingPolicyRoute: ShippingPolicyRoute,

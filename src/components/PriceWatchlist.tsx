@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useRouter } from '@tanstack/react-router'
-import { adminCheckWatchItem, adminDeleteWatchItem, adminSaveWatchItem } from '~/server/price-tracker'
+import { adminCheckWatchItem, adminDeleteWatchItem, adminSaveWatchItem, publicCheckWatchItem } from '~/server/price-tracker'
 import type { EbaySnapshot } from '~/server/ebay'
 import { CHINESE_EXCLUSIVES } from '~/data/chinese-exclusives'
 import { ConfidencePill, InsightSkeleton, PriceInsight, SellerFlag, TRACKER_CSS, confidenceOf } from '~/components/PriceInsight'
@@ -195,8 +195,8 @@ export function ItemPanel({
   now: number
   editing?: React.ReactNode
   onCheck: () => void
-  onEdit: () => void
-  onRemove: () => void
+  onEdit?: () => void
+  onRemove?: () => void
 }) {
   const snap = state.snapshot
   const img = ownImageFor(item)
@@ -240,12 +240,16 @@ export function ItemPanel({
               {copied ? 'Copied' : 'Copy summary'}
             </button>
           )}
-          <button className="pt-btn pt-btn--quiet" onClick={onEdit}>
-            Edit
-          </button>
-          <button className="pt-btn pt-btn--quiet" onClick={onRemove} aria-label={`Stop tracking ${item.name}`}>
-            Remove
-          </button>
+          {onEdit && (
+            <button className="pt-btn pt-btn--quiet" onClick={onEdit}>
+              Edit
+            </button>
+          )}
+          {onRemove && (
+            <button className="pt-btn pt-btn--quiet" onClick={onRemove} aria-label={`Stop tracking ${item.name}`}>
+              Remove
+            </button>
+          )}
         </div>
         <div className="pt-price">
           <div className="pt-eyebrow">Market price</div>
@@ -313,7 +317,7 @@ export function WatchOverview({ items, lookups }: { items: WatchItem[]; lookups:
   )
 }
 
-export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayConfigured: boolean }) {
+export function Watchlist({ items, ebayConfigured, readOnly = false }: { items: WatchItem[]; ebayConfigured: boolean; readOnly?: boolean }) {
   const router = useRouter()
   const [lookups, setLookups] = React.useState<Record<string, LookupState>>({})
   const [form, setForm] = React.useState<Form | null>(null)
@@ -329,13 +333,13 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
 
   const check = React.useCallback(async (id: string) => {
     setLookups((l) => ({ ...l, [id]: { ...l[id], loading: true, error: undefined } }))
-    const res = await adminCheckWatchItem({ data: { id } }).catch((e: unknown) => ({
+    const res = await (readOnly ? publicCheckWatchItem : adminCheckWatchItem)({ data: { id } }).catch((e: unknown) => ({
       ok: false as const,
       error: e instanceof Error ? e.message : 'Lookup failed',
     }))
     setNow(Date.now())
     setLookups((l) => ({ ...l, [id]: res.ok ? { snapshot: res.snapshot } : { snapshot: l[id]?.snapshot, error: res.error } }))
-  }, [])
+  }, [readOnly])
 
   // Check every tracked item once when the page opens.
   const started = React.useRef(false)
@@ -400,7 +404,7 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
           <h2 style={{ fontSize: 28, letterSpacing: '-0.02em', fontWeight: 700, margin: '2px 0 0', lineHeight: 1.1 }}>What it is going for on eBay</h2>
           <p style={{ maxWidth: 760 }}>
             Live Buy It Now asking prices for the exact item, the way a shopper meets them. Checked when you open this page. Nothing from
-            eBay is saved.
+            eBay is saved.{readOnly ? ' Prices refresh at most every 15 minutes.' : ''}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
@@ -415,7 +419,7 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
               Refresh all
             </button>
           )}
-          {!form && (
+          {!form && !readOnly && (
             <button className="pt-btn pt-btn--primary" onClick={() => setForm(blank)}>
               Track another item
             </button>
@@ -439,10 +443,12 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
 
       {items.length === 0 && !form ? (
         <div className="pt-panel" style={{ padding: 28, textAlign: 'center' }}>
-          <p style={{ fontSize: 15, margin: '0 0 12px' }}>Nothing is being tracked yet.</p>
-          <button className="pt-btn pt-btn--primary" onClick={() => setForm(blank)}>
-            Track your first item
-          </button>
+          <p style={{ fontSize: 15, margin: readOnly ? 0 : '0 0 12px' }}>Nothing is being tracked yet.</p>
+          {!readOnly && (
+            <button className="pt-btn pt-btn--primary" onClick={() => setForm(blank)}>
+              Track your first item
+            </button>
+          )}
         </div>
       ) : (
         items.map((c) => (
@@ -454,8 +460,8 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
             now={now}
             editing={form?.id === c.id ? formEl : undefined}
             onCheck={() => check(c.id)}
-            onRemove={() => remove(c)}
-            onEdit={() =>
+            onRemove={readOnly ? undefined : () => remove(c)}
+            onEdit={readOnly ? undefined : () =>
               setForm(
                 form?.id === c.id
                   ? null

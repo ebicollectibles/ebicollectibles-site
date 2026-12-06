@@ -139,6 +139,12 @@ const entry: ServerEntry = {
       secured.headers.set('Referrer-Policy', 'no-referrer')
       return secured
     }
+    // Unlisted pages: reachable by direct link, kept out of search.
+    if (url.pathname === '/price-tracker' || url.pathname === '/home-preview') {
+      const unlisted = withSecurityHeaders(response)
+      unlisted.headers.set('X-Robots-Tag', 'noindex, nofollow')
+      return unlisted
+    }
     return withSecurityHeaders(response)
   },
 }
