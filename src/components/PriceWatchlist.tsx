@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useRouter } from '@tanstack/react-router'
-import { adminCheckWatchItem, adminDeleteWatchItem, adminSaveWatchItem, publicCheckWatchItem, type StoredPrice } from '~/server/price-tracker'
+import { adminCheckWatchItem, adminDeleteWatchItem, adminSaveWatchItem, publicCheckWatchItem, type MarketEvent, type MarketFeed, type StoredPrice } from '~/server/price-tracker'
 import type { EbaySnapshot } from '~/server/ebay'
 import { CHINESE_EXCLUSIVES } from '~/data/chinese-exclusives'
 import { ConfidencePill, InsightSkeleton, PriceInsight, SellerFlag, TRACKER_CSS, confidenceOf } from '~/components/PriceInsight'
@@ -321,6 +321,8 @@ export function TrackerHome({
   filters,
   onFilters,
   stored,
+  feed,
+  now: nowProp,
 }: {
   items: WatchItem[]
   lookups: Record<string, LookupState>
@@ -333,6 +335,10 @@ export function TrackerHome({
   onFilters?: (f: HomeFilters) => void
   /** Saved prices, shown until (or instead of) a live check. */
   stored?: Record<string, StoredPrice>
+  /** Listing activity from our own records. */
+  feed?: MarketFeed
+  /** Fixed clock for a stable render; defaults to now. */
+  now?: number
 }) {
   const [own, setOwn] = React.useState<HomeFilters>({ q: '', set: initialSet, sort: 'set' })
   const f = filters ?? own
@@ -367,15 +373,11 @@ export function TrackerHome({
     if (pa === null || pb === null) return pa === null ? (pb === null ? bySet(a, b) : 1) : -1
     return sort === 'high' ? pb - pa : pa - pb
   })
-  const browsing = words.length === 0 && set === 'all'
   const grouped = false
 
   const priced = items.filter((i) => price(i) !== null)
-  const top = [...priced].sort((a, b) => (price(b) as number) - (price(a) as number))[0]
-  const topFive = [...priced].sort((a, b) => (price(b) as number) - (price(a) as number)).slice(0, 6)
   const pending = items.filter((i) => lookups[i.id]?.loading || (!numbers(i.id) && !lookups[i.id]?.error)).length
   const times = items.map((i) => numbers(i.id)?.at).filter((t): t is string => !!t).sort()
-  const asOf = times.length ? new Date(times[0]) : null
 
   const tile = (i: WatchItem, rank?: number) => {
     const st = lookups[i.id] ?? {}
@@ -428,78 +430,325 @@ export function TrackerHome({
     )
   }
 
+  const now = nowProp ?? Date.now()
+  const byId = new Map(items.map((i) => [i.id, i]))
+  const open = (id: string) => (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    e.preventDefault()
+    onOpen(id)
+  }
+  const ago = (iso: string) => {
+    const mins = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000))
+    if (mins < 1) return 'just now'
+    if (mins < 60) return `${mins}m ago`
+    if (mins < 60 * 24) return `${Math.round(mins / 60)}h ago`
+    const days = Math.round(mins / 1440)
+    return days < 7 ? `${days}d ago` : new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  }
+  const delta = (id: string) => {
+    const st = stored?.[id]
+    const cur = numbers(id)?.market
+    if (!st || st.prevMarket === null || cur === null || cur === undefined) return null
+    const d = Math.round((cur - st.prevMarket) * 100) / 100
+    return Math.abs(d) < 0.01 ? null : d
+  }
+  const ranked = [...priced].sort((a, b) => (price(b) as number) - (price(a) as number))
+  const suggestions = words.length > 0 ? sorted.slice(0, 6) : []
+  const movers = ranked
+    .map((i) => ({ i, d: delta(i.id) }))
+    .filter((m): m is { i: WatchItem; d: number } => m.d !== null)
+    .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
+    .slice(0, 5)
+  const [feedKind, setFeedKind] = React.useState<'all' | 'new' | 'moves' | 'gone'>('all')
+  const [feedAll, setFeedAll] = React.useState(false)
+  const events = (feed?.events ?? []).filter((e) => byId.has(e.watchItemId))
+  const feedShown = events.filter((e) =>
+    feedKind === 'all' ? true : feedKind === 'new' ? e.kind === 'new' : feedKind === 'moves' ? e.kind === 'drop' || e.kind === 'rise' : e.kind === 'gone',
+  )
+  const FEED_FIRST = 14
+  const kindCount = (k: 'new' | 'moves' | 'gone') =>
+    events.filter((e) => (k === 'new' ? e.kind === 'new' : k === 'moves' ? e.kind === 'drop' || e.kind === 'rise' : e.kind === 'gone')).length
+  const BADGE: Record<MarketEvent['kind'], string> = { new: 'New', listed: 'Listed', drop: 'Price drop', rise: 'Price up', gone: 'Gone' }
+
   return (
     <>
-      <div className="pt-sechead" style={{ alignItems: 'center' }}>
-        <div>
-          <div className="pt-eyebrow">Price tracker</div>
-          <h2 style={{ fontSize: 28, letterSpacing: '-0.02em', fontWeight: 700, margin: '2px 0 0', lineHeight: 1.1 }}>
-            Chinese exclusive chase cards
-          </h2>
-          <p style={{ maxWidth: 760 }}>
-            What each card is going for on eBay right now: live Buy It Now asking prices for the exact raw card, shipping included.
-            Pick a card to see the listings behind its price.
-          </p>
+      <header className="pt-hero">
+        <div className="pt-hero-top">
+          <div className="pt-hero-eyebrow">
+            <i className="pt-live" />
+            Chinese Pokémon price tracker
+          </div>
+          {actions}
         </div>
-        {actions}
-      </div>
+        <div className="pt-hero-art" aria-hidden="true">
+          {ranked
+            .slice(0, 3)
+            .map((i) => ownImageFor(i))
+            .filter((src): src is string => !!src)
+            .map((src, n) => (
+              <img key={src} src={src} alt="" className={`a${n}`} />
+            ))}
+        </div>
+        <h1>What Chinese chase cards are going for right now</h1>
+        <p>
+          Real eBay Buy It Now listings for every Gem Pack exclusive, checked card by card and boiled down to one market price you
+          can trust.
+        </p>
+        <form
+          className="pt-hero-search"
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (sorted.length === 1 || (words.length > 0 && sorted.length > 0)) onOpen(sorted[0].id)
+          }}
+        >
+          <input
+            type="search"
+            placeholder="Search a card: Umbreon, 0307/07, Vol. 4"
+            aria-label="Search tracked cards"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            autoComplete="off"
+          />
+          <button type="submit">Search</button>
+          {words.length > 0 && (
+            <div className="pt-sug" role="listbox" aria-label="Matching cards">
+              {suggestions.length === 0 ? (
+                <div className="pt-sug-none">No tracked card matches that yet.</div>
+              ) : (
+                suggestions.map((i) => {
+                  const img = ownImageFor(i)
+                  const { title, number } = splitName(i.name)
+                  return (
+                    <a key={i.id} href={hrefFor(i.id)} onClick={open(i.id)} role="option" aria-selected="false">
+                      {img ? <img src={img} alt="" /> : <span className="ph" />}
+                      <span>
+                        <b>{title}</b>
+                        <small>{[i.setName, number].filter(Boolean).join(' · ')}</small>
+                      </span>
+                      <strong>{money(price(i))}</strong>
+                    </a>
+                  )
+                })
+              )}
+            </div>
+          )}
+        </form>
+        <div className="pt-hero-quick">
+          <span>Jump to</span>
+          {sets.map((sName) => (
+            <a
+              key={sName}
+              href="#pt-all"
+              onClick={() => update({ q: '', set: sName })}
+              aria-current={set === sName ? 'true' : undefined}
+            >
+              {shortSet(sName)}
+            </a>
+          ))}
+        </div>
+        <dl className="pt-hero-stats">
+          <div>
+            <dt>Cards tracked</dt>
+            <dd>{items.length}</dd>
+          </div>
+          <div>
+            <dt>Listings counted</dt>
+            <dd>{feed && feed.live > 0 ? feed.live.toLocaleString() : items.reduce((n, i) => n + (numbers(i.id)?.nClean ?? 0), 0).toLocaleString()}</dd>
+          </div>
+          <div>
+            <dt>New today</dt>
+            <dd>{feed ? feed.newToday : 0}</dd>
+          </div>
+          <div>
+            <dt>Last checked</dt>
+            <dd>{pending > 0 ? 'Updating…' : times.length ? ago(times[times.length - 1]) : '—'}</dd>
+          </div>
+        </dl>
+      </header>
 
-      <div className="pt-home-bar">
-        <input
-          className="pt-search"
-          type="search"
-          placeholder="Search a card, number or set"
-          aria-label="Search tracked cards"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-        />
-        <span className="pt-home-status" aria-live="polite">
-          {items.length} cards tracked
-          {pending > 0 ? ` · updating ${pending}` : asOf ? ` · prices as of ${asOf.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}` : ''}
-        </span>
-      </div>
-
-      {sets.length > 1 && (
-        <div className="pt-sets" role="group" aria-label="Browse by set">
-          {sets.map((sName) => {
-            const inSet = items.filter((i) => (i.setName ?? 'Other') === sName)
-            const prices = inSet.map(price).filter((p): p is number => p !== null)
-            const lead = [...inSet].sort((a, b) => (price(b) ?? 0) - (price(a) ?? 0))[0]
-            const img = lead ? ownImageFor(lead) : null
+      {ranked.length > 0 && (
+        <div className="pt-ticker" aria-label="Market prices, highest first">
+          {ranked.map((i) => {
+            const d = delta(i.id)
+            const { title } = splitName(i.name)
             return (
-              <button key={sName} className="pt-set" aria-pressed={set === sName} onClick={() => setSet(set === sName ? 'all' : sName)}>
-                {img ? <img src={img} alt="" loading="lazy" /> : <span className="ph" />}
-                <span>
-                  <b>{shortSet(sName)}</b>
-                  <small>
-                    {inSet.length === 1 ? '1 card' : `${inSet.length} cards`}
-                    {prices.length > 0 && (
-                      <>
-                        <br />
-                        {prices.length === 1 || Math.min(...prices) === Math.max(...prices)
-                          ? money(prices[0])
-                          : `${money(Math.min(...prices)).replace(/\.\d+$/, '')} to ${money(Math.max(...prices)).replace(/\.\d+$/, '')}`}
-                      </>
-                    )}
-                  </small>
-                </span>
-              </button>
+              <a key={i.id} href={hrefFor(i.id)} onClick={open(i.id)}>
+                <b>{title}</b>
+                <small>{i.setName ? shortSet(i.setName) : ''}</small>
+                <strong>{money(price(i))}</strong>
+                {d !== null && <em className={d > 0 ? 'up' : 'down'}>{d > 0 ? '▲' : '▼'} {money(Math.abs(d))}</em>}
+              </a>
             )
           })}
         </div>
       )}
 
-      {browsing && topFive.length >= 3 && (
-        <section className="pt-group">
+      <div className="pt-market">
+        <section className="pt-board">
           <div className="pt-group-head">
-            <h3>Top chases right now</h3>
-            <span>Highest market price first</span>
+            <h3>Latest on eBay</h3>
+            <div className="pt-seg" role="group" aria-label="Filter activity">
+              <button aria-pressed={feedKind === 'all'} onClick={() => setFeedKind('all')}>
+                All
+              </button>
+              {kindCount('new') > 0 && (
+                <button aria-pressed={feedKind === 'new'} onClick={() => setFeedKind('new')}>
+                  New
+                </button>
+              )}
+              {kindCount('moves') > 0 && (
+                <button aria-pressed={feedKind === 'moves'} onClick={() => setFeedKind('moves')}>
+                  Price moves
+                </button>
+              )}
+              {kindCount('gone') > 0 && (
+                <button aria-pressed={feedKind === 'gone'} onClick={() => setFeedKind('gone')}>
+                  Gone
+                </button>
+              )}
+            </div>
           </div>
-          <div className="pt-grid pt-grid--shelf">{topFive.map((i, n) => tile(i, n + 1))}</div>
+          {feedShown.length === 0 ? (
+            <div className="pt-empty">Listing activity shows here once each card has been checked.</div>
+          ) : (
+            <ol className="pt-tape">
+              {(feedAll ? feedShown : feedShown.slice(0, FEED_FIRST)).map((e) => {
+                const it = byId.get(e.watchItemId) as WatchItem
+                const img = ownImageFor(it)
+                const { title, number } = splitName(it.name)
+                return (
+                  <li key={`${e.watchItemId}-${e.itemNumber}`} className={`pt-tape-row pt-tape-row--${e.kind}`}>
+                    <a className="pt-tape-main" href={hrefFor(it.id)} onClick={open(it.id)}>
+                      {img ? <img src={img} alt="" loading="lazy" /> : <span className="ph" />}
+                      <span className="pt-tape-name">
+                        <b>{title}</b>
+                        <small>{[it.setName && shortSet(it.setName), number].filter(Boolean).join(' · ')}</small>
+                      </span>
+                    </a>
+                    <span className="pt-tape-tags">
+                      <span className={`pt-badge pt-badge--${e.kind}`}>{BADGE[e.kind]}</span>
+                      {(() => {
+                        const m = price(it)
+                        if (m === null || m <= 0) return null
+                        const pct = Math.round(((e.total - m) / m) * 100)
+                        if (Math.abs(pct) < 3) return <span className="pt-vs">at market</span>
+                        return (
+                          <span className={`pt-vs ${pct < 0 ? 'under' : 'over'}`} title={`Compared with the ${money(m)} market price`}>
+                            {Math.abs(pct)}% {pct < 0 ? 'under' : 'over'}
+                          </span>
+                        )
+                      })()}
+                    </span>
+                    <span className="pt-tape-price">
+                      <b>{money(e.total)}</b>
+                      <small>
+                        {e.kind === 'gone'
+                          ? 'last asked'
+                          : e.prevTotal !== null
+                            ? `was ${money(e.prevTotal)}`
+                            : e.shipping === null
+                              ? 'shipping not shown'
+                              : e.shipping === 0
+                                ? 'free shipping'
+                                : `incl. ${money(e.shipping)} ship`}
+                      </small>
+                    </span>
+                    <span className="pt-tape-when">{e.kind === 'gone' ? `seen ${ago(e.at)}` : ago(e.at)}</span>
+                    <a className="pt-tape-ebay" href={`https://www.ebay.com/itm/${e.itemNumber}`} target="_blank" rel="noreferrer" aria-label={`Open this ${title} listing on eBay`}>
+                      eBay <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ol>
+          )}
+          {feedShown.length > FEED_FIRST && (
+            <div className="pt-more">
+              <button className="pt-btn" onClick={() => setFeedAll(!feedAll)}>
+                {feedAll ? 'Show fewer' : `Show ${feedShown.length - FEED_FIRST} more`}
+              </button>
+            </div>
+          )}
         </section>
-      )}
 
-      <div className="pt-group-head">
+        <aside className="pt-side">
+          <div className="pt-group-head">
+            <h3>Biggest chases</h3>
+            <span>Market price</span>
+          </div>
+          <ol className="pt-rank-list">
+            {ranked.slice(0, 8).map((i, n) => {
+              const img = ownImageFor(i)
+              const { title } = splitName(i.name)
+              const num = numbers(i.id)
+              return (
+                <li key={i.id}>
+                  <a href={hrefFor(i.id)} onClick={open(i.id)}>
+                    <span className="n">{n + 1}</span>
+                    {img ? <img src={img} alt="" loading="lazy" /> : <span className="ph" />}
+                    <span className="t">
+                      <b>{title}</b>
+                      <small>
+                        {i.setName ? shortSet(i.setName) : ''}
+                        {num ? ` · ${num.nClean} listings` : ''}
+                      </small>
+                    </span>
+                    <strong>{money(price(i))}</strong>
+                  </a>
+                </li>
+              )
+            })}
+          </ol>
+          {movers.length > 0 && (
+            <>
+              <div className="pt-group-head">
+                <h3>Moved since last check</h3>
+                <span>Market price</span>
+              </div>
+              <ol className="pt-rank-list">
+                {movers.map(({ i, d }) => {
+                  const img = ownImageFor(i)
+                  const { title } = splitName(i.name)
+                  return (
+                    <li key={i.id}>
+                      <a href={hrefFor(i.id)} onClick={open(i.id)}>
+                        {img ? <img src={img} alt="" loading="lazy" /> : <span className="ph" />}
+                        <span className="t">
+                          <b>{title}</b>
+                          <small>
+                            {i.setName ? shortSet(i.setName) : ''} · now {money(price(i))}
+                          </small>
+                        </span>
+                        <span className={`pt-move ${d > 0 ? 'up' : 'down'}`}>
+                          {d > 0 ? '▲' : '▼'} {money(Math.abs(d))}
+                        </span>
+                      </a>
+                    </li>
+                  )
+                })}
+              </ol>
+            </>
+          )}
+        </aside>
+      </div>
+
+      <div className="pt-steps">
+        <div>
+          <div className="pt-eyebrow">01 · The exact card</div>
+          <p>Every listing has to name the card and its number. Graded copies, bundles, multi-card lots and auctions are left out.</p>
+        </div>
+        <div>
+          <div className="pt-eyebrow">02 · What a shopper sees</div>
+          <p>Prices include shipping to the US and follow eBay&apos;s own order, so the number matches what you find when you look.</p>
+        </div>
+        <div>
+          <div className="pt-eyebrow">03 · Shown, not claimed</div>
+          <p>Open any card to see the listings behind its price, the ones that were skipped and why, and how sure the number is.</p>
+        </div>
+      </div>
+
+      <div className="pt-group-head" id="pt-all">
         <h3>{set !== 'all' ? set : words.length > 0 ? 'Search results' : 'All tracked cards'}</h3>
         <div className="pt-group-tools">
           <span>{sorted.length === 1 ? '1 card' : `${sorted.length} cards`}</span>
@@ -519,6 +768,18 @@ export function TrackerHome({
           </label>
         </div>
       </div>
+      {sets.length > 1 && (
+        <div className="pt-setchips" role="group" aria-label="Filter by set">
+          <button className="pt-chip" aria-pressed={set === 'all'} onClick={() => setSet('all')}>
+            All sets
+          </button>
+          {sets.map((sName) => (
+            <button key={sName} className="pt-chip" aria-pressed={set === sName} onClick={() => setSet(set === sName ? 'all' : sName)}>
+              {shortSet(sName)} <b>{items.filter((i) => (i.setName ?? 'Other') === sName).length}</b>
+            </button>
+          ))}
+        </div>
+      )}
       {sorted.length === 0 ? (
         <div className="pt-empty">{items.length === 0 ? 'Nothing is being tracked yet.' : 'No tracked card matches that. Try a shorter search, or Show all.'}</div>
       ) : (
@@ -597,6 +858,7 @@ const HOW_IT_WORKS = (
 export function Watchlist({
   items,
   prices,
+  feed,
   ebayConfigured,
   readOnly = false,
   selectedId,
@@ -606,6 +868,8 @@ export function Watchlist({
   items: WatchItem[]
   /** Saved prices from our own database, newest per item. */
   prices?: Record<string, StoredPrice>
+  /** Listing activity from our own records, for the landing page. */
+  feed?: MarketFeed
   ebayConfigured: boolean
   readOnly?: boolean
   selectedId?: string
@@ -820,6 +1084,7 @@ export function Watchlist({
         filters={filters}
         onFilters={setFilters}
         stored={prices}
+        feed={feed}
         actions={
           !readOnly && !form ? (
             <button className="pt-btn pt-btn--primary" onClick={() => setForm(blank)}>

@@ -150,8 +150,12 @@ const splitWords = (s: string) => s.split(',').map((w) => w.trim()).filter(Boole
 
 export const adminListWatchItems = createServerFn({ method: 'GET' }).handler(async () => {
   await assertAdmin()
-  const [items, prices] = await Promise.all([getDb().select().from(priceWatchItems).orderBy(asc(priceWatchItems.createdAt)), latestPrices()])
-  return { items, prices }
+  const [items, prices, feed] = await Promise.all([
+    getDb().select().from(priceWatchItems).orderBy(asc(priceWatchItems.createdAt)),
+    latestPrices(),
+    marketFeed(false),
+  ])
+  return { items, prices, feed }
 })
 
 const watchItemInput = z.object({
@@ -210,6 +214,8 @@ const checkCache = new Map<string, { at: number; snapshot: EbaySnapshot }>()
 
 export interface StoredPrice {
   market: number | null
+  // The market price at the check before this one, for the up/down arrow.
+  prevMarket: number | null
   lowest: number | null
   p25: number | null
   p75: number | null
@@ -221,17 +227,27 @@ export interface StoredPrice {
 // Same read-out the page shows: enough listings, and do they agree.
 const levelOf = (s: EbaySnapshot): StoredPrice['level'] => (s.nClean < 5 ? 'low' : s.nClean >= 10 && s.spread !== 'wide' ? 'high' : 'medium')
 
-// The newest saved price for every item.
+// The newest saved price for every item, with the one before it.
 async function latestPrices(): Promise<Record<string, StoredPrice>> {
   const rows = await getDb()
-    .selectDistinctOn([priceSnapshots.watchItemId])
+    .select()
     .from(priceSnapshots)
-    .where(eq(priceSnapshots.source, 'asking'))
-    .orderBy(priceSnapshots.watchItemId, desc(priceSnapshots.takenAt))
+    .where(and(eq(priceSnapshots.source, 'asking'), gte(priceSnapshots.takenAt, new Date(Date.now() - 30 * 864e5))))
+    .orderBy(desc(priceSnapshots.takenAt))
   const out: Record<string, StoredPrice> = {}
+  const gotPrev = new Set<string>()
   for (const r of rows) {
+    const have = out[r.watchItemId]
+    if (have) {
+      if (!gotPrev.has(r.watchItemId)) {
+        have.prevMarket = r.market
+        gotPrev.add(r.watchItemId)
+      }
+      continue
+    }
     out[r.watchItemId] = {
       market: r.market,
+      prevMarket: null,
       lowest: r.floor,
       p25: r.p25,
       p75: r.p75,
@@ -241,6 +257,107 @@ async function latestPrices(): Promise<Record<string, StoredPrice>> {
     }
   }
   return out
+}
+
+// --- Market activity for the landing page ---
+// Built only from our own listing memory (price_listings_seen): which
+// listings showed up, changed price or went, and when. No eBay call.
+
+export interface MarketEvent {
+  itemNumber: string
+  watchItemId: string
+  // new: first met after the card's first check. listed: on eBay when we
+  // started watching. drop / rise: price moved. gone: no longer in results.
+  kind: 'new' | 'listed' | 'drop' | 'rise' | 'gone'
+  price: number | null
+  shipping: number | null
+  total: number
+  prevTotal: number | null
+  at: string
+}
+export interface MarketFeed {
+  events: MarketEvent[]
+  // Listings counted at each card's latest check.
+  live: number
+  newToday: number
+  changedThisWeek: number
+  goneThisWeek: number
+}
+
+const hashOf = (s: string) => {
+  let h = 0
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0
+  return h
+}
+
+export function buildMarketFeed(
+  rows: Array<typeof priceListingsSeen.$inferSelect>,
+  nowMs: number,
+  limit = 60,
+): MarketFeed {
+  const firstCheck = new Map<string, number>()
+  const latestCheck = new Map<string, number>()
+  for (const r of rows) {
+    const f = r.firstSeenAt.getTime()
+    const l = r.lastSeenAt.getTime()
+    if (f < (firstCheck.get(r.watchItemId) ?? Infinity)) firstCheck.set(r.watchItemId, f)
+    if (l > (latestCheck.get(r.watchItemId) ?? 0)) latestCheck.set(r.watchItemId, l)
+  }
+  const WEEK = 7 * 864e5
+  const events: MarketEvent[] = []
+  let live = 0
+  let newToday = 0
+  let changedThisWeek = 0
+  let goneThisWeek = 0
+  for (const r of rows) {
+    const first = r.firstSeenAt.getTime()
+    const last = r.lastSeenAt.getTime()
+    const isGone = last < (latestCheck.get(r.watchItemId) ?? 0) - 5 * 60000
+    // Listings met within a few minutes of the card's very first check were already there.
+    const wasThere = first <= (firstCheck.get(r.watchItemId) ?? 0) + 10 * 60000
+    const changed = r.priceChangedAt && r.prevTotal !== null && r.prevTotal !== r.lastTotal && nowMs - r.priceChangedAt.getTime() < WEEK
+    if (!isGone) live++
+    if (!isGone && !wasThere && nowMs - first < 864e5) newToday++
+    if (changed) changedThisWeek++
+    if (isGone && nowMs - last < WEEK) goneThisWeek++
+    if (nowMs - last > 2 * WEEK) continue
+    const base = { itemNumber: r.ebayItemId, watchItemId: r.watchItemId, price: r.lastPrice, shipping: r.lastShipping, total: r.lastTotal }
+    if (isGone) events.push({ ...base, kind: 'gone', prevTotal: null, at: r.lastSeenAt.toISOString() })
+    else if (changed && r.priceChangedAt)
+      events.push({ ...base, kind: r.lastTotal < (r.prevTotal as number) ? 'drop' : 'rise', prevTotal: r.prevTotal, at: r.priceChangedAt.toISOString() })
+    else events.push({ ...base, kind: wasThere ? 'listed' : 'new', prevTotal: null, at: r.firstSeenAt.toISOString() })
+  }
+  // Newest first. Within the same hour the cards are mixed, so one card's
+  // batch of listings does not fill the board.
+  const HOUR = 3600e3
+  events.sort((a, b) => {
+    const ha = Math.floor(new Date(a.at).getTime() / HOUR)
+    const hb = Math.floor(new Date(b.at).getTime() / HOUR)
+    if (ha !== hb) return hb - ha
+    const news = (e: MarketEvent) => (e.kind === 'listed' ? 1 : 0)
+    return news(a) - news(b) || hashOf(a.itemNumber) - hashOf(b.itemNumber)
+  })
+  return { events: events.slice(0, limit), live, newToday, changedThisWeek, goneThisWeek }
+}
+
+async function marketFeed(activeOnly: boolean): Promise<MarketFeed> {
+  try {
+    const db = getDb()
+    const since = new Date(Date.now() - 21 * 864e5)
+    const rows = activeOnly
+      ? (
+          await db
+            .select({ s: priceListingsSeen })
+            .from(priceListingsSeen)
+            .innerJoin(priceWatchItems, eq(priceWatchItems.id, priceListingsSeen.watchItemId))
+            .where(and(eq(priceWatchItems.active, true), gte(priceListingsSeen.lastSeenAt, since)))
+        ).map((r) => r.s)
+      : await db.select().from(priceListingsSeen).where(gte(priceListingsSeen.lastSeenAt, since))
+    return buildMarketFeed(rows, Date.now())
+  } catch (err) {
+    console.error('Market feed failed:', err)
+    return { events: [], live: 0, newToday: 0, changedThisWeek: 0, goneThisWeek: 0 }
+  }
 }
 
 // Saves a price point unless one was saved for this item recently, so the
@@ -397,11 +514,12 @@ export const adminCheckWatchItem = createServerFn({ method: 'POST' })
 // fresh eBay call.
 
 export const publicListWatchItems = createServerFn({ method: 'GET' }).handler(async () => {
-  const [items, prices] = await Promise.all([
+  const [items, prices, feed] = await Promise.all([
     getDb().select().from(priceWatchItems).where(eq(priceWatchItems.active, true)).orderBy(asc(priceWatchItems.createdAt)),
     latestPrices(),
+    marketFeed(true),
   ])
-  return { items, prices, ebayConfigured: isEbayConfigured() }
+  return { items, prices, feed, ebayConfigured: isEbayConfigured() }
 })
 
 export const publicCheckWatchItem = createServerFn({ method: 'POST' })
