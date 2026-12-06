@@ -86,6 +86,11 @@ export const TRACKER_CSS = `
 .pt-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; margin-top: 7px; white-space: nowrap; }
 .pt-card-ship { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .pt-card-offer { font-weight: 600; color: #a85b2c; }
+.pt-card-note { font-size: 12px; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-card-note s { color: #3d4756; }
+.pt-new { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; padding: 3px 6px; border-radius: 3px; background: #a85b2c; color: #fff; }
+.pt-down { color: #2d5c4a; font-weight: 600; }
+.pt-up { color: #8f1d17; font-weight: 600; }
 .pt-rank { flex: 0 0 auto; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1; padding: 3px 5px; border: 1px solid #cfd4da; border-radius: 3px; }
 .pt-rank--top { background: #131b28; border-color: #131b28; color: #fff; }
 .pt-flag { display: inline-flex; align-items: center; gap: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1; white-space: nowrap; }
@@ -453,6 +458,61 @@ export function PriceStrip({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId?:
   )
 }
 
+// --- What we remember about a listing from earlier checks ---
+
+const DAY = 864e5
+const shortDay = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+function seenFor(iso: string, nowMs: number): string {
+  const days = Math.floor((nowMs - new Date(iso).getTime()) / DAY)
+  return days < 1 ? 'today' : days === 1 ? '1 day' : `${days} days`
+}
+// A price move worth showing: seen in the last week and not back where it was.
+function recentChange(l: EbayListing, nowMs: number): { was: number; down: boolean } | null {
+  if (l.prevTotal === null || l.prevTotal === undefined || !l.priceChangedAt) return null
+  if (nowMs - new Date(l.priceChangedAt).getTime() > 7 * DAY || l.prevTotal === l.total) return null
+  return { was: l.prevTotal, down: l.total < l.prevTotal }
+}
+
+export function ListingNote({ l, now }: { l: EbayListing; now: number }) {
+  const ch = recentChange(l, now)
+  if (l.isNew) return <div className="pt-card-note"><span className="pt-new">New</span></div>
+  if (ch)
+    return (
+      <div className="pt-card-note">
+        <span className={ch.down ? 'pt-down' : 'pt-up'}>{ch.down ? '↓' : '↑'}</span> was <s>{money(ch.was)}</s>
+      </div>
+    )
+  if (l.firstSeenAt && now - new Date(l.firstSeenAt).getTime() >= DAY) return <div className="pt-card-note" style={{ color: '#3d4756' }}>Listed {seenFor(l.firstSeenAt, now)}+</div>
+  return null
+}
+
+export function GoneListings({ snap }: { snap: EbaySnapshot }) {
+  const gone = snap.gone ?? []
+  if (gone.length === 0) return null
+  return (
+    <section>
+      <div className="pt-sechead">
+        <div>
+          <div className="pt-eyebrow">No longer listed</div>
+          <h4>{plural(gone.length, 'listing')} gone since earlier checks</h4>
+          <p>Counted before, not in eBay&apos;s results now: sold, ended or pushed far down. The price is what it last asked.</p>
+        </div>
+      </div>
+      <div className="pt-skiplist">
+        {gone.map((g) => (
+          <a key={g.itemId} className="pt-skiprow" href={g.url} target="_blank" rel="noreferrer">
+            <span className="p" style={{ flex: '0 0 76px', fontWeight: 600 }}>{money(g.lastTotal)}</span>
+            <span className="t">
+              Last seen {shortDay(g.lastSeenAt)}, first seen {shortDay(g.firstSeenAt)}
+            </span>
+            <span className="n" style={{ flex: '0 0 auto' }}>#{g.itemId}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 // --- Quick look: a bigger live photo of one listing, without leaving the page ---
 
 // eBay photo addresses carry their size (s-l225). Ask for the large one.
@@ -536,6 +596,22 @@ export function QuickLook({
                 <dd>{l.condition}</dd>
               </>
             )}
+            {l.firstSeenAt && (
+              <>
+                <dt>First seen</dt>
+                <dd>{l.isNew ? 'New on this check' : `${shortDay(l.firstSeenAt)} (${seenFor(l.firstSeenAt, Date.now())})`}</dd>
+              </>
+            )}
+            {recentChange(l, Date.now()) && (
+              <>
+                <dt>Price change</dt>
+                <dd>
+                  Was {money(l.prevTotal)}, changed {shortDay(l.priceChangedAt as string)}
+                </dd>
+              </>
+            )}
+            <dt>eBay item</dt>
+            <dd style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 400 }}>{l.itemId.match(/\d{9,}/)?.[0] ?? l.itemId}</dd>
           </dl>
           <div className="pt-ql-foot">
             <a className="pt-btn pt-btn--primary" href={l.url} target="_blank" rel="noreferrer">
@@ -574,6 +650,7 @@ export function ListingCards({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId
   const [sort, setSort] = React.useState<'ebay' | 'price'>('ebay')
   const [showAll, setShowAll] = React.useState(false)
   const [look, setLook] = React.useState<number | null>(null)
+  const noteNow = new Date(snap.fetchedAt).getTime()
   if (snap.listings.length === 0) return null
   const ordered = sort === 'ebay' ? snap.listings : [...snap.listings].sort((a, b) => a.total - b.total)
   const FIRST = 12
@@ -628,6 +705,7 @@ export function ListingCards({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId
                 </span>
                 <SellerFlag country={l.country} />
               </div>
+              <ListingNote l={l} now={noteNow} />
             </div>
           </a>
         ))}
@@ -764,6 +842,7 @@ export function PriceInsight({ snap }: { snap: EbaySnapshot }) {
       </div>
       <PriceStrip snap={snap} hotId={hotId} onHot={setHotId} />
       <ListingCards snap={snap} hotId={hotId} onHot={setHotId} />
+      <GoneListings snap={snap} />
       <SkippedBreakdown snap={snap} />
     </div>
   )

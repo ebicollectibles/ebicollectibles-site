@@ -1008,3 +1008,32 @@ export const priceSnapshots = pgTable(
   },
   (table) => [index('price_snapshots_watch_item_taken_at_idx').on(table.watchItemId, table.takenAt)],
 )
+
+// eBay listings the price tracker has met while checking a watch item,
+// kept so a later check has context: is this listing new, has its price
+// moved, has it gone. Only the listing's item number, our own first/last
+// seen times and the totals we saw are kept; no title, photo or seller.
+export const priceListingsSeen = pgTable(
+  'price_listings_seen',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    watchItemId: uuid('watch_item_id')
+      .notNull()
+      .references(() => priceWatchItems.id, { onDelete: 'cascade' }),
+    // eBay's item number (the digits after /itm/ in a listing link).
+    ebayItemId: text('ebay_item_id').notNull(),
+    firstSeenAt: timestamp('first_seen_at', { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp('last_seen_at', { withTimezone: true }).notNull().defaultNow(),
+    // Price plus shipping when first and most recently seen.
+    firstTotal: numeric('first_total', { precision: 10, scale: 2, mode: 'number' }).notNull(),
+    lastTotal: numeric('last_total', { precision: 10, scale: 2, mode: 'number' }).notNull(),
+    // The total before the most recent change, and when that change was seen.
+    prevTotal: numeric('prev_total', { precision: 10, scale: 2, mode: 'number' }),
+    priceChangedAt: timestamp('price_changed_at', { withTimezone: true }),
+    timesSeen: integer('times_seen').notNull().default(1),
+  },
+  (table) => [
+    uniqueIndex('price_listings_seen_item_listing_unique').on(table.watchItemId, table.ebayItemId),
+    index('price_listings_seen_item_last_seen_idx').on(table.watchItemId, table.lastSeenAt),
+  ],
+)

@@ -2,10 +2,10 @@ import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { and, asc, desc, eq, gte, ne, sql } from 'drizzle-orm'
 import { getDb } from '~/lib/db/client'
-import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, priceSnapshots, priceWatchItems, products } from '~/lib/db/schema'
+import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, priceListingsSeen, priceSnapshots, priceWatchItems, products } from '~/lib/db/schema'
 import { assertAdmin } from './admin-auth'
 import { overlaySquareData } from './square'
-import { getEbayRateLimits, isEbayConfigured, searchEbayActive, type EbayRateLimit, type EbaySnapshot } from './ebay'
+import { ebayItemNumber, getEbayRateLimits, isEbayConfigured, searchEbayActive, type EbayRateLimit, type EbaySnapshot, type GoneListing } from './ebay'
 
 // Internal price tracker (/admin/price-tracker), phase 1.
 // Our own numbers come from Neon (site + marketplace orders) and Square
@@ -268,11 +268,84 @@ async function savePricePoint(id: string, s: EbaySnapshot): Promise<void> {
   })
 }
 
+// --- Listing memory: context for a live check ---
+// Each counted listing's eBay item number is remembered with when we first
+// and last saw it and at what total. A later check uses that to say which
+// listings are new, which changed price, and which have gone.
+
+const GONE_WINDOW_MS = 14 * 864e5
+const round2 = (n: number) => Math.round(n * 100) / 100
+
+async function addListingContext(watchItemId: string, snapshot: EbaySnapshot): Promise<EbaySnapshot> {
+  const db = getDb()
+  const now = new Date()
+  const prior = await db.select().from(priceListingsSeen).where(eq(priceListingsSeen.watchItemId, watchItemId))
+  const byId = new Map(prior.map((r) => [r.ebayItemId, r]))
+  const hasHistory = prior.length > 0
+
+  const listings = snapshot.listings.map((l) => {
+    const num = ebayItemNumber(l.itemId) ?? ebayItemNumber(l.url)
+    const was = num ? byId.get(num) : undefined
+    if (!was) return { ...l, isNew: hasHistory, firstSeenAt: now.toISOString(), prevTotal: null, priceChangedAt: null }
+    const changedNow = round2(was.lastTotal) !== round2(l.total)
+    return {
+      ...l,
+      isNew: false,
+      firstSeenAt: was.firstSeenAt.toISOString(),
+      prevTotal: changedNow ? was.lastTotal : was.prevTotal,
+      priceChangedAt: changedNow ? now.toISOString() : (was.priceChangedAt?.toISOString() ?? null),
+    }
+  })
+
+  // Everything eBay returned this time, counted or skipped.
+  const present = new Set<string>()
+  for (const l of snapshot.listings) {
+    const n = ebayItemNumber(l.itemId) ?? ebayItemNumber(l.url)
+    if (n) present.add(n)
+  }
+  for (const sk of snapshot.skipped) {
+    const n = ebayItemNumber(sk.url)
+    if (n) present.add(n)
+  }
+  const gone: GoneListing[] = prior
+    .filter((r) => !present.has(r.ebayItemId) && now.getTime() - r.lastSeenAt.getTime() < GONE_WINDOW_MS)
+    .sort((a, b) => b.lastSeenAt.getTime() - a.lastSeenAt.getTime())
+    .slice(0, 15)
+    .map((r) => ({
+      itemId: r.ebayItemId,
+      url: `https://www.ebay.com/itm/${r.ebayItemId}`,
+      lastTotal: r.lastTotal,
+      firstSeenAt: r.firstSeenAt.toISOString(),
+      lastSeenAt: r.lastSeenAt.toISOString(),
+    }))
+
+  const rows = snapshot.listings
+    .map((l) => ({ num: ebayItemNumber(l.itemId) ?? ebayItemNumber(l.url), total: l.total }))
+    .filter((r): r is { num: string; total: number } => !!r.num)
+  if (rows.length > 0) {
+    await db
+      .insert(priceListingsSeen)
+      .values(rows.map((r) => ({ watchItemId, ebayItemId: r.num, firstSeenAt: now, lastSeenAt: now, firstTotal: r.total, lastTotal: r.total })))
+      .onConflictDoUpdate({
+        target: [priceListingsSeen.watchItemId, priceListingsSeen.ebayItemId],
+        set: {
+          lastSeenAt: now,
+          // SET expressions read the row as it was before this update.
+          prevTotal: sql`case when price_listings_seen.last_total <> excluded.last_total then price_listings_seen.last_total else price_listings_seen.prev_total end`,
+          priceChangedAt: sql`case when price_listings_seen.last_total <> excluded.last_total then excluded.last_seen_at else price_listings_seen.price_changed_at end`,
+          lastTotal: sql`excluded.last_total`,
+          timesSeen: sql`price_listings_seen.times_seen + 1`,
+        },
+      })
+  }
+  return { ...snapshot, listings, gone }
+}
+
 type CheckResult = { ok: true; snapshot: EbaySnapshot } | { ok: false; error: string }
 const checkInput = z.object({ id: z.string().uuid(), summary: z.boolean().default(false), fresh: z.boolean().default(false) })
 
 // The home grid only needs the numbers, not every listing.
-const numbersOnly = (s: EbaySnapshot): EbaySnapshot => ({ ...s, listings: [], skipped: [] })
+const numbersOnly = (s: EbaySnapshot): EbaySnapshot => ({ ...s, listings: [], skipped: [], gone: [] })
 
 async function checkItem(id: string, opts: { fresh: boolean; activeOnly: boolean }): Promise<EbaySnapshot | null> {
   const hit = checkCache.get(id)
@@ -283,11 +356,16 @@ async function checkItem(id: string, opts: { fresh: boolean; activeOnly: boolean
     .where(opts.activeOnly ? and(eq(priceWatchItems.id, id), eq(priceWatchItems.active, true)) : eq(priceWatchItems.id, id))
     .limit(1)
   if (!item) return null
-  const snapshot = await searchEbayActive(item.query, {
+  const pulled = await searchEbayActive(item.query, {
     excludeWords: splitWords(item.excludeWords),
     requiredWords: splitWords(item.requiredWords),
     newOnly: item.kind === 'sealed',
     topN: WATCH_TOP_N,
+  })
+  // The price never depends on the listing memory: if it fails, carry on without context.
+  const snapshot = await addListingContext(id, pulled).catch((err) => {
+    console.error('Listing context failed:', err)
+    return pulled
   })
   checkCache.set(id, { at: Date.now(), snapshot })
   await savePricePoint(id, snapshot).catch((err) => console.error('Saving price point failed:', err))

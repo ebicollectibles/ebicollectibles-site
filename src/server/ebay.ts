@@ -109,6 +109,29 @@ export interface EbayListing {
   weight: number
   // Seller accepts offers, so the real selling price may be lower.
   bestOffer: boolean
+  // Context from our own record of earlier checks (see price_listings_seen).
+  // When we first met this listing; absent on a first-ever check.
+  firstSeenAt?: string
+  // True when this check is the first time we have met it.
+  isNew?: boolean
+  // Its total before a recent price change, and when we saw the change.
+  prevTotal?: number | null
+  priceChangedAt?: string | null
+}
+
+// A listing we counted on an earlier check that eBay no longer returns.
+export interface GoneListing {
+  itemId: string
+  url: string
+  lastTotal: number
+  firstSeenAt: string
+  lastSeenAt: string
+}
+
+// eBay's item number from an API id ("v1|407356767919|0") or a listing link.
+export function ebayItemNumber(idOrUrl: string): string | null {
+  const m = idOrUrl.match(/^v1\|(\d+)\|/) ?? idOrUrl.match(/\/itm\/(?:[^/?]+\/)?(\d{9,})/) ?? idOrUrl.match(/^(\d{9,})$/)
+  return m ? m[1] : null
 }
 
 // A listing eBay returned that we did not count, and why.
@@ -148,6 +171,8 @@ export interface EbaySnapshot {
   listings: EbayListing[]
   // Shopper view only: what was passed over, in eBay's order.
   skipped: SkippedListing[]
+  // Listings counted before that are no longer in eBay's results. Set by the tracker.
+  gone?: GoneListing[]
   fetchedAt: string
 }
 

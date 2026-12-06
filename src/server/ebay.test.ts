@@ -309,3 +309,13 @@ describe('parseRateLimits', () => {
     expect(parseRateLimits({})).toEqual([])
   })
 })
+
+describe('ebayItemNumber', () => {
+  it('reads the item number from an API id or a listing link', async () => {
+    const { ebayItemNumber } = await import('./ebay')
+    expect(ebayItemNumber('v1|407356767919|0')).toBe('407356767919')
+    expect(ebayItemNumber('https://www.ebay.com/itm/407356767919?_skw=ponyta&hash=item5ed85afeaf')).toBe('407356767919')
+    expect(ebayItemNumber('https://www.ebay.com/itm/some-title/407356767919')).toBe('407356767919')
+    expect(ebayItemNumber('i12')).toBeNull()
+  })
+})

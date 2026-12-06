@@ -540,6 +540,13 @@
       "when": 1796507641542,
       "tag": "0076_price_index",
       "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1796530402836,
+      "tag": "0077_price_listings_seen",
+      "breakpoints": true
     }
   ]
 }
