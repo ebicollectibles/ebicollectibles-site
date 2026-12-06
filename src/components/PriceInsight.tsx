@@ -752,11 +752,13 @@ export function PriceInsight({ snap }: { snap: EbaySnapshot }) {
         />
         <Tile
           label="Sellers"
-          value={intl.length === 0 ? 'All US' : `${us.length} US · ${intl.length} overseas`}
+          value={intl.length === 0 ? 'All US' : us.length === 0 ? 'All overseas' : `${us.length} US · ${intl.length} overseas`}
           note={
             intl.length === 0
               ? 'No overseas sellers in the count'
-              : `Typical US ${money(usMed)} · overseas ${money(intlMed)}`
+              : us.length === 0
+                ? 'No US sellers in the count'
+                : `Typical US ${money(usMed)} · overseas ${money(intlMed)}`
           }
         />
       </div>
