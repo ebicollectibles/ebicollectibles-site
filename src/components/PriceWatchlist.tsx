@@ -104,7 +104,9 @@ export interface WatchItem {
 // e.g. "psa 10" in the search and psa removed from the leave-out list.
 export const CARD_DEFAULT_EXCLUDE = 'psa, bgs, cgc, ace, graded, slab, proxy, custom, japanese, english, korean, lot, bundle'
 
-type LookupState = { loading?: boolean; error?: string; snapshot?: EbaySnapshot }
+// `full` is false when only the numbers were fetched (home grid), true once
+// the listings behind them are loaded too.
+export type LookupState = { loading?: boolean; error?: string; snapshot?: EbaySnapshot; full?: boolean }
 type Form = { id?: string; name: string; setName: string; kind: 'card' | 'sealed'; query: string; requiredWords: string; excludeWords: string }
 const blank: Form = { name: '', setName: '', kind: 'card', query: '', requiredWords: '', excludeWords: CARD_DEFAULT_EXCLUDE }
 
@@ -285,45 +287,317 @@ export function ItemPanel({
           below: the search words may be too strict.
         </p>
       )}
-      {snap ? <PriceInsight snap={snap} /> : state.loading ? <InsightSkeleton /> : null}
+      {snap && state.full !== false && !(state.loading && snap.listings.length === 0 && snap.nClean > 0) ? <PriceInsight snap={snap} /> : state.loading ? <InsightSkeleton /> : null}
     </article>
   )
 }
 
-// A one-line read on every tracked item, shown when there are two or more.
-// Each one jumps to its full panel.
-export function WatchOverview({ items, lookups }: { items: WatchItem[]; lookups: Record<string, LookupState> }) {
-  if (items.length < 2) return null
-  return (
-    <nav className="pt-over" aria-label="Tracked items">
-      {items.map((it) => {
-        const st = lookups[it.id] ?? {}
-        const snap = st.snapshot
-        const c = snap ? confidenceOf(snap) : null
-        return (
-          <a key={it.id} href={`#pt-item-${it.id}`}>
-            <div className="pt-over-name">{it.name}</div>
-            <div className="pt-over-row">
-              <span className="pt-over-price">{st.loading && !snap ? '…' : money(snap?.market)}</span>
-              <span className={`pt-over-conf${c ? ` pt-over-conf--${c.level}` : ''}`}>
-                <i />
-                {c ? c.label.replace(' confidence', '') : st.loading ? 'Checking' : st.error ? 'Failed' : 'Not checked'}
-              </span>
+// --- Home: every tracked item as a card you can search, filter and sort ---
+
+// "Ponyta 0107/07" -> name "Ponyta", number "0107/07".
+function splitName(name: string): { title: string; number: string | null } {
+  const m = name.match(/^(.*?)\s+(\d{2,4}\/\d{2,3})\s*$/)
+  return m ? { title: m[1], number: m[2] } : { title: name, number: null }
+}
+const setOrder = (setName: string | null) => {
+  const m = (setName ?? '').match(/(\d+(?:\.\d+)?)\s*$/)
+  return m ? Number(m[1]) : 9999
+}
+const shortSet = (setName: string) => setName.replace(/^Gem Pack /, '')
+
+type SortKey = 'set' | 'high' | 'low' | 'name'
+export type HomeFilters = { q: string; set: string; sort: SortKey }
+
+export function TrackerHome({
+  items,
+  lookups,
+  hrefFor,
+  onOpen,
+  actions,
+  initialSet = 'all',
+  filters,
+  onFilters,
+}: {
+  items: WatchItem[]
+  lookups: Record<string, LookupState>
+  hrefFor: (id: string) => string
+  onOpen: (id: string) => void
+  actions?: React.ReactNode
+  initialSet?: string
+  /** Search, set and sort, held by the parent so they survive opening a card. */
+  filters?: HomeFilters
+  onFilters?: (f: HomeFilters) => void
+}) {
+  const [own, setOwn] = React.useState<HomeFilters>({ q: '', set: initialSet, sort: 'set' })
+  const f = filters ?? own
+  const update = (patch: Partial<HomeFilters>) => (onFilters ?? setOwn)({ ...f, ...patch })
+  const { q, set, sort } = f
+  const setQ = (v: string) => update({ q: v })
+  const setSet = (v: string) => update({ set: v })
+  const setSort = (v: SortKey) => update({ sort: v })
+
+  const sets = [...new Set(items.map((i) => i.setName ?? 'Other'))].sort((a, b) => setOrder(a) - setOrder(b) || a.localeCompare(b))
+  const price = (i: WatchItem) => lookups[i.id]?.snapshot?.market ?? null
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean)
+  const shown = items
+    .filter((i) => set === 'all' || (i.setName ?? 'Other') === set)
+    .filter((i) => {
+      const hay = `${i.name} ${i.setName ?? ''} ${i.kind === 'sealed' ? 'sealed' : 'card'}`.toLowerCase()
+      return words.every((w) => hay.includes(w))
+    })
+  const bySet = (a: WatchItem, b: WatchItem) => setOrder(a.setName) - setOrder(b.setName) || a.name.localeCompare(b.name)
+  const sorted = [...shown].sort((a, b) => {
+    if (sort === 'name') return a.name.localeCompare(b.name)
+    if (sort === 'set') return bySet(a, b)
+    const pa = price(a)
+    const pb = price(b)
+    if (pa === null || pb === null) return pa === null ? (pb === null ? bySet(a, b) : 1) : -1
+    return sort === 'high' ? pb - pa : pa - pb
+  })
+  const browsing = words.length === 0 && set === 'all'
+  const grouped = false
+
+  const priced = items.filter((i) => price(i) !== null)
+  const top = [...priced].sort((a, b) => (price(b) as number) - (price(a) as number))[0]
+  const topFive = [...priced].sort((a, b) => (price(b) as number) - (price(a) as number)).slice(0, 6)
+  const pending = items.filter((i) => !lookups[i.id]?.snapshot && !lookups[i.id]?.error).length
+
+  const tile = (i: WatchItem, rank?: number) => {
+    const st = lookups[i.id] ?? {}
+    const snap = st.snapshot
+    const c = snap && snap.market !== null ? confidenceOf(snap) : null
+    const { title, number } = splitName(i.name)
+    const img = ownImageFor(i)
+    return (
+      <a
+        key={i.id}
+        className="pt-item"
+        href={hrefFor(i.id)}
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+          e.preventDefault()
+          onOpen(i.id)
+        }}
+      >
+        <div className="pt-item-art">
+          {rank && <span className="pt-item-rank">#{rank}</span>}
+          {img ? <img src={img} alt="" loading="lazy" /> : <div className="ph" />}
+        </div>
+        <div className="pt-item-body">
+          <div className="pt-item-name">{title}</div>
+          <div className="pt-item-num">{[grouped ? null : i.setName && shortSet(i.setName), number].filter(Boolean).join(' · ') || (i.kind === 'sealed' ? 'Sealed' : 'Card')}</div>
+          {snap ? (
+            <div className="pt-item-price">{snap.market === null ? 'No price' : money(snap.market)}</div>
+          ) : st.error ? (
+            <div className="pt-item-price" style={{ fontSize: 15, fontWeight: 600 }}>Not available</div>
+          ) : (
+            <div className="pt-item-price">
+              <div className="pt-skel" style={{ height: 24, width: 96 }} />
             </div>
-          </a>
-        )
-      })}
-    </nav>
+          )}
+          <div className="pt-item-meta">
+            {c ? (
+              <>
+                <i className={`pt-dot pt-dot--${c.level}`} />
+                {c.label.replace(' confidence', '')} · {snap?.nClean} listings
+              </>
+            ) : snap ? (
+              'No matching listings'
+            ) : st.error ? (
+              'eBay check failed'
+            ) : (
+              'Checking eBay…'
+            )}
+          </div>
+        </div>
+      </a>
+    )
+  }
+
+  return (
+    <>
+      <div className="pt-sechead" style={{ alignItems: 'center' }}>
+        <div>
+          <div className="pt-eyebrow">Price tracker</div>
+          <h2 style={{ fontSize: 28, letterSpacing: '-0.02em', fontWeight: 700, margin: '2px 0 0', lineHeight: 1.1 }}>
+            Chinese exclusive chase cards
+          </h2>
+          <p style={{ maxWidth: 760 }}>
+            What each card is going for on eBay right now: live Buy It Now asking prices for the exact raw card, shipping included.
+            Pick a card to see the listings behind its price.
+          </p>
+        </div>
+        {actions}
+      </div>
+
+      <div className="pt-home-bar">
+        <input
+          className="pt-search"
+          type="search"
+          placeholder="Search a card, number or set"
+          aria-label="Search tracked cards"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+        />
+        <span className="pt-home-status" aria-live="polite">
+          {items.length} cards tracked{pending > 0 ? ` · checking eBay, ${pending} to go` : top ? ' · all prices in' : ''}
+        </span>
+      </div>
+
+      {sets.length > 1 && (
+        <div className="pt-sets" role="group" aria-label="Browse by set">
+          {sets.map((sName) => {
+            const inSet = items.filter((i) => (i.setName ?? 'Other') === sName)
+            const prices = inSet.map(price).filter((p): p is number => p !== null)
+            const lead = [...inSet].sort((a, b) => (price(b) ?? 0) - (price(a) ?? 0))[0]
+            const img = lead ? ownImageFor(lead) : null
+            return (
+              <button key={sName} className="pt-set" aria-pressed={set === sName} onClick={() => setSet(set === sName ? 'all' : sName)}>
+                {img ? <img src={img} alt="" loading="lazy" /> : <span className="ph" />}
+                <span>
+                  <b>{shortSet(sName)}</b>
+                  <small>
+                    {inSet.length === 1 ? '1 card' : `${inSet.length} cards`}
+                    {prices.length > 0 && (
+                      <>
+                        <br />
+                        {prices.length === 1 || Math.min(...prices) === Math.max(...prices)
+                          ? money(prices[0])
+                          : `${money(Math.min(...prices)).replace(/\.\d+$/, '')} to ${money(Math.max(...prices)).replace(/\.\d+$/, '')}`}
+                      </>
+                    )}
+                  </small>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      {browsing && topFive.length >= 3 && (
+        <section className="pt-group">
+          <div className="pt-group-head">
+            <h3>Top chases right now</h3>
+            <span>Highest market price first</span>
+          </div>
+          <div className="pt-grid pt-grid--shelf">{topFive.map((i, n) => tile(i, n + 1))}</div>
+        </section>
+      )}
+
+      <div className="pt-group-head">
+        <h3>{set !== 'all' ? set : words.length > 0 ? 'Search results' : 'All tracked cards'}</h3>
+        <div className="pt-group-tools">
+          <span>{sorted.length === 1 ? '1 card' : `${sorted.length} cards`}</span>
+          {(set !== 'all' || words.length > 0) && (
+            <button className="pt-btn pt-btn--sm" onClick={() => update({ q: '', set: 'all' })}>
+              Show all
+            </button>
+          )}
+          <label className="pt-home-sort">
+            <span className="sr">Sort</span>
+            <select className="pt-select" aria-label="Sort cards" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+              <option value="set">Sort: by set</option>
+              <option value="high">Sort: price, high to low</option>
+              <option value="low">Sort: price, low to high</option>
+              <option value="name">Sort: name</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      {sorted.length === 0 ? (
+        <div className="pt-empty">{items.length === 0 ? 'Nothing is being tracked yet.' : 'No tracked card matches that. Try a shorter search, or Show all.'}</div>
+      ) : (
+        <div className="pt-grid">{sorted.map((i) => tile(i))}</div>
+      )}
+    </>
   )
 }
 
-export function Watchlist({ items, ebayConfigured, readOnly = false }: { items: WatchItem[]; ebayConfigured: boolean; readOnly?: boolean }) {
+// A short shelf of other tracked cards under an open card.
+function MoreCards({
+  title,
+  items,
+  lookups,
+  hrefFor,
+  onOpen,
+}: {
+  title: string
+  items: WatchItem[]
+  lookups: Record<string, LookupState>
+  hrefFor: (id: string) => string
+  onOpen: (id: string) => void
+}) {
+  return (
+    <section className="pt-group" style={{ marginTop: 6 }}>
+      <div className="pt-group-head">
+        <h3>{title}</h3>
+      </div>
+      <div className="pt-more-row">
+        {items.map((i) => {
+          const snap = lookups[i.id]?.snapshot
+          const img = ownImageFor(i)
+          const { title: t, number } = splitName(i.name)
+          return (
+            <a
+              key={i.id}
+              className="pt-mini"
+              href={hrefFor(i.id)}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+                e.preventDefault()
+                onOpen(i.id)
+              }}
+            >
+              {img ? <img src={img} alt="" loading="lazy" /> : <span className="ph" />}
+              <span>
+                <b>{t}</b>
+                <small>{[i.setName && shortSet(i.setName), number].filter(Boolean).join(' · ')}</small>
+                <strong>{snap ? money(snap.market) : lookups[i.id]?.error ? 'Not available' : '…'}</strong>
+              </span>
+            </a>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+const HOW_IT_WORKS = (
+  <details style={{ fontSize: 13.5, maxWidth: 900, marginTop: 8 }}>
+    <summary style={{ cursor: 'pointer', fontWeight: 600 }}>How the market price is worked out</summary>
+    <p style={{ margin: '8px 0 0', lineHeight: 1.5 }}>
+      It reads the first 200 Buy It Now results in eBay&apos;s own order, with shipping as a US buyer sees it. That order is the unpaid
+      ranking, so sponsored placement does not move the price. Anything that is not the exact item is skipped with a reason, including a
+      title or description that says it is more than one card or a graded one. A seller with several copies counts each time, sellers
+      with no feedback yet are left out, prices under half or over double the rest are dropped, and the first 20 left are used, with
+      the top 10 counting double. The market price is the weighted middle of those. Confidence is high with 10 or more listings that
+      agree, medium with 5 or more, and low below that. Prices refresh at most every 15 minutes and nothing from eBay is saved.
+    </p>
+  </details>
+)
+
+export function Watchlist({
+  items,
+  ebayConfigured,
+  readOnly = false,
+  selectedId,
+  onSelect,
+  hrefFor,
+}: {
+  items: WatchItem[]
+  ebayConfigured: boolean
+  readOnly?: boolean
+  selectedId?: string
+  onSelect: (id: string | null) => void
+  hrefFor: (id: string | null) => string
+}) {
   const router = useRouter()
   const [lookups, setLookups] = React.useState<Record<string, LookupState>>({})
   const [form, setForm] = React.useState<Form | null>(null)
   const [saving, setSaving] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
   const [now, setNow] = React.useState(() => Date.now())
+  const [filters, setFilters] = React.useState<HomeFilters>({ q: '', set: 'all', sort: 'set' })
 
   // Keeps "checked 3 min ago" fresh.
   React.useEffect(() => {
@@ -331,25 +605,49 @@ export function Watchlist({ items, ebayConfigured, readOnly = false }: { items: 
     return () => clearInterval(t)
   }, [])
 
-  const check = React.useCallback(async (id: string) => {
-    setLookups((l) => ({ ...l, [id]: { ...l[id], loading: true, error: undefined } }))
-    const res = await (readOnly ? publicCheckWatchItem : adminCheckWatchItem)({ data: { id } }).catch((e: unknown) => ({
-      ok: false as const,
-      error: e instanceof Error ? e.message : 'Lookup failed',
-    }))
-    setNow(Date.now())
-    setLookups((l) => ({ ...l, [id]: res.ok ? { snapshot: res.snapshot } : { snapshot: l[id]?.snapshot, error: res.error } }))
-  }, [readOnly])
+  const check = React.useCallback(
+    async (id: string, opts: { full?: boolean; fresh?: boolean } = {}) => {
+      const full = opts.full ?? false
+      setLookups((l) => ({ ...l, [id]: { ...l[id], loading: true, error: undefined } }))
+      const res = await (readOnly ? publicCheckWatchItem : adminCheckWatchItem)({
+        data: { id, summary: !full, fresh: !readOnly && !!opts.fresh },
+      }).catch((e: unknown) => ({ ok: false as const, error: e instanceof Error ? e.message : 'Lookup failed' }))
+      setNow(Date.now())
+      setLookups((l) => {
+        const prev = l[id]
+        if (!res.ok) return { ...l, [id]: { snapshot: prev?.snapshot, full: prev?.full, error: res.error } }
+        // Numbers arriving late must not replace listings already loaded.
+        if (!full && prev?.full && prev.snapshot) return { ...l, [id]: { snapshot: prev.snapshot, full: true } }
+        return { ...l, [id]: { snapshot: res.snapshot, full } }
+      })
+    },
+    [readOnly],
+  )
 
-  // Check every tracked item once when the page opens.
+  // Home grid: fetch the numbers for every item, three at a time.
   const started = React.useRef(false)
   React.useEffect(() => {
     if (started.current || !ebayConfigured) return
     started.current = true
-    void (async () => {
-      for (const item of items) await check(item.id)
-    })()
+    const queue = items.filter((i) => i.id !== selectedId).map((i) => i.id)
+    const worker = async () => {
+      for (let id = queue.shift(); id; id = queue.shift()) await check(id)
+    }
+    void Promise.all([worker(), worker(), worker()])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, ebayConfigured, check])
+
+  // Detail: load the listings for the open item if only its numbers are in.
+  const selected = selectedId ? items.find((i) => i.id === selectedId) : undefined
+  const selState = selected ? lookups[selected.id] : undefined
+  React.useEffect(() => {
+    if (!selected || !ebayConfigured) return
+    if (selState?.full || selState?.loading || selState?.error) return
+    void check(selected.id, { full: true })
+  }, [selected, selState?.full, selState?.loading, selState?.error, ebayConfigured, check])
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0 })
+  }, [selectedId])
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -366,7 +664,7 @@ export function Watchlist({ items, ebayConfigured, readOnly = false }: { items: 
       const saved = await adminSaveWatchItem({ data: { ...form, name, query, active: true } })
       setForm(null)
       await router.invalidate()
-      if (ebayConfigured) void check(saved.id)
+      if (ebayConfigured) void check(saved.id, { full: saved.id === selectedId, fresh: true })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save.')
     } finally {
@@ -377,6 +675,7 @@ export function Watchlist({ items, ebayConfigured, readOnly = false }: { items: 
   async function remove(item: WatchItem) {
     if (!confirm(`Stop tracking ${item.name}?`)) return
     await adminDeleteWatchItem({ data: { id: item.id } })
+    onSelect(null)
     await router.invalidate()
   }
 
@@ -393,40 +692,88 @@ export function Watchlist({ items, ebayConfigured, readOnly = false }: { items: 
       error={error}
     />
   )
-  const anyLoading = Object.values(lookups).some((l) => l.loading)
+
+  if (selected) {
+    const ordered = [...items].sort((a, b) => setOrder(a.setName) - setOrder(b.setName) || a.name.localeCompare(b.name))
+    const at = ordered.findIndex((i) => i.id === selected.id)
+    const prev = ordered[(at - 1 + ordered.length) % ordered.length]
+    const next = ordered[(at + 1) % ordered.length]
+    const siblings = ordered.filter((i) => i.id !== selected.id && i.setName === selected.setName)
+    const go = (id: string | null) => (e: React.MouseEvent) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+      e.preventDefault()
+      setForm(null)
+      onSelect(id)
+    }
+    // A summary-only snapshot has no listings yet: show the header price with the loading body.
+    const st = selState ?? {}
+    const panelState: LookupState = st.snapshot && !st.full ? { ...st, loading: true } : st
+    return (
+      <section className="pt" style={{ marginTop: 22 }}>
+        <style>{TRACKER_CSS}</style>
+        <div className="pt-crumbs">
+          <a className="pt-btn" href={hrefFor(null)} onClick={go(null)}>
+            ← All cards
+          </a>
+          {ordered.length > 1 && (
+            <div className="pt-crumbs-nav">
+              <a className="pt-btn" href={hrefFor(prev.id)} onClick={go(prev.id)} title={prev.name}>
+                ← Previous
+              </a>
+              <a className="pt-btn" href={hrefFor(next.id)} onClick={go(next.id)} title={next.name}>
+                Next →
+              </a>
+            </div>
+          )}
+        </div>
+        <ItemPanel
+          key={selected.id}
+          item={selected}
+          state={panelState}
+          ebayConfigured={ebayConfigured}
+          now={now}
+          editing={form?.id === selected.id ? formEl : undefined}
+          onCheck={() => check(selected.id, { full: true, fresh: true })}
+          onRemove={readOnly ? undefined : () => remove(selected)}
+          onEdit={
+            readOnly
+              ? undefined
+              : () =>
+                  setForm(
+                    form?.id === selected.id
+                      ? null
+                      : {
+                          id: selected.id,
+                          name: selected.name,
+                          setName: selected.setName ?? '',
+                          kind: selected.kind === 'sealed' ? 'sealed' : 'card',
+                          query: selected.query,
+                          requiredWords: selected.requiredWords,
+                          excludeWords: selected.excludeWords,
+                        },
+                  )
+          }
+        />
+        {ordered.length > 1 && (
+          <MoreCards
+            title={siblings.length > 0 ? `More from ${selected.setName}` : 'Other tracked cards'}
+            items={(siblings.length > 0 ? siblings : ordered.filter((i) => i.id !== selected.id)).slice(0, 6)}
+            lookups={lookups}
+            hrefFor={hrefFor}
+            onOpen={(id) => {
+              setForm(null)
+              onSelect(id)
+            }}
+          />
+        )}
+        {HOW_IT_WORKS}
+      </section>
+    )
+  }
 
   return (
     <section className="pt" style={{ marginTop: 22 }}>
       <style>{TRACKER_CSS}</style>
-      <div className="pt-sechead" style={{ alignItems: 'center' }}>
-        <div>
-          <div className="pt-eyebrow">Price tracker</div>
-          <h2 style={{ fontSize: 28, letterSpacing: '-0.02em', fontWeight: 700, margin: '2px 0 0', lineHeight: 1.1 }}>What it is going for on eBay</h2>
-          <p style={{ maxWidth: 760 }}>
-            Live Buy It Now asking prices for the exact item, the way a shopper meets them. Checked when you open this page. Nothing from
-            eBay is saved.{readOnly ? ' Prices refresh at most every 15 minutes.' : ''}
-          </p>
-        </div>
-        <div style={{ display: 'flex', gap: 8 }}>
-          {items.length > 1 && (
-            <button
-              className="pt-btn"
-              disabled={!ebayConfigured || anyLoading}
-              onClick={async () => {
-                for (const item of items) await check(item.id)
-              }}
-            >
-              Refresh all
-            </button>
-          )}
-          {!form && !readOnly && (
-            <button className="pt-btn pt-btn--primary" onClick={() => setForm(blank)}>
-              Track another item
-            </button>
-          )}
-        </div>
-      </div>
-
       {form && !form.id && (
         <article className="pt-panel">
           <header className="pt-head" style={{ borderBottom: 0, paddingBottom: 6 }}>
@@ -438,58 +785,22 @@ export function Watchlist({ items, ebayConfigured, readOnly = false }: { items: 
           {formEl}
         </article>
       )}
-
-      <WatchOverview items={items} lookups={lookups} />
-
-      {items.length === 0 && !form ? (
-        <div className="pt-panel" style={{ padding: 28, textAlign: 'center' }}>
-          <p style={{ fontSize: 15, margin: readOnly ? 0 : '0 0 12px' }}>Nothing is being tracked yet.</p>
-          {!readOnly && (
+      <TrackerHome
+        items={items}
+        lookups={lookups}
+        hrefFor={hrefFor}
+        onOpen={(id) => onSelect(id)}
+        filters={filters}
+        onFilters={setFilters}
+        actions={
+          !readOnly && !form ? (
             <button className="pt-btn pt-btn--primary" onClick={() => setForm(blank)}>
-              Track your first item
+              Track another item
             </button>
-          )}
-        </div>
-      ) : (
-        items.map((c) => (
-          <ItemPanel
-            key={c.id}
-            item={c}
-            state={lookups[c.id] ?? {}}
-            ebayConfigured={ebayConfigured}
-            now={now}
-            editing={form?.id === c.id ? formEl : undefined}
-            onCheck={() => check(c.id)}
-            onRemove={readOnly ? undefined : () => remove(c)}
-            onEdit={readOnly ? undefined : () =>
-              setForm(
-                form?.id === c.id
-                  ? null
-                  : {
-                      id: c.id,
-                      name: c.name,
-                      setName: c.setName ?? '',
-                      kind: c.kind === 'sealed' ? 'sealed' : 'card',
-                      query: c.query,
-                      requiredWords: c.requiredWords,
-                      excludeWords: c.excludeWords,
-                    },
-              )
-            }
-          />
-        ))
-      )}
-
-      <details style={{ fontSize: 13.5, maxWidth: 900 }}>
-        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>How the market price is worked out</summary>
-        <p style={{ margin: '8px 0 0', lineHeight: 1.5 }}>
-          It reads the first 200 Buy It Now results in eBay&apos;s own order, with shipping as a US buyer sees it. That order is the
-          unpaid ranking, so sponsored placement does not move the price. Anything that is not the exact item is skipped with a reason, including a title or description that says it is more than one card or a graded one.
-          A seller with several copies counts each time, sellers with no feedback yet are left out, prices under half or over double the rest are dropped, and the first 20 left are used, with the top
-          10 counting double. The market price is the weighted middle of those. Confidence is high with 10 or more listings that
-          agree, medium with 5 or more, and low below that.
-        </p>
-      </details>
+          ) : undefined
+        }
+      />
+      {HOW_IT_WORKS}
     </section>
   )
 }

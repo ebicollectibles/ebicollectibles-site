@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { AdminNav } from '~/components/AdminNav'
 import { requireAdmin } from '~/server/admin-auth'
 import { adminEbayLookup, adminListWatchItems, adminPriceTrackerData, type TrackerRow } from '~/server/price-tracker'
@@ -7,6 +7,9 @@ import type { EbaySnapshot } from '~/server/ebay'
 import { EbayListingsTable, Watchlist } from '~/components/PriceWatchlist'
 
 export const Route = createFileRoute('/admin/price-tracker')({
+  // ?item=<id> opens one tracked item; without it the page is the home grid.
+  validateSearch: (search: Record<string, unknown>): { item?: string } =>
+    typeof search.item === 'string' && /^[0-9a-f-]{36}$/.test(search.item) ? { item: search.item } : {},
   beforeLoad: () => requireAdmin(),
   loader: async () => {
     const [tracker, watchItems] = await Promise.all([adminPriceTrackerData(), adminListWatchItems()])
@@ -70,6 +73,10 @@ type LookupState = { loading?: boolean; error?: string; snapshot?: EbaySnapshot 
 
 function PriceTrackerPage() {
   const { rows, ebayConfigured, watchItems } = Route.useLoaderData()
+  const { item } = Route.useSearch()
+  const navigate = useNavigate({ from: '/admin/price-tracker' })
+  const select = (id: string | null) => void navigate({ search: id ? { item: id } : {} })
+  const hrefFor = (id: string | null) => (id ? `/admin/price-tracker?item=${id}` : '/admin/price-tracker')
   const [showProducts, setShowProducts] = React.useState(false)
   const [saved, setSaved] = React.useState<Saved>({})
   const [lookups, setLookups] = React.useState<Record<string, LookupState>>({})
@@ -119,7 +126,7 @@ function PriceTrackerPage() {
         </div>
       )}
 
-      <Watchlist items={watchItems} ebayConfigured={ebayConfigured} />
+      <Watchlist items={watchItems} ebayConfigured={ebayConfigured} selectedId={item} onSelect={select} hrefFor={hrefFor} />
 
       <div className="pt" style={{ marginTop: 44 }}>
       <div className="pt-sechead" style={{ alignItems: 'center', marginBottom: showProducts ? 14 : 0 }}>

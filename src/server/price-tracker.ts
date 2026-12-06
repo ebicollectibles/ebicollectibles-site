@@ -194,23 +194,48 @@ export const adminDeleteWatchItem = createServerFn({ method: 'POST' })
     return { ok: true }
   })
 
-// Live eBay check for one watch item using its saved search and filters.
-// Nothing from eBay is stored.
+// --- eBay checks for watch items ---
+// A result is kept in memory for a few minutes so the home grid (one check
+// per card) and repeat visits do not each call eBay. It is never written to
+// the database or any other storage.
+
+const CACHE_MS = 15 * 60 * 1000
+const checkCache = new Map<string, { at: number; snapshot: EbaySnapshot }>()
+
+type CheckResult = { ok: true; snapshot: EbaySnapshot } | { ok: false; error: string }
+const checkInput = z.object({ id: z.string().uuid(), summary: z.boolean().default(false), fresh: z.boolean().default(false) })
+
+// The home grid only needs the numbers, not every listing.
+const numbersOnly = (s: EbaySnapshot): EbaySnapshot => ({ ...s, listings: [], skipped: [] })
+
+async function checkItem(id: string, opts: { fresh: boolean; activeOnly: boolean }): Promise<EbaySnapshot | null> {
+  const hit = checkCache.get(id)
+  if (!opts.fresh && hit && Date.now() - hit.at < CACHE_MS) return hit.snapshot
+  const [item] = await getDb()
+    .select()
+    .from(priceWatchItems)
+    .where(opts.activeOnly ? and(eq(priceWatchItems.id, id), eq(priceWatchItems.active, true)) : eq(priceWatchItems.id, id))
+    .limit(1)
+  if (!item) return null
+  const snapshot = await searchEbayActive(item.query, {
+    excludeWords: splitWords(item.excludeWords),
+    requiredWords: splitWords(item.requiredWords),
+    newOnly: item.kind === 'sealed',
+    topN: WATCH_TOP_N,
+  })
+  checkCache.set(id, { at: Date.now(), snapshot })
+  return snapshot
+}
+
 export const adminCheckWatchItem = createServerFn({ method: 'POST' })
-  .validator(z.object({ id: z.string().uuid() }))
-  .handler(async ({ data }): Promise<{ ok: true; snapshot: EbaySnapshot } | { ok: false; error: string }> => {
+  .validator(checkInput)
+  .handler(async ({ data }): Promise<CheckResult> => {
     await assertAdmin()
     if (!isEbayConfigured()) return { ok: false, error: 'eBay API keys are not set yet (EBAY_CLIENT_ID / EBAY_CLIENT_SECRET).' }
-    const [item] = await getDb().select().from(priceWatchItems).where(eq(priceWatchItems.id, data.id)).limit(1)
-    if (!item) return { ok: false, error: 'Watch item not found.' }
     try {
-      const snapshot = await searchEbayActive(item.query, {
-        excludeWords: splitWords(item.excludeWords),
-        requiredWords: splitWords(item.requiredWords),
-        newOnly: item.kind === 'sealed',
-        topN: WATCH_TOP_N,
-      })
-      return { ok: true, snapshot }
+      const snapshot = await checkItem(data.id, { fresh: data.fresh, activeOnly: false })
+      if (!snapshot) return { ok: false, error: 'Watch item not found.' }
+      return { ok: true, snapshot: data.summary ? numbersOnly(snapshot) : snapshot }
     } catch (err) {
       console.error('eBay watch item check failed:', err)
       return { ok: false, error: err instanceof Error ? err.message : 'eBay lookup failed.' }
@@ -218,12 +243,8 @@ export const adminCheckWatchItem = createServerFn({ method: 'POST' })
   })
 
 // --- Unlisted read-only view (/price-tracker) ---
-// Anyone with the link can look, nobody can change anything. A result is
-// kept in memory for a few minutes so repeat visits do not each call eBay;
-// it is never written anywhere.
-
-const PUBLIC_CACHE_MS = 15 * 60 * 1000
-const publicCache = new Map<string, { at: number; snapshot: EbaySnapshot }>()
+// Anyone with the link can look, nobody can change anything or force a
+// fresh eBay call.
 
 export const publicListWatchItems = createServerFn({ method: 'GET' }).handler(async () => {
   const items = await getDb().select().from(priceWatchItems).where(eq(priceWatchItems.active, true)).orderBy(asc(priceWatchItems.createdAt))
@@ -231,26 +252,13 @@ export const publicListWatchItems = createServerFn({ method: 'GET' }).handler(as
 })
 
 export const publicCheckWatchItem = createServerFn({ method: 'POST' })
-  .validator(z.object({ id: z.string().uuid() }))
-  .handler(async ({ data }): Promise<{ ok: true; snapshot: EbaySnapshot } | { ok: false; error: string }> => {
+  .validator(checkInput)
+  .handler(async ({ data }): Promise<CheckResult> => {
     if (!isEbayConfigured()) return { ok: false, error: 'Prices are not available right now.' }
-    const hit = publicCache.get(data.id)
-    if (hit && Date.now() - hit.at < PUBLIC_CACHE_MS) return { ok: true, snapshot: hit.snapshot }
-    const [item] = await getDb()
-      .select()
-      .from(priceWatchItems)
-      .where(and(eq(priceWatchItems.id, data.id), eq(priceWatchItems.active, true)))
-      .limit(1)
-    if (!item) return { ok: false, error: 'Item not found.' }
     try {
-      const snapshot = await searchEbayActive(item.query, {
-        excludeWords: splitWords(item.excludeWords),
-        requiredWords: splitWords(item.requiredWords),
-        newOnly: item.kind === 'sealed',
-        topN: WATCH_TOP_N,
-      })
-      publicCache.set(data.id, { at: Date.now(), snapshot })
-      return { ok: true, snapshot }
+      const snapshot = await checkItem(data.id, { fresh: false, activeOnly: true })
+      if (!snapshot) return { ok: false, error: 'Item not found.' }
+      return { ok: true, snapshot: data.summary ? numbersOnly(snapshot) : snapshot }
     } catch (err) {
       console.error('Public eBay check failed:', err)
       return { ok: false, error: 'Could not reach eBay. Try again in a few minutes.' }
