@@ -18,6 +18,24 @@ const INTL_COLOR = '#f47230'
 export const money = (n: number | null | undefined) => (n === null || n === undefined ? '—' : `$${n.toFixed(2)}`)
 const isUS = (l: EbayListing) => (l.country ?? 'US') === 'US'
 
+// Two-letter country code to its flag (US -> 🇺🇸, CN -> 🇨🇳). Devices
+// without flag emoji (Windows) fall back to showing the letters.
+export function countryFlag(code: string | null | undefined): string {
+  if (!code || !/^[A-Za-z]{2}$/.test(code)) return ''
+  return String.fromCodePoint(...[...code.toUpperCase()].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65))
+}
+const COUNTRY_NAMES: Record<string, string> = { US: 'United States', CN: 'China', HK: 'Hong Kong', TW: 'Taiwan', JP: 'Japan', KR: 'South Korea', SG: 'Singapore', CA: 'Canada', GB: 'United Kingdom' }
+
+export function SellerFlag({ country, size = 18 }: { country: string | null; size?: number }) {
+  if (!country) return <span>—</span>
+  const name = COUNTRY_NAMES[country.toUpperCase()] ?? country
+  return (
+    <span title={`Seller in ${name}`} aria-label={`Seller in ${name}`} style={{ fontSize: size, lineHeight: 1 }}>
+      {countryFlag(country) || country}
+    </span>
+  )
+}
+
 function median(values: number[]): number | null {
   if (values.length === 0) return null
   const s = [...values].sort((a, b) => a - b)
@@ -166,7 +184,7 @@ export function PriceStrip({ snap }: { snap: EbaySnapshot }) {
           <div style={{ opacity: 0.85, margin: '2px 0' }}>{hover.l.title.slice(0, 90)}</div>
           <div style={{ opacity: 0.75 }}>
             {hover.l.seller ?? 'Seller'}
-            {hover.l.sellerFeedback ? ` (${hover.l.sellerFeedback}%)` : ''} · {hover.l.country ?? '—'}
+            {hover.l.sellerFeedback ? ` (${hover.l.sellerFeedback}%)` : ''} · {countryFlag(hover.l.country)} {hover.l.country ?? '—'}
           </div>
         </div>
       )}
@@ -209,6 +227,9 @@ export function ListingCards({ snap }: { snap: EbaySnapshot }) {
               <Badge tone="ink">eBay #{l.rank}</Badge>
               {l.weight > 1 && <Badge>×2</Badge>}
             </div>
+            <div style={{ position: 'absolute', top: 4, right: 6 }}>
+              <SellerFlag country={l.country} size={22} />
+            </div>
           </div>
           <div style={{ padding: '8px 10px 10px' }}>
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 6 }}>
@@ -232,7 +253,6 @@ export function ListingCards({ snap }: { snap: EbaySnapshot }) {
               {l.title}
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, alignItems: 'center' }}>
-              <Badge>{l.country ?? '—'}</Badge>
               {l.bestOffer && <Badge tone="warn">takes offers</Badge>}
               <span style={{ fontSize: 11, color: MUTED, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {l.seller ?? ''}

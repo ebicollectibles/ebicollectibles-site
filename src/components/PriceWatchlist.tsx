@@ -3,7 +3,7 @@ import { useRouter } from '@tanstack/react-router'
 import { adminCheckWatchItem, adminDeleteWatchItem, adminSaveWatchItem } from '~/server/price-tracker'
 import type { EbaySnapshot } from '~/server/ebay'
 import { CHINESE_EXCLUSIVES } from '~/data/chinese-exclusives'
-import { PriceInsight } from '~/components/PriceInsight'
+import { PriceInsight, SellerFlag } from '~/components/PriceInsight'
 
 // Watchlist for /admin/price-tracker. Items and their eBay searches are our
 // own settings, saved in price_watch_items. eBay results are fetched live
@@ -79,7 +79,9 @@ export function EbayListingsTable({ snap }: { snap: EbaySnapshot }) {
               {x.seller ?? '—'}
               {x.sellerFeedback ? ` (${x.sellerFeedback}%)` : ''}
             </td>
-            <td style={{ ...tdStyle, fontSize: 12 }}>{x.country ?? '—'}</td>
+            <td style={{ ...tdStyle, fontSize: 12 }}>
+              <SellerFlag country={x.country} />
+            </td>
           </tr>
         ))}
       </tbody>
