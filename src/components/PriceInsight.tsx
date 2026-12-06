@@ -174,8 +174,8 @@ export const TRACKER_CSS = `
 .pt-lgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
 .pt-lcard { display: flex; flex-direction: column; border: 1px solid #e3e6ea; border-radius: 2px; background: #fff; overflow: hidden; min-width: 0; transition: border-color .12s, box-shadow .12s; }
 .pt-lcard:hover { border-color: #131b28; box-shadow: 0 8px 18px rgba(19,27,40,.1); }
-.pt-lcard-img { position: relative; display: block; aspect-ratio: 1 / 1; background: #f6f7f8; }
-.pt-lcard-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pt-lcard-img { position: relative; display: block; flex: 0 0 auto; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: #f6f7f8; }
+.pt-lcard-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .pt-lcard-img img.art { object-fit: contain; padding: 14px; }
 .pt-lcard-img .pt-badge { position: absolute; top: 8px; left: 8px; }
 .pt-lcard-body { display: flex; flex-direction: column; gap: 5px; padding: 10px 11px 10px; flex: 1 1 auto; min-width: 0; }

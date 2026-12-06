@@ -284,6 +284,8 @@ export interface MarketFeed {
   events: MarketEvent[]
   // Listings counted at each card's latest check.
   live: number
+  // When this feed was built, so the page words times the same on the server and in the browser.
+  generatedAt: string
   // When the most recent card check happened.
   lastCheckedAt: string | null
   newToday: number
@@ -346,7 +348,7 @@ export function buildMarketFeed(
     return news(a) - news(b) || hashOf(a.itemNumber) - hashOf(b.itemNumber)
   })
   const latest = Math.max(0, ...latestCheck.values())
-  return { events: events.slice(0, limit), live, lastCheckedAt: latest ? new Date(latest).toISOString() : null, newToday, changedThisWeek, goneThisWeek }
+  return { events: events.slice(0, limit), live, generatedAt: new Date(nowMs).toISOString(), lastCheckedAt: latest ? new Date(latest).toISOString() : null, newToday, changedThisWeek, goneThisWeek }
 }
 
 async function marketFeed(activeOnly: boolean): Promise<MarketFeed> {
@@ -383,7 +385,7 @@ async function marketFeed(activeOnly: boolean): Promise<MarketFeed> {
     return feed
   } catch (err) {
     console.error('Market feed failed:', err)
-    return { events: [], live: 0, lastCheckedAt: null, newToday: 0, changedThisWeek: 0, goneThisWeek: 0 }
+    return { events: [], live: 0, generatedAt: new Date().toISOString(), lastCheckedAt: null, newToday: 0, changedThisWeek: 0, goneThisWeek: 0 }
   }
 }
 

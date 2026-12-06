@@ -125,7 +125,10 @@ function timeAgo(iso: string, now: number): string {
   const mins = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000))
   if (mins < 1) return 'just now'
   if (mins < 60) return `${mins} min ago`
-  return new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+  // Worded as a span, not a clock time, so the server and the browser agree whatever the time zone.
+  if (mins < 60 * 24) return `${Math.round(mins / 60)} hr ago`
+  const days = Math.round(mins / 1440)
+  return days === 1 ? '1 day ago' : `${days} days ago`
 }
 
 export function ItemForm({
@@ -448,7 +451,8 @@ export function TrackerHome({
     )
   }
 
-  const now = nowProp ?? Date.now()
+  // The feed's own clock keeps "5m ago" identical on the server and in the browser.
+  const now = nowProp ?? (feed?.generatedAt ? new Date(feed.generatedAt).getTime() : Date.now())
   const byId = new Map(items.map((i) => [i.id, i]))
   const open = (id: string) => (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
@@ -954,7 +958,7 @@ export function Watchlist({
   const [form, setForm] = React.useState<Form | null>(null)
   const [saving, setSaving] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
-  const [now, setNow] = React.useState(() => Date.now())
+  const [now, setNow] = React.useState(() => (feed?.generatedAt ? new Date(feed.generatedAt).getTime() : Date.now()))
   const [filters, setFilters] = React.useState<HomeFilters>({ q: '', set: 'all', sort: 'set' })
 
   // Keeps "checked 3 min ago" fresh.
