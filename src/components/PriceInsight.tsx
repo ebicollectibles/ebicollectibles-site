@@ -280,9 +280,8 @@ function StripSvg({
 }) {
   const narrow = width < 600
   const padX = narrow ? 18 : 28
-  const axisY = narrow ? 128 : 96
+  let axisY = narrow ? 128 : 96
   const hasRange = snap.p25 !== null && snap.p75 !== null
-  const height = axisY + (hasRange ? 56 : 30)
   const ls = snap.listings
   const lowest = snap.lowest as number
   const highest = snap.highest as number
@@ -300,6 +299,13 @@ function StripSvg({
     while (placed.some((p) => Math.hypot(p.cx - cx, p.cy - cy) < p.r + r + 2)) cy -= 4
     placed.push({ l, cx, cy, r })
   }
+  // A tall stack must not run into the market label: push the axis down to make room.
+  const grow = Math.max(0, 34 - Math.min(...placed.map((p) => p.cy - p.r)))
+  if (grow > 0) {
+    axisY += grow
+    for (const p of placed) p.cy += grow
+  }
+  const height = axisY + (hasRange ? 56 : 30)
   const mx = snap.market !== null ? x(snap.market) : null
   const hot = hotId ? placed.find((p) => p.l.itemId === hotId) : undefined
   const bandTop = 28
