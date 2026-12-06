@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useRouter } from '@tanstack/react-router'
-import { adminCheckWatchItem, adminDeleteWatchItem, adminSaveWatchItem, publicCheckWatchItem } from '~/server/price-tracker'
+import { adminCheckWatchItem, adminDeleteWatchItem, adminSaveWatchItem, publicCheckWatchItem, type StoredPrice } from '~/server/price-tracker'
 import type { EbaySnapshot } from '~/server/ebay'
 import { CHINESE_EXCLUSIVES } from '~/data/chinese-exclusives'
 import { ConfidencePill, InsightSkeleton, PriceInsight, SellerFlag, TRACKER_CSS, confidenceOf } from '~/components/PriceInsight'
@@ -305,6 +305,9 @@ const setOrder = (setName: string | null) => {
 }
 const shortSet = (setName: string) => setName.replace(/^Gem Pack /, '')
 
+// Matches STORE_EVERY_MS on the server: a saved price older than this is re-checked.
+const STALE_MS = 12 * 60 * 60 * 1000
+
 type SortKey = 'set' | 'high' | 'low' | 'name'
 export type HomeFilters = { q: string; set: string; sort: SortKey }
 
@@ -317,6 +320,7 @@ export function TrackerHome({
   initialSet = 'all',
   filters,
   onFilters,
+  stored,
 }: {
   items: WatchItem[]
   lookups: Record<string, LookupState>
@@ -327,6 +331,8 @@ export function TrackerHome({
   /** Search, set and sort, held by the parent so they survive opening a card. */
   filters?: HomeFilters
   onFilters?: (f: HomeFilters) => void
+  /** Saved prices, shown until (or instead of) a live check. */
+  stored?: Record<string, StoredPrice>
 }) {
   const [own, setOwn] = React.useState<HomeFilters>({ q: '', set: initialSet, sort: 'set' })
   const f = filters ?? own
@@ -337,7 +343,14 @@ export function TrackerHome({
   const setSort = (v: SortKey) => update({ sort: v })
 
   const sets = [...new Set(items.map((i) => i.setName ?? 'Other'))].sort((a, b) => setOrder(a) - setOrder(b) || a.localeCompare(b))
-  const price = (i: WatchItem) => lookups[i.id]?.snapshot?.market ?? null
+  // The numbers for a tile: a live check from this visit if there is one, else the saved price.
+  const numbers = (id: string): { market: number | null; nClean: number; level: 'high' | 'medium' | 'low'; at: string } | null => {
+    const snap = lookups[id]?.snapshot
+    if (snap) return { market: snap.market, nClean: snap.nClean, level: confidenceOf(snap).level, at: snap.fetchedAt }
+    const st = stored?.[id]
+    return st ? { market: st.market, nClean: st.nClean, level: st.level, at: st.takenAt } : null
+  }
+  const price = (i: WatchItem) => numbers(i.id)?.market ?? null
   const words = q.toLowerCase().split(/\s+/).filter(Boolean)
   const shown = items
     .filter((i) => set === 'all' || (i.setName ?? 'Other') === set)
@@ -360,12 +373,13 @@ export function TrackerHome({
   const priced = items.filter((i) => price(i) !== null)
   const top = [...priced].sort((a, b) => (price(b) as number) - (price(a) as number))[0]
   const topFive = [...priced].sort((a, b) => (price(b) as number) - (price(a) as number)).slice(0, 6)
-  const pending = items.filter((i) => !lookups[i.id]?.snapshot && !lookups[i.id]?.error).length
+  const pending = items.filter((i) => lookups[i.id]?.loading || (!numbers(i.id) && !lookups[i.id]?.error)).length
+  const times = items.map((i) => numbers(i.id)?.at).filter((t): t is string => !!t).sort()
+  const asOf = times.length ? new Date(times[0]) : null
 
   const tile = (i: WatchItem, rank?: number) => {
     const st = lookups[i.id] ?? {}
-    const snap = st.snapshot
-    const c = snap && snap.market !== null ? confidenceOf(snap) : null
+    const num = numbers(i.id)
     const { title, number } = splitName(i.name)
     const img = ownImageFor(i)
     return (
@@ -386,8 +400,8 @@ export function TrackerHome({
         <div className="pt-item-body">
           <div className="pt-item-name">{title}</div>
           <div className="pt-item-num">{[grouped ? null : i.setName && shortSet(i.setName), number].filter(Boolean).join(' · ') || (i.kind === 'sealed' ? 'Sealed' : 'Card')}</div>
-          {snap ? (
-            <div className="pt-item-price">{snap.market === null ? 'No price' : money(snap.market)}</div>
+          {num ? (
+            <div className="pt-item-price">{num.market === null ? 'No price' : money(num.market)}</div>
           ) : st.error ? (
             <div className="pt-item-price" style={{ fontSize: 15, fontWeight: 600 }}>Not available</div>
           ) : (
@@ -396,12 +410,12 @@ export function TrackerHome({
             </div>
           )}
           <div className="pt-item-meta">
-            {c ? (
+            {num && num.market !== null ? (
               <>
-                <i className={`pt-dot pt-dot--${c.level}`} />
-                {c.label.replace(' confidence', '')} · {snap?.nClean} listings
+                <i className={`pt-dot pt-dot--${num.level}`} />
+                {num.level[0].toUpperCase() + num.level.slice(1)} · {num.nClean} listings
               </>
-            ) : snap ? (
+            ) : num ? (
               'No matching listings'
             ) : st.error ? (
               'eBay check failed'
@@ -440,7 +454,8 @@ export function TrackerHome({
           onChange={(e) => setQ(e.target.value)}
         />
         <span className="pt-home-status" aria-live="polite">
-          {items.length} cards tracked{pending > 0 ? ` · checking eBay, ${pending} to go` : top ? ' · all prices in' : ''}
+          {items.length} cards tracked
+          {pending > 0 ? ` · updating ${pending}` : asOf ? ` · prices as of ${asOf.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}` : ''}
         </span>
       </div>
 
@@ -518,12 +533,14 @@ function MoreCards({
   title,
   items,
   lookups,
+  stored,
   hrefFor,
   onOpen,
 }: {
   title: string
   items: WatchItem[]
   lookups: Record<string, LookupState>
+  stored?: Record<string, StoredPrice>
   hrefFor: (id: string) => string
   onOpen: (id: string) => void
 }) {
@@ -534,7 +551,7 @@ function MoreCards({
       </div>
       <div className="pt-more-row">
         {items.map((i) => {
-          const snap = lookups[i.id]?.snapshot
+          const m = lookups[i.id]?.snapshot ? lookups[i.id]?.snapshot?.market : stored?.[i.id]?.market
           const img = ownImageFor(i)
           const { title: t, number } = splitName(i.name)
           return (
@@ -552,7 +569,7 @@ function MoreCards({
               <span>
                 <b>{t}</b>
                 <small>{[i.setName && shortSet(i.setName), number].filter(Boolean).join(' · ')}</small>
-                <strong>{snap ? money(snap.market) : lookups[i.id]?.error ? 'Not available' : '…'}</strong>
+                <strong>{m !== undefined ? money(m) : lookups[i.id]?.error ? 'Not available' : '…'}</strong>
               </span>
             </a>
           )
@@ -571,13 +588,15 @@ const HOW_IT_WORKS = (
       title or description that says it is more than one card or a graded one. A seller with several copies counts each time, sellers
       with no feedback yet are left out, prices under half or over double the rest are dropped, and the first 20 left are used, with
       the top 10 counting double. The market price is the weighted middle of those. Confidence is high with 10 or more listings that
-      agree, medium with 5 or more, and low below that. Prices refresh at most every 15 minutes and nothing from eBay is saved.
+      agree, medium with 5 or more, and low below that. The home page shows the price from the last check, refreshed about twice
+      a day; opening a card checks eBay again for the listings behind it.
     </p>
   </details>
 )
 
 export function Watchlist({
   items,
+  prices,
   ebayConfigured,
   readOnly = false,
   selectedId,
@@ -585,6 +604,8 @@ export function Watchlist({
   hrefFor,
 }: {
   items: WatchItem[]
+  /** Saved prices from our own database, newest per item. */
+  prices?: Record<string, StoredPrice>
   ebayConfigured: boolean
   readOnly?: boolean
   selectedId?: string
@@ -624,12 +645,17 @@ export function Watchlist({
     [readOnly],
   )
 
-  // Home grid: fetch the numbers for every item, three at a time.
+  // Home grid shows saved prices. Only items with no saved price, or one
+  // older than half a day, are re-checked on eBay, three at a time.
   const started = React.useRef(false)
   React.useEffect(() => {
     if (started.current || !ebayConfigured) return
     started.current = true
-    const queue = items.filter((i) => i.id !== selectedId).map((i) => i.id)
+    const stale = (id: string) => {
+      const at = prices?.[id]?.takenAt
+      return !at || Date.now() - new Date(at).getTime() > STALE_MS
+    }
+    const queue = items.filter((i) => i.id !== selectedId && stale(i.id)).map((i) => i.id)
     const worker = async () => {
       for (let id = queue.shift(); id; id = queue.shift()) await check(id)
     }
@@ -759,6 +785,7 @@ export function Watchlist({
             title={siblings.length > 0 ? `More from ${selected.setName}` : 'Other tracked cards'}
             items={(siblings.length > 0 ? siblings : ordered.filter((i) => i.id !== selected.id)).slice(0, 6)}
             lookups={lookups}
+            stored={prices}
             hrefFor={hrefFor}
             onOpen={(id) => {
               setForm(null)
@@ -792,6 +819,7 @@ export function Watchlist({
         onOpen={(id) => onSelect(id)}
         filters={filters}
         onFilters={setFilters}
+        stored={prices}
         actions={
           !readOnly && !form ? (
             <button className="pt-btn pt-btn--primary" onClick={() => setForm(blank)}>

@@ -20,14 +20,14 @@ export const Route = createFileRoute('/price-tracker')({
 })
 
 function PublicPriceTracker() {
-  const { items, ebayConfigured } = Route.useLoaderData()
+  const { items, prices, ebayConfigured } = Route.useLoaderData()
   const { item } = Route.useSearch()
   const navigate = useNavigate({ from: '/price-tracker' })
   const select = (id: string | null) => void navigate({ search: id ? { item: id } : {} })
   const hrefFor = (id: string | null) => (id ? `/price-tracker?item=${id}` : '/price-tracker')
   return (
     <div style={{ maxWidth: 1280, margin: '0 auto', padding: '8px 16px 64px' }}>
-      <Watchlist items={items} ebayConfigured={ebayConfigured} readOnly selectedId={item} onSelect={select} hrefFor={hrefFor} />
+      <Watchlist items={items} prices={prices} ebayConfigured={ebayConfigured} readOnly selectedId={item} onSelect={select} hrefFor={hrefFor} />
     </div>
   )
 }

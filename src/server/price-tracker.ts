@@ -1,8 +1,8 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
-import { and, asc, eq, gte, ne, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, gte, ne, sql } from 'drizzle-orm'
 import { getDb } from '~/lib/db/client'
-import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, priceWatchItems, products } from '~/lib/db/schema'
+import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, priceSnapshots, priceWatchItems, products } from '~/lib/db/schema'
 import { assertAdmin } from './admin-auth'
 import { overlaySquareData } from './square'
 import { getEbayRateLimits, isEbayConfigured, searchEbayActive, type EbayRateLimit, type EbaySnapshot } from './ebay'
@@ -150,7 +150,8 @@ const splitWords = (s: string) => s.split(',').map((w) => w.trim()).filter(Boole
 
 export const adminListWatchItems = createServerFn({ method: 'GET' }).handler(async () => {
   await assertAdmin()
-  return getDb().select().from(priceWatchItems).orderBy(asc(priceWatchItems.createdAt))
+  const [items, prices] = await Promise.all([getDb().select().from(priceWatchItems).orderBy(asc(priceWatchItems.createdAt)), latestPrices()])
+  return { items, prices }
 })
 
 const watchItemInput = z.object({
@@ -195,12 +196,77 @@ export const adminDeleteWatchItem = createServerFn({ method: 'POST' })
   })
 
 // --- eBay checks for watch items ---
-// A result is kept in memory for a few minutes so the home grid (one check
-// per card) and repeat visits do not each call eBay. It is never written to
-// the database or any other storage.
+// The home page reads prices we have already worked out and saved
+// (price_snapshots), so opening it does not call eBay. A card is re-checked
+// on eBay only when its saved price is older than STORE_EVERY_MS, or when
+// someone opens that card to see the listings behind it. What is saved is
+// our own summary numbers only (market, range, counts): never listings,
+// titles, photos or sellers. Full results are held in memory for a few
+// minutes for the card page and are not written anywhere.
 
 const CACHE_MS = 15 * 60 * 1000
+export const STORE_EVERY_MS = 12 * 60 * 60 * 1000
 const checkCache = new Map<string, { at: number; snapshot: EbaySnapshot }>()
+
+export interface StoredPrice {
+  market: number | null
+  lowest: number | null
+  p25: number | null
+  p75: number | null
+  nClean: number
+  level: 'high' | 'medium' | 'low'
+  takenAt: string
+}
+
+// Same read-out the page shows: enough listings, and do they agree.
+const levelOf = (s: EbaySnapshot): StoredPrice['level'] => (s.nClean < 5 ? 'low' : s.nClean >= 10 && s.spread !== 'wide' ? 'high' : 'medium')
+
+// The newest saved price for every item.
+async function latestPrices(): Promise<Record<string, StoredPrice>> {
+  const rows = await getDb()
+    .selectDistinctOn([priceSnapshots.watchItemId])
+    .from(priceSnapshots)
+    .where(eq(priceSnapshots.source, 'asking'))
+    .orderBy(priceSnapshots.watchItemId, desc(priceSnapshots.takenAt))
+  const out: Record<string, StoredPrice> = {}
+  for (const r of rows) {
+    out[r.watchItemId] = {
+      market: r.market,
+      lowest: r.floor,
+      p25: r.p25,
+      p75: r.p75,
+      nClean: r.nClean,
+      level: r.confidence === 'high' || r.confidence === 'medium' ? r.confidence : 'low',
+      takenAt: r.takenAt.toISOString(),
+    }
+  }
+  return out
+}
+
+// Saves a price point unless one was saved for this item recently, so the
+// history gets about two points a day however often the card is opened.
+async function savePricePoint(id: string, s: EbaySnapshot): Promise<void> {
+  const db = getDb()
+  const since = new Date(Date.now() - STORE_EVERY_MS)
+  const [recent] = await db
+    .select({ id: priceSnapshots.id })
+    .from(priceSnapshots)
+    .where(and(eq(priceSnapshots.watchItemId, id), gte(priceSnapshots.takenAt, since)))
+    .limit(1)
+  if (recent) return
+  await db.insert(priceSnapshots).values({
+    watchItemId: id,
+    source: 'asking',
+    algoVersion: s.algoVersion,
+    nRaw: s.nRaw,
+    nClean: s.nClean,
+    floor: s.lowest,
+    market: s.market,
+    p25: s.p25,
+    p75: s.p75,
+    confidence: levelOf(s),
+  })
+}
 
 type CheckResult = { ok: true; snapshot: EbaySnapshot } | { ok: false; error: string }
 const checkInput = z.object({ id: z.string().uuid(), summary: z.boolean().default(false), fresh: z.boolean().default(false) })
@@ -224,6 +290,7 @@ async function checkItem(id: string, opts: { fresh: boolean; activeOnly: boolean
     topN: WATCH_TOP_N,
   })
   checkCache.set(id, { at: Date.now(), snapshot })
+  await savePricePoint(id, snapshot).catch((err) => console.error('Saving price point failed:', err))
   return snapshot
 }
 
@@ -247,8 +314,11 @@ export const adminCheckWatchItem = createServerFn({ method: 'POST' })
 // fresh eBay call.
 
 export const publicListWatchItems = createServerFn({ method: 'GET' }).handler(async () => {
-  const items = await getDb().select().from(priceWatchItems).where(eq(priceWatchItems.active, true)).orderBy(asc(priceWatchItems.createdAt))
-  return { items, ebayConfigured: isEbayConfigured() }
+  const [items, prices] = await Promise.all([
+    getDb().select().from(priceWatchItems).where(eq(priceWatchItems.active, true)).orderBy(asc(priceWatchItems.createdAt)),
+    latestPrices(),
+  ])
+  return { items, prices, ebayConfigured: isEbayConfigured() }
 })
 
 export const publicCheckWatchItem = createServerFn({ method: 'POST' })

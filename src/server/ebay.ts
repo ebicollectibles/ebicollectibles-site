@@ -1,10 +1,12 @@
 // eBay Browse API lookups for the internal price tracker (/admin/price-tracker).
 //
-// License note: eBay's API license does not allow storing or caching eBay
-// listing data or prices without written permission. Every lookup here is
-// live, the result goes straight back to the admin page, and nothing from
-// eBay is written to the database, KV or any cache. Only the OAuth app token
-// is kept in memory (it is our credential, not eBay content).
+// License note: eBay's API license restricts storing eBay content without
+// written permission. Listings, titles, photos and seller details are never
+// written to the database, KV or any cache: full results live in memory for
+// a few minutes and go straight to the page. The only thing saved is our
+// own worked-out summary per item (market price, range, counts) in
+// price_snapshots, at the owner's direction. The OAuth app token is kept in
+// memory (it is our credential, not eBay content).
 //
 // Credentials are Worker secrets: EBAY_CLIENT_ID and EBAY_CLIENT_SECRET
 // (eBay developer console, Production keyset: App ID and Cert ID).

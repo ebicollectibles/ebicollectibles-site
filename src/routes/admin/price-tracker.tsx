@@ -14,7 +14,7 @@ export const Route = createFileRoute('/admin/price-tracker')({
   beforeLoad: () => requireAdmin(),
   loader: async () => {
     const [tracker, watchItems] = await Promise.all([adminPriceTrackerData(), adminListWatchItems()])
-    return { ...tracker, watchItems }
+    return { ...tracker, watchItems: watchItems.items, prices: watchItems.prices }
   },
   component: PriceTrackerPage,
 })
@@ -73,7 +73,7 @@ const shortDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateStrin
 type LookupState = { loading?: boolean; error?: string; snapshot?: EbaySnapshot }
 
 function PriceTrackerPage() {
-  const { rows, ebayConfigured, watchItems } = Route.useLoaderData()
+  const { rows, ebayConfigured, watchItems, prices } = Route.useLoaderData()
   const { item } = Route.useSearch()
   const navigate = useNavigate({ from: '/admin/price-tracker' })
   const select = (id: string | null) => void navigate({ search: id ? { item: id } : {} })
@@ -138,7 +138,7 @@ function PriceTrackerPage() {
         </div>
       )}
 
-      <Watchlist items={watchItems} ebayConfigured={ebayConfigured} selectedId={item} onSelect={select} hrefFor={hrefFor} />
+      <Watchlist items={watchItems} prices={prices} ebayConfigured={ebayConfigured} selectedId={item} onSelect={select} hrefFor={hrefFor} />
 
       {ebayConfigured && (
         <div className="pt pt-notice" style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 16px' }}>
