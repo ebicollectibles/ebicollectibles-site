@@ -319,3 +319,30 @@ describe('ebayItemNumber', () => {
     expect(ebayItemNumber('i12')).toBeNull()
   })
 })
+
+describe('buildMarketFeed', () => {
+  it('labels listings as listed, new, price move or gone, newest first', async () => {
+    const { buildMarketFeed } = await import('./price-tracker')
+    const now = Date.parse('2026-12-06T12:00:00Z')
+    const at = (minsAgo: number) => new Date(now - minsAgo * 60000)
+    const row = (ebayItemId: string, o: Record<string, unknown>) => ({
+      id: ebayItemId, watchItemId: 'w1', ebayItemId, firstSeenAt: at(600), lastSeenAt: at(5), firstTotal: 100, lastTotal: 100,
+      firstPrice: 100, firstShipping: 0, lastPrice: 100, lastShipping: 0, prevTotal: null, priceChangedAt: null, timesSeen: 2, ...o,
+    })
+    const feed = buildMarketFeed(
+      [
+        row('1', {}),
+        row('2', { firstSeenAt: at(90) }),
+        row('3', { lastTotal: 90, prevTotal: 100, priceChangedAt: at(30) }),
+        row('4', { lastSeenAt: at(300) }),
+      ] as never,
+      now,
+    )
+    const kinds = Object.fromEntries(feed.events.map((e) => [e.itemNumber, e.kind]))
+    expect(kinds).toEqual({ '1': 'listed', '2': 'new', '3': 'drop', '4': 'gone' })
+    expect(feed.events[0].itemNumber).toBe('3')
+    expect(feed.live).toBe(3)
+    expect(feed.newToday).toBe(1)
+    expect(feed.goneThisWeek).toBe(1)
+  })
+})

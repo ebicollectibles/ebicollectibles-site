@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
-import { and, asc, desc, eq, gte, ne, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, gte, inArray, ne, sql } from 'drizzle-orm'
 import { getDb } from '~/lib/db/client'
 import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, priceListingsSeen, priceSnapshots, priceWatchItems, products } from '~/lib/db/schema'
 import { assertAdmin } from './admin-auth'
@@ -279,6 +279,8 @@ export interface MarketFeed {
   events: MarketEvent[]
   // Listings counted at each card's latest check.
   live: number
+  // When the most recent card check happened.
+  lastCheckedAt: string | null
   newToday: number
   changedThisWeek: number
   goneThisWeek: number
@@ -337,7 +339,8 @@ export function buildMarketFeed(
     const news = (e: MarketEvent) => (e.kind === 'listed' ? 1 : 0)
     return news(a) - news(b) || hashOf(a.itemNumber) - hashOf(b.itemNumber)
   })
-  return { events: events.slice(0, limit), live, newToday, changedThisWeek, goneThisWeek }
+  const latest = Math.max(0, ...latestCheck.values())
+  return { events: events.slice(0, limit), live, lastCheckedAt: latest ? new Date(latest).toISOString() : null, newToday, changedThisWeek, goneThisWeek }
 }
 
 async function marketFeed(activeOnly: boolean): Promise<MarketFeed> {
@@ -356,7 +359,7 @@ async function marketFeed(activeOnly: boolean): Promise<MarketFeed> {
     return buildMarketFeed(rows, Date.now())
   } catch (err) {
     console.error('Market feed failed:', err)
-    return { events: [], live: 0, newToday: 0, changedThisWeek: 0, goneThisWeek: 0 }
+    return { events: [], live: 0, lastCheckedAt: null, newToday: 0, changedThisWeek: 0, goneThisWeek: 0 }
   }
 }
 
@@ -459,6 +462,16 @@ async function addListingContext(watchItemId: string, snapshot: EbaySnapshot): P
           timesSeen: sql`price_listings_seen.times_seen + 1`,
         },
       })
+  }
+  // A remembered listing that eBay still returns, but that is not among the
+  // counted ones this time, is still on eBay: keep it from reading as gone.
+  const counted = new Set(rows.map((r) => r.num))
+  const stillThere = prior.filter((r) => present.has(r.ebayItemId) && !counted.has(r.ebayItemId)).map((r) => r.ebayItemId)
+  if (stillThere.length > 0) {
+    await db
+      .update(priceListingsSeen)
+      .set({ lastSeenAt: now })
+      .where(and(eq(priceListingsSeen.watchItemId, watchItemId), inArray(priceListingsSeen.ebayItemId, stillThere)))
   }
   return { ...snapshot, listings, gone }
 }

@@ -452,6 +452,7 @@ export function TrackerHome({
     const d = Math.round((cur - st.prevMarket) * 100) / 100
     return Math.abs(d) < 0.01 ? null : d
   }
+  const lastChecked = [times[times.length - 1], feed?.lastCheckedAt].filter((t): t is string => !!t).sort().pop() ?? null
   const ranked = [...priced].sort((a, b) => (price(b) as number) - (price(a) as number))
   const suggestions = words.length > 0 ? sorted.slice(0, 6) : []
   const movers = ranked
@@ -556,13 +557,20 @@ export function TrackerHome({
             <dt>Listings counted</dt>
             <dd>{feed && feed.live > 0 ? feed.live.toLocaleString() : items.reduce((n, i) => n + (numbers(i.id)?.nClean ?? 0), 0).toLocaleString()}</dd>
           </div>
-          <div>
-            <dt>New today</dt>
-            <dd>{feed ? feed.newToday : 0}</dd>
-          </div>
+          {feed && feed.newToday > 0 ? (
+            <div>
+              <dt>New today</dt>
+              <dd>{feed.newToday}</dd>
+            </div>
+          ) : (
+            <div>
+              <dt>Sets covered</dt>
+              <dd>{sets.length}</dd>
+            </div>
+          )}
           <div>
             <dt>Last checked</dt>
-            <dd>{pending > 0 ? 'Updating…' : times.length ? ago(times[times.length - 1]) : '—'}</dd>
+            <dd>{pending > 0 ? 'Updating…' : lastChecked ? ago(lastChecked) : '—'}</dd>
           </div>
         </dl>
       </header>
