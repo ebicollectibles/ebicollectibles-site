@@ -10,6 +10,11 @@ import type { EbayListing, EbaySnapshot } from '~/server/ebay'
 // headings, rust mono eyebrows, cream highlight, pill buttons. The CSS is
 // TRACKER_CSS below, rendered once by the Watchlist.
 
+// How an eBay link is written. The public page wraps this to add the
+// owner's eBay Partner Network tracking; the admin page leaves links plain
+// so the owner's own clicks are not counted.
+export const EbayLinkContext = React.createContext<(url: string, tag?: string) => string>((url) => url)
+
 const INK = '#131b28'
 // Chart dots are the seller's flag; rust is the fallback when the country is unknown.
 // Checked with the palette validator: colour-blind separation (dE 30) and
@@ -476,6 +481,7 @@ function StripSvg({
   hotId?: string | null
   onHot?: (id: string | null) => void
 }) {
+  const ebay = React.useContext(EbayLinkContext)
   const narrow = width < 600
   const padX = narrow ? 18 : 28
   let axisY = narrow ? 128 : 96
@@ -549,7 +555,7 @@ function StripSvg({
           </g>
         )}
         {placed.map(({ l, cx, cy, r }) => (
-          <a key={l.itemId} href={l.url} target="_blank" rel="noreferrer" onMouseEnter={() => onHot?.(l.itemId)} onMouseLeave={() => onHot?.(null)}>
+          <a key={l.itemId} href={ebay(l.url, 'pt-chart')} target="_blank" rel="noreferrer" onMouseEnter={() => onHot?.(l.itemId)} onMouseLeave={() => onHot?.(null)}>
             <circle cx={cx} cy={cy} r={r + 6} fill="transparent" />
             {hotId === l.itemId && <circle cx={cx} cy={cy} r={r + 5} fill="none" stroke="#a85b2c" strokeWidth={2} />}
             <FlagDot id={`f${width}-${l.itemId.replace(/[^a-zA-Z0-9]/g, '')}`} country={l.country} cx={cx} cy={cy} r={r} top={l.weight > 1} />
@@ -654,6 +660,7 @@ export function QuickLook({
   onIndex: (i: number) => void
   onClose: () => void
 }) {
+  const ebay = React.useContext(EbayLinkContext)
   const l = listings[index]
   const closeRef = React.useRef<HTMLButtonElement>(null)
   const n = listings.length
@@ -706,7 +713,7 @@ export function QuickLook({
             <dt>Seller</dt>
             <dd>
               {l.seller ? (
-                <a className="pt-link" href={`https://www.ebay.com/usr/${encodeURIComponent(l.seller)}`} target="_blank" rel="noreferrer">
+                <a className="pt-link" href={ebay(`https://www.ebay.com/usr/${encodeURIComponent(l.seller)}`, 'pt-seller')} target="_blank" rel="noreferrer">
                   {l.seller}
                   <span aria-hidden="true"> ↗</span>
                 </a>
@@ -746,7 +753,7 @@ export function QuickLook({
             <dd style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 400 }}>{l.itemId.match(/\d{9,}/)?.[0] ?? l.itemId}</dd>
           </dl>
           <div className="pt-ql-foot">
-            <a className="pt-btn pt-btn--primary" href={l.url} target="_blank" rel="noreferrer">
+            <a className="pt-btn pt-btn--primary" href={ebay(l.url, 'pt-listing')} target="_blank" rel="noreferrer">
               Open on eBay
               <span className="ext" aria-hidden="true">↗</span>
             </a>
@@ -782,6 +789,7 @@ export function ListingCards({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId
   const [sort, setSort] = React.useState<'ebay' | 'price'>('ebay')
   const [showAll, setShowAll] = React.useState(false)
   const [look, setLook] = React.useState<number | null>(null)
+  const ebay = React.useContext(EbayLinkContext)
   const noteNow = new Date(snap.fetchedAt).getTime()
   if (snap.listings.length === 0) return null
   const ordered = sort === 'ebay' ? snap.listings : [...snap.listings].sort((a, b) => a.total - b.total)
@@ -816,7 +824,7 @@ export function ListingCards({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId
               e.preventDefault()
               setLook(i)
             }}
-            href={l.url}
+            href={ebay(l.url, 'pt-listing')}
             target="_blank"
             rel="noreferrer"
             className={`pt-card${hotId === l.itemId ? ' is-hot' : ''}`}
@@ -873,6 +881,7 @@ export function reasonGroup(reason: string): string {
 }
 
 export function SkippedBreakdown({ snap }: { snap: EbaySnapshot }) {
+  const ebay = React.useContext(EbayLinkContext)
   const groups = new Map<string, typeof snap.skipped>()
   for (const s of snap.skipped) {
     const g = reasonGroup(s.reason)
@@ -902,7 +911,7 @@ export function SkippedBreakdown({ snap }: { snap: EbaySnapshot }) {
       {open && (
         <div className="pt-skiplist">
           {(groups.get(open) ?? []).map((s) => (
-            <a key={`${s.rank}-${s.reason}`} className="pt-skiprow" href={s.url} target="_blank" rel="noreferrer">
+            <a key={`${s.rank}-${s.reason}`} className="pt-skiprow" href={ebay(s.url, 'pt-skipped')} target="_blank" rel="noreferrer">
               <span className="n">#{s.rank}</span>
               <span className="t">{s.title}</span>
               <span className="p">{money(s.total)}</span>

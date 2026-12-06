@@ -3,7 +3,8 @@ import { useRouter } from '@tanstack/react-router'
 import { adminCheckWatchItem, adminDeleteWatchItem, adminSaveWatchItem, publicCheckWatchItem, type MarketEvent, type MarketFeed, type StoredPrice } from '~/server/price-tracker'
 import type { EbaySnapshot } from '~/server/ebay'
 import { CHINESE_EXCLUSIVES } from '~/data/chinese-exclusives'
-import { ConfidencePill, InsightSkeleton, PriceInsight, SellerFlag, TRACKER_CSS, confidenceOf } from '~/components/PriceInsight'
+import { ConfidencePill, EbayLinkContext, InsightSkeleton, PriceInsight, SellerFlag, TRACKER_CSS, confidenceOf } from '~/components/PriceInsight'
+import { epnLink } from '~/lib/ebay-affiliate'
 
 // Watchlist for /admin/price-tracker. Items and their eBay searches are our
 // own settings, saved in price_watch_items. eBay results are fetched live
@@ -206,6 +207,7 @@ export function ItemPanel({
   onEdit?: () => void
   onRemove?: () => void
 }) {
+  const ebay = React.useContext(EbayLinkContext)
   const snap = state.snapshot
   const img = ownImageFor(item)
   const [copied, setCopied] = React.useState(false)
@@ -237,11 +239,11 @@ export function ItemPanel({
               {state.loading ? 'Checking eBay…' : snap ? 'Refresh' : 'Check eBay'}
             </button>
           )}
-          <a className="pt-btn" href={ebaySearchUrl(item.query, false)} target="_blank" rel="noreferrer">
+          <a className="pt-btn" href={ebay(ebaySearchUrl(item.query, false), 'pt-search')} target="_blank" rel="noreferrer">
             See it on eBay
             <span className="ext" aria-hidden="true">↗</span>
           </a>
-          <a className="pt-btn" href={ebaySearchUrl(item.query, true)} target="_blank" rel="noreferrer">
+          <a className="pt-btn" href={ebay(ebaySearchUrl(item.query, true), 'pt-sold')} target="_blank" rel="noreferrer">
             Sold listings
             <span className="ext" aria-hidden="true">↗</span>
           </a>
@@ -450,6 +452,7 @@ export function TrackerHome({
   }
 
   // The feed's own clock keeps "5m ago" identical on the server and in the browser.
+  const ebay = React.useContext(EbayLinkContext)
   const now = nowProp ?? (feed?.generatedAt ? new Date(feed.generatedAt).getTime() : Date.now())
   const byId = new Map(items.map((i) => [i.id, i]))
   const open = (id: string) => (e: React.MouseEvent) => {
@@ -670,7 +673,7 @@ export function TrackerHome({
                       </div>
                       <div className="pt-lcard-foot">
                         <span>{ago(e.at)}</span>
-                        <a href={`https://www.ebay.com/itm/${e.itemNumber}`} target="_blank" rel="noreferrer" aria-label={`Open this ${title} listing on eBay`}>
+                        <a href={ebay(`https://www.ebay.com/itm/${e.itemNumber}`, 'pt-board')} target="_blank" rel="noreferrer" aria-label={`Open this ${title} listing on eBay`}>
                           eBay <span aria-hidden="true">↗</span>
                         </a>
                       </div>
@@ -886,6 +889,15 @@ function MoreCards({
   )
 }
 
+const plainLink = (url: string) => url
+
+const DISCLOSURE = (
+  <p style={{ fontSize: 12.5, color: '#3d4756', margin: '14px 0 0', maxWidth: 900 }}>
+    Links to eBay on this page are affiliate links. When you buy through one, EBI Collectibles may earn a commission from eBay at no
+    extra cost to you.
+  </p>
+)
+
 const HOW_IT_WORKS = (
   <details style={{ fontSize: 13.5, maxWidth: 900, marginTop: 8 }}>
     <summary style={{ cursor: 'pointer', fontWeight: 600 }}>How the market price is worked out</summary>
@@ -1030,6 +1042,9 @@ export function Watchlist({
     />
   )
 
+  // Visitors' eBay links carry the affiliate tracking; the owner's admin links stay plain.
+  const linker = readOnly ? epnLink : plainLink
+
   if (selected) {
     const ordered = [...items].sort((a, b) => setOrder(a.setName) - setOrder(b.setName) || a.name.localeCompare(b.name))
     const at = ordered.findIndex((i) => i.id === selected.id)
@@ -1048,6 +1063,7 @@ export function Watchlist({
     return (
       <section className="pt" style={{ marginTop: 22 }}>
         <style>{TRACKER_CSS}</style>
+        <EbayLinkContext.Provider value={linker}>
         <div className="pt-crumbs">
           <a className="pt-btn" href={hrefFor(null)} onClick={go(null)}>
             ← All cards
@@ -1106,6 +1122,8 @@ export function Watchlist({
           />
         )}
         {HOW_IT_WORKS}
+        {readOnly && DISCLOSURE}
+      </EbayLinkContext.Provider>
       </section>
     )
   }
@@ -1113,6 +1131,7 @@ export function Watchlist({
   return (
     <section className="pt" style={{ marginTop: 22 }}>
       <style>{TRACKER_CSS}</style>
+      <EbayLinkContext.Provider value={linker}>
       {form && !form.id && (
         <article className="pt-panel">
           <header className="pt-head" style={{ borderBottom: 0, paddingBottom: 6 }}>
@@ -1142,6 +1161,8 @@ export function Watchlist({
         }
       />
       {HOW_IT_WORKS}
+      {readOnly && DISCLOSURE}
+      </EbayLinkContext.Provider>
     </section>
   )
 }
