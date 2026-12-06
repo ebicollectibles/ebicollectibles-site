@@ -460,16 +460,15 @@ export function TrackerHome({
     .filter((m): m is { i: WatchItem; d: number } => m.d !== null)
     .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
     .slice(0, 5)
-  const [feedKind, setFeedKind] = React.useState<'all' | 'new' | 'moves' | 'gone'>('all')
+  const [feedKind, setFeedKind] = React.useState<'all' | 'new' | 'moves'>('all')
   const [feedAll, setFeedAll] = React.useState(false)
   const events = (feed?.events ?? []).filter((e) => byId.has(e.watchItemId))
   const feedShown = events.filter((e) =>
-    feedKind === 'all' ? true : feedKind === 'new' ? e.kind === 'new' : feedKind === 'moves' ? e.kind === 'drop' || e.kind === 'rise' : e.kind === 'gone',
+    feedKind === 'all' ? true : feedKind === 'new' ? e.kind === 'new' : e.kind === 'drop' || e.kind === 'rise',
   )
   const FEED_FIRST = 14
-  const kindCount = (k: 'new' | 'moves' | 'gone') =>
-    events.filter((e) => (k === 'new' ? e.kind === 'new' : k === 'moves' ? e.kind === 'drop' || e.kind === 'rise' : e.kind === 'gone')).length
-  const BADGE: Record<MarketEvent['kind'], string> = { new: 'New', listed: 'Listed', drop: 'Price drop', rise: 'Price up', gone: 'Gone' }
+  const kindCount = (k: 'new' | 'moves') => events.filter((e) => (k === 'new' ? e.kind === 'new' : e.kind === 'drop' || e.kind === 'rise')).length
+  const BADGE: Record<MarketEvent['kind'], string> = { new: 'New', listed: 'Listed', drop: 'Price drop', rise: 'Price up' }
 
   return (
     <>
@@ -610,11 +609,6 @@ export function TrackerHome({
                   Price moves
                 </button>
               )}
-              {kindCount('gone') > 0 && (
-                <button aria-pressed={feedKind === 'gone'} onClick={() => setFeedKind('gone')}>
-                  Gone
-                </button>
-              )}
             </div>
           </div>
           {feedShown.length === 0 ? (
@@ -651,9 +645,7 @@ export function TrackerHome({
                     <span className="pt-tape-price">
                       <b>{money(e.total)}</b>
                       <small>
-                        {e.kind === 'gone'
-                          ? 'last asked'
-                          : e.prevTotal !== null
+                        {e.prevTotal !== null
                             ? `was ${money(e.prevTotal)}`
                             : e.shipping === null
                               ? 'shipping not shown'
@@ -662,7 +654,7 @@ export function TrackerHome({
                                 : `incl. ${money(e.shipping)} ship`}
                       </small>
                     </span>
-                    <span className="pt-tape-when">{e.kind === 'gone' ? `seen ${ago(e.at)}` : ago(e.at)}</span>
+                    <span className="pt-tape-when">{ago(e.at)}</span>
                     <a className="pt-tape-ebay" href={`https://www.ebay.com/itm/${e.itemNumber}`} target="_blank" rel="noreferrer" aria-label={`Open this ${title} listing on eBay`}>
                       eBay <span aria-hidden="true">↗</span>
                     </a>

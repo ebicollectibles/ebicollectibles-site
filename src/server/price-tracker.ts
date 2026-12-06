@@ -267,8 +267,8 @@ export interface MarketEvent {
   itemNumber: string
   watchItemId: string
   // new: first met after the card's first check. listed: on eBay when we
-  // started watching. drop / rise: price moved. gone: no longer in results.
-  kind: 'new' | 'listed' | 'drop' | 'rise' | 'gone'
+  // started watching. drop / rise: price moved.
+  kind: 'new' | 'listed' | 'drop' | 'rise'
   price: number | null
   shipping: number | null
   total: number
@@ -324,8 +324,9 @@ export function buildMarketFeed(
     if (isGone && nowMs - last < WEEK) goneThisWeek++
     if (nowMs - last > 2 * WEEK) continue
     const base = { itemNumber: r.ebayItemId, watchItemId: r.watchItemId, price: r.lastPrice, shipping: r.lastShipping, total: r.lastTotal }
-    if (isGone) events.push({ ...base, kind: 'gone', prevTotal: null, at: r.lastSeenAt.toISOString() })
-    else if (changed && r.priceChangedAt)
+    // Gone listings stay in our records as a background data point; they are not shown.
+    if (isGone) continue
+    if (changed && r.priceChangedAt)
       events.push({ ...base, kind: r.lastTotal < (r.prevTotal as number) ? 'drop' : 'rise', prevTotal: r.prevTotal, at: r.priceChangedAt.toISOString() })
     else events.push({ ...base, kind: wasThere ? 'listed' : 'new', prevTotal: null, at: r.firstSeenAt.toISOString() })
   }
@@ -473,7 +474,9 @@ async function addListingContext(watchItemId: string, snapshot: EbaySnapshot): P
       .set({ lastSeenAt: now })
       .where(and(eq(priceListingsSeen.watchItemId, watchItemId), inArray(priceListingsSeen.ebayItemId, stillThere)))
   }
-  return { ...snapshot, listings, gone }
+  // `gone` is worked out and kept in the table's history, but not sent to the page for now.
+  void gone
+  return { ...snapshot, listings }
 }
 
 type CheckResult = { ok: true; snapshot: EbaySnapshot } | { ok: false; error: string }

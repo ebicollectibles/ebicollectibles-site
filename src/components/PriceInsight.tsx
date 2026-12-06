@@ -191,7 +191,6 @@ export const TRACKER_CSS = `
 .pt-tape-name small, .pt-tape-price small { font-size: 12px; color: #3d4756; white-space: nowrap; }
 .pt-tape-price { display: flex; flex-direction: column; align-items: flex-end; }
 .pt-tape-price b { font-size: 15.5px; font-variant-numeric: tabular-nums; }
-.pt-tape-row--gone .pt-tape-price b { text-decoration: line-through; text-decoration-thickness: 1px; }
 .pt-tape-when { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #3d4756; text-align: right; white-space: nowrap; }
 .pt-tape-ebay { font-size: 12.5px; font-weight: 600; color: #131b28; text-align: right; text-decoration: none; white-space: nowrap; }
 .pt-tape-ebay:hover { text-decoration: underline; }
@@ -199,7 +198,6 @@ export const TRACKER_CSS = `
 .pt-badge--new { background: #a85b2c; border-color: #a85b2c; color: #fff; }
 .pt-badge--drop { background: #eef6f2; border-color: #cfdcd6; color: #2d5c4a; }
 .pt-badge--rise { background: #fff5f4; border-color: #f3c9c5; color: #8f1d17; }
-.pt-badge--gone { background: #131b28; border-color: #131b28; color: #fff; }
 .pt-rank-list { list-style: none; margin: 0; padding: 0; }
 .pt-rank-list a { display: flex; align-items: center; gap: 11px; padding: 8px 4px; border-bottom: 1px solid #e3e6ea; color: #131b28; text-decoration: none; }
 .pt-rank-list a:hover { background: #fffaf1; }
@@ -601,33 +599,6 @@ export function ListingNote({ l, now }: { l: EbayListing; now: number }) {
   return null
 }
 
-export function GoneListings({ snap }: { snap: EbaySnapshot }) {
-  const gone = snap.gone ?? []
-  if (gone.length === 0) return null
-  return (
-    <section>
-      <div className="pt-sechead">
-        <div>
-          <div className="pt-eyebrow">No longer listed</div>
-          <h4>{plural(gone.length, 'listing')} gone since earlier checks</h4>
-          <p>Counted before, not in eBay&apos;s results now: sold, ended or pushed far down. The price is what it last asked.</p>
-        </div>
-      </div>
-      <div className="pt-skiplist">
-        {gone.map((g) => (
-          <a key={g.itemId} className="pt-skiprow" href={g.url} target="_blank" rel="noreferrer">
-            <span className="p" style={{ flex: '0 0 76px', fontWeight: 600 }}>{money(g.lastTotal)}</span>
-            <span className="t">
-              Last seen {shortDay(g.lastSeenAt)}, first seen {shortDay(g.firstSeenAt)}
-            </span>
-            <span className="n" style={{ flex: '0 0 auto' }}>#{g.itemId}</span>
-          </a>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 // --- Quick look: a bigger live photo of one listing, without leaving the page ---
 
 // eBay photo addresses carry their size (s-l225). Ask for the large one.
@@ -957,7 +928,6 @@ export function PriceInsight({ snap }: { snap: EbaySnapshot }) {
       </div>
       <PriceStrip snap={snap} hotId={hotId} onHot={setHotId} />
       <ListingCards snap={snap} hotId={hotId} onHot={setHotId} />
-      <GoneListings snap={snap} />
       <SkippedBreakdown snap={snap} />
     </div>
   )

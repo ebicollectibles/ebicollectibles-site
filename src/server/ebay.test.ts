@@ -321,7 +321,7 @@ describe('ebayItemNumber', () => {
 })
 
 describe('buildMarketFeed', () => {
-  it('labels listings as listed, new, price move or gone, newest first', async () => {
+  it('labels listings as listed, new or price move, newest first, and keeps gone ones off the board', async () => {
     const { buildMarketFeed } = await import('./price-tracker')
     const now = Date.parse('2026-12-06T12:00:00Z')
     const at = (minsAgo: number) => new Date(now - minsAgo * 60000)
@@ -339,7 +339,7 @@ describe('buildMarketFeed', () => {
       now,
     )
     const kinds = Object.fromEntries(feed.events.map((e) => [e.itemNumber, e.kind]))
-    expect(kinds).toEqual({ '1': 'listed', '2': 'new', '3': 'drop', '4': 'gone' })
+    expect(kinds).toEqual({ '1': 'listed', '2': 'new', '3': 'drop' })
     expect(feed.events[0].itemNumber).toBe('3')
     expect(feed.live).toBe(3)
     expect(feed.newToday).toBe(1)
