@@ -358,13 +358,22 @@ const COUNTRY_NAMES: Record<string, string> = {
   CA: 'Canada',
   GB: 'United Kingdom',
 }
-const countryName = (code: string | null) => (code ? (COUNTRY_NAMES[code.toUpperCase()] ?? code.toUpperCase()) : 'Unknown')
+// Hong Kong and Macau sellers are shown as China: one flag, one name.
+const shownCountry = (code: string | null): string | null => {
+  if (!code) return null
+  const c = code.toUpperCase()
+  return c === 'HK' || c === 'MO' ? 'CN' : c
+}
+const countryName = (code: string | null) => {
+  const c = shownCountry(code)
+  return c ? (COUNTRY_NAMES[c] ?? c) : 'Unknown'
+}
 
 // The seller's country as a real flag picture plus its two letters. Uses
 // flag images rather than flag emoji, which Windows does not draw.
 export function SellerFlag({ country, size = 18, code: showCode = true }: { country: string | null; size?: number; code?: boolean }) {
   if (!country || !/^[A-Za-z]{2}$/.test(country)) return <span>—</span>
-  const code = country.toUpperCase()
+  const code = shownCountry(country) as string
   return (
     <span className="pt-flag" title={`Seller in ${countryName(code)}`} aria-label={`Seller in ${countryName(code)}`}>
       <img
@@ -421,7 +430,7 @@ function Tile({ label, value, note }: { label: string; value: React.ReactNode; n
 
 // A seller's flag cropped to a circle, for the chart and its legend. Falls
 // back to a plain dot when the country is unknown.
-const flagSrc = (country: string | null) => (country && /^[A-Za-z]{2}$/.test(country) ? `https://flagcdn.com/w80/${country.toLowerCase()}.png` : null)
+const flagSrc = (country: string | null) => (country && /^[A-Za-z]{2}$/.test(country) ? `https://flagcdn.com/w80/${(shownCountry(country) as string).toLowerCase()}.png` : null)
 function FlagDot({ id, country, cx, cy, r, top }: { id: string; country: string | null; cx: number; cy: number; r: number; top?: boolean }) {
   const src = flagSrc(country)
   return (
@@ -570,7 +579,10 @@ export function PriceStrip({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId?:
   if (snap.listings.length < 5 || snap.lowest === null || snap.highest === null) return null
   // Sellers' countries, most common first.
   const tally = new Map<string, number>()
-  for (const l of snap.listings) if (l.country) tally.set(l.country.toUpperCase(), (tally.get(l.country.toUpperCase()) ?? 0) + 1)
+  for (const l of snap.listings) {
+    const c = shownCountry(l.country)
+    if (c) tally.set(c, (tally.get(c) ?? 0) + 1)
+  }
   const countries = [...tally.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c).slice(0, 5)
   return (
     <section>
