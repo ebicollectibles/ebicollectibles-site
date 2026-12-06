@@ -612,7 +612,7 @@ export function reasonGroup(reason: string): string {
   if (reason.startsWith('Same seller')) return 'Same seller again'
   if (reason.startsWith('Multi-option')) return 'Multi-option listing'
   if (reason.startsWith('Title says more') || reason.startsWith('Description says more')) return 'More than one item'
-  if (reason.startsWith('Description says graded')) return 'Graded card'
+  if (reason.startsWith('Description says graded') || reason.startsWith('Title says graded')) return 'Graded card'
   if (reason.startsWith('Seller feedback') || reason.startsWith('New seller') || reason.startsWith('Brand new seller')) return 'Seller not trusted'
   return reason
 }

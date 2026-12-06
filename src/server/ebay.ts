@@ -353,11 +353,18 @@ const MULTI_DESC = [
   /\byou (?:will )?(?:get|receive) (?:both|two|three|[2-9])\b/,
   /\b(?:includes|comes with) (?:both|two|three|[2-9]) /,
 ]
+// Grading companies, including the ones common on Chinese cards.
+const GRADERS = 'psa|bgs|cgc|sgc|ccic|gba|pca|ags|hga|mnt|tag|ace|arc|cga|pgc|rcg|beckett'
 // "PSA 10 candidate" and "not graded" describe a raw card, so those are let through.
-const GRADED_DESC = [
-  /\b(?:psa|bgs|cgc|tag|ace)\s?(?:10|9\.5|9|8)\b(?!\s*(?:candidate|contender|worthy|potential|quality|ready|\?))/,
+const RAW_HYPE = String.raw`(?!\s*(?:candidate|contender|worthy|potential|quality|ready|\?))`
+const GRADED_TEXT = [
+  new RegExp(String.raw`\b(?:${GRADERS})\s?-?\s?(?:10|9\.5|9|8\.5|8|7)\b${RAW_HYPE}`),
+  new RegExp(String.raw`\bgem\s?(?:mint|mt)\s?(?:10|9\.5|9)?\b${RAW_HYPE}`),
+  /\b(?:pristine|perfect) 10\b/,
+  /\bblack label\b/,
   /\bslab(?:bed)?\b/,
-  /(?<!un)(?<!not )(?<!non[- ])(?<!be )(?<!get it )\bgraded (?:by|card|gem|mint|10|9)\b/,
+  /\bpop(?:ulation)? ?\d+\b/,
+  /(?<!un)(?<!not )(?<!non[- ])(?<!be )(?<!get it )\bgraded\b(?! (?:before|yet|soon))/,
 ]
 
 // What in the title says this is more than one card, or null.
@@ -371,8 +378,12 @@ export function multipleInTitle(title: string): string | null {
 export function multipleInDescription(desc: string): string | null {
   return firstMatch(desc.toLowerCase(), MULTI_DESC)
 }
-export function gradedInDescription(desc: string): string | null {
-  return firstMatch(desc.toLowerCase(), GRADED_DESC)
+// What in a title or description says the card is graded, or null. Text
+// that calls the card raw or ungraded is trusted over a grade-like phrase.
+export function gradedInText(text: string): string | null {
+  const t = text.toLowerCase()
+  if (/\b(?:raw|ungraded|un-graded|not graded|non[- ]graded)\b/.test(t)) return null
+  return firstMatch(t, GRADED_TEXT)
 }
 
 export function summarizeShopperView(
@@ -424,9 +435,11 @@ export function summarizeShopperView(
     const buying = s.buyingOptions ?? []
     if (buying.includes('AUCTION')) return skip('Auction')
     if (opts.rejectGraded && /graded/i.test(s.condition ?? '') && !/ungraded/i.test(s.condition ?? '')) return skip('Graded card')
-    if (opts.rejectGraded && desc) {
-      const g = gradedInDescription(desc)
-      if (g) return skip(`Description says graded ("${g}")`)
+    if (opts.rejectGraded) {
+      const gT = gradedInText(title)
+      if (gT) return skip(`Title says graded ("${gT}")`)
+      const gD = desc ? gradedInText(desc) : null
+      if (gD) return skip(`Description says graded ("${gD}")`)
     }
     if (!s.image?.imageUrl) return skip('No photo')
     const fb = s.seller?.feedbackPercentage === undefined ? null : Number(s.seller.feedbackPercentage)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { confidenceFor, gradedInDescription, multipleInDescription, multipleInTitle, percentile, summarizeEbaySearch, summarizeShopperView, weightedMedian } from './ebay'
+import { confidenceFor, gradedInText, multipleInDescription, multipleInTitle, percentile, summarizeEbaySearch, summarizeShopperView, weightedMedian } from './ebay'
 
 let n = 0
 const item = (title: string, price: string, opts: { ship?: string; currency?: string; seller?: string; feedback?: string } = {}) => {
@@ -250,9 +250,18 @@ describe('listings that admit to being more than one card, or graded', () => {
     expect(multipleInDescription('Photos show both sides. Two photos of the exact card.')).toBeNull()
   })
   it('spots a graded card in the description but not a raw one talked up', () => {
-    expect(gradedInDescription('PSA 10 gem mint, slab is clean')).toBe('psa 10')
-    expect(gradedInDescription('Graded by CGC')).toBe('graded by')
-    expect(gradedInDescription('Raw, ungraded card. Not graded. PSA 10 candidate!')).toBeNull()
+    expect(gradedInText('PSA 10 gem mint, slab is clean')).toBe('psa 10')
+    expect(gradedInText('Graded by CGC')).toBe('graded')
+    expect(gradedInText('Raw, ungraded card. Not graded. PSA 10 candidate!')).toBeNull()
+    expect(gradedInText('Near mint, PSA 10 candidate')).toBeNull()
+  })
+  it('spots a graded card in the title, any grading company', () => {
+    expect(gradedInText('Pokemon Chinese Gem Pack Vol.4 Exclusive Ponyta CBB4C 01 07/07 CCIC 10 Gem Mint')).toBe('ccic 10')
+    expect(gradedInText('Ponyta 0107/07 Gem Pack Vol 4 TAG 10 Pristine')).toBe('tag 10')
+    expect(gradedInText('Ponyta 0107/07 Gem Pack 4 BGS 9.5')).toBe('bgs 9.5')
+    expect(gradedInText('Ponyta 0107/07 Gem Pack 4 GEM MINT 10 POP 3')).toBe('gem mint 10')
+    expect(gradedInText('Ponyta 0107/07 Gem Pack 4 Slabbed')).toBe('slabbed')
+    for (const t of singles) expect([t, gradedInText(t)]).toEqual([t, null])
   })
   it('skips them with the phrase in the reason', () => {
     const snap = summarizeShopperView(
@@ -263,6 +272,7 @@ describe('listings that admit to being more than one card, or graded', () => {
           item('Ponyta 0107/07 Gem Pack 4 x2', '190'),
           { ...item('Ponyta 0107/07 Gem Pack 4', '185'), shortDescription: 'You will receive both cards.' },
           { ...item('Ponyta 0107/07 Gem Pack 4', '260'), shortDescription: 'PSA 10 slab' },
+          item('Ponyta 0107/07 Gem Pack 4 CCIC 10', '240'),
         ],
       },
       { rejectGraded: true },
@@ -272,6 +282,7 @@ describe('listings that admit to being more than one card, or graded', () => {
       'Title says more than one item ("x2")',
       'Description says more than one item ("both cards")',
       'Description says graded ("psa 10")',
+      'Title says graded ("ccic 10")',
     ])
   })
 })
