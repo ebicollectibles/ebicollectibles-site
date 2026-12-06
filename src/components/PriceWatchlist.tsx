@@ -550,6 +550,7 @@ export function TrackerHome({
           <div className="pt-hero-eyebrow">
             <i className="pt-live" />
             Chinese Pokémon price tracker
+            <span className="pt-beta">Beta · In development</span>
           </div>
           {actions}
         </div>
@@ -1081,9 +1082,12 @@ export function Watchlist({
         <style>{TRACKER_CSS}</style>
         <EbayLinkContext.Provider value={linker}>
         <div className="pt-crumbs">
-          <a className="pt-btn" href={hrefFor(null)} onClick={go(null)}>
-            ← All cards
-          </a>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <a className="pt-btn" href={hrefFor(null)} onClick={go(null)}>
+              ← All cards
+            </a>
+            <span className="pt-beta pt-beta--light">Beta · In development</span>
+          </span>
           {ordered.length > 1 && (
             <div className="pt-crumbs-nav">
               <a className="pt-btn" href={hrefFor(prev.id)} onClick={go(prev.id)} title={prev.name}>
