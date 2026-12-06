@@ -114,19 +114,20 @@ export const TRACKER_CSS = `
 .pt-skiprow .w { flex: 0 0 auto; font-size: 12.5px; color: #3d4756; }
 .pt-card { cursor: zoom-in; }
 .pt-ql { position: fixed; inset: 0; z-index: 80; background: rgba(19,27,40,.66); display: flex; align-items: center; justify-content: center; padding: 20px; animation: pt-fade .14s ease; }
-.pt-ql-box { position: relative; background: #fff; border-radius: 4px; width: min(940px, 100%); max-height: calc(100vh - 40px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); overflow: hidden; box-shadow: 0 24px 60px rgba(19,27,40,.4); }
-.pt-ql-img { background: #f6f7f8; display: flex; align-items: center; justify-content: center; min-height: 340px; }
-.pt-ql-img img { display: block; max-width: 100%; max-height: calc(100vh - 40px); object-fit: contain; }
-.pt-ql-side { padding: 24px 22px 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; min-width: 0; }
+.pt-ql-box { position: relative; background: #fff; border-radius: 4px; width: min(940px, 100%); height: min(620px, calc(100vh - 40px)); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); grid-template-rows: minmax(0, 1fr); overflow: hidden; box-shadow: 0 24px 60px rgba(19,27,40,.4); }
+.pt-ql-img { position: relative; background: #f6f7f8; min-height: 0; }
+.pt-ql-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.pt-ql-side { padding: 24px 22px 0; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; min-width: 0; min-height: 0; }
 .pt-ql-price { margin-top: 6px; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; font-variant-numeric: tabular-nums; }
 .pt-ql-sub { font-size: 13px; color: #3d4756; margin-top: 4px; }
-.pt-ql-title { font-size: 14.5px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
+.pt-ql-title { font-size: 14.5px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; min-height: calc(1.4em * 3); }
+.pt-ql-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .pt-ql-rows { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 14px; font-size: 13px; margin: 0; padding-top: 12px; border-top: 1px solid #e3e6ea; }
 .pt-ql-rows dt { color: #3d4756; }
 .pt-link { color: #131b28; text-decoration: underline; text-underline-offset: 2px; }
 .pt-link:hover { color: #a85b2c; }
 .pt-ql-rows dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-.pt-ql-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }
+.pt-ql-foot { position: sticky; bottom: 0; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin-top: auto; padding: 12px 0 18px; background: #fff; }
 .pt-ql-count { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #3d4756; margin-left: auto; }
 .pt-ql-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #cfd4da; background: #fff; color: #131b28; font-size: 18px; line-height: 1; cursor: pointer; }
 .pt-ql-x:hover { border-color: #131b28; }
@@ -310,10 +311,9 @@ export const TRACKER_CSS = `
   .pt-sechead h4 { font-size: 17px; }
   .pt-card .pt-flag-code { display: none; }
   .pt-ql { padding: 0; align-items: flex-end; }
-  .pt-ql-box { grid-template-columns: 1fr; width: 100%; max-height: 94vh; border-radius: 10px 10px 0 0; overflow-y: auto; }
-  .pt-ql-img { min-height: 0; }
-  .pt-ql-img img { max-height: 46vh; }
-  .pt-ql-side { padding: 16px; overflow: visible; }
+  .pt-ql-box { grid-template-columns: 1fr; grid-template-rows: 42% minmax(0, 1fr); width: 100%; height: 90vh; height: 90dvh; border-radius: 10px 10px 0 0; }
+  .pt-ql-side { padding: 14px 16px 0; gap: 9px; }
+  .pt-ql-foot { padding: 10px 0 14px; }
   .pt-ql-price { font-size: 30px; }
   .pt-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .pt-item-art { padding: 12px; }
@@ -708,7 +708,7 @@ export function QuickLook({
             </div>
           </div>
           <p className="pt-ql-title">{l.title}</p>
-          {l.description && <p className="pt-ql-sub" style={{ margin: 0 }}>{l.description.slice(0, 260)}</p>}
+          {l.description && <p className="pt-ql-sub pt-ql-desc" style={{ margin: 0 }}>{l.description.slice(0, 260)}</p>}
           <dl className="pt-ql-rows">
             <dt>Seller</dt>
             <dd>
