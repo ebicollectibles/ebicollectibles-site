@@ -1087,7 +1087,6 @@ export function Watchlist({
       <section className="pt" style={{ marginTop: 22 }}>
         <style>{TRACKER_CSS}</style>
         <EbayLinkContext.Provider value={linker}>
-      {BETA_BANNER}
         {BETA_BANNER}
         <div className="pt-crumbs">
           <a className="pt-btn" href={hrefFor(null)} onClick={go(null)}>
@@ -1156,6 +1155,7 @@ export function Watchlist({
     <section className="pt" style={{ marginTop: 22 }}>
       <style>{TRACKER_CSS}</style>
       <EbayLinkContext.Provider value={linker}>
+      {BETA_BANNER}
       {form && !form.id && (
         <article className="pt-panel">
           <header className="pt-head" style={{ borderBottom: 0, paddingBottom: 6 }}>
