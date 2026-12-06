@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { confidenceFor, percentile, summarizeEbaySearch, summarizeShopperView, weightedMedian } from './ebay'
+import { confidenceFor, gradedInDescription, multipleInDescription, multipleInTitle, percentile, summarizeEbaySearch, summarizeShopperView, weightedMedian } from './ebay'
 
 let n = 0
 const item = (title: string, price: string, opts: { ship?: string; currency?: string; seller?: string; feedback?: string } = {}) => {
@@ -217,5 +217,61 @@ describe('title matching for the Gem 4 Ponyta chase', () => {
     )
     expect(snap.listings.map((l) => l.title)).toEqual(pass)
     expect(snap.skipped).toHaveLength(fail.length)
+  })
+})
+
+describe('listings that admit to being more than one card, or graded', () => {
+  const singles = [
+    '2026 Pokemon TCG S-Chinese Gem Pack Vol.4 CBB4C-01 07/07 Exclusive Ponyta NM',
+    'IN STOCK Pokemon TCG Chinese Gem Pack Vol.4 Exclusive Ponyta CBB4C-01 07/07 NM',
+    'Pokémon TCG S-Chinese Gem Pack Vol.4 CBB4C 01 07/07 Exclusive Ponyta Holo NM',
+    '2026 Pokémon TCG Exclusive Chinese Gem Vol.4 Ponyta 0107 PACK FRESH',
+    'Ponyta "Gem Pack Exclusive" 0107/07 Gem Pack Vol. 4 CCB4C Chinese Pokémon TCG',
+    '2026 Pokemon TCG S-Chinese Gem Pack Vol. 4 CBB4C 01 07/07 Ponyta ZE62',
+    'Ponyta - 01 07/07 Chinese Gem Pack Volume 4 Pokemon - NM',
+    'Ponyta 0107/07 CBB4C Gem Pack 4 Chinese NEAR MINT NM',
+    'Ponyta 0107/07 SAR Chinese Exclusive Gem Pack Vol. 4 Full Art Holo NM [US Ship]',
+  ]
+  it('leaves ordinary single-card titles alone', () => {
+    for (const t of singles) expect([t, multipleInTitle(t)]).toEqual([t, null])
+  })
+  it('catches titles that say more than one card', () => {
+    expect(multipleInTitle('Ponyta 0107/07 x2 Gem Pack Vol 4 Chinese')).toBe('x2')
+    expect(multipleInTitle('2x Ponyta 0107/07 Gem Pack Vol 4')).toBe('2x')
+    expect(multipleInTitle('Ponyta 0107/07 Gem Pack 4 - 2 cards')).toBe('2 cards')
+    expect(multipleInTitle('Both Ponyta 0107/07 Gem Pack 4 Chinese')).toBe('both')
+    expect(multipleInTitle('Ponyta 0107/07 + Rapidash Gem Pack 4')).toBe('+')
+    expect(multipleInTitle('Ponyta 0107/07 and 0106/07 Gem Pack Vol 4')).toBe('0107/07 and 0106/07')
+    expect(multipleInTitle('Ponyta Set of 3 Gem Pack Vol 4 0107/07')).toBe('set of 3')
+  })
+  it('reads the description for the same thing, without tripping on "both sides"', () => {
+    expect(multipleInDescription('You will receive both cards shown.')).toBe('both cards')
+    expect(multipleInDescription('Listing is for 2 cards, see photos.')).toBe('2 cards')
+    expect(multipleInDescription('Photos show both sides. Two photos of the exact card.')).toBeNull()
+  })
+  it('spots a graded card in the description but not a raw one talked up', () => {
+    expect(gradedInDescription('PSA 10 gem mint, slab is clean')).toBe('psa 10')
+    expect(gradedInDescription('Graded by CGC')).toBe('graded by')
+    expect(gradedInDescription('Raw, ungraded card. Not graded. PSA 10 candidate!')).toBeNull()
+  })
+  it('skips them with the phrase in the reason', () => {
+    const snap = summarizeShopperView(
+      'q',
+      {
+        itemSummaries: [
+          item('Ponyta 0107/07 Gem Pack 4', '100'),
+          item('Ponyta 0107/07 Gem Pack 4 x2', '190'),
+          { ...item('Ponyta 0107/07 Gem Pack 4', '185'), shortDescription: 'You will receive both cards.' },
+          { ...item('Ponyta 0107/07 Gem Pack 4', '260'), shortDescription: 'PSA 10 slab' },
+        ],
+      },
+      { rejectGraded: true },
+    )
+    expect(snap.listings.map((l) => l.total)).toEqual([100])
+    expect(snap.skipped.map((x) => x.reason)).toEqual([
+      'Title says more than one item ("x2")',
+      'Description says more than one item ("both cards")',
+      'Description says graded ("psa 10")',
+    ])
   })
 })

@@ -476,6 +476,7 @@ export function QuickLook({
             </div>
           </div>
           <p className="pt-ql-title">{l.title}</p>
+          {l.description && <p className="pt-ql-sub" style={{ margin: 0 }}>{l.description.slice(0, 260)}</p>}
           <dl className="pt-ql-rows">
             <dt>Seller</dt>
             <dd>
@@ -610,6 +611,8 @@ export function reasonGroup(reason: string): string {
   if (reason.startsWith('Title is missing')) return 'Not this exact item'
   if (reason.startsWith('Same seller')) return 'Same seller again'
   if (reason.startsWith('Multi-option')) return 'Multi-option listing'
+  if (reason.startsWith('Title says more') || reason.startsWith('Description says more')) return 'More than one item'
+  if (reason.startsWith('Description says graded')) return 'Graded card'
   if (reason.startsWith('Seller feedback') || reason.startsWith('New seller') || reason.startsWith('Brand new seller')) return 'Seller not trusted'
   return reason
 }

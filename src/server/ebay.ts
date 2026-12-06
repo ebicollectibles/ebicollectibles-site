@@ -83,6 +83,8 @@ interface EbayItemSummary {
   conditionId?: string
   itemGroupHref?: string
   itemGroupType?: string
+  // Only returned when the search asks for fieldgroups=EXTENDED.
+  shortDescription?: string
 }
 
 export interface EbayListing {
@@ -94,6 +96,8 @@ export interface EbayListing {
   url: string
   imageUrl: string | null
   condition: string | null
+  // The seller's short description, when eBay returns one.
+  description: string | null
   seller: string | null
   sellerFeedback: string | null
   country: string | null
@@ -220,6 +224,7 @@ export function summarizeEbaySearch(
       url: s.itemWebUrl ?? `https://www.ebay.com/itm/${s.itemId}`,
       imageUrl: s.image?.imageUrl ?? null,
       condition: s.condition ?? null,
+      description: null,
       seller: s.seller?.username ?? null,
       sellerFeedback: s.seller?.feedbackPercentage ?? null,
       country: s.itemLocation?.country ?? null,
@@ -316,6 +321,60 @@ export function weightedMedian(points: Array<{ value: number; weight: number }>)
 //   4. Count the first topN (default 20, about what a shopper scrolls).
 //      The first 10 count double: that is what most shoppers actually see.
 //   5. market = weighted median of price + shipping.
+// --- Listings that admit, in their own words, to not being one raw card ---
+
+const firstMatch = (text: string, patterns: RegExp[]): string | null => {
+  for (const p of patterns) {
+    const m = text.match(p)
+    if (m) return m[0].trim()
+  }
+  return null
+}
+
+// Card numbers such as 0107/07, 01 07/07 or 0106/007, normalised.
+const cardNumbers = (text: string): string[] => [
+  ...new Set([...text.matchAll(/\b(\d{2})\s?(\d{2})\/0?(\d{2})\b/g)].map((m) => `${m[1]}${m[2]}/${m[3]}`)),
+]
+
+const MULTI_TITLE = [
+  /\b(?:x\s?[2-9]|[2-9]\s?x)\b/,
+  /\b(?:two|three|four|both|pair|duo|playset)\b/,
+  /\b(?:set|lot|bundle) of (?:[2-9]|two|three|four)\b/,
+  /\b[2-9]\s?(?:cards|pcs|pieces|copies|card lot|card set)\b/,
+  /\bqty:?\s?[2-9]\b/,
+  /\s\+\s/,
+]
+// Descriptions talk about "both sides" and "two photos", so only phrases
+// that are plainly about how many cards are being sold.
+const MULTI_DESC = [
+  /\b(?:x\s?[2-9]|[2-9]\s?x)\b/,
+  /\b(?:both|two|three|four|[2-9]) (?:cards|copies)\b/,
+  /\b(?:set|lot|bundle) of (?:[2-9]|two|three|four)\b/,
+  /\byou (?:will )?(?:get|receive) (?:both|two|three|[2-9])\b/,
+  /\b(?:includes|comes with) (?:both|two|three|[2-9]) /,
+]
+// "PSA 10 candidate" and "not graded" describe a raw card, so those are let through.
+const GRADED_DESC = [
+  /\b(?:psa|bgs|cgc|tag|ace)\s?(?:10|9\.5|9|8)\b(?!\s*(?:candidate|contender|worthy|potential|quality|ready|\?))/,
+  /\bslab(?:bed)?\b/,
+  /(?<!un)(?<!not )(?<!non[- ])(?<!be )(?<!get it )\bgraded (?:by|card|gem|mint|10|9)\b/,
+]
+
+// What in the title says this is more than one card, or null.
+export function multipleInTitle(title: string): string | null {
+  const t = title.toLowerCase()
+  const hit = firstMatch(t, MULTI_TITLE)
+  if (hit) return hit === '+' ? '+' : hit
+  const nums = cardNumbers(t)
+  return nums.length > 1 ? nums.join(' and ') : null
+}
+export function multipleInDescription(desc: string): string | null {
+  return firstMatch(desc.toLowerCase(), MULTI_DESC)
+}
+export function gradedInDescription(desc: string): string | null {
+  return firstMatch(desc.toLowerCase(), GRADED_DESC)
+}
+
 export function summarizeShopperView(
   query: string,
   json: { total?: number; itemSummaries?: EbayItemSummary[] },
@@ -357,9 +416,18 @@ export function summarizeShopperView(
     const missing = required.find((w) => !hasRequired(lower, w))
     if (missing) return skip(`Title is missing "${missing.split('|').join('" or "')}"`)
     if (s.itemGroupHref || s.itemGroupType) return skip('Multi-option listing (price is for an unknown option)')
+    const desc = (s.shortDescription ?? '').trim()
+    const multiT = multipleInTitle(title)
+    if (multiT) return skip(`Title says more than one item ("${multiT}")`)
+    const multiD = desc ? multipleInDescription(desc) : null
+    if (multiD) return skip(`Description says more than one item ("${multiD}")`)
     const buying = s.buyingOptions ?? []
     if (buying.includes('AUCTION')) return skip('Auction')
     if (opts.rejectGraded && /graded/i.test(s.condition ?? '') && !/ungraded/i.test(s.condition ?? '')) return skip('Graded card')
+    if (opts.rejectGraded && desc) {
+      const g = gradedInDescription(desc)
+      if (g) return skip(`Description says graded ("${g}")`)
+    }
     if (!s.image?.imageUrl) return skip('No photo')
     const fb = s.seller?.feedbackPercentage === undefined ? null : Number(s.seller.feedbackPercentage)
     if (fb !== null && Number.isFinite(fb) && fb < minFeedback) return skip(`Seller feedback under ${minFeedback}%`)
@@ -375,6 +443,7 @@ export function summarizeShopperView(
       url,
       imageUrl: s.image.imageUrl,
       condition: s.condition ?? null,
+      description: desc || null,
       seller: s.seller?.username ?? null,
       sellerFeedback: s.seller?.feedbackPercentage ?? null,
       country: s.itemLocation?.country ?? null,
@@ -452,6 +521,8 @@ export async function searchEbayActive(
     limit: opts.topN ? '200' : '50',
   })
   if (!opts.topN) params.set('sort', 'price')
+  // EXTENDED adds each listing's short description, read for "2 cards", "PSA 10" and the like.
+  else params.set('fieldgroups', 'EXTENDED,MATCHING_ITEMS')
   // Tells eBay the shopper is in the US so shipping costs come back the way
   // a US buyer would see them. Uses the shop's own ship-from ZIP when set.
   const zip = (process.env.SHIP_FROM_ZIP ?? '').trim().slice(0, 5)
