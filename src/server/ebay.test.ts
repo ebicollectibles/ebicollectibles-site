@@ -47,7 +47,7 @@ describe('summarizeEbaySearch (algorithm v1)', () => {
     expect(snap.nRaw).toBe(3)
     expect(snap.nClean).toBe(3)
     expect(snap.confidence).toBe('low')
-    expect(snap.algoVersion).toBe('v2')
+    expect(snap.algoVersion).toBe('v3')
   })
 
   it('keeps only the cheapest listing per seller', () => {
@@ -126,7 +126,7 @@ describe('summarizeShopperView (algorithm v2)', () => {
     expect(snap.market).toBe(107)
     expect(snap.nClean).toBe(20)
     expect(snap.confidence).toBe('high')
-    expect(snap.algoVersion).toBe('v2')
+    expect(snap.algoVersion).toBe('v3')
   })
 
   it('skips with a reason: wrong title, multi-option, auction, graded, no photo, weak seller', () => {
@@ -358,5 +358,14 @@ describe('plain reasons for skipped listings', () => {
     expect(missingReason('leafeon', 0)).toBe('A different card (title does not say "leafeon")')
     expect(missingReason('gem|cbb2c', 1)).toBe('Not from this set (title lacks "gem" or "cbb2c")')
     expect(missingReason('0715|15/15|07 15', 2)).toBe('A different card number (title lacks "0715" or "15/15" or "07 15")')
+  })
+})
+
+describe('seller location', () => {
+  it('counts only listings in the US and China', () => {
+    const mk = (country: string, price: string) => ({ ...item('Ponyta 0107/07 Gem Pack 4', price), itemLocation: { country } })
+    const snap = summarizeShopperView('q', { itemSummaries: [mk('US', '100'), mk('CN', '90'), mk('HK', '80'), mk('JP', '70')] })
+    expect(snap.listings.map((l) => l.total)).toEqual([100, 90])
+    expect(snap.skipped.map((x) => x.reason)).toEqual(['Seller is outside the US and China (Hong Kong)', 'Seller is outside the US and China (Japan)'])
   })
 })

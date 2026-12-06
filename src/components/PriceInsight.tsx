@@ -358,12 +358,7 @@ const COUNTRY_NAMES: Record<string, string> = {
   CA: 'Canada',
   GB: 'United Kingdom',
 }
-// Hong Kong and Macau sellers are shown as China: one flag, one name.
-const shownCountry = (code: string | null): string | null => {
-  if (!code) return null
-  const c = code.toUpperCase()
-  return c === 'HK' || c === 'MO' ? 'CN' : c
-}
+const shownCountry = (code: string | null): string | null => (code ? code.toUpperCase() : null)
 const countryName = (code: string | null) => {
   const c = shownCountry(code)
   return c ? (COUNTRY_NAMES[c] ?? c) : 'Unknown'
@@ -855,6 +850,7 @@ export function ListingCards({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId
 export function reasonGroup(reason: string): string {
   if (reason.startsWith('Title has')) return 'Leave-out word in title'
   if (reason.startsWith('Title is missing')) return 'Not this exact item'
+  if (reason.startsWith('Seller is outside')) return 'Seller outside the US and China'
   if (reason.startsWith('A different card number')) return 'A different card number'
   if (reason.startsWith('A different card')) return 'A different card'
   for (const g of ['Sealed product, not the single card', 'Not a genuine card', 'Different language version', 'Damaged or played copy', 'The card is not included', 'Not from this set', 'More than one item', 'Graded card'])

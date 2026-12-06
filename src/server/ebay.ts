@@ -143,7 +143,7 @@ export interface SkippedListing {
   reason: string
 }
 
-export const ALGO_VERSION = 'v2'
+export const ALGO_VERSION = 'v3'
 
 export interface EbaySnapshot {
   query: string
@@ -439,6 +439,8 @@ export function missingReason(missing: string, index: number): string {
   return `Not from this set (title lacks ${shown})`
 }
 
+const COUNTRY_LABELS: Record<string, string> = { HK: 'Hong Kong', TW: 'Taiwan', JP: 'Japan', KR: 'South Korea', SG: 'Singapore', CA: 'Canada', GB: 'United Kingdom', MO: 'Macau', MY: 'Malaysia', AU: 'Australia', DE: 'Germany' }
+
 export function summarizeShopperView(
   query: string,
   json: { total?: number; itemSummaries?: EbayItemSummary[] },
@@ -449,11 +451,14 @@ export function summarizeShopperView(
     minFeedbackScore?: number
     topN?: number
     rejectGraded?: boolean
+    // Seller locations that count. Default: the US and mainland China only.
+    sellerCountries?: string[]
   } = {},
 ): EbaySnapshot {
   const exclude = words(opts.excludeWords)
   const required = words(opts.requiredWords)
   const minFeedback = opts.minFeedback ?? 98
+  const allowedCountries = (opts.sellerCountries ?? ['US', 'CN']).map((c) => c.toUpperCase())
   // Small sellers are fine; only a seller with no feedback at all is left out.
   const minScore = opts.minFeedbackScore ?? 1
   const topN = opts.topN ?? 20
@@ -495,6 +500,8 @@ export function summarizeShopperView(
       if (gD) return skip(`Description says graded ("${gD}")`)
     }
     if (!s.image?.imageUrl) return skip('No photo')
+    const from = s.itemLocation?.country?.toUpperCase()
+    if (from && !allowedCountries.includes(from)) return skip(`Seller is outside the US and China (${COUNTRY_LABELS[from] ?? from})`)
     const fb = s.seller?.feedbackPercentage === undefined ? null : Number(s.seller.feedbackPercentage)
     if (fb !== null && Number.isFinite(fb) && fb < minFeedback) return skip(`Seller feedback under ${minFeedback}%`)
     const score = s.seller?.feedbackScore

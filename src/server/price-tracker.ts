@@ -5,7 +5,7 @@ import { getDb } from '~/lib/db/client'
 import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, priceLatestChecks, priceListingsSeen, priceSnapshots, priceWatchItems, products } from '~/lib/db/schema'
 import { assertAdmin } from './admin-auth'
 import { overlaySquareData } from './square'
-import { ebayItemNumber, getEbayRateLimits, leaveOutReason, missingReason, isEbayConfigured, searchEbayActive, type EbayRateLimit, type EbaySnapshot, type GoneListing } from './ebay'
+import { ALGO_VERSION, ebayItemNumber, getEbayRateLimits, leaveOutReason, missingReason, isEbayConfigured, searchEbayActive, type EbayRateLimit, type EbaySnapshot, type GoneListing } from './ebay'
 
 // Internal price tracker (/admin/price-tracker), phase 1.
 // Our own numbers come from Neon (site + marketplace orders) and Square
@@ -646,8 +646,11 @@ export async function handlePriceTrackerTick(request: Request): Promise<Response
     // When the stored-check table is readable, an item with no stored check is stale too.
     let stored: Map<string, number> | null = null
     try {
-      const rows = await db.select({ id: priceLatestChecks.watchItemId, at: priceLatestChecks.checkedAt }).from(priceLatestChecks)
-      stored = new Map(rows.map((r) => [r.id, r.at.getTime()]))
+      const rows = await db
+        .select({ id: priceLatestChecks.watchItemId, at: priceLatestChecks.checkedAt, algo: sql<string | null>`${priceLatestChecks.snapshot}->>'algoVersion'` })
+        .from(priceLatestChecks)
+      // A check made under older pricing rules counts as never made, so a rule change reaches every card on the next run.
+      stored = new Map(rows.map((r) => [r.id, r.algo === ALGO_VERSION ? r.at.getTime() : 0]))
     } catch {
       stored = null
     }
