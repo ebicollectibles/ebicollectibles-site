@@ -30,6 +30,14 @@ export const TRACKER_CSS = `
 .pt-head { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(240px, 300px); grid-template-areas: 'art main price' 'art actions price'; column-gap: 20px; row-gap: 14px; align-items: center; padding: 20px; border-bottom: 1px solid #131b28; }
 .pt-head--noart { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); grid-template-areas: 'main price' 'actions price'; }
 .pt-art { grid-area: art; width: 96px; height: 134px; border-radius: 4px; object-fit: cover; box-shadow: 0 2px 10px rgba(19,27,40,.2); }
+.pt-art-btn { grid-area: art; display: block; padding: 0; border: 0; background: none; border-radius: 4px; cursor: zoom-in; transition: transform .12s; }
+.pt-art-btn:hover { transform: scale(1.04); }
+.pt-art-btn .pt-art { display: block; }
+.pt-zoom { cursor: zoom-out; }
+.pt-zoom figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; cursor: default; }
+.pt-zoom figure img { display: block; height: min(78vh, 760px); max-width: calc(100vw - 40px); aspect-ratio: 63 / 88; object-fit: contain; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.pt-zoom figcaption { color: #fff; font-size: 14.5px; font-weight: 600; text-align: center; }
+.pt-zoom .pt-ql-x { position: fixed; top: 16px; right: 16px; }
 .pt-headmain { grid-area: main; min-width: 0; align-self: end; }
 .pt-title { font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; font-weight: 700; margin: 6px 0 6px; }
 .pt-sub { font-size: 13.5px; color: #3d4756; }
@@ -287,7 +295,7 @@ export const TRACKER_CSS = `
 @keyframes pt-fade { from { opacity: 0; } to { opacity: 1; } }
 .pt-skel { background: linear-gradient(90deg, #eef0f2 25%, #e2e5e9 37%, #eef0f2 63%); background-size: 400% 100%; animation: pt-shimmer 1.3s ease infinite; border-radius: 2px; }
 @keyframes pt-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
-@media (prefers-reduced-motion: reduce) { .pt-ticker { overflow-x: auto; } .pt-ticker-track { animation: none; } .pt-ticker-set[aria-hidden] { display: none; } .pt-skel, .pt-ql, .pt-live { animation: none; } .pt-card, .pt-item { transition: none; } .pt-card:hover, .pt-card.is-hot, .pt-item:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pt-ticker { overflow-x: auto; } .pt-ticker-track { animation: none; } .pt-ticker-set[aria-hidden] { display: none; } .pt-skel, .pt-ql, .pt-live { animation: none; } .pt-card, .pt-item, .pt-art-btn { transition: none; } .pt-card:hover, .pt-card.is-hot, .pt-item:hover { transform: none; } }
 @media (max-width: 1080px) { .pt-hero-art { display: none; } .pt-market { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .pt-head, .pt-head--noart { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'art main' 'price price' 'actions actions'; padding: 16px; column-gap: 14px; }
@@ -311,6 +319,8 @@ export const TRACKER_CSS = `
   .pt-sechead h4 { font-size: 17px; }
   .pt-card .pt-flag-code { display: none; }
   .pt-ql { padding: 0; align-items: flex-end; }
+  .pt-ql.pt-zoom { align-items: center; padding: 16px; }
+  .pt-zoom figure img { height: auto; width: min(100%, 420px); max-height: 80vh; }
   .pt-ql-box { grid-template-columns: 1fr; grid-template-rows: 42% minmax(0, 1fr); width: 100%; height: 90vh; height: 90dvh; border-radius: 10px 10px 0 0; }
   .pt-ql-side { padding: 14px 16px 0; gap: 9px; }
   .pt-ql-foot { padding: 10px 0 14px; }

@@ -211,6 +211,19 @@ export function ItemPanel({
   const snap = state.snapshot
   const img = ownImageFor(item)
   const [copied, setCopied] = React.useState(false)
+  // The card art opens larger in a popup; Esc or a click closes it.
+  const [zoom, setZoom] = React.useState(false)
+  React.useEffect(() => {
+    if (!zoom) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setZoom(false)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [zoom])
   const copy = async () => {
     if (!snap) return
     const c = confidenceOf(snap)
@@ -227,7 +240,11 @@ export function ItemPanel({
   return (
     <article className="pt-panel" id={`pt-item-${item.id}`}>
       <header className={`pt-head${img ? '' : ' pt-head--noart'}`}>
-        {img && <img className="pt-art" src={img} alt="" width={96} height={134} />}
+        {img && (
+          <button type="button" className="pt-art-btn" onClick={() => setZoom(true)} aria-label={`See ${item.name} larger`}>
+            <img className="pt-art" src={img} alt="" width={96} height={134} />
+          </button>
+        )}
         <div className="pt-headmain">
           <div className="pt-eyebrow">{[item.setName, item.kind === 'sealed' ? 'Sealed' : 'Raw card'].filter(Boolean).join(' · ')}</div>
           <h3 className="pt-title">{item.name}</h3>
@@ -295,6 +312,20 @@ export function ItemPanel({
           )}
         </div>
       </header>
+      {zoom && img && (
+        <div className="pt-ql pt-zoom" role="dialog" aria-modal="true" aria-label={item.name} onClick={() => setZoom(false)}>
+          <figure onClick={(e) => e.stopPropagation()}>
+            <img src={img} alt={item.name} />
+            <figcaption>
+              {item.name}
+              {item.setName ? ` · ${item.setName}` : ''}
+            </figcaption>
+          </figure>
+          <button className="pt-ql-x" autoFocus aria-label="Close" onClick={() => setZoom(false)}>
+            ×
+          </button>
+        </div>
+      )}
       {editing}
       {state.error &&
         (onCheck ? (
