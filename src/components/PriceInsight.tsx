@@ -610,7 +610,7 @@ export function reasonGroup(reason: string): string {
   if (reason.startsWith('Title is missing')) return 'Not this exact item'
   if (reason.startsWith('Same seller')) return 'Same seller again'
   if (reason.startsWith('Multi-option')) return 'Multi-option listing'
-  if (reason.startsWith('Seller feedback') || reason.startsWith('New seller')) return 'Seller not trusted'
+  if (reason.startsWith('Seller feedback') || reason.startsWith('New seller') || reason.startsWith('Brand new seller')) return 'Seller not trusted'
   return reason
 }
 

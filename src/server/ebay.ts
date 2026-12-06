@@ -331,7 +331,8 @@ export function summarizeShopperView(
   const exclude = words(opts.excludeWords)
   const required = words(opts.requiredWords)
   const minFeedback = opts.minFeedback ?? 98
-  const minScore = opts.minFeedbackScore ?? 10
+  // Small sellers are fine; only a seller with no feedback at all is left out.
+  const minScore = opts.minFeedbackScore ?? 1
   const topN = opts.topN ?? 20
   const raw = json.itemSummaries ?? []
   const skipped: SkippedListing[] = []
@@ -363,7 +364,7 @@ export function summarizeShopperView(
     const fb = s.seller?.feedbackPercentage === undefined ? null : Number(s.seller.feedbackPercentage)
     if (fb !== null && Number.isFinite(fb) && fb < minFeedback) return skip(`Seller feedback under ${minFeedback}%`)
     const score = s.seller?.feedbackScore
-    if (typeof score === 'number' && score < minScore) return skip(`New seller (under ${minScore} feedback)`)
+    if (typeof score === 'number' && score < minScore) return skip(minScore <= 1 ? 'Brand new seller (no feedback yet)' : `New seller (under ${minScore} feedback)`)
 
     candidates.push({
       itemId: s.itemId,
@@ -383,18 +384,7 @@ export function summarizeShopperView(
     })
   })
 
-  // One per seller: the listing eBay ranks highest.
-  const firstBySeller = new Map<string, number>()
-  candidates = candidates.filter((l) => {
-    if (!l.seller) return true
-    const first = firstBySeller.get(l.seller)
-    if (first !== undefined) {
-      skipped.push({ rank: l.rank, title: l.title, url: l.url, total: l.total, reason: `Same seller as #${first}` })
-      return false
-    }
-    firstBySeller.set(l.seller, l.rank)
-    return true
-  })
+  // A seller with several copies listed counts each time, as a shopper sees them.
 
   // Prices far from the rest.
   const ref = percentile(

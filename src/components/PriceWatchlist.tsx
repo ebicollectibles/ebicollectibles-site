@@ -485,7 +485,7 @@ export function Watchlist({ items, ebayConfigured, readOnly = false }: { items: 
         <p style={{ margin: '8px 0 0', lineHeight: 1.5 }}>
           It reads the first 200 Buy It Now results in eBay&apos;s own order, with shipping as a US buyer sees it. That order is the
           unpaid ranking, so sponsored placement does not move the price. Anything that is not the exact item is skipped with a reason.
-          Each seller counts once, prices under half or over double the rest are dropped, and the first 20 left are used, with the top
+          A seller with several copies counts each time, sellers with no feedback yet are left out, prices under half or over double the rest are dropped, and the first 20 left are used, with the top
           10 counting double. The market price is the weighted middle of those. Confidence is high with 10 or more listings that
           agree, medium with 5 or more, and low below that.
         </p>

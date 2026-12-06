@@ -139,13 +139,14 @@ describe('summarizeShopperView (algorithm v2)', () => {
     const ungraded = { ...item('Ponyta 0107/07 Gem Pack 4', '104'), condition: 'Ungraded' }
     const noPhoto = { ...item('Ponyta 0107/07 Gem Pack 4', '90'), image: undefined }
     const lowFb = item('Ponyta 0107/07 Gem Pack 4', '80', { feedback: '91.0' })
-    const newSeller = { ...item('Ponyta 0107/07 Gem Pack 4', '70'), seller: { username: 'newbie', feedbackPercentage: '100.0', feedbackScore: 2 } }
+    const newSeller = { ...item('Ponyta 0107/07 Gem Pack 4', '70'), seller: { username: 'newbie', feedbackPercentage: '100.0', feedbackScore: 0 } }
+    const smallSeller = { ...item('Ponyta 0107/07 Gem Pack 4', '106'), seller: { username: 'small', feedbackPercentage: '100.0', feedbackScore: 3 } }
     const snap = summarizeShopperView(
       'q',
-      { itemSummaries: [good, excluded, missing, multi, auction, graded, ungraded, noPhoto, lowFb, newSeller] },
+      { itemSummaries: [good, excluded, missing, multi, auction, graded, ungraded, noPhoto, lowFb, newSeller, smallSeller] },
       { requiredWords: ['ponyta', '0107|07/07|01 07'], excludeWords: ['psa'], rejectGraded: true },
     )
-    expect(snap.listings.map((l) => l.total)).toEqual([100, 104])
+    expect(snap.listings.map((l) => l.total)).toEqual([100, 104, 106])
     expect(snap.skipped.map((x) => x.reason)).toEqual([
       'Title has "psa"',
       'Title is missing "0107" or "07/07" or "01 07"',
@@ -154,17 +155,17 @@ describe('summarizeShopperView (algorithm v2)', () => {
       'Graded card',
       'No photo',
       'Seller feedback under 98%',
-      'New seller (under 10 feedback)',
+      'Brand new seller (no feedback yet)',
     ])
     expect(snap.skipped.map((x) => x.rank)).toEqual([2, 3, 4, 5, 6, 8, 9, 10])
   })
 
-  it('keeps one listing per seller: the one eBay ranks highest', () => {
+  it('counts every listing from a seller with several copies', () => {
     const snap = summarizeShopperView('q', {
       itemSummaries: [item('A', '100', { seller: 'big' }), item('B', '90', { seller: 'big' }), item('C', '110', { seller: 'other' })],
     })
-    expect(snap.listings.map((l) => l.total)).toEqual([100, 110])
-    expect(snap.skipped[0].reason).toBe('Same seller as #1')
+    expect(snap.listings.map((l) => l.total)).toEqual([100, 90, 110])
+    expect(snap.skipped).toEqual([])
   })
 
   it('drops prices far from the rest and backfills from lower down', () => {
