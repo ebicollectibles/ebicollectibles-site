@@ -104,9 +104,43 @@ export const TRACKER_CSS = `
 .pt-skiprow .n { flex: 0 0 44px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #3d4756; }
 .pt-skiprow .p { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
 .pt-skiprow .w { flex: 0 0 auto; font-size: 12.5px; color: #3d4756; }
+.pt-card { cursor: zoom-in; }
+.pt-ql { position: fixed; inset: 0; z-index: 80; background: rgba(19,27,40,.66); display: flex; align-items: center; justify-content: center; padding: 20px; animation: pt-fade .14s ease; }
+.pt-ql-box { position: relative; background: #fff; border-radius: 4px; width: min(940px, 100%); max-height: calc(100vh - 40px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); overflow: hidden; box-shadow: 0 24px 60px rgba(19,27,40,.4); }
+.pt-ql-img { background: #f6f7f8; display: flex; align-items: center; justify-content: center; min-height: 340px; }
+.pt-ql-img img { display: block; max-width: 100%; max-height: calc(100vh - 40px); object-fit: contain; }
+.pt-ql-side { padding: 24px 22px 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; min-width: 0; }
+.pt-ql-price { margin-top: 6px; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pt-ql-sub { font-size: 13px; color: #3d4756; margin-top: 4px; }
+.pt-ql-title { font-size: 14.5px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
+.pt-ql-rows { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 14px; font-size: 13px; margin: 0; padding-top: 12px; border-top: 1px solid #e3e6ea; }
+.pt-ql-rows dt { color: #3d4756; }
+.pt-ql-rows dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pt-ql-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }
+.pt-ql-count { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #3d4756; margin-left: auto; }
+.pt-ql-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #cfd4da; background: #fff; color: #131b28; font-size: 18px; line-height: 1; cursor: pointer; }
+.pt-ql-x:hover { border-color: #131b28; }
+.pt-btn--icon { width: 34px; padding: 0; justify-content: center; }
+.pt-btn--sm { height: 28px; padding: 0 11px; font-size: 12px; }
+.pt-over { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 22px; }
+.pt-over a { display: block; border: 1px solid #e3e6ea; border-radius: 2px; background: #fff; padding: 12px 14px; color: #131b28; text-decoration: none; min-width: 0; transition: border-color .12s; }
+.pt-over a:hover { border-color: #131b28; }
+.pt-over-name { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-over-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.pt-over-price { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pt-over-conf { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }
+.pt-over-conf i { width: 8px; height: 8px; border-radius: 50%; background: #cfd4da; }
+.pt-over-conf--high i { background: #3f7a63; }
+.pt-over-conf--medium i { background: #a85b2c; }
+.pt-over-conf--low i { background: #b3261e; }
+.pt-panel { scroll-margin-top: 16px; }
+.pt-notice { border: 1px solid #f0e3cc; background: #fffaf1; border-radius: 2px; padding: 12px 16px; font-size: 13.5px; margin: 12px 0 16px; }
+.pt-notice code { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; }
+.pt-input { height: 34px; padding: 0 10px; border: 1px solid #cfd4da; border-radius: 2px; background: #fff; font: inherit; font-size: 13px; color: #131b28; }
+@keyframes pt-fade { from { opacity: 0; } to { opacity: 1; } }
 .pt-skel { background: linear-gradient(90deg, #eef0f2 25%, #e2e5e9 37%, #eef0f2 63%); background-size: 400% 100%; animation: pt-shimmer 1.3s ease infinite; border-radius: 2px; }
 @keyframes pt-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
-@media (prefers-reduced-motion: reduce) { .pt-skel { animation: none; } .pt-card { transition: none; } .pt-card:hover, .pt-card.is-hot { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pt-skel, .pt-ql { animation: none; } .pt-card { transition: none; } .pt-card:hover, .pt-card.is-hot { transform: none; } }
 @media (max-width: 760px) {
   .pt-head, .pt-head--noart { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'art main' 'price price' 'actions actions'; padding: 16px; column-gap: 14px; }
   .pt-head--noart { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'price' 'actions'; }
@@ -127,6 +161,15 @@ export const TRACKER_CSS = `
   .pt-chart--wide { display: none; }
   .pt-chart--narrow { display: block; }
   .pt-sechead h4 { font-size: 17px; }
+  .pt-card .pt-flag-code { display: none; }
+  .pt-ql { padding: 0; align-items: flex-end; }
+  .pt-ql-box { grid-template-columns: 1fr; width: 100%; max-height: 94vh; border-radius: 10px 10px 0 0; overflow-y: auto; }
+  .pt-ql-img { min-height: 0; }
+  .pt-ql-img img { max-height: 46vh; }
+  .pt-ql-side { padding: 16px; overflow: visible; }
+  .pt-ql-price { font-size: 30px; }
+  .pt-over { grid-template-columns: 1fr 1fr; }
+  .pt-over-price { font-size: 19px; }
 }
 `
 
@@ -150,7 +193,7 @@ const countryName = (code: string | null) => (code ? (COUNTRY_NAMES[code.toUpper
 
 // The seller's country as a real flag picture plus its two letters. Uses
 // flag images rather than flag emoji, which Windows does not draw.
-export function SellerFlag({ country, size = 18 }: { country: string | null; size?: number }) {
+export function SellerFlag({ country, size = 18, code: showCode = true }: { country: string | null; size?: number; code?: boolean }) {
   if (!country || !/^[A-Za-z]{2}$/.test(country)) return <span>—</span>
   const code = country.toUpperCase()
   return (
@@ -164,7 +207,7 @@ export function SellerFlag({ country, size = 18 }: { country: string | null; siz
           e.currentTarget.style.display = 'none'
         }}
       />
-      {code}
+      {showCode && <span className="pt-flag-code">{code}</span>}
     </span>
   )
 }
@@ -238,7 +281,8 @@ function StripSvg({
   const narrow = width < 600
   const padX = narrow ? 18 : 28
   const axisY = narrow ? 128 : 96
-  const height = axisY + 30
+  const hasRange = snap.p25 !== null && snap.p75 !== null
+  const height = axisY + (hasRange ? 56 : 30)
   const ls = snap.listings
   const lowest = snap.lowest as number
   const highest = snap.highest as number
@@ -275,6 +319,23 @@ function StripSvg({
             </text>
           </g>
         ))}
+        {snap.p25 !== null && snap.p75 !== null && (
+          <g>
+            <line x1={x(snap.p25)} x2={x(snap.p75)} y1={axisY + 33} y2={axisY + 33} stroke="#a85b2c" strokeWidth={2} />
+            <line x1={x(snap.p25)} x2={x(snap.p25)} y1={axisY + 29} y2={axisY + 37} stroke="#a85b2c" strokeWidth={2} />
+            <line x1={x(snap.p75)} x2={x(snap.p75)} y1={axisY + 29} y2={axisY + 37} stroke="#a85b2c" strokeWidth={2} />
+            <text
+              x={Math.min(Math.max((x(snap.p25) + x(snap.p75)) / 2, 112), width - 112)}
+              y={axisY + 51}
+              textAnchor="middle"
+              fontSize={12.5}
+              fontWeight={600}
+              fill="#8a4a22"
+            >
+              Typical range {money(snap.p25)} to {money(snap.p75)}
+            </text>
+          </g>
+        )}
         {mx !== null && (
           <g>
             <line x1={mx} x2={mx} y1={22} y2={axisY} stroke={INK} strokeWidth={2} />
@@ -336,19 +397,124 @@ export function PriceStrip({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId?:
             <svg width="14" height="14">
               <circle cx="7" cy="7" r="7" fill={US_COLOR} />
             </svg>
-            Top 10 on eBay
-          </span>
-          <span>
-            <svg width="16" height="10">
-              <rect x="0" y="0" width="16" height="10" fill="#f0e3cc" />
-            </svg>
-            Typical range
+            Bigger dot: eBay top 10
           </span>
         </div>
       </div>
       <StripSvg snap={snap} width={1000} className="pt-chart--wide" hotId={hotId} onHot={onHot} />
       <StripSvg snap={snap} width={380} className="pt-chart--narrow" hotId={hotId} onHot={onHot} />
     </section>
+  )
+}
+
+// --- Quick look: a bigger live photo of one listing, without leaving the page ---
+
+// eBay photo addresses carry their size (s-l225). Ask for the large one.
+export const largePhoto = (url: string) => url.replace(/\/s-l\d+\./, '/s-l1600.')
+
+export function QuickLook({
+  listings,
+  index,
+  onIndex,
+  onClose,
+}: {
+  listings: EbayListing[]
+  index: number
+  onIndex: (i: number) => void
+  onClose: () => void
+}) {
+  const l = listings[index]
+  const closeRef = React.useRef<HTMLButtonElement>(null)
+  const n = listings.length
+  React.useEffect(() => {
+    closeRef.current?.focus()
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [])
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowRight') onIndex((index + 1) % n)
+      else if (e.key === 'ArrowLeft') onIndex((index - 1 + n) % n)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [index, n, onIndex, onClose])
+  if (!l) return null
+  return (
+    <div className="pt-ql" role="dialog" aria-modal="true" aria-label={`Listing ${index + 1} of ${n}`} onClick={onClose}>
+      <div className="pt-ql-box" onClick={(e) => e.stopPropagation()}>
+        <div className="pt-ql-img">
+          {l.imageUrl && (
+            <img
+              key={l.itemId}
+              src={largePhoto(l.imageUrl)}
+              alt={l.title}
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                if (l.imageUrl && e.currentTarget.src !== l.imageUrl) e.currentTarget.src = l.imageUrl
+              }}
+            />
+          )}
+        </div>
+        <div className="pt-ql-side">
+          <div>
+            <div className="pt-eyebrow">#{l.rank} on eBay{l.weight > 1 ? ' · counts double' : ''}</div>
+            <div className="pt-ql-price">{money(l.total)}</div>
+            <div className="pt-ql-sub">
+              {l.shipping === null ? `${money(l.price)}, shipping not shown` : l.shipping === 0 ? 'Free shipping' : `${money(l.price)} + ${money(l.shipping)} shipping`}
+              {l.bestOffer && <span className="pt-card-offer"> · takes offers</span>}
+            </div>
+          </div>
+          <p className="pt-ql-title">{l.title}</p>
+          <dl className="pt-ql-rows">
+            <dt>Seller</dt>
+            <dd>
+              {l.seller ?? 'Not shown'}
+              {l.sellerFeedback ? ` (${l.sellerFeedback}% positive)` : ''}
+            </dd>
+            <dt>Ships from</dt>
+            <dd>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                <SellerFlag country={l.country} code={false} />
+                {countryName(l.country)}
+              </span>
+            </dd>
+            {l.condition && (
+              <>
+                <dt>Condition</dt>
+                <dd>{l.condition}</dd>
+              </>
+            )}
+          </dl>
+          <div className="pt-ql-foot">
+            <a className="pt-btn pt-btn--primary" href={l.url} target="_blank" rel="noreferrer">
+              Open on eBay
+              <span className="ext" aria-hidden="true">↗</span>
+            </a>
+            {n > 1 && (
+              <>
+                <button className="pt-btn pt-btn--icon" aria-label="Previous listing" onClick={() => onIndex((index - 1 + n) % n)}>
+                  ←
+                </button>
+                <button className="pt-btn pt-btn--icon" aria-label="Next listing" onClick={() => onIndex((index + 1) % n)}>
+                  →
+                </button>
+              </>
+            )}
+            <span className="pt-ql-count">
+              {index + 1} of {n}
+            </span>
+          </div>
+        </div>
+        <button ref={closeRef} className="pt-ql-x" aria-label="Close" onClick={onClose}>
+          ×
+        </button>
+      </div>
+    </div>
   )
 }
 
@@ -360,6 +526,7 @@ const shipText = (l: EbayListing, short = false) =>
 export function ListingCards({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId?: string | null; onHot?: (id: string | null) => void }) {
   const [sort, setSort] = React.useState<'ebay' | 'price'>('ebay')
   const [showAll, setShowAll] = React.useState(false)
+  const [look, setLook] = React.useState<number | null>(null)
   if (snap.listings.length === 0) return null
   const ordered = sort === 'ebay' ? snap.listings : [...snap.listings].sort((a, b) => a.total - b.total)
   const FIRST = 12
@@ -371,7 +538,7 @@ export function ListingCards({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId
           <div className="pt-eyebrow">Counted listings</div>
           <h4>{plural(snap.nClean, 'listing')} behind the price</h4>
           <p>
-            Prices include shipping. Dark numbers are eBay&apos;s top 10 and count double. Click a card to open it on eBay.
+            Prices include shipping. Dark numbers are eBay&apos;s top 10 and count double. Click a card for a closer look.
           </p>
         </div>
         <div className="pt-seg" role="group" aria-label="Sort the listings">
@@ -384,9 +551,15 @@ export function ListingCards({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId
         </div>
       </div>
       <div className="pt-cards">
-        {visible.map((l) => (
+        {visible.map((l, i) => (
           <a
             key={l.itemId}
+            onClick={(e) => {
+              // Plain click opens the closer look; ctrl/cmd/middle click still goes to eBay.
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+              e.preventDefault()
+              setLook(i)
+            }}
             href={l.url}
             target="_blank"
             rel="noreferrer"
@@ -419,6 +592,7 @@ export function ListingCards({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId
           </button>
         </div>
       )}
+      {look !== null && <QuickLook listings={ordered} index={Math.min(look, ordered.length - 1)} onIndex={setLook} onClose={() => setLook(null)} />}
     </section>
   )
 }

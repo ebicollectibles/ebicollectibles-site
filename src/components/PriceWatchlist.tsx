@@ -215,7 +215,7 @@ export function ItemPanel({
   }
 
   return (
-    <article className="pt-panel">
+    <article className="pt-panel" id={`pt-item-${item.id}`}>
       <header className={`pt-head${img ? '' : ' pt-head--noart'}`}>
         {img && <img className="pt-art" src={img} alt="" width={96} height={134} />}
         <div className="pt-headmain">
@@ -283,6 +283,33 @@ export function ItemPanel({
       )}
       {snap ? <PriceInsight snap={snap} /> : state.loading ? <InsightSkeleton /> : null}
     </article>
+  )
+}
+
+// A one-line read on every tracked item, shown when there are two or more.
+// Each one jumps to its full panel.
+export function WatchOverview({ items, lookups }: { items: WatchItem[]; lookups: Record<string, LookupState> }) {
+  if (items.length < 2) return null
+  return (
+    <nav className="pt-over" aria-label="Tracked items">
+      {items.map((it) => {
+        const st = lookups[it.id] ?? {}
+        const snap = st.snapshot
+        const c = snap ? confidenceOf(snap) : null
+        return (
+          <a key={it.id} href={`#pt-item-${it.id}`}>
+            <div className="pt-over-name">{it.name}</div>
+            <div className="pt-over-row">
+              <span className="pt-over-price">{st.loading && !snap ? '…' : money(snap?.market)}</span>
+              <span className={`pt-over-conf${c ? ` pt-over-conf--${c.level}` : ''}`}>
+                <i />
+                {c ? c.label.replace(' confidence', '') : st.loading ? 'Checking' : st.error ? 'Failed' : 'Not checked'}
+              </span>
+            </div>
+          </a>
+        )
+      })}
+    </nav>
   )
 }
 
@@ -407,6 +434,8 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
           {formEl}
         </article>
       )}
+
+      <WatchOverview items={items} lookups={lookups} />
 
       {items.length === 0 && !form ? (
         <div className="pt-panel" style={{ padding: 28, textAlign: 'center' }}>

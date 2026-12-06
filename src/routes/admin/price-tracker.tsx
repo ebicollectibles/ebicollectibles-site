@@ -30,16 +30,6 @@ const th: React.CSSProperties = {
 const td: React.CSSProperties = { padding: '9px 8px', borderBottom: '1px solid #e3e6ea', fontSize: 13, verticalAlign: 'top' }
 const num: React.CSSProperties = { ...td, textAlign: 'right', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 const input: React.CSSProperties = { padding: '7px 9px', fontSize: 13, border: '1px solid #cfd4da', borderRadius: 2, fontFamily: 'inherit' }
-const btn: React.CSSProperties = {
-  padding: '6px 10px',
-  fontSize: 12,
-  border: '1px solid #131b28',
-  background: '#fff',
-  color: '#131b28',
-  borderRadius: 2,
-  cursor: 'pointer',
-  whiteSpace: 'nowrap',
-}
 
 const DEFAULT_EXCLUDE = 'empty, proxy, custom, japanese, english, korean, sleeve, binder, acrylic'
 const STORAGE_KEY = 'ebi-price-tracker-queries-v1'
@@ -123,40 +113,39 @@ function PriceTrackerPage() {
     <div style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 16px 64px' }}>
       <AdminNav />
       {!ebayConfigured && (
-        <div style={{ border: '1px solid #e2b13c', background: '#fff8e6', padding: '10px 12px', fontSize: 13, margin: '12px 0 16px' }}>
-          eBay keys are not set yet. Add <code>EBAY_CLIENT_ID</code> and <code>EBAY_CLIENT_SECRET</code> as Worker secrets to
-          turn on eBay checks.
+        <div className="pt pt-notice">
+          <strong>eBay keys are not set yet.</strong> Add <code>EBAY_CLIENT_ID</code> and <code>EBAY_CLIENT_SECRET</code> as Worker
+          secrets to turn on eBay checks.
         </div>
       )}
 
       <Watchlist items={watchItems} ebayConfigured={ebayConfigured} />
 
-      <div style={{ marginTop: 40, borderTop: '1px solid #131b28', paddingTop: 18, display: 'flex', flexWrap: 'wrap', gap: '8px 16px', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="pt" style={{ marginTop: 44 }}>
+      <div className="pt-sechead" style={{ alignItems: 'center', marginBottom: showProducts ? 14 : 0 }}>
         <div>
-          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a85b2c' }}>
-            Your shop
-          </div>
-          <div style={{ fontSize: 19, fontWeight: 700, letterSpacing: '-0.01em', marginTop: 2 }}>All Chinese products, your price and sales</div>
+          <div className="pt-eyebrow">Your shop</div>
+          <h4>All Chinese products, your price and sales</h4>
         </div>
-        <button style={{ ...btn, height: 34, padding: '0 14px', borderRadius: 999, borderColor: '#cfd4da', fontSize: 13, fontWeight: 600 }} onClick={() => setShowProducts(!showProducts)}>
-          {showProducts ? 'Hide' : 'Show'}
+        <button className="pt-btn" aria-expanded={showProducts} onClick={() => setShowProducts(!showProducts)}>
+          {showProducts ? 'Hide' : `Show ${rows.length} products`}
         </button>
       </div>
 
       {showProducts && (
       <>
-      <p style={{ fontSize: 13.5, color: '#3d4756', margin: '12px 0 16px', maxWidth: 820 }}>
+      <p style={{ fontSize: 13.5, color: '#3d4756', margin: '0 0 16px', maxWidth: 820 }}>
         Our price and stock are live from Square. Sales are paid site and marketplace orders. eBay numbers are a quick live
         look at Buy It Now listings and are not part of the tracked index.
       </p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginBottom: 12 }}>
-        <input style={{ ...input, minWidth: 240 }} placeholder="Filter products" value={filter} onChange={(e) => setFilter(e.target.value)} />
+        <input className="pt-input" style={{ minWidth: 240 }} placeholder="Filter products" aria-label="Filter products" value={filter} onChange={(e) => setFilter(e.target.value)} />
         <label style={{ fontSize: 13, display: 'flex', gap: 6, alignItems: 'center' }}>
           <input type="checkbox" checked={showUnpublished} onChange={(e) => setShowUnpublished(e.target.checked)} />
           Show unpublished
         </label>
-        <button style={btn} disabled={!ebayConfigured || checkingAll} onClick={checkAll}>
+        <button className="pt-btn" disabled={!ebayConfigured || checkingAll} onClick={checkAll}>
           {checkingAll ? 'Checking…' : `Check eBay for ${visible.length}`}
         </button>
       </div>
@@ -211,10 +200,10 @@ function PriceTrackerPage() {
                       {diff === null ? '—' : `${diff > 0 ? '+' : ''}${money(diff).replace('$-', '-$')}`}
                     </td>
                     <td style={{ ...td, whiteSpace: 'nowrap' }}>
-                      <button style={btn} disabled={!ebayConfigured || l.loading} onClick={() => check(r)}>
+                      <button className="pt-btn pt-btn--sm" disabled={!ebayConfigured || l.loading} onClick={() => check(r)}>
                         eBay
                       </button>{' '}
-                      <button style={btn} onClick={() => setOpen(open === r.id ? null : r.id)}>
+                      <button className="pt-btn pt-btn--sm" onClick={() => setOpen(open === r.id ? null : r.id)}>
                         {open === r.id ? 'Hide' : 'Details'}
                       </button>
                     </td>
@@ -228,7 +217,7 @@ function PriceTrackerPage() {
                   )}
                   {open === r.id && (
                     <tr>
-                      <td colSpan={11} style={{ ...td, background: '#f7f8fa' }}>
+                      <td colSpan={11} style={{ ...td, background: '#fffaf1' }}>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'flex-end', marginBottom: 10 }}>
                           <label style={{ fontSize: 12, flex: '2 1 320px' }}>
                             eBay search
@@ -246,11 +235,11 @@ function PriceTrackerPage() {
                               onChange={(e) => updateSettings(r.id, { ...s, exclude: e.target.value })}
                             />
                           </label>
-                          <button style={btn} disabled={!ebayConfigured || l.loading} onClick={() => check(r)}>
+                          <button className="pt-btn pt-btn--sm" disabled={!ebayConfigured || l.loading} onClick={() => check(r)}>
                             Search again
                           </button>
                           <button
-                            style={btn}
+                            className="pt-btn pt-btn--sm"
                             onClick={() => updateSettings(r.id, { query: defaultQuery(r.name), exclude: DEFAULT_EXCLUDE })}
                           >
                             Reset
@@ -273,6 +262,7 @@ function PriceTrackerPage() {
       </div>
       </>
       )}
+      </div>
     </div>
   )
 }
