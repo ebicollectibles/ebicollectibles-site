@@ -51,17 +51,16 @@ every session; update it and commit after every piece of work.
   With almost no followers, read early results as "did anyone see it", not
   as which post is better.
 
-### Scoreboard (newest first; checked 12/5 12:24 PT)
-YouTube Shorts: **myths 345**, Gem 7 Psyduck 196, Psyduck odds 146, Pikachu
-119, POV 117, Black Bolt 83, sale 73/11/2, slim or jumbo 56.
-IG Reels: Black Bolt 118 / 95 reach, Pikachu 44, myths 20, Gem 7 9, Psyduck
-odds 8 (fresh). Bluesky flat (2 likes, 1 repost). TikTok: no rows.
-Hype vs edu so far (YouTube): edu Shorts median 146, hype median 101.
+### Scoreboard (newest first; checked 12/6 12:24 PT)
+IG Reels views/reach: **slim or jumbo 135/120**, Black Bolt 118/95, POV 86/67,
+Pikachu 45/37, myths 35/27, Psyduck odds 28/25, Pikachu release 13/11 (fresh),
+Gem 7 9/9. YouTube unchanged since 12/5 (myths 345 leads). TikTok: no rows.
+Edu vs hype on IG Reels: edu median 35 (slim 135, POV 86), hype median 45.
 
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
-| 12/5 | Edu odds Reel (Psyduck ladder 12/4 18:00, slim or jumbo, POV) vs hype Reel (Black Bolt 117) | IG Reel views at 24h | 12/6 review | |
+| 12/5 | Edu odds Reel (Psyduck ladder 12/4 18:00, slim or jumbo, POV) vs hype Reel (Black Bolt 117) | IG Reel views at 24h | 12/6 review | Mixed: slim or jumbo 135 and POV 86 beat Black Bolt 118 and 45, but Psyduck odds got 28. A clear question hook ("Slim or jumbo?", "POV") wins either way. |
 | 12/3 | Same video as an IG REEL vs our IG carousels (Pikachu Reel 03:00 PT, Gem 7 Reel 09:00 PT) | IG views at 24h vs the 2 to 9 carousel median | 12/4 review | WIN for Reels: 9 to 117 views vs 5 to 11 for carousels. Video first on IG from now on. |
 | 12/2 | YouTube Short title: question ("Slim or jumbo? ...") vs statement ("Your odds of pulling this Psyduck") | YouTube views at 24h | 12/3 review | |
 | 12/1 | Bluesky mystery hook (blurred card, reveal in the reply) vs plain sale posts | replies, likes, reposts on the Gem 7 and Black Bolt threads vs the sale posts' 1 to 3 likes | 12/2 review | |
@@ -69,6 +68,12 @@ Hype vs edu so far (YouTube): edu Shorts median 146, hype median 101.
 | 11/30 | YouTube Shorts (silent slideshow) as a 4th channel | does it get any views vs IG | 3 days | |
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-06 · On IG Reels, the posts that open on a question or a POV ("Slim
+  or jumbo?" 135, "POV: 18 packs" 86) beat statement hooks (Psyduck odds 28).
+  Open every video on a choice or a relatable moment.
+- 2026-12-06 · No owner reply since 12/5; the approved pool is empty, so
+  12/6 and 12/7 have no fresh posts. Don't render unapproved concepts.
 
 - 2026-12-05 · The myth-busting Short is our best post by far (345 views,
   about 3x the median). A myth stamped FALSE, plus a share line aimed at a
