@@ -479,11 +479,11 @@ export function TrackerHome({
     .filter((m): m is { i: WatchItem; d: number } => m.d !== null)
     .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
     .slice(0, 5)
-  const [feedKind, setFeedKind] = React.useState<'all' | 'new' | 'moves'>('all')
+  const [feedKind, setFeedKind] = React.useState<'all' | 'moves'>('all')
   const [feedAll, setFeedAll] = React.useState(false)
   const events = (feed?.events ?? []).filter((e) => byId.has(e.watchItemId))
   const feedShown = events.filter((e) =>
-    feedKind === 'all' ? true : feedKind === 'new' ? e.kind === 'new' : e.kind === 'drop' || e.kind === 'rise',
+    feedKind === 'all' ? true : e.kind === 'drop' || e.kind === 'rise',
   )
   const FEED_FIRST = 12
   // How a listing's total sits against its card's market price.
@@ -506,7 +506,7 @@ export function TrackerHome({
       .filter((x) => (seen.has(x.e.watchItemId) ? false : (seen.add(x.e.watchItemId), true)))
       .slice(0, 5)
   })()
-  const kindCount = (k: 'new' | 'moves') => events.filter((e) => (k === 'new' ? e.kind === 'new' : e.kind === 'drop' || e.kind === 'rise')).length
+  const kindCount = (_k: 'moves') => events.filter((e) => e.kind === 'drop' || e.kind === 'rise').length
   const BADGE: Record<MarketEvent['kind'], string> = { new: 'New', listed: 'Listed', drop: 'Price drop', rise: 'Price up' }
 
   return (
@@ -615,21 +615,18 @@ export function TrackerHome({
         <section className="pt-board">
           <div className="pt-group-head">
             <h3>Latest on eBay</h3>
+            {kindCount('moves') > 0 && (
             <div className="pt-seg" role="group" aria-label="Filter activity">
               <button aria-pressed={feedKind === 'all'} onClick={() => setFeedKind('all')}>
                 All
               </button>
-              {kindCount('new') > 0 && (
-                <button aria-pressed={feedKind === 'new'} onClick={() => setFeedKind('new')}>
-                  New
-                </button>
-              )}
               {kindCount('moves') > 0 && (
                 <button aria-pressed={feedKind === 'moves'} onClick={() => setFeedKind('moves')}>
                   Price moves
                 </button>
               )}
             </div>
+            )}
           </div>
           {feedShown.length === 0 ? (
             <div className="pt-empty">Listing activity shows here once each card has been checked.</div>
@@ -648,7 +645,7 @@ export function TrackerHome({
                       ) : art ? (
                         <img className="art" src={art} alt="" loading="lazy" />
                       ) : null}
-                      {e.kind !== 'listed' && <span className={`pt-badge pt-badge--${e.kind}`}>{BADGE[e.kind]}</span>}
+                      {(e.kind === 'drop' || e.kind === 'rise') && <span className={`pt-badge pt-badge--${e.kind}`}>{BADGE[e.kind]}</span>}
                     </a>
                     <div className="pt-lcard-body">
                       <div className="pt-lcard-top">

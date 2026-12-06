@@ -87,7 +87,6 @@ export const TRACKER_CSS = `
 .pt-card-offer { font-weight: 600; color: #a85b2c; }
 .pt-card-note { font-size: 12px; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pt-card-note s { color: #3d4756; }
-.pt-new { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; padding: 3px 6px; border-radius: 3px; background: #a85b2c; color: #fff; }
 .pt-down { color: #2d5c4a; font-weight: 600; }
 .pt-up { color: #8f1d17; font-weight: 600; }
 .pt-rank { flex: 0 0 auto; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1; padding: 3px 5px; border: 1px solid #cfd4da; border-radius: 3px; }
@@ -211,7 +210,6 @@ export const TRACKER_CSS = `
 .pt-tape-ebay { font-size: 12.5px; font-weight: 600; color: #131b28; text-align: right; text-decoration: none; white-space: nowrap; }
 .pt-tape-ebay:hover { text-decoration: underline; }
 .pt-badge { justify-self: start; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; padding: 5px 7px; border-radius: 3px; border: 1px solid #cfd4da; color: #131b28; white-space: nowrap; }
-.pt-badge--new { background: #a85b2c; border-color: #a85b2c; color: #fff; }
 .pt-badge--drop { background: #eef6f2; border-color: #cfdcd6; color: #2d5c4a; }
 .pt-badge--rise { background: #fff5f4; border-color: #f3c9c5; color: #8f1d17; }
 .pt-rank-list { list-style: none; margin: 0; padding: 0; }
@@ -621,7 +619,6 @@ function recentChange(l: EbayListing, nowMs: number): { was: number; down: boole
 
 export function ListingNote({ l, now }: { l: EbayListing; now: number }) {
   const ch = recentChange(l, now)
-  if (l.isNew) return <div className="pt-card-note"><span className="pt-new">New</span></div>
   if (ch)
     return (
       <div className="pt-card-note">
@@ -718,7 +715,7 @@ export function QuickLook({
             {l.firstSeenAt && (
               <>
                 <dt>First seen</dt>
-                <dd>{l.isNew ? 'New on this check' : `${shortDay(l.firstSeenAt)} (${seenFor(l.firstSeenAt, Date.now())})`}</dd>
+                <dd>{`${shortDay(l.firstSeenAt)} (${seenFor(l.firstSeenAt, Date.now())})`}</dd>
               </>
             )}
             {recentChange(l, Date.now()) && (
