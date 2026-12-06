@@ -843,6 +843,10 @@ export function ListingCards({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId
 export function reasonGroup(reason: string): string {
   if (reason.startsWith('Title has')) return 'Leave-out word in title'
   if (reason.startsWith('Title is missing')) return 'Not this exact item'
+  if (reason.startsWith('A different card number')) return 'A different card number'
+  if (reason.startsWith('A different card')) return 'A different card'
+  for (const g of ['Sealed product, not the single card', 'Not a genuine card', 'Different language version', 'Damaged or played copy', 'The card is not included', 'Not from this set', 'More than one item', 'Graded card'])
+    if (reason.startsWith(g)) return g
   if (reason.startsWith('Same seller')) return 'Same seller again'
   if (reason.startsWith('Multi-option')) return 'Multi-option listing'
   if (reason.startsWith('Title says more') || reason.startsWith('Description says more')) return 'More than one item'

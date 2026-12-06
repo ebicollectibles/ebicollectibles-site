@@ -5,7 +5,7 @@ import { getDb } from '~/lib/db/client'
 import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, priceLatestChecks, priceListingsSeen, priceSnapshots, priceWatchItems, products } from '~/lib/db/schema'
 import { assertAdmin } from './admin-auth'
 import { overlaySquareData } from './square'
-import { ebayItemNumber, getEbayRateLimits, isEbayConfigured, searchEbayActive, type EbayRateLimit, type EbaySnapshot, type GoneListing } from './ebay'
+import { ebayItemNumber, getEbayRateLimits, leaveOutReason, missingReason, isEbayConfigured, searchEbayActive, type EbayRateLimit, type EbaySnapshot, type GoneListing } from './ebay'
 
 // Internal price tracker (/admin/price-tracker), phase 1.
 // Our own numbers come from Neon (site + marketplace orders) and Square
@@ -510,11 +510,29 @@ const checkInput = z.object({ id: z.string().uuid(), summary: z.boolean().defaul
 // The home grid only needs the numbers, not every listing.
 const numbersOnly = (s: EbaySnapshot): EbaySnapshot => ({ ...s, listings: [], skipped: [], gone: [] })
 
+// Checks stored before the reasons were reworded still say `Title has "x"`;
+// reword them on the way out so the page reads the same for every card.
+function withPlainReasons(s: EbaySnapshot): EbaySnapshot {
+  return {
+    ...s,
+    skipped: (s.skipped ?? []).map((k) => {
+      const has = k.reason.match(/^Title has "(.+)"$/)
+      if (has) return { ...k, reason: leaveOutReason(has[1]) }
+      const miss = k.reason.match(/^Title is missing "(.+)"$/)
+      if (miss) {
+        const alts = miss[1].split('" or "')
+        return { ...k, reason: missingReason(alts.join('|'), alts.some((a) => /^(gem|cbb)/i.test(a)) ? 1 : 0) }
+      }
+      return k
+    }),
+  }
+}
+
 // The stored copy of an item's latest check, or null. Never calls eBay.
 async function readLatest(id: string): Promise<{ at: number; snapshot: EbaySnapshot } | null> {
   try {
     const [row] = await getDb().select().from(priceLatestChecks).where(eq(priceLatestChecks.watchItemId, id)).limit(1)
-    return row ? { at: row.checkedAt.getTime(), snapshot: row.snapshot as EbaySnapshot } : null
+    return row ? { at: row.checkedAt.getTime(), snapshot: withPlainReasons(row.snapshot as EbaySnapshot) } : null
   } catch (err) {
     console.error('Reading latest check failed:', err)
     return null

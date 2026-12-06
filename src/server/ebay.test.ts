@@ -148,8 +148,8 @@ describe('summarizeShopperView (algorithm v2)', () => {
     )
     expect(snap.listings.map((l) => l.total)).toEqual([100, 104, 106])
     expect(snap.skipped.map((x) => x.reason)).toEqual([
-      'Title has "psa"',
-      'Title is missing "0107" or "07/07" or "01 07"',
+      'Graded card (title says "psa")',
+      'A different card number (title lacks "0107" or "07/07" or "01 07")',
       'Multi-option listing (price is for an unknown option)',
       'Auction',
       'Graded card',
@@ -344,5 +344,19 @@ describe('buildMarketFeed', () => {
     expect(feed.live).toBe(3)
     expect(feed.newToday).toBe(1)
     expect(feed.goneThisWeek).toBe(1)
+  })
+})
+
+describe('plain reasons for skipped listings', () => {
+  it('says what the listing is, not just the word that gave it away', async () => {
+    const { leaveOutReason, missingReason } = await import('./ebay')
+    expect(leaveOutReason('sealed')).toBe('Sealed product, not the single card (title says "sealed")')
+    expect(leaveOutReason('Booster')).toBe('Sealed product, not the single card (title says "booster")')
+    expect(leaveOutReason('japanese')).toBe('Different language version (title says "japanese")')
+    expect(leaveOutReason('lot')).toBe('More than one item (title says "lot")')
+    expect(leaveOutReason('misprint')).toBe('Title has "misprint"')
+    expect(missingReason('leafeon', 0)).toBe('A different card (title does not say "leafeon")')
+    expect(missingReason('gem|cbb2c', 1)).toBe('Not from this set (title lacks "gem" or "cbb2c")')
+    expect(missingReason('0715|15/15|07 15', 2)).toBe('A different card number (title lacks "0715" or "15/15" or "07 15")')
   })
 })

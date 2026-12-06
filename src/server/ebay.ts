@@ -413,6 +413,32 @@ export function gradedInText(text: string): string | null {
   return firstMatch(t, GRADED_TEXT)
 }
 
+// --- Plain reasons for a skipped listing ---
+// A leave-out word says what the listing really is, so the reason names
+// that instead of just quoting the word.
+const LEAVE_OUT_KINDS: Array<{ words: string[]; reason: string }> = [
+  { words: ['sealed', 'booster', 'box', 'boxes', 'pack', 'packs', 'case', 'display', 'etb', 'tin'], reason: 'Sealed product, not the single card' },
+  { words: ['psa', 'bgs', 'cgc', 'sgc', 'ccic', 'ace', 'tag', 'beckett', 'graded', 'slab', 'slabbed'], reason: 'Graded card' },
+  { words: ['proxy', 'custom', 'fake', 'replica', 'fan made', 'orica'], reason: 'Not a genuine card' },
+  { words: ['japanese', 'english', 'korean', 'thai', 'indonesian', 'traditional'], reason: 'Different language version' },
+  { words: ['lot', 'bundle', 'set of', 'collection'], reason: 'More than one item' },
+  { words: ['damaged', 'played', 'crease', 'creased', 'heavily', 'poor'], reason: 'Damaged or played copy' },
+  { words: ['not included'], reason: 'The card is not included' },
+]
+export function leaveOutReason(word: string): string {
+  const w = word.toLowerCase().trim()
+  const kind = LEAVE_OUT_KINDS.find((k) => k.words.includes(w))
+  return kind ? `${kind.reason} (title says "${w}")` : `Title has "${w}"`
+}
+// Which required word is missing tells us what the listing is instead.
+export function missingReason(missing: string, index: number): string {
+  const alts = missing.split('|')
+  const shown = alts.map((a) => `"${a}"`).join(' or ')
+  if (alts.some((a) => /\d{2}/.test(a) && !/[a-z]{3,}/i.test(a))) return `A different card number (title lacks ${shown})`
+  if (index === 0) return `A different card (title does not say ${shown})`
+  return `Not from this set (title lacks ${shown})`
+}
+
 export function summarizeShopperView(
   query: string,
   json: { total?: number; itemSummaries?: EbayItemSummary[] },
@@ -450,9 +476,9 @@ export function summarizeShopperView(
     if (total === null || (s.price?.currency && s.price.currency !== 'USD')) return skip('Not priced in USD')
     const lower = title.toLowerCase()
     const bad = exclude.find((w) => hasWord(lower, w))
-    if (bad) return skip(`Title has "${bad}"`)
+    if (bad) return skip(leaveOutReason(bad))
     const missing = required.find((w) => !hasRequired(lower, w))
-    if (missing) return skip(`Title is missing "${missing.split('|').join('" or "')}"`)
+    if (missing) return skip(missingReason(missing, required.indexOf(missing)))
     if (s.itemGroupHref || s.itemGroupType) return skip('Multi-option listing (price is for an unknown option)')
     const desc = (s.shortDescription ?? '').trim()
     const multiT = multipleInTitle(title)
