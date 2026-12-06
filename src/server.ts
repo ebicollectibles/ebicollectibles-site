@@ -107,6 +107,11 @@ const entry: ServerEntry = {
     if (request.method === 'POST' && url.pathname === '/api/unsubscribe') {
       return handleOneClickUnsubscribe(request)
     }
+    // Scheduled refresh of the price tracker, one card per call. See price-tracker.ts.
+    if (url.pathname === '/api/price-tracker/tick') {
+      const { handlePriceTrackerTick } = await import('~/server/price-tracker')
+      return handlePriceTrackerTick(request)
+    }
     if (request.method === 'POST' && url.pathname === CSP_REPORT_PATH) {
       return handleCspReport(request)
     }

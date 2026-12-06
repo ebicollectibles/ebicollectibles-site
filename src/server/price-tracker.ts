@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { and, asc, desc, eq, gte, inArray, ne, sql } from 'drizzle-orm'
 import { getDb } from '~/lib/db/client'
-import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, priceListingsSeen, priceSnapshots, priceWatchItems, products } from '~/lib/db/schema'
+import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, priceLatestChecks, priceListingsSeen, priceSnapshots, priceWatchItems, products } from '~/lib/db/schema'
 import { assertAdmin } from './admin-auth'
 import { overlaySquareData } from './square'
 import { ebayItemNumber, getEbayRateLimits, isEbayConfigured, searchEbayActive, type EbayRateLimit, type EbaySnapshot, type GoneListing } from './ebay'
@@ -485,13 +485,32 @@ const checkInput = z.object({ id: z.string().uuid(), summary: z.boolean().defaul
 // The home grid only needs the numbers, not every listing.
 const numbersOnly = (s: EbaySnapshot): EbaySnapshot => ({ ...s, listings: [], skipped: [], gone: [] })
 
-async function checkItem(id: string, opts: { fresh: boolean; activeOnly: boolean }): Promise<EbaySnapshot | null> {
-  const hit = checkCache.get(id)
-  if (!opts.fresh && hit && Date.now() - hit.at < CACHE_MS) return hit.snapshot
+// The stored copy of an item's latest check, or null. Never calls eBay.
+async function readLatest(id: string): Promise<{ at: number; snapshot: EbaySnapshot } | null> {
+  try {
+    const [row] = await getDb().select().from(priceLatestChecks).where(eq(priceLatestChecks.watchItemId, id)).limit(1)
+    return row ? { at: row.checkedAt.getTime(), snapshot: row.snapshot as EbaySnapshot } : null
+  } catch (err) {
+    console.error('Reading latest check failed:', err)
+    return null
+  }
+}
+
+async function saveLatest(id: string, snapshot: EbaySnapshot): Promise<void> {
+  const now = new Date()
+  await getDb()
+    .insert(priceLatestChecks)
+    .values({ watchItemId: id, checkedAt: now, snapshot })
+    .onConflictDoUpdate({ target: priceLatestChecks.watchItemId, set: { checkedAt: now, snapshot } })
+}
+
+// Runs one eBay check for an item and stores the result. Only the schedule
+// (handlePriceTrackerTick) and the admin Refresh button reach this.
+async function pullItem(id: string, activeOnly: boolean): Promise<EbaySnapshot | null> {
   const [item] = await getDb()
     .select()
     .from(priceWatchItems)
-    .where(opts.activeOnly ? and(eq(priceWatchItems.id, id), eq(priceWatchItems.active, true)) : eq(priceWatchItems.id, id))
+    .where(activeOnly ? and(eq(priceWatchItems.id, id), eq(priceWatchItems.active, true)) : eq(priceWatchItems.id, id))
     .limit(1)
   if (!item) return null
   const pulled = await searchEbayActive(item.query, {
@@ -506,8 +525,20 @@ async function checkItem(id: string, opts: { fresh: boolean; activeOnly: boolean
     return pulled
   })
   checkCache.set(id, { at: Date.now(), snapshot })
+  await saveLatest(id, snapshot).catch((err) => console.error('Saving latest check failed:', err))
   await savePricePoint(id, snapshot).catch((err) => console.error('Saving price point failed:', err))
   return snapshot
+}
+
+// Admin view: the stored check when it is recent enough, else a live one.
+async function checkItem(id: string, opts: { fresh: boolean; activeOnly: boolean }): Promise<EbaySnapshot | null> {
+  if (!opts.fresh) {
+    const hit = checkCache.get(id)
+    if (hit && Date.now() - hit.at < CACHE_MS) return hit.snapshot
+    const latest = await readLatest(id)
+    if (latest && Date.now() - latest.at < STORE_EVERY_MS) return latest.snapshot
+  }
+  return pullItem(id, opts.activeOnly)
 }
 
 export const adminCheckWatchItem = createServerFn({ method: 'POST' })
@@ -538,19 +569,59 @@ export const publicListWatchItems = createServerFn({ method: 'GET' }).handler(as
   return { items, prices, feed, ebayConfigured: isEbayConfigured() }
 })
 
+// Reads the stored check for a card. A visitor can never cause an eBay call.
 export const publicCheckWatchItem = createServerFn({ method: 'POST' })
   .validator(checkInput)
   .handler(async ({ data }): Promise<CheckResult> => {
-    if (!isEbayConfigured()) return { ok: false, error: 'Prices are not available right now.' }
-    try {
-      const snapshot = await checkItem(data.id, { fresh: false, activeOnly: true })
-      if (!snapshot) return { ok: false, error: 'Item not found.' }
-      return { ok: true, snapshot: data.summary ? numbersOnly(snapshot) : snapshot }
-    } catch (err) {
-      console.error('Public eBay check failed:', err)
-      return { ok: false, error: 'Could not reach eBay. Try again in a few minutes.' }
-    }
+    const [item] = await getDb()
+      .select({ id: priceWatchItems.id })
+      .from(priceWatchItems)
+      .where(and(eq(priceWatchItems.id, data.id), eq(priceWatchItems.active, true)))
+      .limit(1)
+    if (!item) return { ok: false, error: 'Item not found.' }
+    const latest = await readLatest(data.id)
+    if (!latest) return { ok: false, error: 'The listings behind this price show here after the next scheduled check.' }
+    return { ok: true, snapshot: data.summary ? numbersOnly(latest.snapshot) : latest.snapshot }
   })
+
+// --- The schedule ---
+// POST /api/price-tracker/tick checks at most one card: the one whose data
+// is oldest, and only if it is older than STORE_EVERY_MS. A scheduled job
+// calls it until nothing is stale. Calling it more often does nothing, so
+// it cannot be used to run up eBay calls.
+export async function handlePriceTrackerTick(request: Request): Promise<Response> {
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
+  if (request.method !== 'POST') return json({ error: 'POST only' }, 405)
+  if (!isEbayConfigured()) return json({ done: true, reason: 'eBay keys are not set' })
+  try {
+    const db = getDb()
+    const [items, prices] = await Promise.all([
+      db.select({ id: priceWatchItems.id, name: priceWatchItems.name }).from(priceWatchItems).where(eq(priceWatchItems.active, true)),
+      latestPrices(),
+    ])
+    // When the stored-check table is readable, an item with no stored check is stale too.
+    let stored: Map<string, number> | null = null
+    try {
+      const rows = await db.select({ id: priceLatestChecks.watchItemId, at: priceLatestChecks.checkedAt }).from(priceLatestChecks)
+      stored = new Map(rows.map((r) => [r.id, r.at.getTime()]))
+    } catch {
+      stored = null
+    }
+    const ageOf = (id: string) => {
+      const priceAt = prices[id] ? new Date(prices[id].takenAt).getTime() : 0
+      const storedAt = stored ? (stored.get(id) ?? 0) : priceAt
+      return Date.now() - Math.min(priceAt, storedAt)
+    }
+    const stale = items.filter((i) => ageOf(i.id) > STORE_EVERY_MS).sort((a, b) => ageOf(b.id) - ageOf(a.id))
+    if (stale.length === 0) return json({ done: true, checked: null, remaining: 0 })
+    await pullItem(stale[0].id, true)
+    return json({ done: stale.length === 1, checked: stale[0].name, remaining: stale.length - 1 })
+  } catch (err) {
+    console.error('Price tracker tick failed:', err)
+    return json({ done: true, error: err instanceof Error ? err.message.slice(0, 200) : 'failed' }, 500)
+  }
+}
 
 // How many eBay calls are used today, straight from eBay. Admin only.
 export const adminEbayUsage = createServerFn({ method: 'GET' }).handler(

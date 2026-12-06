@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm'
-import { type AnyPgColumn, boolean, index, integer, numeric, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
+import { type AnyPgColumn, boolean, index, integer, jsonb, numeric, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
 
 export const products = pgTable('products', {
   id: text('id').primaryKey(),
@@ -1043,3 +1043,15 @@ export const priceListingsSeen = pgTable(
     index('price_listings_seen_item_last_seen_idx').on(table.watchItemId, table.lastSeenAt),
   ],
 )
+
+// The most recent eBay check for each watch item, so pages can show the
+// listings behind a price without calling eBay when someone opens them.
+// One row per item, replaced on every scheduled check; it is a short-lived
+// copy, not a history.
+export const priceLatestChecks = pgTable('price_latest_checks', {
+  watchItemId: uuid('watch_item_id')
+    .primaryKey()
+    .references(() => priceWatchItems.id, { onDelete: 'cascade' }),
+  checkedAt: timestamp('checked_at', { withTimezone: true }).notNull().defaultNow(),
+  snapshot: jsonb('snapshot').notNull(),
+})

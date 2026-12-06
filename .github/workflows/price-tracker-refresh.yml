@@ -1,0 +1,29 @@
+name: Refresh price tracker
+
+# Re-checks tracked cards on eBay on a schedule, so nobody visiting the
+# price tracker ever starts an eBay call. Each call to the tick endpoint
+# checks at most one card, and only one whose data is over 12 hours old.
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check stale cards, one at a time
+        run: |
+          for i in $(seq 1 30); do
+            out=$(curl -sS -m 60 -X POST -H 'content-length: 0' https://ebicollectibles.com/api/price-tracker/tick) || { echo "request failed"; exit 1; }
+            echo "$out"
+            case "$out" in
+              *'"done":true'*) exit 0 ;;
+              *'"done":false'*) sleep 3 ;;
+              *) echo "unexpected response"; exit 1 ;;
+            esac
+          done

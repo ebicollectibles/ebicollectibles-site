@@ -188,6 +188,7 @@ export function ItemPanel({
   now,
   editing,
   onCheck,
+  stored,
   onEdit,
   onRemove,
 }: {
@@ -196,7 +197,9 @@ export function ItemPanel({
   ebayConfigured: boolean
   now: number
   editing?: React.ReactNode
-  onCheck: () => void
+  /** Absent on the public page: visitors cannot start an eBay check. */
+  onCheck?: () => void
+  stored?: StoredPrice
   onEdit?: () => void
   onRemove?: () => void
 }) {
@@ -226,9 +229,11 @@ export function ItemPanel({
           <div className="pt-sub">Searching eBay for &ldquo;{item.query}&rdquo;</div>
         </div>
         <div className="pt-actions">
-          <button className="pt-btn pt-btn--primary" disabled={!ebayConfigured || state.loading} onClick={onCheck}>
-            {state.loading ? 'Checking eBay…' : snap ? 'Refresh' : 'Check eBay'}
-          </button>
+          {onCheck && (
+            <button className="pt-btn pt-btn--primary" disabled={!ebayConfigured || state.loading} onClick={onCheck}>
+              {state.loading ? 'Checking eBay…' : snap ? 'Refresh' : 'Check eBay'}
+            </button>
+          )}
           <a className="pt-btn" href={ebaySearchUrl(item.query, false)} target="_blank" rel="noreferrer">
             See it on eBay
             <span className="ext" aria-hidden="true">↗</span>
@@ -258,29 +263,42 @@ export function ItemPanel({
           {state.loading && !snap ? (
             <div className="pt-skel" style={{ height: 46, width: 170, marginTop: 6 }} />
           ) : (
-            <div className="pt-price-num">{money(snap?.market)}</div>
+            <div className="pt-price-num">{money(snap ? snap.market : stored?.market)}</div>
           )}
           {snap ? (
             <>
               <ConfidencePill snap={snap} />
               <div className="pt-price-note">
                 {confidenceOf(snap).reason}. eBay asking prices, checked {timeAgo(snap.fetchedAt, now)}.
-                {now - new Date(snap.fetchedAt).getTime() > 30 * 60000 && <span className="pt-stale"> Refresh for a current price.</span>}
+                {onCheck && now - new Date(snap.fetchedAt).getTime() > 30 * 60000 && <span className="pt-stale"> Refresh for a current price.</span>}
               </div>
             </>
           ) : (
             <div className="pt-price-note">
-              {state.loading ? 'Checking eBay…' : state.error ? 'Could not reach eBay. Details below.' : ebayConfigured ? 'Not checked yet' : 'eBay keys are not set'}
+              {stored && !snap && !state.loading
+                ? `${stored.nClean} listings counted. eBay asking prices, checked ${timeAgo(stored.takenAt, now)}.`
+                : state.loading
+                  ? onCheck
+                    ? 'Checking eBay…'
+                    : 'Loading…'
+                  : state.error
+                    ? 'Could not reach eBay. Details below.'
+                    : ebayConfigured
+                      ? 'Not checked yet'
+                      : 'eBay keys are not set'}
             </div>
           )}
         </div>
       </header>
       {editing}
-      {state.error && (
-        <p className="pt-alert pt-alert--error">
-          <strong>eBay check failed.</strong> {state.error}
-        </p>
-      )}
+      {state.error &&
+        (onCheck ? (
+          <p className="pt-alert pt-alert--error">
+            <strong>eBay check failed.</strong> {state.error}
+          </p>
+        ) : (
+          <p className="pt-alert pt-alert--note">{state.error}</p>
+        ))}
       {snap && snap.nClean < 5 && (
         <p className="pt-alert pt-alert--note">
           Only {snap.nClean} listing{snap.nClean === 1 ? '' : 's'} matched, so treat this price as a rough guide. Look at the skipped list
@@ -849,8 +867,8 @@ const HOW_IT_WORKS = (
       title or description that says it is more than one card or a graded one. A seller with several copies counts each time, sellers
       with no feedback yet are left out, prices under half or over double the rest are dropped, and the first 20 left are used, with
       the top 10 counting double. The market price is the weighted middle of those. Confidence is high with 10 or more listings that
-      agree, medium with 5 or more, and low below that. The home page shows the price from the last check, refreshed about twice
-      a day; opening a card checks eBay again for the listings behind it.
+      agree, medium with 5 or more, and low below that. Every card is re-checked on a schedule, about twice a day, and the page
+      shows what the last check found.
     </p>
   </details>
 )
@@ -913,7 +931,8 @@ export function Watchlist({
   // older than half a day, are re-checked on eBay, three at a time.
   const started = React.useRef(false)
   React.useEffect(() => {
-    if (started.current || !ebayConfigured) return
+    // Visitors never start eBay checks: the public page shows what the schedule stored.
+    if (started.current || !ebayConfigured || readOnly) return
     started.current = true
     const stale = (id: string) => {
       const at = prices?.[id]?.takenAt
@@ -931,7 +950,7 @@ export function Watchlist({
   const selected = selectedId ? items.find((i) => i.id === selectedId) : undefined
   const selState = selected ? lookups[selected.id] : undefined
   React.useEffect(() => {
-    if (!selected || !ebayConfigured) return
+    if (!selected || (!ebayConfigured && !readOnly)) return
     if (selState?.full || selState?.loading || selState?.error) return
     void check(selected.id, { full: true })
   }, [selected, selState?.full, selState?.loading, selState?.error, ebayConfigured, check])
@@ -1023,7 +1042,8 @@ export function Watchlist({
           ebayConfigured={ebayConfigured}
           now={now}
           editing={form?.id === selected.id ? formEl : undefined}
-          onCheck={() => check(selected.id, { full: true, fresh: true })}
+          onCheck={readOnly ? undefined : () => check(selected.id, { full: true, fresh: true })}
+          stored={prices?.[selected.id]}
           onRemove={readOnly ? undefined : () => remove(selected)}
           onEdit={
             readOnly
