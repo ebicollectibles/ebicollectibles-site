@@ -256,6 +256,42 @@ async function latestPrices(): Promise<Record<string, StoredPrice>> {
       takenAt: r.takenAt.toISOString(),
     }
   }
+  // A stored check newer than the last saved price point wins, so a re-check
+  // (a rule change, an admin refresh) shows on the home page straight away.
+  try {
+    const num = (v: string | null) => (v === null || v === '' ? null : Number(v))
+    const checks = await getDb()
+      .select({
+        id: priceLatestChecks.watchItemId,
+        at: priceLatestChecks.checkedAt,
+        market: sql<string | null>`${priceLatestChecks.snapshot}->>'market'`,
+        lowest: sql<string | null>`${priceLatestChecks.snapshot}->>'lowest'`,
+        p25: sql<string | null>`${priceLatestChecks.snapshot}->>'p25'`,
+        p75: sql<string | null>`${priceLatestChecks.snapshot}->>'p75'`,
+        nClean: sql<string | null>`${priceLatestChecks.snapshot}->>'nClean'`,
+        spread: sql<string | null>`${priceLatestChecks.snapshot}->>'spread'`,
+      })
+      .from(priceLatestChecks)
+    for (const c of checks) {
+      const have = out[c.id]
+      if (have && new Date(have.takenAt).getTime() >= c.at.getTime()) continue
+      const n = num(c.nClean) ?? 0
+      const market = num(c.market)
+      out[c.id] = {
+        market,
+        // Keep the comparison point: the saved price if it differs, else the one before it.
+        prevMarket: have ? (have.market !== market ? have.market : have.prevMarket) : null,
+        lowest: num(c.lowest),
+        p25: num(c.p25),
+        p75: num(c.p75),
+        nClean: n,
+        level: n < 5 ? 'low' : n >= 10 && c.spread !== 'wide' ? 'high' : 'medium',
+        takenAt: c.at.toISOString(),
+      }
+    }
+  } catch (err) {
+    console.error('Reading stored checks for prices failed:', err)
+  }
   return out
 }
 
