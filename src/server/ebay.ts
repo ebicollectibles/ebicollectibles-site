@@ -563,3 +563,50 @@ export async function searchEbayActive(
       })
     : summarizeEbaySearch(query, json, opts)
 }
+
+// --- How much of the daily eBay call allowance is used ---
+
+export interface EbayRateLimit {
+  name: string
+  used: number
+  limit: number
+  remaining: number
+  resetsAt: string | null
+}
+
+// Picks the daily (24 hour) limits out of eBay's getRateLimits response.
+export function parseRateLimits(json: unknown): EbayRateLimit[] {
+  const out: EbayRateLimit[] = []
+  const apis = (json as { rateLimits?: Array<{ apiName?: string; resources?: Array<{ name?: string; rates?: Array<Record<string, unknown>> }> }> })?.rateLimits ?? []
+  for (const api of apis) {
+    for (const res of api.resources ?? []) {
+      for (const rate of res.rates ?? []) {
+        const limit = Number(rate.limit)
+        if (!Number.isFinite(limit) || limit <= 0 || Number(rate.timeWindow) !== 86400) continue
+        const remaining = Number(rate.remaining)
+        const used = Number.isFinite(Number(rate.count)) ? Number(rate.count) : limit - remaining
+        out.push({
+          name: res.name ?? api.apiName ?? 'eBay',
+          used,
+          limit,
+          remaining: Number.isFinite(remaining) ? remaining : limit - used,
+          resetsAt: typeof rate.reset === 'string' ? rate.reset : null,
+        })
+      }
+    }
+  }
+  return out
+}
+
+// Live from eBay's Developer Analytics API. Not stored.
+export async function getEbayRateLimits(): Promise<EbayRateLimit[]> {
+  const token = await getAppToken()
+  const res = await fetch('https://api.ebay.com/developer/analytics/v1_beta/rate_limit/?api_context=buy&api_name=browse', {
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+  })
+  if (!res.ok) {
+    const text = await res.text().catch(() => '')
+    throw new Error(`eBay rate limit check failed (${res.status}): ${text.slice(0, 200)}`)
+  }
+  return parseRateLimits(await res.json())
+}

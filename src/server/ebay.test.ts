@@ -286,3 +286,26 @@ describe('listings that admit to being more than one card, or graded', () => {
     ])
   })
 })
+
+describe('parseRateLimits', () => {
+  it('keeps the daily limits and works out what is used', async () => {
+    const { parseRateLimits } = await import('./ebay')
+    const limits = parseRateLimits({
+      rateLimits: [
+        {
+          apiContext: 'buy',
+          apiName: 'Browse',
+          resources: [
+            { name: 'buy.browse', rates: [{ count: 212, limit: 5000, remaining: 4788, reset: '2026-12-07T08:00:00.000Z', timeWindow: 86400 }] },
+            { name: 'buy.browse.item.bulk', rates: [{ limit: 5000, remaining: 5000, reset: '2026-12-07T08:00:00.000Z', timeWindow: 86400 }, { limit: 100, remaining: 100, timeWindow: 60 }] },
+          ],
+        },
+      ],
+    })
+    expect(limits).toEqual([
+      { name: 'buy.browse', used: 212, limit: 5000, remaining: 4788, resetsAt: '2026-12-07T08:00:00.000Z' },
+      { name: 'buy.browse.item.bulk', used: 0, limit: 5000, remaining: 5000, resetsAt: '2026-12-07T08:00:00.000Z' },
+    ])
+    expect(parseRateLimits({})).toEqual([])
+  })
+})

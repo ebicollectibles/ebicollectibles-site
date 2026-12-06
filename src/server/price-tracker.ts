@@ -5,7 +5,7 @@ import { getDb } from '~/lib/db/client'
 import { marketplaceOrderItems, marketplaceOrders, orderItems, orders, priceWatchItems, products } from '~/lib/db/schema'
 import { assertAdmin } from './admin-auth'
 import { overlaySquareData } from './square'
-import { isEbayConfigured, searchEbayActive, type EbaySnapshot } from './ebay'
+import { getEbayRateLimits, isEbayConfigured, searchEbayActive, type EbayRateLimit, type EbaySnapshot } from './ebay'
 
 // Internal price tracker (/admin/price-tracker), phase 1.
 // Our own numbers come from Neon (site + marketplace orders) and Square
@@ -264,3 +264,16 @@ export const publicCheckWatchItem = createServerFn({ method: 'POST' })
       return { ok: false, error: 'Could not reach eBay. Try again in a few minutes.' }
     }
   })
+
+// How many eBay calls are used today, straight from eBay. Admin only.
+export const adminEbayUsage = createServerFn({ method: 'GET' }).handler(
+  async (): Promise<{ ok: true; limits: EbayRateLimit[] } | { ok: false; error: string }> => {
+    await assertAdmin()
+    if (!isEbayConfigured()) return { ok: false, error: 'eBay API keys are not set yet.' }
+    try {
+      return { ok: true, limits: await getEbayRateLimits() }
+    } catch (err) {
+      return { ok: false, error: err instanceof Error ? err.message : 'Could not read eBay usage.' }
+    }
+  },
+)

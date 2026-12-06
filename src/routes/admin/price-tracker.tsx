@@ -2,7 +2,8 @@ import * as React from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { AdminNav } from '~/components/AdminNav'
 import { requireAdmin } from '~/server/admin-auth'
-import { adminEbayLookup, adminListWatchItems, adminPriceTrackerData, type TrackerRow } from '~/server/price-tracker'
+import { adminEbayLookup, adminEbayUsage, adminListWatchItems, adminPriceTrackerData, type TrackerRow } from '~/server/price-tracker'
+import type { EbayRateLimit } from '~/server/ebay'
 import type { EbaySnapshot } from '~/server/ebay'
 import { EbayListingsTable, Watchlist } from '~/components/PriceWatchlist'
 
@@ -87,6 +88,17 @@ function PriceTrackerPage() {
 
   React.useEffect(() => setSaved(loadSaved()), [])
 
+  // eBay's own count of today's calls. Read once the page has made its checks, and on request.
+  const [usage, setUsage] = React.useState<{ limits?: EbayRateLimit[]; error?: string; loading?: boolean }>({})
+  const loadUsage = React.useCallback(async () => {
+    setUsage((u) => ({ ...u, loading: true }))
+    const res = await adminEbayUsage().catch((e: unknown) => ({ ok: false as const, error: e instanceof Error ? e.message : 'Could not read eBay usage.' }))
+    setUsage(res.ok ? { limits: res.limits } : { error: res.error })
+  }, [])
+  React.useEffect(() => {
+    if (ebayConfigured) void loadUsage()
+  }, [ebayConfigured, loadUsage])
+
   const settingsFor = (r: TrackerRow) => saved[r.id] ?? { query: defaultQuery(r.name), exclude: DEFAULT_EXCLUDE }
   const updateSettings = (id: string, next: { query: string; exclude: string }) => {
     const s = { ...saved, [id]: next }
@@ -127,6 +139,34 @@ function PriceTrackerPage() {
       )}
 
       <Watchlist items={watchItems} ebayConfigured={ebayConfigured} selectedId={item} onSelect={select} hrefFor={hrefFor} />
+
+      {ebayConfigured && (
+        <div className="pt pt-notice" style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 16px' }}>
+          <div style={{ flex: '1 1 320px' }}>
+            <strong>eBay calls today: </strong>
+            {usage.error ? (
+              <span style={{ color: '#8f1d17' }}>{usage.error}</span>
+            ) : !usage.limits ? (
+              'Checking…'
+            ) : usage.limits.length === 0 ? (
+              'eBay did not report a daily limit.'
+            ) : (
+              usage.limits
+                .filter((l, i, all) => l.used > 0 || i === 0 || all.length === 1)
+                .map((l) => (
+                  <span key={l.name} style={{ marginRight: 14, whiteSpace: 'nowrap' }}>
+                    {l.used.toLocaleString()} of {l.limit.toLocaleString()} used, {l.remaining.toLocaleString()} left
+                    {usage.limits && usage.limits.length > 1 ? ` (${l.name})` : ''}
+                    {l.resetsAt ? `, resets ${new Date(l.resetsAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : ''}
+                  </span>
+                ))
+            )}
+          </div>
+          <button className="pt-btn pt-btn--sm" disabled={usage.loading} onClick={loadUsage}>
+            {usage.loading ? 'Checking…' : 'Check again'}
+          </button>
+        </div>
+      )}
 
       <div className="pt" style={{ marginTop: 44 }}>
       <div className="pt-sechead" style={{ alignItems: 'center', marginBottom: showProducts ? 14 : 0 }}>
