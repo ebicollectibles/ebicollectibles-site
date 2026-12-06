@@ -118,6 +118,8 @@ export const TRACKER_CSS = `
 .pt-ql-title { font-size: 14.5px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
 .pt-ql-rows { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 14px; font-size: 13px; margin: 0; padding-top: 12px; border-top: 1px solid #e3e6ea; }
 .pt-ql-rows dt { color: #3d4756; }
+.pt-link { color: #131b28; text-decoration: underline; text-underline-offset: 2px; }
+.pt-link:hover { color: #a85b2c; }
 .pt-ql-rows dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .pt-ql-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }
 .pt-ql-count { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #3d4756; margin-left: auto; }
@@ -703,7 +705,14 @@ export function QuickLook({
           <dl className="pt-ql-rows">
             <dt>Seller</dt>
             <dd>
-              {l.seller ?? 'Not shown'}
+              {l.seller ? (
+                <a className="pt-link" href={`https://www.ebay.com/usr/${encodeURIComponent(l.seller)}`} target="_blank" rel="noreferrer">
+                  {l.seller}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              ) : (
+                'Not shown'
+              )}
               {l.sellerFeedback ? ` (${l.sellerFeedback}% positive)` : ''}
             </dd>
             <dt>Ships from</dt>
