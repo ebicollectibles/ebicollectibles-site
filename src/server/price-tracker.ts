@@ -320,12 +320,12 @@ async function addListingContext(watchItemId: string, snapshot: EbaySnapshot): P
     }))
 
   const rows = snapshot.listings
-    .map((l) => ({ num: ebayItemNumber(l.itemId) ?? ebayItemNumber(l.url), total: l.total }))
-    .filter((r): r is { num: string; total: number } => !!r.num)
+    .map((l) => ({ num: ebayItemNumber(l.itemId) ?? ebayItemNumber(l.url), total: l.total, price: l.price, shipping: l.shipping }))
+    .filter((r): r is { num: string; total: number; price: number; shipping: number | null } => !!r.num)
   if (rows.length > 0) {
     await db
       .insert(priceListingsSeen)
-      .values(rows.map((r) => ({ watchItemId, ebayItemId: r.num, firstSeenAt: now, lastSeenAt: now, firstTotal: r.total, lastTotal: r.total })))
+      .values(rows.map((r) => ({ watchItemId, ebayItemId: r.num, firstSeenAt: now, lastSeenAt: now, firstTotal: r.total, lastTotal: r.total, firstPrice: r.price, firstShipping: r.shipping, lastPrice: r.price, lastShipping: r.shipping })))
       .onConflictDoUpdate({
         target: [priceListingsSeen.watchItemId, priceListingsSeen.ebayItemId],
         set: {
@@ -334,6 +334,11 @@ async function addListingContext(watchItemId: string, snapshot: EbaySnapshot): P
           prevTotal: sql`case when price_listings_seen.last_total <> excluded.last_total then price_listings_seen.last_total else price_listings_seen.prev_total end`,
           priceChangedAt: sql`case when price_listings_seen.last_total <> excluded.last_total then excluded.last_seen_at else price_listings_seen.price_changed_at end`,
           lastTotal: sql`excluded.last_total`,
+          lastPrice: sql`excluded.last_price`,
+          lastShipping: sql`excluded.last_shipping`,
+          // Rows saved before these columns existed pick up their first values now.
+          firstPrice: sql`coalesce(price_listings_seen.first_price, excluded.first_price)`,
+          firstShipping: sql`coalesce(price_listings_seen.first_shipping, excluded.first_shipping)`,
           timesSeen: sql`price_listings_seen.times_seen + 1`,
         },
       })

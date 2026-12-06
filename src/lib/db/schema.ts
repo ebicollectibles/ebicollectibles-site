@@ -1027,6 +1027,12 @@ export const priceListingsSeen = pgTable(
     // Price plus shipping when first and most recently seen.
     firstTotal: numeric('first_total', { precision: 10, scale: 2, mode: 'number' }).notNull(),
     lastTotal: numeric('last_total', { precision: 10, scale: 2, mode: 'number' }).notNull(),
+    // The item price and the shipping charge on their own, first and most
+    // recently seen. Shipping is null when eBay did not show one.
+    firstPrice: numeric('first_price', { precision: 10, scale: 2, mode: 'number' }),
+    firstShipping: numeric('first_shipping', { precision: 10, scale: 2, mode: 'number' }),
+    lastPrice: numeric('last_price', { precision: 10, scale: 2, mode: 'number' }),
+    lastShipping: numeric('last_shipping', { precision: 10, scale: 2, mode: 'number' }),
     // The total before the most recent change, and when that change was seen.
     prevTotal: numeric('prev_total', { precision: 10, scale: 2, mode: 'number' }),
     priceChangedAt: timestamp('price_changed_at', { withTimezone: true }),

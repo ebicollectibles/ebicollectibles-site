@@ -547,6 +547,13 @@
       "when": 1796530402836,
       "tag": "0077_price_listings_seen",
       "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1796530856646,
+      "tag": "0078_price_listings_price_shipping",
+      "breakpoints": true
     }
   ]
 }
