@@ -11,11 +11,10 @@ import type { EbayListing, EbaySnapshot } from '~/server/ebay'
 // TRACKER_CSS below, rendered once by the Watchlist.
 
 const INK = '#131b28'
-// Chart pair in brand colours: ink for US sellers, rust for overseas.
+// Chart dots are the seller's flag; rust is the fallback when the country is unknown.
 // Checked with the palette validator: colour-blind separation (dE 30) and
 // contrast on white both pass. Ink is a neutral rather than a hue, which is
 // fine for a two-way split that the flags on the cards also carry.
-const US_COLOR = '#131b28'
 const INTL_COLOR = '#a85b2c'
 
 export const TRACKER_CSS = `
@@ -408,6 +407,29 @@ function Tile({ label, value, note }: { label: string; value: React.ReactNode; n
   )
 }
 
+// A seller's flag cropped to a circle, for the chart and its legend. Falls
+// back to a plain dot when the country is unknown.
+const flagSrc = (country: string | null) => (country && /^[A-Za-z]{2}$/.test(country) ? `https://flagcdn.com/w80/${country.toLowerCase()}.png` : null)
+function FlagDot({ id, country, cx, cy, r, top }: { id: string; country: string | null; cx: number; cy: number; r: number; top?: boolean }) {
+  const src = flagSrc(country)
+  return (
+    <g>
+      <circle cx={cx} cy={cy} r={r + 2} fill="#fff" />
+      {src ? (
+        <>
+          <clipPath id={id}>
+            <circle cx={cx} cy={cy} r={r} />
+          </clipPath>
+          <image href={src} x={cx - r * 1.5} y={cy - r} width={r * 3} height={r * 2} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${id})`} />
+        </>
+      ) : (
+        <circle cx={cx} cy={cy} r={r} fill={INTL_COLOR} />
+      )}
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={INK} strokeWidth={top ? 1.6 : 0.8} strokeOpacity={top ? 1 : 0.45} />
+    </g>
+  )
+}
+
 // --- Strip chart: one dot per counted listing along a price axis ---
 
 function niceTicks(lo: number, hi: number, count = 5): number[] {
@@ -451,10 +473,10 @@ function StripSvg({
   // Stack dots that would overlap (simple beeswarm, upward from the axis).
   const placed: Array<{ l: EbayListing; cx: number; cy: number; r: number }> = []
   for (const l of [...ls].sort((a, b) => a.total - b.total)) {
-    const r = l.weight > 1 ? 7 : 5
+    const r = l.weight > 1 ? 11 : 8
     const cx = x(l.total)
     let cy = axisY - 16
-    while (placed.some((p) => Math.hypot(p.cx - cx, p.cy - cy) < p.r + r + 2)) cy -= 4
+    while (placed.some((p) => Math.hypot(p.cx - cx, p.cy - cy) < p.r + r + 3)) cy -= 4
     placed.push({ l, cx, cy, r })
   }
   // A tall stack must not run into the market label: push the axis down to make room.
@@ -512,7 +534,7 @@ function StripSvg({
           <a key={l.itemId} href={l.url} target="_blank" rel="noreferrer" onMouseEnter={() => onHot?.(l.itemId)} onMouseLeave={() => onHot?.(null)}>
             <circle cx={cx} cy={cy} r={r + 6} fill="transparent" />
             {hotId === l.itemId && <circle cx={cx} cy={cy} r={r + 5} fill="none" stroke="#a85b2c" strokeWidth={2} />}
-            <circle cx={cx} cy={cy} r={r} fill={isUS(l) ? US_COLOR : INTL_COLOR} stroke="#fff" strokeWidth={2} />
+            <FlagDot id={`f${width}-${l.itemId.replace(/[^a-zA-Z0-9]/g, '')}`} country={l.country} cx={cx} cy={cy} r={r} top={l.weight > 1} />
           </a>
         ))}
       </svg>
@@ -534,7 +556,10 @@ function StripSvg({
 
 export function PriceStrip({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId?: string | null; onHot?: (id: string | null) => void }) {
   if (snap.listings.length < 5 || snap.lowest === null || snap.highest === null) return null
-  const hasIntl = snap.listings.some((l) => !isUS(l))
+  // Sellers' countries, most common first.
+  const tally = new Map<string, number>()
+  for (const l of snap.listings) if (l.country) tally.set(l.country.toUpperCase(), (tally.get(l.country.toUpperCase()) ?? 0) + 1)
+  const countries = [...tally.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c).slice(0, 5)
   return (
     <section>
       <div className="pt-sechead">
@@ -543,25 +568,19 @@ export function PriceStrip({ snap, hotId, onHot }: { snap: EbaySnapshot; hotId?:
           <h4>Where the counted listings sit</h4>
         </div>
         <div className="pt-legend">
-          <span>
-            <svg width="10" height="10">
-              <circle cx="5" cy="5" r="5" fill={US_COLOR} />
-            </svg>
-            US seller
-          </span>
-          {hasIntl && (
-            <span>
-              <svg width="10" height="10">
-                <circle cx="5" cy="5" r="5" fill={INTL_COLOR} />
+          {countries.map((c) => (
+            <span key={c}>
+              <svg width="18" height="18" aria-hidden="true">
+                <FlagDot id={`lg-${c}`} country={c} cx={9} cy={9} r={7} />
               </svg>
-              Overseas seller
+              {countryName(c)}
             </span>
-          )}
+          ))}
           <span>
-            <svg width="14" height="14">
-              <circle cx="7" cy="7" r="7" fill={US_COLOR} />
+            <svg width="26" height="26" aria-hidden="true">
+              <circle cx="13" cy="13" r="11" fill="#fff" stroke={INK} strokeWidth="1.6" />
             </svg>
-            Bigger dot: eBay top 10
+            Bigger: eBay top 10
           </span>
         </div>
       </div>
