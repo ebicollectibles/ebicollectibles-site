@@ -152,7 +152,7 @@ function WhyStreamersPost() {
       <BlogPostLayout
         updated={status.liveAt}
         post={post}
-        lede="Every Gem Vol. 6 pack has a Rare or better, so no pack bricks on camera. That one fact is why Whatnot and TikTok Live sellers rip Chinese Gem Packs and hand them out as giveaways: four holos on camera every time, plus a Chinese Exclusive Applin that turns up about once in 387 packs. This guide covers why it works in a live room, what a giveaway costs a seller, the real odds, and what to check before you bid or go live."
+        lede="Every Gem Vol. 6 pack has a Rare or better, so no pack bricks on camera. That one fact is why Whatnot and TikTok Live sellers rip Chinese Gem Packs and hand them out as giveaways: four holos on camera every time, plus a Chinese Exclusive Applin that turns up about once in 387 packs. Below: how a live room actually works, what a giveaway really costs, the honest odds, and what to check before you bid or go live."
         cta={{
           heading: 'Gem Pack boxes for your stream',
           body: 'Sealed Simplified Chinese Gem Pack boxes: 18 packs, every card holo, a Rare or better in every pack.',

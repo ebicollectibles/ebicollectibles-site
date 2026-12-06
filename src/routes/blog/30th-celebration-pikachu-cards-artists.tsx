@@ -795,7 +795,7 @@ function PikachuArtistsPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Every 30th Celebration booster pack holds one Pikachu, and there are 30 to find, each drawn by a different artist. The run opens with Ken Sugimori and includes Atsuko Nishida, who designed Pikachu. Here is the full checklist, with every card's numbers and attacks and a note on who drew it."
+        lede="Every 30th Celebration booster pack holds one Pikachu, and there are 30 to find, each drawn by a different artist. The run opens with Ken Sugimori and includes Atsuko Nishida, who designed Pikachu. Every one is below, with its numbers, its attacks and the artist behind it."
         cta={{
           heading: 'Shop 30th Celebration',
           body: 'The Simplified Chinese booster box, the Dream Painting Pikachu figures and the Pikachu 30th plush keychains.',

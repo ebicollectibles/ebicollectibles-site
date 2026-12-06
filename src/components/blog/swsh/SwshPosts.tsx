@@ -276,6 +276,20 @@ const allOf = (n: number, name: string) => (n === 1 ? `The one ${name === 'Shiny
 const p3 = (n: number) => String(n).padStart(3, '0')
 const nf = (n: number) => n.toLocaleString('en-US')
 /** "Hyper Rare" -> "Hyper Rares", "Shiny" -> "Shiny cards". */
+// The set's star Pokémon for the opening line: its headline cards in order, Pokémon only, one per species.
+const TRAINER = /('s |Energy|^(Oleana|Marnie|Leon|Nessa|Lance|Raihan|Melony|Cynthia|Irida|Adaman|Kamado|Professor|Boss|Ultra Ball))/
+const baseName = (n: string) => n.replace(/ (VMAX|VSTAR|V|GX|ex)$/, '')
+function stars(set: SwshBlogSet, max = 3): string[] {
+  const byNo = new Map(set.data.cards.map((c) => [c.number.slice(0, 3), c]))
+  const out: string[] = []
+  for (const n of set.headline) {
+    const c = byNo.get(n)
+    if (!c || TRAINER.test(c.name) || out.some((x) => baseName(x) === baseName(c.name))) continue
+    out.push(c.name)
+    if (out.length === max) break
+  }
+  return out
+}
 const plural = (name: string) => (name === 'Shiny' ? 'Shiny cards' : `${name}s`)
 
 // ---------- set overview ----------
@@ -334,7 +348,7 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
         updated={status.liveAt}
         wide
         post={post}
-        lede={`${set.name} (${set.code}) released in mainland China on ${set.releasedText}. ${set.theme}`}
+        lede={`${(() => { const st = stars(set); return st.length > 1 ? `${andList(st)} headline` : st.length ? `${st[0]} headlines` : 'Meet' })()} ${set.name} (${set.code}), released in mainland China on ${set.releasedText}. ${set.theme}`}
         cta={{
           heading: `See every ${set.name} card`,
           body: `The full card list shows all ${f.cards.length} cards with their numbers and rarities.`,
@@ -770,7 +784,7 @@ export function SwshGuidePost({ set, post, status }: { set: SwshBlogSet; post: B
         updated={status.liveAt}
         wide
         post={post}
-        lede={`Every secret card in ${set.name}, from the ${top?.name ?? 'top'} cards down, with how the numbering works and what a ${f.prints}-card master set takes.`}
+        lede={`Every secret card in ${set.name}${stars(set).length ? `, including ${andList(stars(set))},` : ''} from the ${top?.name ?? 'top'} cards down, with how the numbering works and what a ${f.prints}-card master set takes.`}
         cta={{
           heading: `Collect ${set.name}`,
           body: `Track the cards you have on the full card list.`,

@@ -218,7 +218,7 @@ function ChineseExclusivesPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede={`There are ${num(TOTAL)} Chinese Exclusive cards across the ${plural(ALL_SETS.length, 'Simplified Chinese Pokémon set')} we have card lists for. Here is every one, set by set and newest first, with its card number, rarity and a link to the card on its set list.`}
+        lede={`There are ${num(TOTAL)} Chinese Exclusive cards across the ${plural(ALL_SETS.length, 'Simplified Chinese Pokémon set')} we have card lists for. From Misty's Psyduck to Applin, every one is below, set by set and newest first, with its card number, rarity and a link to the card.`}
         cta={{
           heading: 'Explore the Chinese sets',
           body: `Every set list marks its Chinese Exclusives. Browse all ${num(ALL_SETS.length)} card lists.`,

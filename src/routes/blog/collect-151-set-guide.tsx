@@ -239,7 +239,7 @@ function Collect151SetGuide() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Collect 151 is one 192-card set sold in four releases: Journey, Hope, Surprise and Gathering. This guide explains how they differ, shows which release has which chase card, and covers what a master set takes."
+        lede="Collect 151 is one 192-card set sold in four releases: Journey, Hope, Surprise and Gathering. Each release carries chase cards the others do not, from the Mew ex and Alakazam ex Special Art Rares to four different Pikachu Art Rares. Which release has which, and what a master set really takes."
         cta={{
           heading: 'See every Collect 151 card',
           body: 'See every card on the full card list for each release.',

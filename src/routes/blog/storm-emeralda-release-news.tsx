@@ -91,7 +91,7 @@ const FAQ = [
   },
   {
     q: 'Is Storm Emeralda the Japanese version of Delta Reign?',
-    a: 'Yes. Storm Emeralda is the Japanese set behind the English Delta Reign, although the Japanese official pages do not mention Delta Reign, and the English set has more cards.',
+    a: 'Yes. Storm Emeralda is the Japanese set behind the English Delta Reign, and Pokémon lists the English set at over 135 cards, so the numbering does not match.',
   },
   {
     q: 'Are the English card names official?',
@@ -177,7 +177,7 @@ function StormEmeraldaPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="The Japanese Pokémon TCG set Storm Emeralda (M6) released on July 31, 2026. This post covers the pack and box, the 113-card list, all four Mega Rayquaza ex cards and the other Special Art Rares."
+        lede="Mega Rayquaza ex comes four ways in Storm Emeralda (M6), all the way up to a gold Mega Ultra Rare. Japan's set arrived on July 31, 2026, with 113 cards, Special Art Rares of Mega Golisopod ex, Raikou ex and Mega Golurk ex, and a two-piece Stadium you play as one card."
         cta={{
           heading: 'More new releases',
           body: 'See what is new and what is coming up at EBI Collectibles.',
@@ -520,9 +520,10 @@ function StormEmeraldaPost() {
 
         <h2 id="english">Storm Emeralda and Delta Reign</h2>
         <p>
-          The Japanese official pages do not name an English version, but Storm Emeralda is the Japanese set behind the English
-          Delta Reign, released on November 6, 2026. Delta Reign has 141 cards because it also takes cards from the 2026 Japanese ex Starter Sets, so the numbers do not match the
-          Japanese set.
+          Storm Emeralda is the Japanese set behind the English Mega Evolution: Delta Reign, which Pokémon released on November 6,
+          2026. The two are not card-for-card twins. Pokémon lists Delta Reign at over 135 cards against Storm Emeralda&rsquo;s 113,
+          and an English pack holds 10 cards and a basic Energy where a Japanese pack holds 5, so the collector numbers do not line
+          up between the two.
         </p>
         <p>
           The trainer card names in this post are the names these cards have in the English Delta Reign set.

@@ -157,7 +157,7 @@ function PostCoin() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Pokémon China's Eevee and Friends Coin Set released on June 12, 2026, with Terastal Gathering. This post covers what is in it: one Terastal Gathering pack, a holo card and a coin, in nine versions, one for each of Eevee and its evolutions, with the official odds of the gold hidden coin."
+        lede="Eevee, Umbreon, Sylveon and the rest of the Eevee family each get their own coin set: one Terastal Gathering pack, a matching holo card and a coin, with a 1% chance of a gold hidden coin. Pokémon China released all nine versions on June 12, 2026, alongside Terastal Gathering."
         cta={{
           heading: 'Shop Terastal Gathering',
           body: "Each coin set holds one Terastal Gathering pack. A full booster box holds 10.",

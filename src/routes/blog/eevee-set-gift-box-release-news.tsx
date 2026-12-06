@@ -158,7 +158,7 @@ function PostSetBox() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Pokémon China's Eevee and Friends Set Gift Box released on June 12, 2026, with Terastal Gathering, in nine versions. This post covers what is in each one: 8 Terastal Gathering packs, a collection binder and 64 sleeves in that Pokémon's design."
+        lede="Pick your Eevee: there is a Set Gift Box for Eevee and each of its eight evolutions, from Umbreon to Sylveon, every one with 8 Terastal Gathering packs, a collection binder and 64 sleeves in that Pokémon's design. Pokémon China released all nine on June 12, 2026."
         cta={{
           heading: 'Shop Terastal Gathering',
           body: 'Each Set Gift Box holds 8 Terastal Gathering packs. A full booster box holds 10.',

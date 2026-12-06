@@ -156,7 +156,7 @@ function BeginnersGuidePost() {
       <BlogPostLayout
         updated={status.liveAt}
         post={post}
-        lede="New to Chinese Pokémon cards? Start with a Gem Pack box. Every Gem Pack has 4 holo cards and a guaranteed Rare or better, so every pack has a hit. This guide explains what Chinese cards are, which box to open first, how to read your pulls and how to spot a fake."
+        lede="New to Chinese Pokémon cards? Start with a Gem Pack box. Every Gem Pack has 4 holo cards and a guaranteed Rare or better, so every pack has a hit, and chase cards like Misty's Psyduck and Applin exist only in Chinese. Read on for which box to open first, how to read what you pull and how to spot a fake."
         cta={{
           heading: 'Open your first Chinese box',
           body: 'Gem Pack boxes: 18 packs, every card holo, a hit in every pack.',
@@ -169,8 +169,8 @@ function BeginnersGuidePost() {
         <p>
           Chinese Pokémon cards are the official Simplified Chinese version of the Pokémon Trading Card Game. They look like the cards
           you know, but they come in their own sets, their own pack sizes and with some art you will never find in English. That makes
-          the first box confusing to pick. This guide walks you from zero to your first opened box, and tells you plainly which
-          product we put in a beginner&rsquo;s hands first, and why.
+          the first box confusing to pick. We sell these cards, so we will take you from zero to your first opened box
+          and tell you plainly which product we put in a beginner&rsquo;s hands first, and why.
         </p>
 
         <nav className="toc" aria-label="In this guide">

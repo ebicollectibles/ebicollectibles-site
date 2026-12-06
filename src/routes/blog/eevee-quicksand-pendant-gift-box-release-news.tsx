@@ -156,7 +156,7 @@ function PostPendant() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Pokémon China's Eevee and Friends Quicksand Card Display Pendant Gift Box released on June 12, 2026, with Terastal Gathering. This post covers what is in it: two Terastal Gathering packs, a holo card and one of 18 glitter sand pendants, and how a hidden pendant comes with a Pokémon ex card."
+        lede="Each box holds two Terastal Gathering packs, a holo card and one of 18 glitter sand pendants of Eevee and its evolutions. Land one of the 9 hidden, Terastallized pendants, about 1 box in 10, and the holo card is that Pokémon's ex. Pokémon China released it on June 12, 2026, alongside Terastal Gathering."
         cta={{
           heading: 'Shop Terastal Gathering',
           body: "Each pendant box holds two Terastal Gathering packs. A full booster box holds 10.",

@@ -154,7 +154,7 @@ function PostBadge() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Pokémon China's Eevee and Friends Badge Set released on June 12, 2026, with Terastal Gathering. This post covers what is in it: one Terastal Gathering pack and one of 81 Eevee family badges, with the official hidden badge rate."
+        lede="81 badges of Eevee, Umbreon, Sylveon and the rest of the family, 9 of them hidden, and one comes in every set with a Terastal Gathering pack. Pokémon China released the badge set on June 12, 2026; here are all the designs and the official 1% hidden rate."
         cta={{
           heading: 'Shop Terastal Gathering',
           body: "Each badge set holds one Terastal Gathering pack. A full booster box holds 10.",

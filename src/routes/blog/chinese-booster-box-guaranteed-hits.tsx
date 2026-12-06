@@ -241,7 +241,7 @@ function ChineseBoosterBoxGuaranteedHitsPost() {
           </li>
         </ul>
         <p>
-          The rest of this guide shows where those numbers come from, using Pok&eacute;mon China&rsquo;s own odds charts. Gem Packs work
+          Every number below comes straight from Pok&eacute;mon China&rsquo;s own odds charts. Gem Packs work
           differently: see our <Link to="/blog/chinese-gem-pack-hit-rates">Gem Pack hit rates guide</Link>.
         </p>
 

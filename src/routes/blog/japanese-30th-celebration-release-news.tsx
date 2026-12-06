@@ -179,7 +179,7 @@ function Japanese30thCelebrationPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="The Japanese Pokémon TCG set 30th Celebration (M6a) released on September 16, 2026. This post covers the pack and box, Pikachu ex, the two Futuristic Rares, the 30 Pikachu cards, the 30 classic cards and the other products released with it."
+        lede="Every card holo, a Pikachu in every pack, and a brand-new rarity: Japan's 30th Celebration (M6a) arrived on September 16, 2026, with Futuristic Rare Mew ex and Mewtwo ex by YOSHIROTTEN, two Pikachu ex and 30 classic cards back in their original-style frames."
         cta={{
           heading: 'More new releases',
           body: 'See what is new and what is coming up at EBI Collectibles.',
@@ -603,8 +603,9 @@ function Japanese30thCelebrationPost() {
           <Link to="/blog/30th-celebration-release-news">post on the Simplified Chinese version</Link> covers it.
         </p>
         <p>
-          There is also an English set called 30th Celebration. It is not on the Japanese official pages, but the English set has 191
-          cards, so it is put together differently from the Japanese set.
+          The English 30th Celebration launched the same day too, as part of Pokémon&rsquo;s worldwide simultaneous release. It is
+          built differently from the Japanese set. Pokémon lists it at over 150 cards, and an
+          English pack holds five foil cards plus a foil basic Energy, where a Japanese pack holds six holo cards.
         </p>
 
         <h2 id="faq">FAQ</h2>

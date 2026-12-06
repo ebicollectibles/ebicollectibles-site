@@ -532,3 +532,17 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   beginner guide, Sword & Shield timeline and three Eevee products now name star Pokémon. Every name checked
   against repo data.
 - "led by" trimmed in 5 drafts (streamer post, Storm Emeralda x2, cs6-5, cs2b take).
+
+## JP fact pass + voice pass (2026-12-06, owner: "pass thru the jp sets for facts ... set the bar even higher ... human and authoritative ... drafts only")
+- **JP facts (drafts storm-emeralda, japanese-30th-celebration):** checked against pokemon-card.com/ex/m6, the 30th
+  site product page (30th.pokemon-card.com/product/m6a) and 19 official card pages (HP, stage, illustrator): all match.
+  Card counts/rarities match repo data (M6 113 = 76 + 37; M6a 173 incl. 8 Energy; RR/SAR/AR/FUR/Pikachu ranges OK).
+  Fixed: Delta Reign "141 cards" and the starter-set claim (unsourced) -> official "over 135 cards", 10-card English
+  packs vs 5; English 30th Celebration "191 cards" -> official "over 150 cards", 5 foil + foil Energy vs 6 holo.
+  Avoided a "first expansion" claim (owner rule). Aura Seeker is live: data matches (114 cards, SR 17, AR 12, SAR 6,
+  MUR 114/078); not edited.
+- **Voice:** removed every "This post covers / This guide explains / Here is" opening (14 ledes and 3 body lines),
+  rewritten to lead with the hook (Pokémon, odds, what's new) in a confident first-person shop voice; facts unchanged
+  and re-checked (pendant odds 10%, 9 hidden Terastallized; collection box 7.5%/2.5%; badge 1%; coin 1%).
+- **Sword & Shield template:** release-news ledes now open "<stars> headline <Set> (code), released ..."; set-guide
+  ledes "Every secret card in <Set>, including <stars>, ...". Stars come from each set's `headline` (Pokémon only).

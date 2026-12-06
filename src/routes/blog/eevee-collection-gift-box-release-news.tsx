@@ -157,7 +157,7 @@ function PostGift() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Pokémon China's Eevee and Friends Collection Goods Gift Box released on June 12, 2026, with Terastal Gathering. This post covers what is in it: two Terastal Gathering packs, a damage counter box and a metal magnet, in nine versions, with the official odds of the hidden and super hidden sets."
+        lede="Two Terastal Gathering packs, a damage counter box and a metal magnet, in nine versions from Eevee to Umbreon and Sylveon, with a 7.5% chance of a hidden design and 2.5% of a super hidden one. Pokémon China released it on June 12, 2026, alongside Terastal Gathering."
         cta={{
           heading: 'Shop Terastal Gathering',
           body: "Each gift box holds two Terastal Gathering packs. A full booster box holds 10.",

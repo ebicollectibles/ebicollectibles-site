@@ -198,12 +198,12 @@ function ChineseVsEnglishPost() {
         <p>
           The Simplified Chinese game has its own release schedule. Pokémon’s Asia site dates the first English Scarlet &amp; Violet set
           to March 31, 2023. The first Scarlet &amp; Violet era Simplified Chinese sets on our lists came out on{' '}
-          {formatDate(FIRST.releaseDate)}, led by <Link to={MAIN[0].path}>{MAIN[0].name}</Link> ({MAIN[0].code}).
+          {formatDate(FIRST.releaseDate)}, starting with <Link to={MAIN[0].path}>{MAIN[0].name}</Link> ({MAIN[0].code}).
         </p>
         <p>
           Chinese sets are not one-for-one copies of English sets. Each one is its own list of cards, numbered its own way, and most
           draw their artwork from more than one English set. Our card origins posts match every card in a Chinese set to its
-          English version. Here is what some of them found:
+          English version. A few of the results:
         </p>
         <ul>
           {ORIGINS.map((p) => (
