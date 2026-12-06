@@ -153,8 +153,9 @@ export const TRACKER_CSS = `
 .pt-hero { background: #131b28; color: #fff; border-radius: 2px; padding: 34px 36px 32px; margin-bottom: 0; overflow: visible; position: relative; }
 .pt-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; }
 .pt-hero-eyebrow { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 9px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #f0c9a8; }
-.pt-beta { display: inline-block; margin-left: 6px; padding: 4px 8px; border: 1px solid #f0c9a8; border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1; color: #f0c9a8; white-space: nowrap; }
-.pt-beta--light { margin-left: 0; border-color: #a85b2c; color: #a85b2c; background: #fffaf1; }
+.pt-beta-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; background: #a85b2c; color: #fff; padding: 12px 18px; margin-bottom: 14px; border-radius: 2px; font-size: 16px; line-height: 1.3; text-align: center; }
+.pt-beta-bar strong { font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; padding: 5px 12px; border: 2px solid #fff; border-radius: 999px; line-height: 1; }
+.pt-beta-bar span { font-weight: 600; }
 .pt-live { width: 8px; height: 8px; border-radius: 50%; background: #5fc59b; box-shadow: 0 0 0 0 rgba(95,197,155,.7); animation: pt-pulse 2s ease-out infinite; }
 @keyframes pt-pulse { 0% { box-shadow: 0 0 0 0 rgba(95,197,155,.6); } 100% { box-shadow: 0 0 0 9px rgba(95,197,155,0); } }
 .pt-hero h1 { font-size: 40px; line-height: 1.06; letter-spacing: -0.025em; font-weight: 700; margin: 14px 0 10px; max-width: 760px; color: #fff; }
@@ -331,6 +332,7 @@ export const TRACKER_CSS = `
   .pt-item-art { padding: 12px; }
   .pt-item-price { font-size: 20px; }
   .pt-search { max-width: none; flex-basis: 100%; }
+  .pt-beta-bar { margin-left: -16px; margin-right: -16px; border-radius: 0; font-size: 14.5px; padding: 11px 14px; }
   .pt-hero { padding: 22px 18px 22px; margin-left: -16px; margin-right: -16px; border-radius: 0; }
   .pt-hero h1 { font-size: 29px; }
   .pt-hero > p { font-size: 14.5px; }

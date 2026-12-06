@@ -550,7 +550,6 @@ export function TrackerHome({
           <div className="pt-hero-eyebrow">
             <i className="pt-live" />
             Chinese Pokémon price tracker
-            <span className="pt-beta">Beta · In development</span>
           </div>
           {actions}
         </div>
@@ -921,6 +920,13 @@ function MoreCards({
   )
 }
 
+const BETA_BANNER = (
+  <div className="pt-beta-bar" role="note">
+    <strong>Beta</strong>
+    <span>In development. This price tracker is still being built and tested.</span>
+  </div>
+)
+
 const plainLink = (url: string) => url
 
 const DISCLOSURE = (
@@ -1081,13 +1087,12 @@ export function Watchlist({
       <section className="pt" style={{ marginTop: 22 }}>
         <style>{TRACKER_CSS}</style>
         <EbayLinkContext.Provider value={linker}>
+      {BETA_BANNER}
+        {BETA_BANNER}
         <div className="pt-crumbs">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <a className="pt-btn" href={hrefFor(null)} onClick={go(null)}>
-              ← All cards
-            </a>
-            <span className="pt-beta pt-beta--light">Beta · In development</span>
-          </span>
+          <a className="pt-btn" href={hrefFor(null)} onClick={go(null)}>
+            ← All cards
+          </a>
           {ordered.length > 1 && (
             <div className="pt-crumbs-nav">
               <a className="pt-btn" href={hrefFor(prev.id)} onClick={go(prev.id)} title={prev.name}>
