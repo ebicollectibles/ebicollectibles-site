@@ -94,14 +94,15 @@ function textResponse(body: string): Response {
 }
 
 // scntcg.com is only the price tracker. Anything that isn't the tracker
-// page, its server calls or robots.txt goes back to the home page, so none
+// page, its server calls, the eBay account-deletion endpoint (in case the
+// eBay app is pointed at this domain) or robots.txt goes back to the home page, so none
 // of the shop is reachable on that domain. null = carry on as normal.
 function handleTrackerHost(request: Request, url: URL): Response | null {
   if (url.hostname.toLowerCase() === 'www.scntcg.com') {
     return Response.redirect(`${TRACKER_ORIGIN}${url.pathname}${url.search}`, 301)
   }
   if (url.pathname === '/robots.txt') return textResponse(TRACKER_ROBOTS)
-  if (url.pathname === '/' || url.pathname.startsWith('/_serverFn/') || url.pathname === '/api/price-tracker/tick') return null
+  if (url.pathname === '/' || url.pathname.startsWith('/_serverFn/') || url.pathname === '/api/price-tracker/tick' || url.pathname === EBAY_DELETION_PATH) return null
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Not found', { status: 404 })
   const home = new URL('/', url)
   if (url.pathname === '/price-tracker') home.search = url.search
