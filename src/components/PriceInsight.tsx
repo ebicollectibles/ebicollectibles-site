@@ -18,20 +18,46 @@ const INTL_COLOR = '#f47230'
 export const money = (n: number | null | undefined) => (n === null || n === undefined ? '—' : `$${n.toFixed(2)}`)
 const isUS = (l: EbayListing) => (l.country ?? 'US') === 'US'
 
-// Two-letter country code to its flag (US -> 🇺🇸, CN -> 🇨🇳). Devices
-// without flag emoji (Windows) fall back to showing the letters.
-export function countryFlag(code: string | null | undefined): string {
-  if (!code || !/^[A-Za-z]{2}$/.test(code)) return ''
-  return String.fromCodePoint(...[...code.toUpperCase()].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65))
-}
 const COUNTRY_NAMES: Record<string, string> = { US: 'United States', CN: 'China', HK: 'Hong Kong', TW: 'Taiwan', JP: 'Japan', KR: 'South Korea', SG: 'Singapore', CA: 'Canada', GB: 'United Kingdom' }
 
+// The seller's country as a real flag picture plus its two letters, on a
+// white pill so it reads on top of a photo. Uses flag images rather than
+// flag emoji, which Windows does not draw.
 export function SellerFlag({ country, size = 18 }: { country: string | null; size?: number }) {
-  if (!country) return <span>—</span>
-  const name = COUNTRY_NAMES[country.toUpperCase()] ?? country
+  if (!country || !/^[A-Za-z]{2}$/.test(country)) return <span>—</span>
+  const code = country.toUpperCase()
+  const name = COUNTRY_NAMES[code] ?? code
+  const h = Math.round(size * 0.75)
   return (
-    <span title={`Seller in ${name}`} aria-label={`Seller in ${name}`} style={{ fontSize: size, lineHeight: 1 }}>
-      {countryFlag(country) || country}
+    <span
+      title={`Seller in ${name}`}
+      aria-label={`Seller in ${name}`}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 5,
+        background: '#fff',
+        border: '1px solid #cfd4da',
+        borderRadius: 4,
+        padding: '2px 6px 2px 4px',
+        fontFamily: "'IBM Plex Mono', monospace",
+        fontSize: 11,
+        color: '#131b28',
+        lineHeight: 1,
+        whiteSpace: 'nowrap',
+      }}
+    >
+      <img
+        src={`https://flagcdn.com/w40/${code.toLowerCase()}.png`}
+        alt=""
+        width={size}
+        height={h}
+        style={{ display: 'block', borderRadius: 2, objectFit: 'cover' }}
+        onError={(e) => {
+          e.currentTarget.style.display = 'none'
+        }}
+      />
+      {code}
     </span>
   )
 }
@@ -184,7 +210,7 @@ export function PriceStrip({ snap }: { snap: EbaySnapshot }) {
           <div style={{ opacity: 0.85, margin: '2px 0' }}>{hover.l.title.slice(0, 90)}</div>
           <div style={{ opacity: 0.75 }}>
             {hover.l.seller ?? 'Seller'}
-            {hover.l.sellerFeedback ? ` (${hover.l.sellerFeedback}%)` : ''} · {countryFlag(hover.l.country)} {hover.l.country ?? '—'}
+            {hover.l.sellerFeedback ? ` (${hover.l.sellerFeedback}%)` : ''} · {COUNTRY_NAMES[(hover.l.country ?? '').toUpperCase()] ?? hover.l.country ?? '—'}
           </div>
         </div>
       )}
@@ -228,7 +254,7 @@ export function ListingCards({ snap }: { snap: EbaySnapshot }) {
               {l.weight > 1 && <Badge>×2</Badge>}
             </div>
             <div style={{ position: 'absolute', top: 4, right: 6 }}>
-              <SellerFlag country={l.country} size={22} />
+              <SellerFlag country={l.country} size={20} />
             </div>
           </div>
           <div style={{ padding: '8px 10px 10px' }}>
