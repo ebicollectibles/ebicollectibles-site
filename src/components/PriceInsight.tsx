@@ -7,22 +7,27 @@ import type { EbayListing, EbaySnapshot } from '~/server/ebay'
 // rendered on its own. eBay photos are shown live and never saved.
 
 const INK = '#131b28'
-const MUTED = '#5a6875'
+// EBI storefront tokens (see src/styles/app.css and home-shop.css).
+const MUTED = '#3d4756'
+const RUST = '#a85b2c'
+const CREAM = '#fffaf1'
 const LINE = '#e3e6ea'
-const SOFT = '#f7f8fa'
+const SOFT = '#f6f7f8'
 const mono = "'IBM Plex Mono', monospace"
-// Categorical pair for the chart (validated for colour-blind separation).
-const US_COLOR = '#257de0'
-const INTL_COLOR = '#f47230'
+// Chart pair in brand colours: ink for US sellers, rust for overseas.
+// Checked with the palette validator: colour-blind separation (dE 30) and
+// contrast on white both pass. Ink is a neutral rather than a hue, which
+// is fine for a two-way split that the flags on the cards also carry.
+const US_COLOR = '#131b28'
+const INTL_COLOR = '#a85b2c'
 
 export const money = (n: number | null | undefined) => (n === null || n === undefined ? '—' : `$${n.toFixed(2)}`)
 const isUS = (l: EbayListing) => (l.country ?? 'US') === 'US'
 
 const COUNTRY_NAMES: Record<string, string> = { US: 'United States', CN: 'China', HK: 'Hong Kong', TW: 'Taiwan', JP: 'Japan', KR: 'South Korea', SG: 'Singapore', CA: 'Canada', GB: 'United Kingdom' }
 
-// The seller's country as a real flag picture plus its two letters, on a
-// white pill so it reads on top of a photo. Uses flag images rather than
-// flag emoji, which Windows does not draw.
+// The seller's country as a real flag picture plus its two letters. Uses
+// flag images rather than flag emoji, which Windows does not draw.
 export function SellerFlag({ country, size = 18 }: { country: string | null; size?: number }) {
   if (!country || !/^[A-Za-z]{2}$/.test(country)) return <span>—</span>
   const code = country.toUpperCase()
@@ -36,12 +41,8 @@ export function SellerFlag({ country, size = 18 }: { country: string | null; siz
         display: 'inline-flex',
         alignItems: 'center',
         gap: 5,
-        background: '#fff',
-        border: '1px solid #cfd4da',
-        borderRadius: 4,
-        padding: '2px 6px 2px 4px',
         fontFamily: "'IBM Plex Mono', monospace",
-        fontSize: 11,
+        fontSize: 12,
         color: '#131b28',
         lineHeight: 1,
         whiteSpace: 'nowrap',
@@ -72,24 +73,24 @@ function median(values: number[]): number | null {
 const eyebrow: React.CSSProperties = {
   fontFamily: mono,
   fontSize: 10.5,
-  letterSpacing: '0.1em',
+  letterSpacing: '0.14em',
   textTransform: 'uppercase',
-  color: MUTED,
+  color: RUST,
 }
 
 function Tile({ label, value, note }: { label: string; value: React.ReactNode; note?: React.ReactNode }) {
   return (
-    <div style={{ border: `1px solid ${LINE}`, borderRadius: 6, padding: '12px 14px', background: '#fff', minWidth: 0 }}>
+    <div style={{ border: `1px solid ${LINE}`, borderRadius: 2, padding: '12px 14px', background: '#fff', minWidth: 0 }}>
       <div style={eyebrow}>{label}</div>
       <div style={{ fontSize: 20, fontWeight: 700, color: INK, marginTop: 6, fontVariantNumeric: 'tabular-nums' }}>{value}</div>
-      {note && <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{note}</div>}
+      {note && <div style={{ fontSize: 12.5, color: MUTED, marginTop: 4 }}>{note}</div>}
     </div>
   )
 }
 
 const AGREE = {
   tight: { label: 'Closely', note: 'Sellers are within a narrow band', color: '#3f7a63' },
-  moderate: { label: 'Fairly well', note: 'Some spread between sellers', color: '#9a6b00' },
+  moderate: { label: 'Fairly well', note: 'Some spread between sellers', color: '#a85b2c' },
   wide: { label: 'Poorly', note: 'Prices are scattered: treat with care', color: '#b3261e' },
 } as const
 
@@ -131,10 +132,10 @@ export function PriceStrip({ snap }: { snap: EbaySnapshot }) {
   const mx = snap.market !== null ? x(snap.market) : null
 
   return (
-    <div style={{ position: 'relative', border: `1px solid ${LINE}`, borderRadius: 6, background: '#fff', padding: '12px 14px 8px' }}>
+    <div style={{ position: 'relative', border: `1px solid ${LINE}`, borderRadius: 2, background: '#fff', padding: '12px 14px 8px' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={eyebrow}>Where the counted listings sit (price + shipping)</div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, fontSize: 12, color: MUTED }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, fontSize: 12.5, color: INK }}>
           <span>
             <svg width="10" height="10" style={{ marginRight: 5, verticalAlign: -1 }}>
               <circle cx="5" cy="5" r="5" fill={US_COLOR} />
@@ -152,7 +153,7 @@ export function PriceStrip({ snap }: { snap: EbaySnapshot }) {
           <span>Bigger dot = top 10 on eBay (counts double)</span>
           <span>
             <svg width="14" height="10" style={{ marginRight: 5, verticalAlign: -1 }}>
-              <rect x="0" y="1" width="14" height="8" fill="#e9edf2" />
+              <rect x="0" y="1" width="14" height="8" fill="#f0e3cc" />
             </svg>
             Middle half of prices
           </span>
@@ -160,13 +161,13 @@ export function PriceStrip({ snap }: { snap: EbaySnapshot }) {
       </div>
       <svg viewBox={`0 0 ${W} 150`} style={{ width: '100%', height: 'auto', display: 'block', marginTop: 4 }} role="img" aria-label="Counted listing prices">
         {snap.p25 !== null && snap.p75 !== null && (
-          <rect x={x(snap.p25)} y={30} width={Math.max(2, x(snap.p75) - x(snap.p25))} height={AXIS_Y - 30} fill="#e9edf2" rx={3} />
+          <rect x={x(snap.p25)} y={30} width={Math.max(2, x(snap.p75) - x(snap.p25))} height={AXIS_Y - 30} fill="#f0e3cc" rx={3} />
         )}
         <line x1={PAD_X} x2={W - PAD_X} y1={AXIS_Y} y2={AXIS_Y} stroke="#cfd4da" strokeWidth={1} />
         {niceTicks(lo, hi).map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={AXIS_Y} y2={AXIS_Y + 5} stroke="#cfd4da" strokeWidth={1} />
-            <text x={x(t)} y={AXIS_Y + 20} textAnchor="middle" fontSize={13} fill={MUTED} style={{ fontVariantNumeric: 'tabular-nums' }}>
+            <text x={x(t)} y={AXIS_Y + 20} textAnchor="middle" fontSize={13} fill={INK} style={{ fontVariantNumeric: 'tabular-nums' }}>
               ${t % 1 === 0 ? t : t.toFixed(2)}
             </text>
           </g>
@@ -243,47 +244,24 @@ export function ListingCards({ snap }: { snap: EbaySnapshot }) {
           href={l.url}
           target="_blank"
           rel="noreferrer"
-          style={{ border: `1px solid ${LINE}`, borderRadius: 6, background: '#fff', color: INK, textDecoration: 'none', overflow: 'hidden', display: 'block' }}
+          title={`${l.title}\n${l.seller ?? ''}${l.sellerFeedback ? ` (${l.sellerFeedback}% feedback)` : ''}`}
+          style={{ border: `1px solid ${LINE}`, borderRadius: 2, background: '#fff', color: INK, textDecoration: 'none', overflow: 'hidden', display: 'block' }}
         >
-          <div style={{ position: 'relative', aspectRatio: '1 / 1', background: SOFT }}>
+          <div style={{ aspectRatio: '1 / 1', background: SOFT }}>
             {l.imageUrl && (
               <img src={l.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
             )}
-            <div style={{ position: 'absolute', top: 6, left: 6, display: 'flex', gap: 4 }}>
-              <Badge tone="ink">eBay #{l.rank}</Badge>
-              {l.weight > 1 && <Badge>×2</Badge>}
-            </div>
-            <div style={{ position: 'absolute', top: 4, right: 6 }}>
-              <SellerFlag country={l.country} size={20} />
-            </div>
           </div>
-          <div style={{ padding: '8px 10px 10px' }}>
-            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 6 }}>
+          <div style={{ padding: '9px 10px 10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
               <span style={{ fontSize: 17, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{money(l.total)}</span>
-              <span style={{ fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>
-                {l.shipping === null ? 'ship ?' : l.shipping === 0 ? 'free ship' : `${money(l.price)} + ${money(l.shipping)}`}
-              </span>
+              <SellerFlag country={l.country} size={18} />
             </div>
-            <div
-              style={{
-                fontSize: 12,
-                color: MUTED,
-                margin: '4px 0 6px',
-                display: '-webkit-box',
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: 'vertical',
-                overflow: 'hidden',
-                minHeight: 30,
-              }}
-            >
-              {l.title}
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, alignItems: 'center' }}>
-              {l.bestOffer && <Badge tone="warn">takes offers</Badge>}
-              <span style={{ fontSize: 11, color: MUTED, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {l.seller ?? ''}
-                {l.sellerFeedback ? ` ${l.sellerFeedback}%` : ''}
-              </span>
+            <div style={{ fontSize: 12.5, color: INK, marginTop: 5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <span style={{ fontWeight: l.weight > 1 ? 700 : 400 }}>#{l.rank}</span>
+              {' · '}
+              {l.shipping === null ? 'shipping unknown' : l.shipping === 0 ? 'free shipping' : `${money(l.price)} + ${money(l.shipping)} ship`}
+              {l.bestOffer && ' · offers'}
             </div>
           </div>
         </a>
@@ -335,7 +313,7 @@ export function SkippedBreakdown({ snap }: { snap: EbaySnapshot }) {
         ))}
       </div>
       {open && (
-        <div style={{ marginTop: 10, border: `1px solid ${LINE}`, borderRadius: 6, background: '#fff', maxHeight: 320, overflowY: 'auto' }}>
+        <div style={{ marginTop: 10, border: `1px solid ${LINE}`, borderRadius: 2, background: '#fff', maxHeight: 320, overflowY: 'auto' }}>
           {(groups.get(open) ?? []).map((s) => (
             <a
               key={`${s.rank}-${s.reason}`}
@@ -370,7 +348,7 @@ export function PriceInsight({ snap }: { snap: EbaySnapshot }) {
   return (
     <div style={{ display: 'grid', gap: 14 }}>
       {thin && (
-        <div style={{ border: '1px solid #e2b13c', background: '#fff8e6', borderRadius: 6, padding: '9px 12px', fontSize: 13 }}>
+        <div style={{ border: '1px solid #f0e3cc', background: CREAM, borderRadius: 2, padding: '9px 12px', fontSize: 13.5, color: INK }}>
           Only {snap.nClean} listing{snap.nClean === 1 ? '' : 's'} matched, so this price is a rough guide. Check the skipped list: the
           search words may be too strict.
         </div>
@@ -405,7 +383,10 @@ export function PriceInsight({ snap }: { snap: EbaySnapshot }) {
       </div>
       <PriceStrip snap={snap} />
       <div>
-        <div style={{ ...eyebrow, marginBottom: 8 }}>Counted listings, in eBay&apos;s order. Photos are live from eBay.</div>
+        <div style={eyebrow}>Counted listings</div>
+        <div style={{ fontSize: 13.5, color: INK, margin: '4px 0 10px' }}>
+          In eBay&apos;s order. # is the position on eBay, and the top 10 (bold) count double. Hover a card for its title and seller.
+        </div>
         <ListingCards snap={snap} />
       </div>
       <SkippedBreakdown snap={snap} />

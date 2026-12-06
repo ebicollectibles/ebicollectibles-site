@@ -59,7 +59,7 @@ export function EbayListingsTable({ snap }: { snap: EbaySnapshot }) {
       <tbody>
         {snap.listings.slice(0, 20).map((x, i) => (
           <tr key={x.itemId}>
-            <td style={{ ...tdStyle, color: '#5a6875' }}>{ranked ? x.rank : i + 1}</td>
+            <td style={tdStyle}>{ranked ? x.rank : i + 1}</td>
             <td style={tdStyle}>
               {/* Shown live from eBay, never saved. */}
               {x.imageUrl && <img src={x.imageUrl} alt="" width={44} height={44} loading="lazy" referrerPolicy="no-referrer" style={{ objectFit: 'cover', display: 'block' }} />}
@@ -68,7 +68,7 @@ export function EbayListingsTable({ snap }: { snap: EbaySnapshot }) {
               <a href={x.url} target="_blank" rel="noreferrer" style={{ color: '#131b28' }}>
                 {x.title}
               </a>
-              {x.bestOffer && <span style={{ fontSize: 11, color: '#9a6b00', marginLeft: 6, whiteSpace: 'nowrap' }}>takes offers</span>}
+              {x.bestOffer && <span style={{ fontSize: 11, color: '#a85b2c', marginLeft: 6, whiteSpace: 'nowrap' }}>takes offers</span>}
             </td>
             <td style={numStyle}>{money(x.price)}</td>
             <td style={numStyle}>{x.shipping === null ? '?' : x.shipping === 0 ? 'Free' : money(x.shipping)}</td>
@@ -109,8 +109,10 @@ type Form = { id?: string; name: string; setName: string; kind: 'card' | 'sealed
 const blank: Form = { name: '', setName: '', kind: 'card', query: '', requiredWords: '', excludeWords: CARD_DEFAULT_EXCLUDE }
 
 const INK = '#131b28'
-const MUTED = '#5a6875'
+const MUTED = '#3d4756'
 const LINE = '#e3e6ea'
+const RUST = '#a85b2c'
+const CREAM = '#fffaf1'
 
 // Our own picture of the card, when the item is one of the Chinese
 // exclusives we already hold art for (matched by card number and name).
@@ -156,17 +158,17 @@ export function ItemPanel({
   }
 
   return (
-    <article style={{ border: `1px solid ${LINE}`, borderRadius: 10, background: '#f3f4f6', overflow: 'hidden', marginBottom: 20 }}>
-      <header style={{ display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center', padding: 18, background: '#fff', borderBottom: `1px solid ${LINE}` }}>
-        {img && <img src={img} alt="" width={84} height={117} style={{ borderRadius: 5, objectFit: 'cover', flex: '0 0 auto', boxShadow: '0 2px 8px rgba(19,27,40,.18)' }} />}
-        <div style={{ flex: '1 1 260px', minWidth: 0 }}>
-          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: MUTED }}>
+    <article style={{ border: `1px solid ${INK}`, borderRadius: 2, background: '#fff', overflow: 'hidden', marginBottom: 24 }}>
+      <header style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'stretch', padding: 20, borderBottom: `1px solid ${INK}` }}>
+        {img && <img src={img} alt="" width={96} height={134} style={{ borderRadius: 4, objectFit: 'cover', flex: '0 0 auto', alignSelf: 'center', boxShadow: '0 2px 10px rgba(19,27,40,.2)' }} />}
+        <div style={{ flex: '1 1 280px', minWidth: 0, alignSelf: 'center' }}>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: RUST }}>
             {[item.setName, item.kind === 'sealed' ? 'Sealed' : 'Single card, raw'].filter(Boolean).join(' · ')}
           </div>
-          <h3 style={{ fontSize: 20, margin: '4px 0 6px', color: INK }}>{item.name}</h3>
-          <div style={{ fontSize: 12, color: MUTED }}>eBay search: &ldquo;{item.query}&rdquo;</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-            <button style={{ ...btnStyle, background: INK, color: '#fff' }} disabled={!ebayConfigured || state.loading} onClick={onCheck}>
+          <h3 style={{ fontSize: 26, letterSpacing: '-0.02em', lineHeight: 1.1, fontWeight: 700, margin: '6px 0 8px', color: INK }}>{item.name}</h3>
+          <div style={{ fontSize: 13.5, color: MUTED }}>eBay search: &ldquo;{item.query}&rdquo;</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
+            <button style={{ ...btnStyle, background: INK, color: '#fff', fontWeight: 600 }} disabled={!ebayConfigured || state.loading} onClick={onCheck}>
               {state.loading ? 'Checking eBay…' : snap ? 'Refresh' : 'Check eBay'}
             </button>
             <a style={linkBtn} href={ebaySearchUrl(item.query, false)} target="_blank" rel="noreferrer">
@@ -188,14 +190,26 @@ export function ItemPanel({
             </button>
           </div>
         </div>
-        <div style={{ flex: '0 0 auto', textAlign: 'right', marginLeft: 'auto' }}>
-          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: MUTED }}>
+        <div
+          style={{
+            flex: '0 1 250px',
+            marginLeft: 'auto',
+            background: CREAM,
+            border: '1px solid #f0e3cc',
+            borderRadius: 2,
+            padding: '16px 20px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+          }}
+        >
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: RUST }}>
             Market price
           </div>
-          <div style={{ fontSize: 44, lineHeight: 1.05, fontWeight: 700, color: INK, fontVariantNumeric: 'tabular-nums' }}>
+          <div style={{ fontSize: 46, lineHeight: 1.05, letterSpacing: '-0.02em', fontWeight: 700, color: INK, fontVariantNumeric: 'tabular-nums', marginTop: 4 }}>
             {state.loading && !snap ? '…' : money(snap?.market)}
           </div>
-          <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>
+          <div style={{ fontSize: 13, color: INK, marginTop: 6 }}>
             {snap
               ? `eBay asking, live · ${new Date(snap.fetchedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
               : ebayConfigured
@@ -208,7 +222,7 @@ export function ItemPanel({
         <div style={{ padding: '12px 18px', color: '#b3261e', fontSize: 13, background: '#fff5f4', borderBottom: `1px solid ${LINE}` }}>{state.error}</div>
       )}
       {snap && (
-        <div style={{ padding: 18 }}>
+        <div style={{ padding: 20 }}>
           <PriceInsight snap={snap} />
         </div>
       )}
@@ -283,14 +297,14 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
   return (
     <section style={{ marginTop: 8 }}>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', margin: '0 0 6px' }}>
-        <h2 style={{ fontSize: 18, margin: 0 }}>Tracking</h2>
+        <h2 style={{ fontSize: 28, letterSpacing: '-0.02em', fontWeight: 700, margin: 0 }}>Tracking</h2>
         {!form && (
           <button style={btnStyle} onClick={() => setForm(blank)}>
             Add item
           </button>
         )}
       </div>
-      <details style={{ fontSize: 13, color: MUTED, margin: '0 0 14px', maxWidth: 900 }}>
+      <details style={{ fontSize: 13.5, color: INK, margin: '0 0 14px', maxWidth: 900 }}>
         <summary style={{ cursor: 'pointer' }}>How the market price is worked out</summary>
         <p style={{ margin: '8px 0 0' }}>
           It reads the first 200 Buy It Now results in eBay&apos;s own order, with shipping as a US buyer sees it. That order is
