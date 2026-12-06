@@ -3,7 +3,7 @@ import { useRouter } from '@tanstack/react-router'
 import { adminCheckWatchItem, adminDeleteWatchItem, adminSaveWatchItem } from '~/server/price-tracker'
 import type { EbaySnapshot } from '~/server/ebay'
 import { CHINESE_EXCLUSIVES } from '~/data/chinese-exclusives'
-import { PriceInsight, SellerFlag } from '~/components/PriceInsight'
+import { ConfidencePill, InsightSkeleton, PriceInsight, SellerFlag, TRACKER_CSS, confidenceOf } from '~/components/PriceInsight'
 
 // Watchlist for /admin/price-tracker. Items and their eBay searches are our
 // own settings, saved in price_watch_items. eBay results are fetched live
@@ -108,12 +108,6 @@ type LookupState = { loading?: boolean; error?: string; snapshot?: EbaySnapshot 
 type Form = { id?: string; name: string; setName: string; kind: 'card' | 'sealed'; query: string; requiredWords: string; excludeWords: string }
 const blank: Form = { name: '', setName: '', kind: 'card', query: '', requiredWords: '', excludeWords: CARD_DEFAULT_EXCLUDE }
 
-const INK = '#131b28'
-const MUTED = '#3d4756'
-const LINE = '#e3e6ea'
-const RUST = '#a85b2c'
-const CREAM = '#fffaf1'
-
 // Our own picture of the card, when the item is one of the Chinese
 // exclusives we already hold art for (matched by card number and name).
 function ownImageFor(item: WatchItem): string | null {
@@ -125,12 +119,72 @@ function ownImageFor(item: WatchItem): string | null {
 const ebaySearchUrl = (query: string, sold: boolean) =>
   `https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(query)}${sold ? '&LH_Sold=1&LH_Complete=1' : '&LH_BIN=1'}`
 
-const linkBtn: React.CSSProperties = { ...btnStyle, textDecoration: 'none', display: 'inline-block' }
+function timeAgo(iso: string, now: number): string {
+  const mins = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000))
+  if (mins < 1) return 'just now'
+  if (mins < 60) return `${mins} min ago`
+  return new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+}
+
+export function ItemForm({
+  form,
+  setForm,
+  onSubmit,
+  onCancel,
+  saving,
+  error,
+}: {
+  form: Form
+  setForm: (f: Form) => void
+  onSubmit: (e: React.FormEvent) => void
+  onCancel: () => void
+  saving: boolean
+  error: string | null
+}) {
+  const field = (label: string, key: keyof Form, help: string, placeholder = '') => (
+    <label>
+      {label}
+      <input placeholder={placeholder} value={(form[key] as string) ?? ''} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
+      <span className="pt-help">{help}</span>
+    </label>
+  )
+  return (
+    <form className="pt-form" onSubmit={onSubmit}>
+      <h4 className="pt-form-title">{form.id ? 'Edit what this tracks' : 'What should it track?'}</h4>
+      <div className="pt-form-grid">
+        {field('Name', 'name', 'What you call it. Include the card number so our own picture shows.', 'Ponyta 0107/07')}
+        {field('Set', 'setName', 'Shown above the name.', 'Gem Pack Vol. 4')}
+        <label>
+          Type
+          <select value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as 'card' | 'sealed' })}>
+            <option value="card">Single card (raw, graded copies left out)</option>
+            <option value="sealed">Sealed product (new only)</option>
+          </select>
+          <span className="pt-help">Decides which eBay conditions count.</span>
+        </label>
+        {field('eBay search', 'query', 'What a shopper would type. Leave blank to use name + set + chinese.', 'ponyta gem pack 4 chinese')}
+        {field('Title must have', 'requiredWords', 'Every word here must be in the title. Separate with commas. For either/or write 0107|07/07.', 'ponyta, 0107|07/07')}
+        {field('Leave out titles with', 'excludeWords', 'A title with any of these words is skipped. Separate with commas.')}
+      </div>
+      <div className="pt-form-actions">
+        <button type="submit" className="pt-btn pt-btn--primary" disabled={saving}>
+          {saving ? 'Saving…' : form.id ? 'Save and re-check' : 'Add and check'}
+        </button>
+        <button type="button" className="pt-btn" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+      {error && <p style={{ color: '#b3261e', fontSize: 13, margin: '10px 0 0' }}>{error}</p>}
+    </form>
+  )
+}
 
 export function ItemPanel({
   item,
   state,
   ebayConfigured,
+  now,
+  editing,
   onCheck,
   onEdit,
   onRemove,
@@ -138,6 +192,8 @@ export function ItemPanel({
   item: WatchItem
   state: LookupState
   ebayConfigured: boolean
+  now: number
+  editing?: React.ReactNode
   onCheck: () => void
   onEdit: () => void
   onRemove: () => void
@@ -147,7 +203,8 @@ export function ItemPanel({
   const [copied, setCopied] = React.useState(false)
   const copy = async () => {
     if (!snap) return
-    const text = `${item.name}${item.setName ? `, ${item.setName}` : ''}: market ${money(snap.market)} (eBay asking, ${snap.nClean} listings, ${money(snap.lowest)} to ${money(snap.highest)}), checked ${new Date(snap.fetchedAt).toLocaleString()}`
+    const c = confidenceOf(snap)
+    const text = `${item.name}${item.setName ? `, ${item.setName}` : ''}: market ${money(snap.market)} (eBay asking, ${c.reason}, ${money(snap.lowest)} to ${money(snap.highest)}), checked ${new Date(snap.fetchedAt).toLocaleString()}`
     try {
       await navigator.clipboard.writeText(text)
       setCopied(true)
@@ -158,74 +215,73 @@ export function ItemPanel({
   }
 
   return (
-    <article style={{ border: `1px solid ${INK}`, borderRadius: 2, background: '#fff', overflow: 'hidden', marginBottom: 24 }}>
-      <header style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'stretch', padding: 20, borderBottom: `1px solid ${INK}` }}>
-        {img && <img src={img} alt="" width={96} height={134} style={{ borderRadius: 4, objectFit: 'cover', flex: '0 0 auto', alignSelf: 'center', boxShadow: '0 2px 10px rgba(19,27,40,.2)' }} />}
-        <div style={{ flex: '1 1 280px', minWidth: 0, alignSelf: 'center' }}>
-          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: RUST }}>
-            {[item.setName, item.kind === 'sealed' ? 'Sealed' : 'Single card, raw'].filter(Boolean).join(' · ')}
-          </div>
-          <h3 style={{ fontSize: 26, letterSpacing: '-0.02em', lineHeight: 1.1, fontWeight: 700, margin: '6px 0 8px', color: INK }}>{item.name}</h3>
-          <div style={{ fontSize: 13.5, color: MUTED }}>eBay search: &ldquo;{item.query}&rdquo;</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
-            <button style={{ ...btnStyle, background: INK, color: '#fff', fontWeight: 600 }} disabled={!ebayConfigured || state.loading} onClick={onCheck}>
-              {state.loading ? 'Checking eBay…' : snap ? 'Refresh' : 'Check eBay'}
-            </button>
-            <a style={linkBtn} href={ebaySearchUrl(item.query, false)} target="_blank" rel="noreferrer">
-              Open on eBay
-            </a>
-            <a style={linkBtn} href={ebaySearchUrl(item.query, true)} target="_blank" rel="noreferrer">
-              Sold on eBay
-            </a>
-            {snap && (
-              <button style={btnStyle} onClick={copy}>
-                {copied ? 'Copied' : 'Copy summary'}
-              </button>
-            )}
-            <button style={btnStyle} onClick={onEdit}>
-              Edit search
-            </button>
-            <button style={btnStyle} onClick={onRemove}>
-              Remove
-            </button>
-          </div>
+    <article className="pt-panel">
+      <header className={`pt-head${img ? '' : ' pt-head--noart'}`}>
+        {img && <img className="pt-art" src={img} alt="" width={96} height={134} />}
+        <div className="pt-headmain">
+          <div className="pt-eyebrow">{[item.setName, item.kind === 'sealed' ? 'Sealed' : 'Raw card'].filter(Boolean).join(' · ')}</div>
+          <h3 className="pt-title">{item.name}</h3>
+          <div className="pt-sub">Searching eBay for &ldquo;{item.query}&rdquo;</div>
         </div>
-        <div
-          style={{
-            flex: '0 1 250px',
-            marginLeft: 'auto',
-            background: CREAM,
-            border: '1px solid #f0e3cc',
-            borderRadius: 2,
-            padding: '16px 20px',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-          }}
-        >
-          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: RUST }}>
-            Market price
-          </div>
-          <div style={{ fontSize: 46, lineHeight: 1.05, letterSpacing: '-0.02em', fontWeight: 700, color: INK, fontVariantNumeric: 'tabular-nums', marginTop: 4 }}>
-            {state.loading && !snap ? '…' : money(snap?.market)}
-          </div>
-          <div style={{ fontSize: 13, color: INK, marginTop: 6 }}>
-            {snap
-              ? `eBay asking, live · ${new Date(snap.fetchedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
-              : ebayConfigured
-                ? 'Not checked yet'
-                : 'eBay keys not set'}
-          </div>
+        <div className="pt-actions">
+          <button className="pt-btn pt-btn--primary" disabled={!ebayConfigured || state.loading} onClick={onCheck}>
+            {state.loading ? 'Checking eBay…' : snap ? 'Refresh' : 'Check eBay'}
+          </button>
+          <a className="pt-btn" href={ebaySearchUrl(item.query, false)} target="_blank" rel="noreferrer">
+            See it on eBay
+            <span className="ext" aria-hidden="true">↗</span>
+          </a>
+          <a className="pt-btn" href={ebaySearchUrl(item.query, true)} target="_blank" rel="noreferrer">
+            Sold listings
+            <span className="ext" aria-hidden="true">↗</span>
+          </a>
+          {snap && (
+            <button className="pt-btn" onClick={copy}>
+              {copied ? 'Copied' : 'Copy summary'}
+            </button>
+          )}
+          <button className="pt-btn pt-btn--quiet" onClick={onEdit}>
+            Edit
+          </button>
+          <button className="pt-btn pt-btn--quiet" onClick={onRemove} aria-label={`Stop tracking ${item.name}`}>
+            Remove
+          </button>
+        </div>
+        <div className="pt-price">
+          <div className="pt-eyebrow">Market price</div>
+          {state.loading && !snap ? (
+            <div className="pt-skel" style={{ height: 46, width: 170, marginTop: 6 }} />
+          ) : (
+            <div className="pt-price-num">{money(snap?.market)}</div>
+          )}
+          {snap ? (
+            <>
+              <ConfidencePill snap={snap} />
+              <div className="pt-price-note">
+                {confidenceOf(snap).reason}. eBay asking prices, checked {timeAgo(snap.fetchedAt, now)}.
+                {now - new Date(snap.fetchedAt).getTime() > 30 * 60000 && <span className="pt-stale"> Refresh for a current price.</span>}
+              </div>
+            </>
+          ) : (
+            <div className="pt-price-note">
+              {state.loading ? 'Checking eBay…' : state.error ? 'Could not reach eBay. Details below.' : ebayConfigured ? 'Not checked yet' : 'eBay keys are not set'}
+            </div>
+          )}
         </div>
       </header>
+      {editing}
       {state.error && (
-        <div style={{ padding: '12px 18px', color: '#b3261e', fontSize: 13, background: '#fff5f4', borderBottom: `1px solid ${LINE}` }}>{state.error}</div>
+        <p className="pt-alert pt-alert--error">
+          <strong>eBay check failed.</strong> {state.error}
+        </p>
       )}
-      {snap && (
-        <div style={{ padding: 20 }}>
-          <PriceInsight snap={snap} />
-        </div>
+      {snap && snap.nClean < 5 && (
+        <p className="pt-alert pt-alert--note">
+          Only {snap.nClean} listing{snap.nClean === 1 ? '' : 's'} matched, so treat this price as a rough guide. Look at the skipped list
+          below: the search words may be too strict.
+        </p>
       )}
+      {snap ? <PriceInsight snap={snap} /> : state.loading ? <InsightSkeleton /> : null}
     </article>
   )
 }
@@ -236,6 +292,13 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
   const [form, setForm] = React.useState<Form | null>(null)
   const [saving, setSaving] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
+  const [now, setNow] = React.useState(() => Date.now())
+
+  // Keeps "checked 3 min ago" fresh.
+  React.useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 30000)
+    return () => clearInterval(t)
+  }, [])
 
   const check = React.useCallback(async (id: string) => {
     setLookups((l) => ({ ...l, [id]: { ...l[id], loading: true, error: undefined } }))
@@ -243,6 +306,7 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
       ok: false as const,
       error: e instanceof Error ? e.message : 'Lookup failed',
     }))
+    setNow(Date.now())
     setLookups((l) => ({ ...l, [id]: res.ok ? { snapshot: res.snapshot } : { snapshot: l[id]?.snapshot, error: res.error } }))
   }, [])
 
@@ -260,7 +324,10 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
     e.preventDefault()
     if (!form) return
     const name = form.name.trim()
-    if (!name) return
+    if (!name) {
+      setError('Give it a name first.')
+      return
+    }
     const query = form.query.trim() || `pokemon ${form.setName} ${name} chinese`.replace(/\s+/g, ' ').trim()
     setSaving(true)
     setError(null)
@@ -282,69 +349,72 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
     await router.invalidate()
   }
 
-  const field = (label: string, key: keyof Form, placeholder = '', flex = '1 1 180px') => (
-    <label style={{ fontSize: 12, flex }}>
-      {label}
-      <input
-        style={{ ...inputStyle, width: '100%', display: 'block', marginTop: 4 }}
-        placeholder={placeholder}
-        value={(form?.[key] as string) ?? ''}
-        onChange={(e) => form && setForm({ ...form, [key]: e.target.value })}
-      />
-    </label>
+  const formEl = form && (
+    <ItemForm
+      form={form}
+      setForm={setForm}
+      onSubmit={submit}
+      onCancel={() => {
+        setForm(null)
+        setError(null)
+      }}
+      saving={saving}
+      error={error}
+    />
   )
+  const anyLoading = Object.values(lookups).some((l) => l.loading)
 
   return (
-    <section style={{ marginTop: 8 }}>
-      <div style={{ display: 'flex', gap: 10, alignItems: 'center', margin: '0 0 6px' }}>
-        <h2 style={{ fontSize: 28, letterSpacing: '-0.02em', fontWeight: 700, margin: 0 }}>Tracking</h2>
-        {!form && (
-          <button style={btnStyle} onClick={() => setForm(blank)}>
-            Add item
-          </button>
-        )}
-      </div>
-      <details style={{ fontSize: 13.5, color: INK, margin: '0 0 14px', maxWidth: 900 }}>
-        <summary style={{ cursor: 'pointer' }}>How the market price is worked out</summary>
-        <p style={{ margin: '8px 0 0' }}>
-          It reads the first 200 Buy It Now results in eBay&apos;s own order, with shipping as a US buyer sees it. That order is
-          the unpaid ranking, so sponsored placement does not move the price. Anything that is not the exact item is skipped
-          with a reason. Each seller counts once, prices under half or over double the rest are dropped, and the first 20 left
-          are used, with the top 10 counting double. The market price is the weighted middle of those. These are asking
-          prices, checked live when the page opens, and nothing from eBay is saved.
-        </p>
-      </details>
-
-      {form && (
-        <form onSubmit={submit} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'flex-end', marginBottom: 14, background: '#f7f8fa', padding: 12, borderRadius: 8 }}>
-          {field('Name', 'name', 'Ponyta 0107/07')}
-          {field('Set', 'setName', 'Gem Pack Vol. 4')}
-          <label style={{ fontSize: 12, flex: '0 1 120px' }}>
-            Type
-            <select
-              style={{ ...inputStyle, width: '100%', display: 'block', marginTop: 4 }}
-              value={form.kind}
-              onChange={(e) => setForm({ ...form, kind: e.target.value as 'card' | 'sealed' })}
+    <section className="pt" style={{ marginTop: 22 }}>
+      <style>{TRACKER_CSS}</style>
+      <div className="pt-sechead" style={{ alignItems: 'center' }}>
+        <div>
+          <div className="pt-eyebrow">Price tracker</div>
+          <h2 style={{ fontSize: 28, letterSpacing: '-0.02em', fontWeight: 700, margin: '2px 0 0', lineHeight: 1.1 }}>What it is going for on eBay</h2>
+          <p style={{ maxWidth: 760 }}>
+            Live Buy It Now asking prices for the exact item, the way a shopper meets them. Checked when you open this page. Nothing from
+            eBay is saved.
+          </p>
+        </div>
+        <div style={{ display: 'flex', gap: 8 }}>
+          {items.length > 1 && (
+            <button
+              className="pt-btn"
+              disabled={!ebayConfigured || anyLoading}
+              onClick={async () => {
+                for (const item of items) await check(item.id)
+              }}
             >
-              <option value="card">Card</option>
-              <option value="sealed">Sealed</option>
-            </select>
-          </label>
-          {field('eBay search (blank = name + set + chinese)', 'query', '', '2 1 280px')}
-          {field('Title must have (comma separated; use | for either/or)', 'requiredWords', 'ponyta, 0107|07/07', '2 1 280px')}
-          {field('Leave out titles with', 'excludeWords', '', '2 1 280px')}
-          <button type="submit" style={btnStyle} disabled={saving}>
-            {saving ? 'Saving…' : form.id ? 'Save and re-check' : 'Add'}
-          </button>
-          <button type="button" style={btnStyle} onClick={() => setForm(null)}>
-            Cancel
-          </button>
-          {error && <div style={{ color: '#b3261e', fontSize: 12, width: '100%' }}>{error}</div>}
-        </form>
+              Refresh all
+            </button>
+          )}
+          {!form && (
+            <button className="pt-btn pt-btn--primary" onClick={() => setForm(blank)}>
+              Track another item
+            </button>
+          )}
+        </div>
+      </div>
+
+      {form && !form.id && (
+        <article className="pt-panel">
+          <header className="pt-head" style={{ borderBottom: 0, paddingBottom: 6 }}>
+            <div className="pt-headmain">
+              <div className="pt-eyebrow">New item</div>
+              <h3 className="pt-title">Track another item</h3>
+            </div>
+          </header>
+          {formEl}
+        </article>
       )}
 
-      {items.length === 0 ? (
-        <div style={{ fontSize: 13, color: MUTED }}>Nothing tracked yet.</div>
+      {items.length === 0 && !form ? (
+        <div className="pt-panel" style={{ padding: 28, textAlign: 'center' }}>
+          <p style={{ fontSize: 15, margin: '0 0 12px' }}>Nothing is being tracked yet.</p>
+          <button className="pt-btn pt-btn--primary" onClick={() => setForm(blank)}>
+            Track your first item
+          </button>
+        </div>
       ) : (
         items.map((c) => (
           <ItemPanel
@@ -352,23 +422,39 @@ export function Watchlist({ items, ebayConfigured }: { items: WatchItem[]; ebayC
             item={c}
             state={lookups[c.id] ?? {}}
             ebayConfigured={ebayConfigured}
+            now={now}
+            editing={form?.id === c.id ? formEl : undefined}
             onCheck={() => check(c.id)}
             onRemove={() => remove(c)}
-            onEdit={() => {
-              setForm({
-                id: c.id,
-                name: c.name,
-                setName: c.setName ?? '',
-                kind: c.kind === 'sealed' ? 'sealed' : 'card',
-                query: c.query,
-                requiredWords: c.requiredWords,
-                excludeWords: c.excludeWords,
-              })
-              window.scrollTo({ top: 0, behavior: 'smooth' })
-            }}
+            onEdit={() =>
+              setForm(
+                form?.id === c.id
+                  ? null
+                  : {
+                      id: c.id,
+                      name: c.name,
+                      setName: c.setName ?? '',
+                      kind: c.kind === 'sealed' ? 'sealed' : 'card',
+                      query: c.query,
+                      requiredWords: c.requiredWords,
+                      excludeWords: c.excludeWords,
+                    },
+              )
+            }
           />
         ))
       )}
+
+      <details style={{ fontSize: 13.5, maxWidth: 900 }}>
+        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>How the market price is worked out</summary>
+        <p style={{ margin: '8px 0 0', lineHeight: 1.5 }}>
+          It reads the first 200 Buy It Now results in eBay&apos;s own order, with shipping as a US buyer sees it. That order is the
+          unpaid ranking, so sponsored placement does not move the price. Anything that is not the exact item is skipped with a reason.
+          Each seller counts once, prices under half or over double the rest are dropped, and the first 20 left are used, with the top
+          10 counting double. The market price is the weighted middle of those. Confidence is high with 10 or more listings that
+          agree, medium with 5 or more, and low below that.
+        </p>
+      </details>
     </section>
   )
 }

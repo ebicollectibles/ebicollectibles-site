@@ -122,7 +122,6 @@ function PriceTrackerPage() {
   return (
     <div style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 16px 64px' }}>
       <AdminNav />
-      <h1 style={{ fontSize: 22, margin: '22px 0 4px' }}>Chinese price tracker</h1>
       {!ebayConfigured && (
         <div style={{ border: '1px solid #e2b13c', background: '#fff8e6', padding: '10px 12px', fontSize: 13, margin: '12px 0 16px' }}>
           eBay keys are not set yet. Add <code>EBAY_CLIENT_ID</code> and <code>EBAY_CLIENT_SECRET</code> as Worker secrets to
@@ -132,15 +131,21 @@ function PriceTrackerPage() {
 
       <Watchlist items={watchItems} ebayConfigured={ebayConfigured} />
 
-      <div style={{ marginTop: 36, borderTop: '1px solid #e3e6ea', paddingTop: 16 }}>
-        <button style={btn} onClick={() => setShowProducts(!showProducts)}>
-          {showProducts ? 'Hide all products' : 'Show all products (not tracked)'}
+      <div style={{ marginTop: 40, borderTop: '1px solid #131b28', paddingTop: 18, display: 'flex', flexWrap: 'wrap', gap: '8px 16px', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a85b2c' }}>
+            Your shop
+          </div>
+          <div style={{ fontSize: 19, fontWeight: 700, letterSpacing: '-0.01em', marginTop: 2 }}>All Chinese products, your price and sales</div>
+        </div>
+        <button style={{ ...btn, height: 34, padding: '0 14px', borderRadius: 999, borderColor: '#cfd4da', fontSize: 13, fontWeight: 600 }} onClick={() => setShowProducts(!showProducts)}>
+          {showProducts ? 'Hide' : 'Show'}
         </button>
       </div>
 
       {showProducts && (
       <>
-      <p style={{ fontSize: 13, color: '#5a6875', margin: '12px 0 16px', maxWidth: 820 }}>
+      <p style={{ fontSize: 13.5, color: '#3d4756', margin: '12px 0 16px', maxWidth: 820 }}>
         Our price and stock are live from Square. Sales are paid site and marketplace orders. eBay numbers are a quick live
         look at Buy It Now listings and are not part of the tracked index.
       </p>
