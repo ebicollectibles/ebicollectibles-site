@@ -397,8 +397,6 @@ export function TrackerHome({
   const grouped = false
 
   const priced = items.filter((i) => price(i) !== null)
-  const pending = items.filter((i) => lookups[i.id]?.loading || (!numbers(i.id) && !lookups[i.id]?.error)).length
-  const times = items.map((i) => numbers(i.id)?.at).filter((t): t is string => !!t).sort()
 
   const tile = (i: WatchItem, rank?: number) => {
     const st = lookups[i.id] ?? {}
@@ -474,7 +472,6 @@ export function TrackerHome({
     const d = Math.round((cur - st.prevMarket) * 100) / 100
     return Math.abs(d) < 0.01 ? null : d
   }
-  const lastChecked = [times[times.length - 1], feed?.lastCheckedAt].filter((t): t is string => !!t).sort().pop() ?? null
   const ranked = [...priced].sort((a, b) => (price(b) as number) - (price(a) as number))
   const suggestions = words.length > 0 ? sorted.slice(0, 6) : []
   const movers = ranked
@@ -589,31 +586,6 @@ export function TrackerHome({
             </a>
           ))}
         </div>
-        <dl className="pt-hero-stats">
-          <div>
-            <dt>Cards tracked</dt>
-            <dd>{items.length}</dd>
-          </div>
-          <div>
-            <dt>Listings counted</dt>
-            <dd>{feed && feed.live > 0 ? feed.live.toLocaleString() : items.reduce((n, i) => n + (numbers(i.id)?.nClean ?? 0), 0).toLocaleString()}</dd>
-          </div>
-          {feed && feed.newToday > 0 ? (
-            <div>
-              <dt>New today</dt>
-              <dd>{feed.newToday}</dd>
-            </div>
-          ) : (
-            <div>
-              <dt>Sets covered</dt>
-              <dd>{sets.length}</dd>
-            </div>
-          )}
-          <div>
-            <dt>Last checked</dt>
-            <dd>{pending > 0 ? 'Updating…' : lastChecked ? ago(lastChecked) : '—'}</dd>
-          </div>
-        </dl>
       </header>
 
       {ranked.length > 0 && (
