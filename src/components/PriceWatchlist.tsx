@@ -929,21 +929,6 @@ const DISCLOSURE = (
   </p>
 )
 
-const HOW_IT_WORKS = (
-  <details style={{ fontSize: 13.5, maxWidth: 900, marginTop: 8 }}>
-    <summary style={{ cursor: 'pointer', fontWeight: 600 }}>How the market price is worked out</summary>
-    <p style={{ margin: '8px 0 0', lineHeight: 1.5 }}>
-      It reads the first 200 Buy It Now results in eBay&apos;s own order, with shipping as a US buyer sees it. That order is the unpaid
-      ranking, so sponsored placement does not move the price. Anything that is not the exact item is skipped with a reason, including a
-      title or description that says it is more than one card or a graded one. A seller with several copies counts each time, sellers
-      with no feedback yet are left out, only listings shipping from the US or China count, prices under half or over double the rest are dropped, and the first 20 left are used, with
-      the top 10 counting double. The market price is the weighted middle of those. Confidence is high with 10 or more listings that
-      agree, medium with 5 or more, and low below that. Every card is re-checked on a schedule, about twice a day, and the page
-      shows what the last check found.
-    </p>
-  </details>
-)
-
 export function Watchlist({
   items,
   prices,
@@ -1152,7 +1137,6 @@ export function Watchlist({
             }}
           />
         )}
-        {HOW_IT_WORKS}
         {readOnly && DISCLOSURE}
       </EbayLinkContext.Provider>
       </section>
@@ -1191,7 +1175,6 @@ export function Watchlist({
           ) : undefined
         }
       />
-      {HOW_IT_WORKS}
       {readOnly && DISCLOSURE}
       </EbayLinkContext.Provider>
     </section>
