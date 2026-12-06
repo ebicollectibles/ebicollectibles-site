@@ -274,6 +274,11 @@ export interface MarketEvent {
   total: number
   prevTotal: number | null
   at: string
+  // From the stored latest check, when the listing was among the counted ones.
+  imageUrl?: string | null
+  title?: string
+  country?: string | null
+  bestOffer?: boolean
 }
 export interface MarketFeed {
   events: MarketEvent[]
@@ -295,7 +300,7 @@ const hashOf = (s: string) => {
 export function buildMarketFeed(
   rows: Array<typeof priceListingsSeen.$inferSelect>,
   nowMs: number,
-  limit = 60,
+  limit = 150,
 ): MarketFeed {
   const firstCheck = new Map<string, number>()
   const latestCheck = new Map<string, number>()
@@ -357,7 +362,25 @@ async function marketFeed(activeOnly: boolean): Promise<MarketFeed> {
             .where(and(eq(priceWatchItems.active, true), gte(priceListingsSeen.lastSeenAt, since)))
         ).map((r) => r.s)
       : await db.select().from(priceListingsSeen).where(gte(priceListingsSeen.lastSeenAt, since))
-    return buildMarketFeed(rows, Date.now())
+    const feed = buildMarketFeed(rows, Date.now())
+    // Dress each listing with its photo, title and seller country from the stored checks.
+    try {
+      const checks = await db.select().from(priceLatestChecks)
+      const byNumber = new Map<string, EbaySnapshot['listings'][number]>()
+      for (const c of checks) {
+        for (const l of (c.snapshot as EbaySnapshot).listings ?? []) {
+          const n = ebayItemNumber(l.itemId) ?? ebayItemNumber(l.url)
+          if (n) byNumber.set(`${c.watchItemId}:${n}`, l)
+        }
+      }
+      for (const e of feed.events) {
+        const l = byNumber.get(`${e.watchItemId}:${e.itemNumber}`)
+        if (l) Object.assign(e, { imageUrl: l.imageUrl, title: l.title, country: l.country, bestOffer: l.bestOffer })
+      }
+    } catch (err) {
+      console.error('Feed photos failed:', err)
+    }
+    return feed
   } catch (err) {
     console.error('Market feed failed:', err)
     return { events: [], live: 0, lastCheckedAt: null, newToday: 0, changedThisWeek: 0, goneThisWeek: 0 }

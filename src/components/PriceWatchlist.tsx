@@ -484,7 +484,27 @@ export function TrackerHome({
   const feedShown = events.filter((e) =>
     feedKind === 'all' ? true : feedKind === 'new' ? e.kind === 'new' : e.kind === 'drop' || e.kind === 'rise',
   )
-  const FEED_FIRST = 14
+  const FEED_FIRST = 12
+  // How a listing's total sits against its card's market price.
+  const vsMarket = (e: MarketEvent): { text: string; cls: string; title: string; pct: number } | null => {
+    const it = byId.get(e.watchItemId)
+    const m = it ? price(it) : null
+    if (m === null || m <= 0) return null
+    const pct = Math.round(((e.total - m) / m) * 100)
+    const title = `Compared with the ${money(m)} market price`
+    if (Math.abs(pct) < 3) return { text: 'at market', cls: '', title, pct }
+    return { text: `${Math.abs(pct)}% ${pct < 0 ? 'under' : 'over'}`, cls: pct < 0 ? 'under' : 'over', title, pct }
+  }
+  // Listings sitting furthest under their card's market price, one per card.
+  const deals = (() => {
+    const seen = new Set<string>()
+    return events
+      .map((e) => ({ e, vs: vsMarket(e) }))
+      .filter((x): x is { e: MarketEvent; vs: NonNullable<ReturnType<typeof vsMarket>> } => !!x.vs && x.vs.pct <= -5 && x.vs.pct >= -45)
+      .sort((a, b) => a.vs.pct - b.vs.pct)
+      .filter((x) => (seen.has(x.e.watchItemId) ? false : (seen.add(x.e.watchItemId), true)))
+      .slice(0, 5)
+  })()
   const kindCount = (k: 'new' | 'moves') => events.filter((e) => (k === 'new' ? e.kind === 'new' : e.kind === 'drop' || e.kind === 'rise')).length
   const BADGE: Record<MarketEvent['kind'], string> = { new: 'New', listed: 'Listed', drop: 'Price drop', rise: 'Price up' }
 
@@ -594,18 +614,24 @@ export function TrackerHome({
 
       {ranked.length > 0 && (
         <div className="pt-ticker" aria-label="Market prices, highest first">
-          {ranked.map((i) => {
-            const d = delta(i.id)
-            const { title } = splitName(i.name)
-            return (
-              <a key={i.id} href={hrefFor(i.id)} onClick={open(i.id)}>
-                <b>{title}</b>
-                <small>{i.setName ? shortSet(i.setName) : ''}</small>
-                <strong>{money(price(i))}</strong>
-                {d !== null && <em className={d > 0 ? 'up' : 'down'}>{d > 0 ? '▲' : '▼'} {money(Math.abs(d))}</em>}
-              </a>
-            )
-          })}
+          <div className="pt-ticker-track">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="pt-ticker-set" aria-hidden={copy === 1 ? 'true' : undefined}>
+                {ranked.map((i) => {
+                  const d = delta(i.id)
+                  const { title } = splitName(i.name)
+                  return (
+                    <a key={i.id} href={hrefFor(i.id)} onClick={open(i.id)} tabIndex={copy === 1 ? -1 : undefined}>
+                      <b>{title}</b>
+                      <small>{i.setName ? shortSet(i.setName) : ''}</small>
+                      <strong>{money(price(i))}</strong>
+                      {d !== null && <em className={d > 0 ? 'up' : 'down'}>{d > 0 ? '▲' : '▼'} {money(Math.abs(d))}</em>}
+                    </a>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
@@ -632,50 +658,50 @@ export function TrackerHome({
           {feedShown.length === 0 ? (
             <div className="pt-empty">Listing activity shows here once each card has been checked.</div>
           ) : (
-            <ol className="pt-tape">
+            <ol className="pt-lgrid">
               {(feedAll ? feedShown : feedShown.slice(0, FEED_FIRST)).map((e) => {
                 const it = byId.get(e.watchItemId) as WatchItem
-                const img = ownImageFor(it)
+                const art = ownImageFor(it)
                 const { title, number } = splitName(it.name)
+                const vs = vsMarket(e)
                 return (
-                  <li key={`${e.watchItemId}-${e.itemNumber}`} className={`pt-tape-row pt-tape-row--${e.kind}`}>
-                    <a className="pt-tape-main" href={hrefFor(it.id)} onClick={open(it.id)}>
-                      {img ? <img src={img} alt="" loading="lazy" /> : <span className="ph" />}
-                      <span className="pt-tape-name">
-                        <b>{title}</b>
-                        <small>{[it.setName && shortSet(it.setName), number].filter(Boolean).join(' · ')}</small>
-                      </span>
+                  <li key={`${e.watchItemId}-${e.itemNumber}`} className="pt-lcard">
+                    <a className="pt-lcard-img" href={hrefFor(it.id)} onClick={open(it.id)} title={e.title ?? it.name}>
+                      {e.imageUrl ? (
+                        <img src={e.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                      ) : art ? (
+                        <img className="art" src={art} alt="" loading="lazy" />
+                      ) : null}
+                      {e.kind !== 'listed' && <span className={`pt-badge pt-badge--${e.kind}`}>{BADGE[e.kind]}</span>}
                     </a>
-                    <span className="pt-tape-tags">
-                      <span className={`pt-badge pt-badge--${e.kind}`}>{BADGE[e.kind]}</span>
-                      {(() => {
-                        const m = price(it)
-                        if (m === null || m <= 0) return null
-                        const pct = Math.round(((e.total - m) / m) * 100)
-                        if (Math.abs(pct) < 3) return <span className="pt-vs">at market</span>
-                        return (
-                          <span className={`pt-vs ${pct < 0 ? 'under' : 'over'}`} title={`Compared with the ${money(m)} market price`}>
-                            {Math.abs(pct)}% {pct < 0 ? 'under' : 'over'}
-                          </span>
-                        )
-                      })()}
-                    </span>
-                    <span className="pt-tape-price">
-                      <b>{money(e.total)}</b>
-                      <small>
-                        {e.prevTotal !== null
+                    <div className="pt-lcard-body">
+                      <div className="pt-lcard-top">
+                        <b>{money(e.total)}</b>
+                        {vs && <span className={`pt-vs ${vs.cls}`} title={vs.title}>{vs.text}</span>}
+                      </div>
+                      <a className="pt-lcard-name" href={hrefFor(it.id)} onClick={open(it.id)}>
+                        {title} <small>{[it.setName && shortSet(it.setName), number].filter(Boolean).join(' · ')}</small>
+                      </a>
+                      <div className="pt-lcard-meta">
+                        <span>
+                          {e.prevTotal !== null
                             ? `was ${money(e.prevTotal)}`
                             : e.shipping === null
-                              ? 'shipping not shown'
+                              ? 'Shipping not shown'
                               : e.shipping === 0
-                                ? 'free shipping'
-                                : `incl. ${money(e.shipping)} ship`}
-                      </small>
-                    </span>
-                    <span className="pt-tape-when">{ago(e.at)}</span>
-                    <a className="pt-tape-ebay" href={`https://www.ebay.com/itm/${e.itemNumber}`} target="_blank" rel="noreferrer" aria-label={`Open this ${title} listing on eBay`}>
-                      eBay <span aria-hidden="true">↗</span>
-                    </a>
+                                ? 'Free shipping'
+                                : `${money(e.shipping)} shipping`}
+                          {e.bestOffer ? ' · offers' : ''}
+                        </span>
+                        {e.country && <SellerFlag country={e.country} code={false} />}
+                      </div>
+                      <div className="pt-lcard-foot">
+                        <span>{ago(e.at)}</span>
+                        <a href={`https://www.ebay.com/itm/${e.itemNumber}`} target="_blank" rel="noreferrer" aria-label={`Open this ${title} listing on eBay`}>
+                          eBay <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    </div>
                   </li>
                 )
               })}
@@ -718,6 +744,35 @@ export function TrackerHome({
               )
             })}
           </ol>
+          {deals.length > 0 && (
+            <>
+              <div className="pt-group-head">
+                <h3>Under market right now</h3>
+                <span>Asking price</span>
+              </div>
+              <ol className="pt-rank-list">
+                {deals.map(({ e, vs }) => {
+                  const it = byId.get(e.watchItemId) as WatchItem
+                  const img = e.imageUrl ?? ownImageFor(it)
+                  const { title } = splitName(it.name)
+                  return (
+                    <li key={e.itemNumber}>
+                      <a href={hrefFor(it.id)} onClick={open(it.id)}>
+                        {img ? <img src={img} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className="ph" />}
+                        <span className="t">
+                          <b>{title}</b>
+                          <small>
+                            {money(e.total)} · market {money(price(it))}
+                          </small>
+                        </span>
+                        <span className="pt-move up">{Math.abs(vs.pct)}% under</span>
+                      </a>
+                    </li>
+                  )
+                })}
+              </ol>
+            </>
+          )}
           {movers.length > 0 && (
             <>
               <div className="pt-group-head">
