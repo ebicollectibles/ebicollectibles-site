@@ -67,6 +67,25 @@ Edu vs hype on IG Reels: edu median 35 (slim 135, POV 86), hype median 45.
 | 11/30 | Countdown hook ("6 hours left") vs "last day" hook, same deck | Bluesky likes/reposts, IG views, sale clicks | 12/1 review | |
 | 11/30 | YouTube Shorts (silent slideshow) as a 4th channel | does it get any views vs IG | 3 days | |
 
+## Weekly research 2026-12-06
+
+Outside trends: pack-opening content is still the core of Pokémon TCG social.
+"Value check" videos (a price shown on each card) and challenge-style opens are
+common, and creators warn of saturation. No official Simplified Chinese release
+is confirmed for Dec to Jan beyond the Pikachu Gift Box (Dec 4). Outside
+sources are low quality; our own Scoreboard is the better guide.
+What our data says works: video (Reels and Shorts) over carousels; myth-busting
+(345, the best post) and question or POV hooks (slim or jumbo 135, POV 86);
+mascot or product reveals (Pikachu 119).
+RETIRED: IG carousels (5 to 11 views; video only on IG); countdown sale posts
+after the deadline; statement-only hooks (Psyduck odds Reel 28).
+Avoid "value check" price videos: price claims and resale talk are off-brand
+and risky.
+Pitched for next week (awaiting owner): "3 more myths" (sourced from the
+tournament-legal, Simplified vs Traditional and guaranteed-hits posts);
+"This or that?" choice series ("Black Bolt or White Flare?", from the set
+guides); Chinese Exclusive of the day with a question hook.
+
 ## Lessons learned (newest first; read before building anything)
 
 - 2026-12-06 · On IG Reels, the posts that open on a question or a POV ("Slim
