@@ -129,4 +129,8 @@ a big release if it is getting close.
   against the Gem Pack set files here.
 - When a Gem Pack set file (`src/data/gem-vol-*.json`) is added, or its card
   names, numbers or rarities change, tell the SCNTCG dev session what changed.
+- The same applies to `src/data/csv10.json` (Chasing Glory),
+  `src/data/black-bolt.json` and `src/data/white-flare.json`: SCNTCG tracks
+  their chase cards, so tell its dev session when card names, numbers or
+  rarities in those files change.
 - Do not name or link SCNTCG anywhere on the EBI Collectibles site.
