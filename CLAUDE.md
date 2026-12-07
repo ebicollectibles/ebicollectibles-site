@@ -124,18 +124,11 @@ a big release if it is getting close.
 
 ## SCNTCG.com (price tracker site)
 
-- scntcg.com is the public price tracker as its own site, with its own
-  developer role. It runs on the same Worker, repo and database as
-  ebicollectibles.com, but nothing from EBI Collectibles shows on it.
-- SCNTCG-owned files: `src/lib/tracker-site.ts`,
-  `src/components/TrackerSiteShell.tsx`, `src/routes/price-tracker.tsx`,
-  `src/components/PriceWatchlist.tsx`, `src/components/PriceInsight.tsx`,
-  `src/server/price-tracker.ts`, `src/server/ebay*.ts`,
-  `src/routes/admin/price-tracker.tsx`, `public/scntcg/`.
-- Shared files, coordinate with the EBI Collectibles dev before changing:
-  `src/server.ts`, `src/start.ts`, `src/router.tsx`, `src/routes/__root.tsx`,
-  `nitro.config.ts`, `src/lib/db/schema.ts`, deploy workflows.
-- Both sites share one deploy and the account's 100,000 Worker requests a
-  day. A change to one can take down the other: run the full test suite and
-  build before any push.
-- Still noindex (beta) until the owner says otherwise.
+- scntcg.com becomes the public price tracker as a fully separate site: its
+  own repo, Cloudflare Worker and Neon database, with its own developer
+  session. Until it is live, the tracker in this repo stays as it is on main
+  and the EBI Collectibles dev owns these files here.
+- At cutover the EBI side: ebicollectibles.com/price-tracker 301s to
+  https://scntcg.com/ (GET/HEAD only), the public tracker code, price_* tables
+  and the tick workflow leave this repo, and EBI's internal products-vs-eBay
+  admin tool (adminPriceTrackerData, adminEbayLookup, ebay.ts) stays.
