@@ -8,7 +8,6 @@ import { CSP_REPORT_ONLY, CSP_REPORT_PATH, handleCspReport } from './server/csp'
 import { REMOVED_PAGE_HTML, isRemovedOldSetPath } from './lib/old-set-paths'
 import { handleOneClickUnsubscribe } from './server/unsubscribe'
 import { EBAY_DELETION_PATH, handleEbayAccountDeletion } from './server/ebay-account-deletion'
-import { TRACKER_ORIGIN, isTrackerHost } from './lib/tracker-site'
 
 const startFetch = createStartHandler(defaultStreamHandler)
 
@@ -69,61 +68,11 @@ function withNormalizedQueryString(request: Request): Response | null {
   return Response.redirect(fixedUrl, 301)
 }
 
-// robots.txt per site. Served from here, not public/, because the two sites
-// sharing this Worker need different files.
-const EBI_ROBOTS = `User-agent: *
-# How we'd like our content used by AI (https://contentsignals.org)
-Content-Signal: search=yes, ai-input=yes, ai-train=no
-Allow: /
-Disallow: /admin
-Disallow: /account/
-Disallow: /checkout
-Disallow: /cart
-Disallow: /go/
-Disallow: /links/
-
-Sitemap: https://ebicollectibles.com/sitemap.xml
-`
-const TRACKER_ROBOTS = `User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
-Allow: /
-`
-
-function textResponse(body: string): Response {
-  return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } })
-}
-
-// scntcg.com is only the price tracker. Anything that isn't the tracker
-// page, its server calls or robots.txt goes back to the home page, so none
-// of the shop is reachable on that domain. null = carry on as normal.
-function handleTrackerHost(request: Request, url: URL): Response | null {
-  if (url.hostname.toLowerCase() === 'www.scntcg.com') {
-    return Response.redirect(`${TRACKER_ORIGIN}${url.pathname}${url.search}`, 301)
-  }
-  if (url.pathname === '/robots.txt') return textResponse(TRACKER_ROBOTS)
-  if (url.pathname === '/' || url.pathname.startsWith('/_serverFn/') || url.pathname === '/api/price-tracker/tick') return null
-  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Not found', { status: 404 })
-  const home = new URL('/', url)
-  if (url.pathname === '/price-tracker') home.search = url.search
-  return Response.redirect(home.toString(), 301)
-}
-
 const entry: ServerEntry = {
   async fetch(request, opts) {
     const normalized = withNormalizedQueryString(request)
     if (normalized) return normalized
     const url = new URL(request.url)
-    const trackerHost = isTrackerHost(url.hostname)
-    if (trackerHost) {
-      const handled = handleTrackerHost(request, url)
-      if (handled) return handled
-    } else {
-      if (request.method === 'GET' && url.pathname === '/robots.txt') return textResponse(EBI_ROBOTS)
-      // The public price tracker moved to its own site.
-      if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '/price-tracker' && /(^|\.)ebicollectibles\.com$/i.test(url.hostname)) {
-        return Response.redirect(`${TRACKER_ORIGIN}/${url.search}`, 301)
-      }
-    }
     // Some AI tools ask for pages as Markdown only (Accept: text/markdown).
     // There's no Markdown version, and answering 406 gives them nothing, so
     // they get the normal HTML page like everyone else.
@@ -196,7 +145,7 @@ const entry: ServerEntry = {
       return secured
     }
     // Unlisted pages: reachable by direct link, kept out of search.
-    if (trackerHost || url.pathname === '/price-tracker' || url.pathname === '/home-preview') {
+    if (url.pathname === '/price-tracker' || url.pathname === '/home-preview') {
       const unlisted = withSecurityHeaders(response)
       unlisted.headers.set('X-Robots-Tag', 'noindex, nofollow')
       return unlisted

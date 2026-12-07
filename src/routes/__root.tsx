@@ -17,8 +17,6 @@ import { hasMyAffiliate } from '~/server/affiliate-dashboard'
 import { isMaintenanceMode } from '~/server/maintenance'
 import { AFFILIATE_REF_COOKIE } from '~/lib/affiliate-ref'
 import { TRAFFIC_SOURCE_COOKIE, TRAFFIC_SOURCE_MAX_AGE, encodeTrafficSource, trafficSourceFromSearch } from '~/lib/traffic-source'
-import { TrackerSiteShell } from '~/components/TrackerSiteShell'
-import { TRACKER_NAME, TRACKER_ROUTE } from '~/lib/tracker-site'
 import appCss from '~/styles/app.css?url'
 
 // Not secret — a GA4 measurement ID is meant to be visible in the page
@@ -30,11 +28,7 @@ const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID as string | und
 const SITE_URL = 'https://ebicollectibles.com'
 
 export const Route = createRootRoute({
-  loader: async ({ location }) => {
-    // The price tracker is its own site (scntcg.com): no shop, no accounts.
-    if (location.pathname === TRACKER_ROUTE) {
-      return { products: [], customer: null, maintenanceMode: false, isAdmin: false, isAffiliate: false }
-    }
+  loader: async () => {
     const [products, customer, maintenanceMode] = await Promise.all([getProducts(), getCurrentCustomer(), isMaintenanceMode()])
     // Only checked once a customer session exists — skips the extra
     // lookups entirely for the (vast majority of) anonymous visitors, who
@@ -47,25 +41,7 @@ export const Route = createRootRoute({
   // products.$id.tsx for a missing product). The 404 then gets its own
   // title/description and noindex instead of looking like a copy of the
   // home page. Leaf routes' own head() is not applied in that case.
-  head: ({ match, matches }) =>
-    matches.some((m) => (m.routeId as string) === TRACKER_ROUTE)
-      ? {
-          // scntcg.com: nothing from EBI Collectibles. The route's own head()
-          // sets the title, description and canonical.
-          meta: [
-            { charSet: 'utf-8' },
-            { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-            { property: 'og:site_name', content: TRACKER_NAME },
-            { property: 'og:type', content: 'website' },
-            { name: 'twitter:card', content: 'summary' },
-          ],
-          links: [
-            { rel: 'stylesheet', href: appCss },
-            { rel: 'icon', type: 'image/svg+xml', href: '/scntcg/favicon.svg' },
-            { rel: 'preload', href: '/fonts/archivo-latin.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
-          ],
-        }
-      : {
+  head: ({ match }) => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -108,7 +84,7 @@ export const Route = createRootRoute({
       { rel: 'icon', type: 'image/jpeg', href: '/assets/ebi-logo.jpg' },
       { rel: 'preload', href: '/fonts/archivo-latin.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
     ],
-  },
+  }),
   errorComponent: DefaultCatchBoundary,
   notFoundComponent: () => <NotFound />,
   shellComponent: RootDocument,
@@ -128,7 +104,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const href = useRouterState({ select: (s) => s.location.href })
   const isAdmin = pathname.startsWith('/admin')
-  const isTrackerSite = pathname === TRACKER_ROUTE
   const cookieConsent = useCookieConsent()
 
   // Captures `?ref=<code>` into a 14-day cookie on any page (a specific
@@ -181,20 +156,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         (m) => Array.isArray((m as { links?: unknown }).links) && ((m as { links: Array<{ rel?: string } | undefined> }).links).some((l) => l?.rel === 'canonical'),
       ),
   })
-
-  if (isTrackerSite) {
-    return (
-      <html lang="en">
-        <head>
-          <HeadContent />
-        </head>
-        <body>
-          <TrackerSiteShell>{children}</TrackerSiteShell>
-          <Scripts />
-        </body>
-      </html>
-    )
-  }
 
   return (
     <html lang="en">

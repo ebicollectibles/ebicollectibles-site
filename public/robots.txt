@@ -1,0 +1,12 @@
+User-agent: *
+# How we'd like our content used by AI (https://contentsignals.org)
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin
+Disallow: /account/
+Disallow: /checkout
+Disallow: /cart
+Disallow: /go/
+Disallow: /links/
+
+Sitemap: https://ebicollectibles.com/sitemap.xml

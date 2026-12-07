@@ -93,9 +93,6 @@ export default defineNitroConfig({
         : [
             { pattern: 'ebicollectibles.com', custom_domain: true },
             { pattern: 'www.ebicollectibles.com', custom_domain: true },
-            // The price tracker's own site. See src/lib/tracker-site.ts.
-            { pattern: 'scntcg.com', custom_domain: true },
-            { pattern: 'www.scntcg.com', custom_domain: true },
           ],
     },
   },

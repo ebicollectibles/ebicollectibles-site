@@ -931,7 +931,7 @@ const plainLink = (url: string) => url
 
 const DISCLOSURE = (
   <p style={{ fontSize: 12.5, color: '#3d4756', margin: '14px 0 0', maxWidth: 900 }}>
-    Links to eBay on this page are affiliate links. When you buy through one, we may earn a commission from eBay at no
+    Links to eBay on this page are affiliate links. When you buy through one, EBI Collectibles may earn a commission from eBay at no
     extra cost to you.
   </p>
 )
