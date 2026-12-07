@@ -51,11 +51,11 @@ every session; update it and commit after every piece of work.
   With almost no followers, read early results as "did anyone see it", not
   as which post is better.
 
-### Scoreboard (newest first; checked 12/6 12:24 PT)
-IG Reels views/reach: **slim or jumbo 135/120**, Black Bolt 118/95, POV 86/67,
-Pikachu 45/37, myths 35/27, Psyduck odds 28/25, Pikachu release 13/11 (fresh),
-Gem 7 9/9. YouTube unchanged since 12/5 (myths 345 leads). TikTok: no rows.
-Edu vs hype on IG Reels: edu median 35 (slim 135, POV 86), hype median 45.
+### Scoreboard (newest first; checked 12/7 12:23 PT)
+IG Reels views: slim or jumbo 136, Black Bolt 118, POV 107, Pikachu 45, myths
+35, Pikachu release 29, Psyduck odds 28, Gem 7 9. YouTube totals unchanged
+(myths 345 leads). Nothing new has gone out since 12/5: no owner reply on the
+pitches (3 more myths / This or that / Chinese Exclusive of the day).
 
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
