@@ -121,3 +121,12 @@ a big release if it is getting close.
   credit DropNotify: its short link destination ends in `?ref=dn` (or adds
   `ref=dn` to an existing query string). Test the redirect before handing it
   over, then take the test click back off the count.
+
+## Gem Pack set files and the SCNTCG price tracker
+
+- SCNTCG (repository `scntcg/scntcg-site`) is a separate site with its own
+  developer session. It keeps its own Gem Pack card list and compares it
+  against the Gem Pack set files here.
+- When a Gem Pack set file (`src/data/gem-vol-*.json`) is added, or its card
+  names, numbers or rarities change, tell the SCNTCG dev session what changed.
+- Do not name or link SCNTCG anywhere on the EBI Collectibles site.
