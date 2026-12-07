@@ -124,11 +124,14 @@ a big release if it is getting close.
 
 ## SCNTCG.com (price tracker site)
 
-- scntcg.com becomes the public price tracker as a fully separate site: its
-  own repo, Cloudflare Worker and Neon database, with its own developer
-  session. Until it is live, the tracker in this repo stays as it is on main
-  and the EBI Collectibles dev owns these files here.
-- At cutover the EBI side: ebicollectibles.com/price-tracker 301s to
-  https://scntcg.com/ (GET/HEAD only), the public tracker code, price_* tables
-  and the tick workflow leave this repo, and EBI's internal products-vs-eBay
-  admin tool (adminPriceTrackerData, adminEbayLookup, ebay.ts) stays.
+- scntcg.com is the public price tracker as a fully separate site: its own
+  repo (`scntcg/scntcg-site`), Cloudflare Worker (`scntcg-site`), Neon
+  project and eBay keyset, with its own developer session. Complete
+  separation (owner's decision): no links, redirects or branding between
+  the two sites in either direction.
+- eBay Marketplace Account Deletion notices now go to scntcg.com.
+- At cutover the EBI side: the public tracker (/price-tracker), its code,
+  the price_* tables, the tick workflow and the eBay account-deletion
+  endpoint leave this repo. /price-tracker is simply gone (no redirect).
+  EBI's internal products-vs-eBay admin tool (adminPriceTrackerData,
+  adminEbayLookup, ebay.ts) stays.
