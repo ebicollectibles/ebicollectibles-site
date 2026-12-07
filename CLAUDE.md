@@ -121,3 +121,21 @@ a big release if it is getting close.
   credit DropNotify: its short link destination ends in `?ref=dn` (or adds
   `ref=dn` to an existing query string). Test the redirect before handing it
   over, then take the test click back off the count.
+
+## SCNTCG.com (price tracker site)
+
+- scntcg.com is the public price tracker as its own site, with its own
+  developer role. It runs on the same Worker, repo and database as
+  ebicollectibles.com, but nothing from EBI Collectibles shows on it.
+- SCNTCG-owned files: `src/lib/tracker-site.ts`,
+  `src/components/TrackerSiteShell.tsx`, `src/routes/price-tracker.tsx`,
+  `src/components/PriceWatchlist.tsx`, `src/components/PriceInsight.tsx`,
+  `src/server/price-tracker.ts`, `src/server/ebay*.ts`,
+  `src/routes/admin/price-tracker.tsx`, `public/scntcg/`.
+- Shared files, coordinate with the EBI Collectibles dev before changing:
+  `src/server.ts`, `src/start.ts`, `src/router.tsx`, `src/routes/__root.tsx`,
+  `nitro.config.ts`, `src/lib/db/schema.ts`, deploy workflows.
+- Both sites share one deploy and the account's 100,000 Worker requests a
+  day. A change to one can take down the other: run the full test suite and
+  build before any push.
+- Still noindex (beta) until the owner says otherwise.
