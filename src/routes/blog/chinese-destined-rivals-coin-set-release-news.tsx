@@ -348,7 +348,7 @@ function PostCoinBag() {
         <p className="table-note">
           Numbers and rarities as printed in Chasing Glory. The coin in each bag is the Pokémon on its featured holo.
         </p>
-        <figure style={{ margin: '28px auto', maxWidth: 560 }}>
+        <figure style={{ margin: '28px auto', maxWidth: 900 }}>
           <img src={img('featured-holos')} alt="The 25 Common, Uncommon and Rare featured holos in a five by five grid, from Ethan's Cyndaquil to Hop's Dubwool, each with a Poké Ball pattern" loading="lazy" width={1000} height={1397} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The 25 Poké Ball pattern featured holos.</figcaption>
         </figure>
