@@ -570,3 +570,6 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   not added to src/data/chinese-exclusives.ts (that feeds the live exclusives guide; ask the owner first).
 - Full set list not out yet (only rarity counts + ~27 cards revealed). Local render check not possible without
   DATABASE_URL; tsc/vitest/build pass.
+- 2026-12-08 later: owner dropped the Announcement category ("ok no more announcement new category"). Post is tag
+  'New release' again, banner v2 pill NEW RELEASE (v1 files removed). Plan agreed: one post, updated at launch with the
+  full list and box sizes, then separate set guide and card origins posts.

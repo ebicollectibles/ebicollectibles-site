@@ -682,9 +682,9 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     seoTitle: 'Soaring Above the Rest (CM1C): Release Date, Odds & Chase Cards',
     seoDescription:
       'Chinese Mega Evolution set CM1C, out January 15, 2027: Mega Dragonite ex, a Chinese Exclusive Mega Mawile ex SAR, 251 cards and the official odds.',
-    tag: 'Announcement',
+    tag: 'New release',
     date: '2026-12-08',
-    heroImage: `${SITE_URL}/assets/blog/soaring-above-the-rest-release-hero-v1.webp`,
+    heroImage: `${SITE_URL}/assets/blog/soaring-above-the-rest-release-hero-v2.webp`,
     heroAlt: 'The Soaring Above the Rest 5-card and 20-card booster packs with Mega Dragonite on the front and the Mega Dragonite ex Special Art Rare 238/189 in front of them',
     glow1: 'rgb(244 180 66 / .28)',
     glow2: 'rgb(70 190 176 / .22)',
