@@ -681,7 +681,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'Mega Dragonite ex, Mega Charizard X ex, Mega Gengar ex and a Chinese Exclusive Mega Mawile ex Special Art Rare headline the Chinese Ascended Heroes set (CM1C), out on January 15, 2027.',
     seoTitle: 'Chinese Ascended Heroes (CM1C): Release Date, Odds & Chase Cards',
     seoDescription:
-      'Chinese Ascended Heroes (CM1C), out January 15, 2027: Mega Dragonite ex, a Chinese Exclusive Mega Mawile ex SAR, 251 cards and the official odds.',
+      'Chinese Ascended Heroes (CM1C), Jan 15, 2027: Mega Dragonite ex SAR and gold MUR, Chinese Exclusive Mega Mawile ex SAR, every card revealed and the odds.',
     tag: 'New release',
     date: '2026-12-08',
     heroImage: `${SITE_URL}/assets/blog/chinese-ascended-heroes-cm1c-release-hero-v1.webp`,

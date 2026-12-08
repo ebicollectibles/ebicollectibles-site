@@ -585,3 +585,17 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   Ascended Heroes out Jan 30, 2026 (over 290 cards); the official media alert names Mega Dragonite ex. The post says CM1C is
   "not exactly" Ascended Heroes: also cards English players know from Mega Evolution / Phantasmal Flames (Mega Charizard X
   ex) plus the Chinese Exclusive Mawile SAR. New section "The Chinese Ascended Heroes?" and FAQ.
+- 2026-12-08 refinement pass (draft, not live): competitor research ("Chinese Ascended Heroes", CM1C, Mega Mawile ex SAR;
+  top pages are three retailer blogs). Gaps closed inside the series structure: per-pack odds table (slim 1 in 27 / 1 in 4,
+  jumbo 1 in 5 / 1.4 per pack, jumbo +37% top group card for card), North America release time (9 p.m. ET / 6 p.m. PT Jan 14),
+  27-card "Every card revealed so far" table with illustrators, "Which Japanese sets are in CM1C?" table (Mega Brave, Mega
+  Symphonia Aug 1 2025; Inferno X Sep 26 2025; MEGA Dream ex Nov 28 2025 -> English Mega Evolution Sep 26 2025, Phantasmal
+  Flames Nov 14 2025, Ascended Heroes Jan 30 2026), Mega Dragonite ex SAR card text, Mega Evolution lore (Key Stone/Mega Stone,
+  from the official images), partner cards (Oricorio ex, Meganium, Alakazam) and Premium Power Pro / stadiums grids,
+  regulation marks (I; Poffin SR carries H), no Mega Attack Rare tier, FAQs on Mawile exclusivity, Japanese sets, tournaments.
+- Checked on Japan's official card database (pokemon-card.com resultAPI/details): Mega Mawile ex has only M1L 046/063 RR and
+  080/063 SR (aky CG Works), so no Japanese SAR. Bulbasaur/Ivysaur AR and Mega Venusaur ex SAR are M1L 064, 065, 087/063 by
+  **mashu** (draft had "moshu": fixed). Mega Dragonite ex SAR = M2a 246/193 (DOM), MUR = M2a 250/193 (aky CG Works);
+  Lillie's Determination SAR = M1L 091/063 (satoma); art compared side by side, identical. Fixed Mega Gengar ex ability
+  wording (only KOs by a Pokémon ex attack). Left out (unverified): Mega Dragonite ex RR 141/189, Dragonair 140, Mega
+  Venusaur ex RR 003, Honchkrow 118, N's Zekrom 145 (only on a retailer page), English card numbers, box sizes.
