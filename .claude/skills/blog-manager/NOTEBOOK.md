@@ -546,3 +546,11 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   and re-checked (pendant odds 10%, 9 hidden Terastallized; collection box 7.5%/2.5%; badge 1%; coin 1%).
 - **Sword & Shield template:** release-news ledes now open "<stars> headline <Set> (code), released ..."; set-guide
   ledes "Every secret card in <Set>, including <stars>, ...". Stars come from each set's `headline` (Pokémon only).
+
+## Research: first Chinese Mega set, 超群划空 CM1C (2026-12-08, owner asked about a "Jan 17" release)
+- Official: pokemon.cn/tcg/product/24995.html (posted 2026-12-06). Facts are only in the images (12 long JPGs,
+  saved in scratchpad cm1c/official/keep). Release **2027-01-15 from 10:00** (not Jan 17). 5-card pack (1 holo) and
+  20-card pack (6 holo). 251 cards: 76 C, 69 U, 24 R, 20 RR, 6 AR, 9 SR item/tool/stadium, 23 SR Pokémon/supporter,
+  21 SAR, 3 MUR + Poké Ball and Master Ball mirror versions of the 169 C/U/R. Official pull mix: 5-card pack 0.73%
+  top tier (SR2/SAR/MUR), 20-card pack 1.00%. Mascot Mega Dragonite ex; gold Mega Dragonite ex MUR 251/189.
+  New Mega Mawile ex SAR 237/189 (UKUMO uiti). Box size not announced officially. No posts or products yet.
