@@ -82,10 +82,10 @@ import { Route as BlogCharizardFigureBoxReleaseNewsRouteImport } from './routes/
 import { Route as BlogChasingGloryCardOriginsRouteImport } from './routes/blog/chasing-glory-card-origins'
 import { Route as BlogChasingGloryReleaseNewsRouteImport } from './routes/blog/chasing-glory-release-news'
 import { Route as BlogChasingGlorySetGuideRouteImport } from './routes/blog/chasing-glory-set-guide'
+import { Route as BlogChineseAscendedHeroesCm1cReleaseNewsRouteImport } from './routes/blog/chinese-ascended-heroes-cm1c-release-news'
 import { Route as BlogChineseBoosterBoxGuaranteedHitsRouteImport } from './routes/blog/chinese-booster-box-guaranteed-hits'
 import { Route as BlogChineseExclusivePokemonCardsRouteImport } from './routes/blog/chinese-exclusive-pokemon-cards'
 import { Route as BlogChineseGemPackHitRatesRouteImport } from './routes/blog/chinese-gem-pack-hit-rates'
-import { Route as BlogChineseMegaEvolutionCm1cReleaseNewsRouteImport } from './routes/blog/chinese-mega-evolution-cm1c-release-news'
 import { Route as BlogChinesePokemonCardRaritiesRouteImport } from './routes/blog/chinese-pokemon-card-rarities'
 import { Route as BlogChinesePokemonCardsForBeginnersRouteImport } from './routes/blog/chinese-pokemon-cards-for-beginners'
 import { Route as BlogChinesePokemonSetEnglishEquivalentsRouteImport } from './routes/blog/chinese-pokemon-set-english-equivalents'
@@ -691,6 +691,12 @@ const BlogChasingGlorySetGuideRoute =
     path: '/blog/chasing-glory-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogChineseAscendedHeroesCm1cReleaseNewsRoute =
+  BlogChineseAscendedHeroesCm1cReleaseNewsRouteImport.update({
+    id: '/blog/chinese-ascended-heroes-cm1c-release-news',
+    path: '/blog/chinese-ascended-heroes-cm1c-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogChineseBoosterBoxGuaranteedHitsRoute =
   BlogChineseBoosterBoxGuaranteedHitsRouteImport.update({
     id: '/blog/chinese-booster-box-guaranteed-hits',
@@ -707,12 +713,6 @@ const BlogChineseGemPackHitRatesRoute =
   BlogChineseGemPackHitRatesRouteImport.update({
     id: '/blog/chinese-gem-pack-hit-rates',
     path: '/blog/chinese-gem-pack-hit-rates',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const BlogChineseMegaEvolutionCm1cReleaseNewsRoute =
-  BlogChineseMegaEvolutionCm1cReleaseNewsRouteImport.update({
-    id: '/blog/chinese-mega-evolution-cm1c-release-news',
-    path: '/blog/chinese-mega-evolution-cm1c-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogChinesePokemonCardRaritiesRoute =
@@ -1988,10 +1988,10 @@ export interface FileRoutesByFullPath {
   '/blog/chasing-glory-card-origins': typeof BlogChasingGloryCardOriginsRoute
   '/blog/chasing-glory-release-news': typeof BlogChasingGloryReleaseNewsRoute
   '/blog/chasing-glory-set-guide': typeof BlogChasingGlorySetGuideRoute
+  '/blog/chinese-ascended-heroes-cm1c-release-news': typeof BlogChineseAscendedHeroesCm1cReleaseNewsRoute
   '/blog/chinese-booster-box-guaranteed-hits': typeof BlogChineseBoosterBoxGuaranteedHitsRoute
   '/blog/chinese-exclusive-pokemon-cards': typeof BlogChineseExclusivePokemonCardsRoute
   '/blog/chinese-gem-pack-hit-rates': typeof BlogChineseGemPackHitRatesRoute
-  '/blog/chinese-mega-evolution-cm1c-release-news': typeof BlogChineseMegaEvolutionCm1cReleaseNewsRoute
   '/blog/chinese-pokemon-card-rarities': typeof BlogChinesePokemonCardRaritiesRoute
   '/blog/chinese-pokemon-cards-for-beginners': typeof BlogChinesePokemonCardsForBeginnersRoute
   '/blog/chinese-pokemon-set-english-equivalents': typeof BlogChinesePokemonSetEnglishEquivalentsRoute
@@ -2275,10 +2275,10 @@ export interface FileRoutesByTo {
   '/blog/chasing-glory-card-origins': typeof BlogChasingGloryCardOriginsRoute
   '/blog/chasing-glory-release-news': typeof BlogChasingGloryReleaseNewsRoute
   '/blog/chasing-glory-set-guide': typeof BlogChasingGlorySetGuideRoute
+  '/blog/chinese-ascended-heroes-cm1c-release-news': typeof BlogChineseAscendedHeroesCm1cReleaseNewsRoute
   '/blog/chinese-booster-box-guaranteed-hits': typeof BlogChineseBoosterBoxGuaranteedHitsRoute
   '/blog/chinese-exclusive-pokemon-cards': typeof BlogChineseExclusivePokemonCardsRoute
   '/blog/chinese-gem-pack-hit-rates': typeof BlogChineseGemPackHitRatesRoute
-  '/blog/chinese-mega-evolution-cm1c-release-news': typeof BlogChineseMegaEvolutionCm1cReleaseNewsRoute
   '/blog/chinese-pokemon-card-rarities': typeof BlogChinesePokemonCardRaritiesRoute
   '/blog/chinese-pokemon-cards-for-beginners': typeof BlogChinesePokemonCardsForBeginnersRoute
   '/blog/chinese-pokemon-set-english-equivalents': typeof BlogChinesePokemonSetEnglishEquivalentsRoute
@@ -2563,10 +2563,10 @@ export interface FileRoutesById {
   '/blog/chasing-glory-card-origins': typeof BlogChasingGloryCardOriginsRoute
   '/blog/chasing-glory-release-news': typeof BlogChasingGloryReleaseNewsRoute
   '/blog/chasing-glory-set-guide': typeof BlogChasingGlorySetGuideRoute
+  '/blog/chinese-ascended-heroes-cm1c-release-news': typeof BlogChineseAscendedHeroesCm1cReleaseNewsRoute
   '/blog/chinese-booster-box-guaranteed-hits': typeof BlogChineseBoosterBoxGuaranteedHitsRoute
   '/blog/chinese-exclusive-pokemon-cards': typeof BlogChineseExclusivePokemonCardsRoute
   '/blog/chinese-gem-pack-hit-rates': typeof BlogChineseGemPackHitRatesRoute
-  '/blog/chinese-mega-evolution-cm1c-release-news': typeof BlogChineseMegaEvolutionCm1cReleaseNewsRoute
   '/blog/chinese-pokemon-card-rarities': typeof BlogChinesePokemonCardRaritiesRoute
   '/blog/chinese-pokemon-cards-for-beginners': typeof BlogChinesePokemonCardsForBeginnersRoute
   '/blog/chinese-pokemon-set-english-equivalents': typeof BlogChinesePokemonSetEnglishEquivalentsRoute
@@ -2852,10 +2852,10 @@ export interface FileRouteTypes {
     | '/blog/chasing-glory-card-origins'
     | '/blog/chasing-glory-release-news'
     | '/blog/chasing-glory-set-guide'
+    | '/blog/chinese-ascended-heroes-cm1c-release-news'
     | '/blog/chinese-booster-box-guaranteed-hits'
     | '/blog/chinese-exclusive-pokemon-cards'
     | '/blog/chinese-gem-pack-hit-rates'
-    | '/blog/chinese-mega-evolution-cm1c-release-news'
     | '/blog/chinese-pokemon-card-rarities'
     | '/blog/chinese-pokemon-cards-for-beginners'
     | '/blog/chinese-pokemon-set-english-equivalents'
@@ -3139,10 +3139,10 @@ export interface FileRouteTypes {
     | '/blog/chasing-glory-card-origins'
     | '/blog/chasing-glory-release-news'
     | '/blog/chasing-glory-set-guide'
+    | '/blog/chinese-ascended-heroes-cm1c-release-news'
     | '/blog/chinese-booster-box-guaranteed-hits'
     | '/blog/chinese-exclusive-pokemon-cards'
     | '/blog/chinese-gem-pack-hit-rates'
-    | '/blog/chinese-mega-evolution-cm1c-release-news'
     | '/blog/chinese-pokemon-card-rarities'
     | '/blog/chinese-pokemon-cards-for-beginners'
     | '/blog/chinese-pokemon-set-english-equivalents'
@@ -3426,10 +3426,10 @@ export interface FileRouteTypes {
     | '/blog/chasing-glory-card-origins'
     | '/blog/chasing-glory-release-news'
     | '/blog/chasing-glory-set-guide'
+    | '/blog/chinese-ascended-heroes-cm1c-release-news'
     | '/blog/chinese-booster-box-guaranteed-hits'
     | '/blog/chinese-exclusive-pokemon-cards'
     | '/blog/chinese-gem-pack-hit-rates'
-    | '/blog/chinese-mega-evolution-cm1c-release-news'
     | '/blog/chinese-pokemon-card-rarities'
     | '/blog/chinese-pokemon-cards-for-beginners'
     | '/blog/chinese-pokemon-set-english-equivalents'
@@ -3714,10 +3714,10 @@ export interface RootRouteChildren {
   BlogChasingGloryCardOriginsRoute: typeof BlogChasingGloryCardOriginsRoute
   BlogChasingGloryReleaseNewsRoute: typeof BlogChasingGloryReleaseNewsRoute
   BlogChasingGlorySetGuideRoute: typeof BlogChasingGlorySetGuideRoute
+  BlogChineseAscendedHeroesCm1cReleaseNewsRoute: typeof BlogChineseAscendedHeroesCm1cReleaseNewsRoute
   BlogChineseBoosterBoxGuaranteedHitsRoute: typeof BlogChineseBoosterBoxGuaranteedHitsRoute
   BlogChineseExclusivePokemonCardsRoute: typeof BlogChineseExclusivePokemonCardsRoute
   BlogChineseGemPackHitRatesRoute: typeof BlogChineseGemPackHitRatesRoute
-  BlogChineseMegaEvolutionCm1cReleaseNewsRoute: typeof BlogChineseMegaEvolutionCm1cReleaseNewsRoute
   BlogChinesePokemonCardRaritiesRoute: typeof BlogChinesePokemonCardRaritiesRoute
   BlogChinesePokemonCardsForBeginnersRoute: typeof BlogChinesePokemonCardsForBeginnersRoute
   BlogChinesePokemonSetEnglishEquivalentsRoute: typeof BlogChinesePokemonSetEnglishEquivalentsRoute
@@ -4444,6 +4444,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogChasingGlorySetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/chinese-ascended-heroes-cm1c-release-news': {
+      id: '/blog/chinese-ascended-heroes-cm1c-release-news'
+      path: '/blog/chinese-ascended-heroes-cm1c-release-news'
+      fullPath: '/blog/chinese-ascended-heroes-cm1c-release-news'
+      preLoaderRoute: typeof BlogChineseAscendedHeroesCm1cReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/chinese-booster-box-guaranteed-hits': {
       id: '/blog/chinese-booster-box-guaranteed-hits'
       path: '/blog/chinese-booster-box-guaranteed-hits'
@@ -4463,13 +4470,6 @@ declare module '@tanstack/react-router' {
       path: '/blog/chinese-gem-pack-hit-rates'
       fullPath: '/blog/chinese-gem-pack-hit-rates'
       preLoaderRoute: typeof BlogChineseGemPackHitRatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/chinese-mega-evolution-cm1c-release-news': {
-      id: '/blog/chinese-mega-evolution-cm1c-release-news'
-      path: '/blog/chinese-mega-evolution-cm1c-release-news'
-      fullPath: '/blog/chinese-mega-evolution-cm1c-release-news'
-      preLoaderRoute: typeof BlogChineseMegaEvolutionCm1cReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/chinese-pokemon-card-rarities': {
@@ -6009,12 +6009,12 @@ const rootRouteChildren: RootRouteChildren = {
   BlogChasingGloryCardOriginsRoute: BlogChasingGloryCardOriginsRoute,
   BlogChasingGloryReleaseNewsRoute: BlogChasingGloryReleaseNewsRoute,
   BlogChasingGlorySetGuideRoute: BlogChasingGlorySetGuideRoute,
+  BlogChineseAscendedHeroesCm1cReleaseNewsRoute:
+    BlogChineseAscendedHeroesCm1cReleaseNewsRoute,
   BlogChineseBoosterBoxGuaranteedHitsRoute:
     BlogChineseBoosterBoxGuaranteedHitsRoute,
   BlogChineseExclusivePokemonCardsRoute: BlogChineseExclusivePokemonCardsRoute,
   BlogChineseGemPackHitRatesRoute: BlogChineseGemPackHitRatesRoute,
-  BlogChineseMegaEvolutionCm1cReleaseNewsRoute:
-    BlogChineseMegaEvolutionCm1cReleaseNewsRoute,
   BlogChinesePokemonCardRaritiesRoute: BlogChinesePokemonCardRaritiesRoute,
   BlogChinesePokemonCardsForBeginnersRoute:
     BlogChinesePokemonCardsForBeginnersRoute,

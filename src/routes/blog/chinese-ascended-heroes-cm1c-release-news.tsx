@@ -9,7 +9,7 @@ import { getBlogPostStatus } from '~/server/blog-status'
 import { safeJsonLd } from '~/lib/gem-sets/head'
 import { SITE_URL } from '~/lib/gem-sets/constants'
 
-const post = BLOG_POSTS.find((p) => p.slug === 'chinese-mega-evolution-cm1c-release-news')!
+const post = BLOG_POSTS.find((p) => p.slug === 'chinese-ascended-heroes-cm1c-release-news')!
 
 // Card pictures are cut from Pokémon China's announcement (December 6, 2026).
 const cardImg = (n: string) => `${SITE_URL}/assets/blog/cm1c/${n}.webp`
@@ -22,7 +22,7 @@ function Grid({ cards, cols }: { cards: Shown[]; cols: number }) {
       {cards.map((c) => (
         <li key={c.n}>
           <figure>
-            <img src={cardImg(c.n)} alt={`${c.name} ${c.n}/189, Chinese Mega Evolution set CM1C`} loading="lazy" width={420} height={586} />
+            <img src={cardImg(c.n)} alt={`${c.name} ${c.n}/189, Chinese Ascended Heroes (CM1C)`} loading="lazy" width={420} height={586} />
             <figcaption>
               <strong>{c.name}</strong>
               {c.n}/189 · {c.note}
@@ -97,12 +97,13 @@ const TOC = [
   { id: 'super-rares', label: 'Super Rares and Trainers' },
   { id: 'rarities', label: 'Every rarity, counted' },
   { id: 'parallels', label: 'Poké Ball and Master Ball holos' },
+  { id: 'ascended-heroes', label: 'The Chinese Ascended Heroes?' },
   { id: 'faq', label: 'FAQ' },
 ]
 
 const FAQ = [
   {
-    q: 'When does the Chinese Mega Evolution set come out?',
+    q: 'When does the Chinese Ascended Heroes set come out?',
     a: 'January 15, 2027, from 10:00 China time, in mainland China. It is a Simplified Chinese release.',
   },
   {
@@ -112,6 +113,10 @@ const FAQ = [
   {
     q: 'What are the odds of pulling a Special Art Rare or better?',
     a: "Pokémon/Supporter Super Rares, Special Art Rares and Mega Ultra Rares make up 0.73% of slim-pack cards and 1.00% of jumbo-pack cards on Pokémon China's charts. That is about one in every 27 slim packs and one in every 5 jumbo packs.",
+  },
+  {
+    q: 'Is CM1C the same as English Ascended Heroes?',
+    a: 'Not exactly. Both are Mega Evolution sets with Mega Dragonite ex as the headline Pokémon, which is why collectors call CM1C the Chinese Ascended Heroes. CM1C also includes cards English players know from Mega Evolution and Phantasmal Flames, such as Mega Charizard X ex, and it has its own Chinese Exclusive, the Mega Mawile ex Special Art Rare.',
   },
   {
     q: 'How many cards are in CM1C?',
@@ -135,11 +140,11 @@ const FAQ = [
   },
   {
     q: 'What is the set called in English?',
-    a: 'Pokémon China calls it 超群划空, set code CM1C. It has no official English name, so shops translate it differently: Soaring Above the Rest, Soaring Through the Skies and Supreme Skies are all the same set.',
+    a: 'Pokémon China calls it 超群划空, set code CM1C, and it has no official English name. Collectors call it the Chinese Ascended Heroes, after the English set it shares Mega Dragonite ex with, and shops also translate the Chinese name as Soaring Above the Rest, Soaring Through the Skies or Supreme Skies. They are all the same set.',
   },
 ]
 
-export const Route = createFileRoute('/blog/chinese-mega-evolution-cm1c-release-news')({
+export const Route = createFileRoute('/blog/chinese-ascended-heroes-cm1c-release-news')({
   loader: () => getBlogPostStatus({ data: post.slug }),
   head: ({ loaderData }) => ({
     meta: [
@@ -165,10 +170,10 @@ export const Route = createFileRoute('/blog/chinese-mega-evolution-cm1c-release-
       { rel: 'canonical', href: `${BLOG_SITE_URL}${post.path}` },
     ],
   }),
-  component: ChineseMegaEvolutionReleasePost,
+  component: ChineseAscendedHeroesReleasePost,
 })
 
-function ChineseMegaEvolutionReleasePost() {
+function ChineseAscendedHeroesReleasePost() {
   const status = Route.useLoaderData()
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -202,7 +207,7 @@ function ChineseMegaEvolutionReleasePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Mega Dragonite ex flies across the packs of CM1C, the set that moves Simplified Chinese into the Mega Evolution series on January 15, 2027. Inside: Mega Charizard X ex, Mega Gengar ex and Mega Lucario ex, a gold Mega Dragonite ex, and a Chinese Exclusive Mega Mawile ex Special Art Rare."
+        lede="Mega Dragonite ex, the star of Ascended Heroes, flies across the packs of CM1C, the Chinese Mega Evolution set that moves Simplified Chinese into the Mega Evolution series on January 15, 2027. Inside: Mega Charizard X ex, Mega Gengar ex and Mega Lucario ex, a gold Mega Dragonite ex, and a Chinese Exclusive Mega Mawile ex Special Art Rare."
         cta={{
           heading: 'More new releases',
           body: 'See what is new and what is coming up at EBI Collectibles.',
@@ -451,6 +456,15 @@ function ChineseMegaEvolutionReleasePost() {
           Ball versions share an odds band with the Double Rares and Art Rares, so they are a real chase of their own.
         </p>
 
+        <h2 id="ascended-heroes">The Chinese Ascended Heroes?</h2>
+        <p>
+          English collectors are already calling CM1C the Chinese Ascended Heroes, and it is easy to see why. Mega Dragonite ex is the
+          headline Pokémon of both, and the Mega Dragonite ex Special Art Rare and gold card are the chase in each. CM1C is a bigger
+          mix, though: it also brings in cards English players know from Mega Evolution and Phantasmal Flames, such as Mega Charizard
+          X ex, Mega Gardevoir ex and Mega Lucario ex, all in one Simplified Chinese set. And it has one card Ascended Heroes does not:
+          the Chinese Exclusive Mega Mawile ex Special Art Rare.
+        </p>
+
         <h2 id="mega-series">Goodbye Scarlet &amp; Violet, hello Mega</h2>
         <p>
           CM1C closes the Scarlet &amp; Violet era in Simplified Chinese, which ran from{' '}
@@ -473,7 +487,7 @@ function ChineseMegaEvolutionReleasePost() {
 
         <h2 id="news-signup">Pokémon China release news</h2>
         <p>Join our email list to get Pokémon China news like this.</p>
-        <BlogEmailSignup heading="Get Pokémon China news" body="Join our email list." source="blog-chinese-mega-evolution-cm1c" doneText="You're on the list." />
+        <BlogEmailSignup heading="Get Pokémon China news" body="Join our email list." source="blog-chinese-ascended-heroes-cm1c" doneText="You're on the list." />
 
         <h2 id="our-take">Our take</h2>
         <p>

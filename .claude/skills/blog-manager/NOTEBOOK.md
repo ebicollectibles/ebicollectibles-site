@@ -579,3 +579,9 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   called in English?" FAQ. Banner title "Mega Evolution / Comes to China", files chinese-mega-evolution-cm1c-release-hero-v1.
   Rule going forward: for Chinese sets with no official English name, lead with what people search (series, set code,
   big Pokémon), not a shop translation.
+- 2026-12-08: owner: "chinese ascended heroes". Re-slugged again (draft, never live):
+  /blog/chinese-ascended-heroes-cm1c-release-news, title "Chinese Ascended Heroes (CM1C): ...", banner "Chinese /
+  Ascended Heroes" (files chinese-ascended-heroes-cm1c-release-hero-v1). Checked: pokemon.com news page has English
+  Ascended Heroes out Jan 30, 2026 (over 290 cards); the official media alert names Mega Dragonite ex. The post says CM1C is
+  "not exactly" Ascended Heroes: also cards English players know from Mega Evolution / Phantasmal Flames (Mega Charizard X
+  ex) plus the Chinese Exclusive Mawile SAR. New section "The Chinese Ascended Heroes?" and FAQ.
