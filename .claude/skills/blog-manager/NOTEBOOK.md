@@ -599,3 +599,23 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   Lillie's Determination SAR = M1L 091/063 (satoma); art compared side by side, identical. Fixed Mega Gengar ex ability
   wording (only KOs by a Pokémon ex attack). Left out (unverified): Mega Dragonite ex RR 141/189, Dragonair 140, Mega
   Venusaur ex RR 003, Honchkrow 118, N's Zekrom 145 (only on a retailer page), English card numbers, box sizes.
+
+## Draft: chinese-destined-rivals-coin-set-release-news (2026-12-08, owner: "a draft about the destined rivals chinese coin bag if not one already")
+- No earlier post (only the short "The coin set" section in chasing-glory-release-news). DRAFT, tag 'New release', no
+  blog_post_status row. Title "Chinese Destined Rivals Coin Bag: Team Rocket's Mewtwo ex, 30 Featured Holos and a Gold Hidden
+  Coin"; slug leads with what people search (same rule as the CM1C re-slug). Body explains it is officially the Chasing Glory
+  Coin Set (共逐荣光硬币套装) and that Chasing Glory matches English Destined Rivals + Journey Together.
+- Official source: pokemon.cn/tcg/product/20012.html (June 27, 2026). Facts used: 3 slim 5-card packs; 1 of 30 featured
+  holos, equal print; 5 RR (TR Mewtwo ex 085, Cynthia's Garchomp ex 113, N's Zoroark ex 145, Arven's Mabosstiff ex 151,
+  Steven's Metagross ex 155) + 25 C/U/R as Poké Ball or Master Ball holo at 99:1; coin matches the holo's Pokémon, 3 styles
+  (2 regular equal, 1 gold hidden, regular:hidden 99:1, same design, finish only); bag may not hold the cover design;
+  Mewtwo coin album 30 slots, paper/EVA/magnet, same day (July 16, 2026, 10:00). All 30 cards read off the official images
+  and matched to csv10.json. Worked-out odds (RR 1/6, MB 1/120, named gold coin 1/3,000, ~120 bags to see all 30) are labelled
+  as worked out.
+- Left out: the suggested retail price (yuan); per-card English origin (linked to card origins post instead); any claim about
+  English Destined Rivals packaging.
+- Competitors: one ~150-word news post and retailer listings; none lists the 30 cards, the coin Pokémon or the odds.
+- Images: from the official article (large transparent PNGs, all sharp): bag, RR row, 25-holo grid, Cyndaquil Poké Ball vs
+  Master Ball, Mewtwo's 3 coins, rainbow and coloured coin grids, album front/back. Gold grid reuses chasing-glory-gold-coins.
+- Banner v1: bag with rainbow and gold Mewtwo coins mirrored either side; title "Destined Rivals / Chinese Coin Bag";
+  scratchpad coinbag/banner.py + cfg.json (copy of cm1c/banner.py). Logo and size tests pass; tsc, vitest, build green.
