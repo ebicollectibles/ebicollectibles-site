@@ -554,3 +554,19 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   21 SAR, 3 MUR + Poké Ball and Master Ball mirror versions of the 169 C/U/R. Official pull mix: 5-card pack 0.73%
   top tier (SR2/SAR/MUR), 20-card pack 1.00%. Mascot Mega Dragonite ex; gold Mega Dragonite ex MUR 251/189.
   New Mega Mawile ex SAR 237/189 (UKUMO uiti). Box size not announced officially. No posts or products yet.
+
+## Draft: soaring-above-the-rest-release-news (2026-12-08, owner: "make me a fire announcement post")
+- CM1C 超群划空 pre-release post, DRAFT (no blog_post_status row). New category tag **Announcement** (owner: "New
+  category announcement"); HomeGuides TAG_LABEL has it. Banner pill reads ANNOUNCEMENT, meta has labels (owner: "in the
+  banner need labels"), front card is the Mega Dragonite ex SAR 238 (owner: "use the dragonite chase not golden
+  dragonite"; source is only 316px wide in the official images, upscaled with Real-ESRGAN). Mawile Chinese Exclusive
+  mention lives in the post only, not the banner (owner).
+- Name: no official English name; used "Soaring Above the Rest" (most common), FAQ lists Soaring Through the Skies and
+  Supreme Skies.
+- Every fact is from Pokémon China's announcement images (pokemon.cn/tcg/product/24995.html) except: Inferno X and
+  MEGA Dream ex dates/cards (official pokemon-card.com /ex/m2/, /ex/m2a/). Box sizes not announced; said so. Card images
+  cut from the official announcement (public/assets/blog/cm1c/). Packs: transparent renders of the official pack art.
+- Mega Mawile ex SAR 237 called Chinese Exclusive (owner asked): Pokémon China presents it as a brand-new illustration;
+  not added to src/data/chinese-exclusives.ts (that feeds the live exclusives guide; ask the owner first).
+- Full set list not out yet (only rarity counts + ~27 cards revealed). Local render check not possible without
+  DATABASE_URL; tsc/vitest/build pass.

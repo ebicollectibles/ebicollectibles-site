@@ -202,6 +202,7 @@ import { Route as BlogShadowOfTheBlueSeaRoarCardOriginsRouteImport } from './rou
 import { Route as BlogShadowOfTheBlueSeaRoarReleaseNewsRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-release-news'
 import { Route as BlogShadowOfTheBlueSeaRoarSetGuideRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-set-guide'
 import { Route as BlogSimplifiedVsTraditionalChinesePokemonCardsRouteImport } from './routes/blog/simplified-vs-traditional-chinese-pokemon-cards'
+import { Route as BlogSoaringAboveTheRestReleaseNewsRouteImport } from './routes/blog/soaring-above-the-rest-release-news'
 import { Route as BlogStarbucksChinaPokemonLenticularCardsRouteImport } from './routes/blog/starbucks-china-pokemon-lenticular-cards'
 import { Route as BlogStellarCrystalCardOriginsRouteImport } from './routes/blog/stellar-crystal-card-origins'
 import { Route as BlogStellarCrystalReleaseNewsRouteImport } from './routes/blog/stellar-crystal-release-news'
@@ -1391,6 +1392,12 @@ const BlogSimplifiedVsTraditionalChinesePokemonCardsRoute =
     path: '/blog/simplified-vs-traditional-chinese-pokemon-cards',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogSoaringAboveTheRestReleaseNewsRoute =
+  BlogSoaringAboveTheRestReleaseNewsRouteImport.update({
+    id: '/blog/soaring-above-the-rest-release-news',
+    path: '/blog/soaring-above-the-rest-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogStarbucksChinaPokemonLenticularCardsRoute =
   BlogStarbucksChinaPokemonLenticularCardsRouteImport.update({
     id: '/blog/starbucks-china-pokemon-lenticular-cards',
@@ -2101,6 +2108,7 @@ export interface FileRoutesByFullPath {
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
+  '/blog/soaring-above-the-rest-release-news': typeof BlogSoaringAboveTheRestReleaseNewsRoute
   '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -2387,6 +2395,7 @@ export interface FileRoutesByTo {
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
+  '/blog/soaring-above-the-rest-release-news': typeof BlogSoaringAboveTheRestReleaseNewsRoute
   '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -2674,6 +2683,7 @@ export interface FileRoutesById {
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
+  '/blog/soaring-above-the-rest-release-news': typeof BlogSoaringAboveTheRestReleaseNewsRoute
   '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -2962,6 +2972,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
+    | '/blog/soaring-above-the-rest-release-news'
     | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -3248,6 +3259,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
+    | '/blog/soaring-above-the-rest-release-news'
     | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -3534,6 +3546,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
+    | '/blog/soaring-above-the-rest-release-news'
     | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -3821,6 +3834,7 @@ export interface RootRouteChildren {
   BlogShadowOfTheBlueSeaRoarReleaseNewsRoute: typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   BlogShadowOfTheBlueSeaRoarSetGuideRoute: typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute: typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
+  BlogSoaringAboveTheRestReleaseNewsRoute: typeof BlogSoaringAboveTheRestReleaseNewsRoute
   BlogStarbucksChinaPokemonLenticularCardsRoute: typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   BlogStellarCrystalCardOriginsRoute: typeof BlogStellarCrystalCardOriginsRoute
   BlogStellarCrystalReleaseNewsRoute: typeof BlogStellarCrystalReleaseNewsRoute
@@ -5270,6 +5284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/soaring-above-the-rest-release-news': {
+      id: '/blog/soaring-above-the-rest-release-news'
+      path: '/blog/soaring-above-the-rest-release-news'
+      fullPath: '/blog/soaring-above-the-rest-release-news'
+      preLoaderRoute: typeof BlogSoaringAboveTheRestReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/starbucks-china-pokemon-lenticular-cards': {
       id: '/blog/starbucks-china-pokemon-lenticular-cards'
       path: '/blog/starbucks-china-pokemon-lenticular-cards'
@@ -6157,6 +6178,8 @@ const rootRouteChildren: RootRouteChildren = {
     BlogShadowOfTheBlueSeaRoarSetGuideRoute,
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute:
     BlogSimplifiedVsTraditionalChinesePokemonCardsRoute,
+  BlogSoaringAboveTheRestReleaseNewsRoute:
+    BlogSoaringAboveTheRestReleaseNewsRoute,
   BlogStarbucksChinaPokemonLenticularCardsRoute:
     BlogStarbucksChinaPokemonLenticularCardsRoute,
   BlogStellarCrystalCardOriginsRoute: BlogStellarCrystalCardOriginsRoute,
