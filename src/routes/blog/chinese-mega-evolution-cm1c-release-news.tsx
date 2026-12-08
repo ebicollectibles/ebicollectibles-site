@@ -9,7 +9,7 @@ import { getBlogPostStatus } from '~/server/blog-status'
 import { safeJsonLd } from '~/lib/gem-sets/head'
 import { SITE_URL } from '~/lib/gem-sets/constants'
 
-const post = BLOG_POSTS.find((p) => p.slug === 'soaring-above-the-rest-release-news')!
+const post = BLOG_POSTS.find((p) => p.slug === 'chinese-mega-evolution-cm1c-release-news')!
 
 // Card pictures are cut from Pokémon China's announcement (December 6, 2026).
 const cardImg = (n: string) => `${SITE_URL}/assets/blog/cm1c/${n}.webp`
@@ -22,7 +22,7 @@ function Grid({ cards, cols }: { cards: Shown[]; cols: number }) {
       {cards.map((c) => (
         <li key={c.n}>
           <figure>
-            <img src={cardImg(c.n)} alt={`${c.name} ${c.n}/189, Soaring Above the Rest`} loading="lazy" width={420} height={586} />
+            <img src={cardImg(c.n)} alt={`${c.name} ${c.n}/189, Chinese Mega Evolution set CM1C`} loading="lazy" width={420} height={586} />
             <figcaption>
               <strong>{c.name}</strong>
               {c.n}/189 · {c.note}
@@ -102,7 +102,7 @@ const TOC = [
 
 const FAQ = [
   {
-    q: 'When does Soaring Above the Rest come out?',
+    q: 'When does the Chinese Mega Evolution set come out?',
     a: 'January 15, 2027, from 10:00 China time, in mainland China. It is a Simplified Chinese release.',
   },
   {
@@ -114,15 +114,15 @@ const FAQ = [
     a: "Pokémon/Supporter Super Rares, Special Art Rares and Mega Ultra Rares make up 0.73% of slim-pack cards and 1.00% of jumbo-pack cards on Pokémon China's charts. That is about one in every 27 slim packs and one in every 5 jumbo packs.",
   },
   {
-    q: 'How many cards are in Soaring Above the Rest?',
+    q: 'How many cards are in CM1C?',
     a: '251 numbered cards: 189 in the main set and 62 secret rares. Counting the Poké Ball and Master Ball pattern holos of all 169 Commons, Uncommons and Rares, there are 589 different cards.',
   },
   {
-    q: 'What is the gold card in Soaring Above the Rest?',
+    q: 'What is the gold card in CM1C?',
     a: 'Mega Dragonite ex 251/189, a Mega Ultra Rare (MUR) printed all in gold. It is one of 3 Mega Ultra Rares in the set.',
   },
   {
-    q: 'What is the Chinese Exclusive in Soaring Above the Rest?',
+    q: 'What is the Chinese Exclusive in CM1C?',
     a: 'Mega Mawile ex 237/189, a Special Art Rare by UKUMO uiti. Pokémon China revealed it as a brand-new illustration for this set; the other cards shown come from earlier Mega Evolution releases.',
   },
   {
@@ -131,15 +131,15 @@ const FAQ = [
   },
   {
     q: 'How many packs are in a booster box?',
-    a: 'Pokémon China has not announced box sizes for Soaring Above the Rest yet. Chasing Glory, the last main Simplified Chinese set, came in 15-pack slim boxes and 6-pack jumbo boxes.',
+    a: 'Pokémon China has not announced box sizes for CM1C yet. Chasing Glory, the last main Simplified Chinese set, came in 15-pack slim boxes and 6-pack jumbo boxes.',
   },
   {
-    q: 'Is Soaring Above the Rest sold under other names?',
-    a: 'Yes. The set has no official English name, so shops translate 超群划空 differently: Soaring Above the Rest, Soaring Through the Skies and Supreme Skies are all the same set, CM1C.',
+    q: 'What is the set called in English?',
+    a: 'Pokémon China calls it 超群划空, set code CM1C. It has no official English name, so shops translate it differently: Soaring Above the Rest, Soaring Through the Skies and Supreme Skies are all the same set.',
   },
 ]
 
-export const Route = createFileRoute('/blog/soaring-above-the-rest-release-news')({
+export const Route = createFileRoute('/blog/chinese-mega-evolution-cm1c-release-news')({
   loader: () => getBlogPostStatus({ data: post.slug }),
   head: ({ loaderData }) => ({
     meta: [
@@ -165,10 +165,10 @@ export const Route = createFileRoute('/blog/soaring-above-the-rest-release-news'
       { rel: 'canonical', href: `${BLOG_SITE_URL}${post.path}` },
     ],
   }),
-  component: SoaringAboveTheRestReleasePost,
+  component: ChineseMegaEvolutionReleasePost,
 })
 
-function SoaringAboveTheRestReleasePost() {
+function ChineseMegaEvolutionReleasePost() {
   const status = Route.useLoaderData()
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -202,7 +202,7 @@ function SoaringAboveTheRestReleasePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Mega Dragonite ex flies across the packs of Soaring Above the Rest, the set that moves Simplified Chinese into the Mega Evolution series on January 15, 2027. Inside: Mega Charizard X ex, Mega Gengar ex and Mega Lucario ex, a gold Mega Dragonite ex, and a Chinese Exclusive Mega Mawile ex Special Art Rare."
+        lede="Mega Dragonite ex flies across the packs of CM1C, the set that moves Simplified Chinese into the Mega Evolution series on January 15, 2027. Inside: Mega Charizard X ex, Mega Gengar ex and Mega Lucario ex, a gold Mega Dragonite ex, and a Chinese Exclusive Mega Mawile ex Special Art Rare."
         cta={{
           heading: 'More new releases',
           body: 'See what is new and what is coming up at EBI Collectibles.',
@@ -213,21 +213,21 @@ function SoaringAboveTheRestReleasePost() {
         }}
       >
         <p>
-          Soaring Above the Rest (<Zh>超群划空</Zh>, set code CM1C) goes on sale in mainland China on Friday, January 15, 2027,
+          The new Mega Evolution set (<Zh>超群划空</Zh>, set code CM1C) goes on sale in mainland China on Friday, January 15, 2027,
           from 10:00 China time. Pokémon China announced it on December 6 with a clear message: the Simplified Chinese game says
           goodbye to Scarlet &amp; Violet and steps into the new Mega Evolution series (<Zh>超级进化</Zh>). That means Mega Evolution
           Pokémon ex, a new gold rarity, and a set of 251 cards with two pack sizes. The cards everyone will chase are the Mega
           Dragonite ex Special Art Rare, the gold Mega Dragonite ex, and the set's Chinese Exclusive, a Mega Mawile ex Special Art Rare.
         </p>
 
-        <aside className="fact-box" aria-label="Soaring Above the Rest key facts">
-          <img src={cardImg('pack-slim')} alt="Soaring Above the Rest 5-card booster pack with Mega Dragonite on the front" loading="lazy" width={420} height={848} />
+        <aside className="fact-box" aria-label="CM1C key facts">
+          <img src={cardImg('pack-slim')} alt="CM1C 5-card booster pack with Mega Dragonite on the front" loading="lazy" width={420} height={848} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>
               <dt>Set</dt>
               <dd>
-                Soaring Above the Rest (<Zh>超群划空</Zh>)
+                <Zh>超群划空</Zh> (no official English name)
               </dd>
               <dt>Set code</dt>
               <dd>CM1C</dd>
@@ -262,14 +262,14 @@ function SoaringAboveTheRestReleasePost() {
 
         <h2 id="slim-or-jumbo">Slim or jumbo?</h2>
         <p>
-          Like the last main Simplified Chinese sets, Soaring Above the Rest comes in two pack sizes with the same card list. The slim
+          Like the last main Simplified Chinese sets, CM1C comes in two pack sizes with the same card list. The slim
           pack is the classic 5-card pack with one holo. The jumbo pack is 20 cards with six holos. Mega Dragonite is on the front of
           both, and Pokémon China publishes a separate odds chart for each.
         </p>
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={cardImg('pack-slim')} alt="Soaring Above the Rest slim pack, 5 cards" loading="lazy" width={420} height={848} />
+              <img src={cardImg('pack-slim')} alt="CM1C slim pack, 5 cards" loading="lazy" width={420} height={848} />
               <figcaption>
                 <strong>Slim pack</strong>5 cards · 1 holo
               </figcaption>
@@ -277,7 +277,7 @@ function SoaringAboveTheRestReleasePost() {
           </li>
           <li>
             <figure>
-              <img src={cardImg('pack-jumbo')} alt="Soaring Above the Rest jumbo pack, 20 cards" loading="lazy" width={420} height={817} />
+              <img src={cardImg('pack-jumbo')} alt="CM1C jumbo pack, 20 cards" loading="lazy" width={420} height={817} />
               <figcaption>
                 <strong>Jumbo pack</strong>20 cards · 6 holo
               </figcaption>
@@ -287,7 +287,7 @@ function SoaringAboveTheRestReleasePost() {
         <div className="table-scroll" role="group" aria-labelledby="tbl-odds" tabIndex={0}>
           <table className="data-table">
             <caption id="tbl-odds" className="sr-only">
-              Soaring Above the Rest odds by pack size
+              CM1C odds by pack size
             </caption>
             <thead>
               <tr>
@@ -331,7 +331,7 @@ function SoaringAboveTheRestReleasePost() {
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={cardImg('237')} alt="Mega Mawile ex 237/189 Special Art Rare, Soaring Above the Rest" loading="lazy" width={420} height={586} />
+              <img src={cardImg('237')} alt="Mega Mawile ex 237/189 Special Art Rare, Chinese Mega Evolution set CM1C" loading="lazy" width={420} height={586} />
               <figcaption>
                 <ChineseExclusiveBadge />
                 <strong>Mega Mawile ex</strong>237/189 · SAR
@@ -340,7 +340,7 @@ function SoaringAboveTheRestReleasePost() {
           </li>
           <li>
             <figure>
-              <img src={cardImg('134')} alt="Mega Mawile ex 134/189 Double Rare, Soaring Above the Rest" loading="lazy" width={420} height={586} />
+              <img src={cardImg('134')} alt="Mega Mawile ex 134/189 Double Rare, Chinese Mega Evolution set CM1C" loading="lazy" width={420} height={586} />
               <figcaption>
                 <strong>Mega Mawile ex</strong>134/189 · Double Rare
               </figcaption>
@@ -370,7 +370,7 @@ function SoaringAboveTheRestReleasePost() {
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={cardImg('251')} alt="Gold Mega Dragonite ex 251/189 Mega Ultra Rare, Soaring Above the Rest" loading="lazy" width={420} height={585} />
+              <img src={cardImg('251')} alt="Gold Mega Dragonite ex 251/189 Mega Ultra Rare, Chinese Mega Evolution set CM1C" loading="lazy" width={420} height={585} />
               <figcaption>
                 <strong>Mega Dragonite ex</strong>251/189 · MUR
               </figcaption>
@@ -378,7 +378,7 @@ function SoaringAboveTheRestReleasePost() {
           </li>
           <li>
             <figure>
-              <img src={cardImg('238')} alt="Mega Dragonite ex 238/189 Special Art Rare, Soaring Above the Rest" loading="lazy" width={420} height={586} />
+              <img src={cardImg('238')} alt="Mega Dragonite ex 238/189 Special Art Rare, Chinese Mega Evolution set CM1C" loading="lazy" width={420} height={586} />
               <figcaption>
                 <strong>Mega Dragonite ex</strong>238/189 · SAR
               </figcaption>
@@ -416,7 +416,7 @@ function SoaringAboveTheRestReleasePost() {
         <div className="table-scroll" role="group" aria-labelledby="tbl-rar" tabIndex={0}>
           <table className="data-table">
             <caption id="tbl-rar" className="sr-only">
-              Soaring Above the Rest cards by rarity
+              CM1C cards by rarity
             </caption>
             <thead>
               <tr>
@@ -453,7 +453,7 @@ function SoaringAboveTheRestReleasePost() {
 
         <h2 id="mega-series">Goodbye Scarlet &amp; Violet, hello Mega</h2>
         <p>
-          Soaring Above the Rest closes the Scarlet &amp; Violet era in Simplified Chinese, which ran from{' '}
+          CM1C closes the Scarlet &amp; Violet era in Simplified Chinese, which ran from{' '}
           <Link to="/blog/eternal-birth-release-news">Eternal Birth</Link> to{' '}
           <Link to="/blog/chasing-glory-release-news">Chasing Glory</Link>. Its cards come from Japan's Mega Evolution releases,
           including Inferno X (September 26, 2025) with Mega Charizard X ex and Oricorio ex, and MEGA Dream ex (November 28, 2025)
@@ -473,7 +473,7 @@ function SoaringAboveTheRestReleasePost() {
 
         <h2 id="news-signup">Pokémon China release news</h2>
         <p>Join our email list to get Pokémon China news like this.</p>
-        <BlogEmailSignup heading="Get Pokémon China news" body="Join our email list." source="blog-soaring-above-the-rest" doneText="You're on the list." />
+        <BlogEmailSignup heading="Get Pokémon China news" body="Join our email list." source="blog-chinese-mega-evolution-cm1c" doneText="You're on the list." />
 
         <h2 id="our-take">Our take</h2>
         <p>

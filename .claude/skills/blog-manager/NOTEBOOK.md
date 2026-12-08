@@ -573,3 +573,9 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
 - 2026-12-08 later: owner dropped the Announcement category ("ok no more announcement new category"). Post is tag
   'New release' again, banner v2 pill NEW RELEASE (v1 files removed). Plan agreed: one post, updated at launch with the
   full list and box sizes, then separate set guide and card origins posts.
+- 2026-12-08: owner: "no need to call it the set name people arent google soaring". Post renamed and re-slugged
+  (still a draft, never live): /blog/chinese-mega-evolution-cm1c-release-news, title "Chinese Mega Evolution Set (CM1C):
+  ...". Body says CM1C / the new Mega Evolution set; the unofficial English names appear only in the "What is the set
+  called in English?" FAQ. Banner title "Mega Evolution / Comes to China", files chinese-mega-evolution-cm1c-release-hero-v1.
+  Rule going forward: for Chinese sets with no official English name, lead with what people search (series, set code,
+  big Pokémon), not a shop translation.
