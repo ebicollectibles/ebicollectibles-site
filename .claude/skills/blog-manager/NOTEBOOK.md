@@ -619,3 +619,13 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   Master Ball, Mewtwo's 3 coins, rainbow and coloured coin grids, album front/back. Gold grid reuses chasing-glory-gold-coins.
 - Banner v1: bag with rainbow and gold Mewtwo coins mirrored either side; title "Destined Rivals / Chinese Coin Bag";
   scratchpad coinbag/banner.py + cfg.json (copy of cm1c/banner.py). Logo and size tests pass; tsc, vitest, build green.
+
+## Owner decisions 2026-12-08 ("coin bag title yes, also for the rest do whats best")
+- Coin bag post keeps the title "Chinese Destined Rivals Coin Bag" (draft).
+- Live edit (owner-approved): chasing-glory-release-news coin set section now says 5 featured holos are RR and the other 25
+  come as Poké Ball or Master Ball pattern holos at 99:1 (official pokemon.cn/tcg/product/20012.html). TODO when the coin bag
+  post goes live: add a link to it from that section (not before: no links from live posts to drafts).
+- Mega Mawile ex 237 goes into chinese-exclusives.ts only when CM1C gets its set data file + set page at launch (the list
+  and its test are built from each set's exclusiveCardNumbers). TODO at CM1C launch, together with the post update.
+- CM1C English card names in the revealed-cards table: standard English names, kept as is; recheck against official
+  English cards when the CM1C set page is built.

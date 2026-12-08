@@ -411,7 +411,8 @@ function ChasingGloryReleasePost() {
         <p>
           Alongside the boxes, Pokémon China released a Chasing Glory coin set: three slim packs, one of 30 featured holo cards, and a
           Pokémon coin that matches the card. Each coin has two regular designs and a gold hidden design, printed at 1 gold coin for
-          every 99 regular ones. A Mewtwo coin album with 30 slots came out the same day.
+          every 99 regular ones. Five of the featured holos are Double Rares; the other 25 come as a Poké Ball or Master Ball pattern
+          holo, with 1 Master Ball for every 99 Poké Ball. A Mewtwo coin album with 30 slots came out the same day.
         </p>
         <ul className="card-grid cols-2">
           <li>
