@@ -649,3 +649,13 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   not used). Banner v1: box behind Giggling, Angry, Chew Chew (Hands on Hips cut-out was not clean). Scripts and sources in
   scratchpad ditto/ (tools/banner.py copy of cm1c, cfg.json). Logo test, tsc, vitest, build pass. No product listing: CTA
   points to Funism Happy Ditto, blind boxes and new-and-upcoming.
+
+## Missed releases + event news research (2026-12-09, owner: "find chinese release ... you missed, also tournament news like shanghai finals")
+Ranked backlog (official sources on pokemon.cn unless noted; raw research in scratchpad dl/ and img/):
+1. 30th Shanghai Celebration tournament: Articuno 037/Zapdos 038/Moltres 039 30th-P promos, finals Dec 27 (tcg/event/24869). Preview now, winner post after.
+2. Chinese event promo roundup autumn/winter 2026 (Lucario 040/30th-P, Victini 496/SV-P, 庆祝开场乐 498/SV-P, Gastly, Alolan Exeggutor, Event Special Pack Vol. 6 ...).
+3. Black Bolt / White Flare Coin Sets + albums/frame/binder, Nov 6 (tcg/product/21905, tcg/24595): copy the Destined Rivals coin bag post.
+4. Pop Mart x Pokémon "Meet My Partner" blind box (Oct 15-16): NOT official to us yet; need Pop Mart's own page.
+5. Shanghai 30th event-only merch (tcg/24911), plus freebies as a section.
+6. Evergreen: how overseas collectors get Chinese event promos (passport accepted in 宝可梦卡牌会员; ships in China only, apparently).
+7. Black & White Energy Set (tcg/product/22850); fridge magnet sets (23021); Happy Deck Trainer's Pokémon (23939); Gym Star (Victini); Fuzhou Super Event (no results published); Team Masters Seoul Jan 23-24 (unofficial dates); dojo badges; 30th binder; Funism Shining Moment (unverified).
