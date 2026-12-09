@@ -51,7 +51,7 @@ every session; update it and commit after every piece of work.
   With almost no followers, read early results as "did anyone see it", not
   as which post is better.
 
-### Scoreboard (newest first; checked 12/7 12:23 PT; 12/8: no new posts, still no owner reply, so no fresh pull)
+### Scoreboard (newest first; checked 12/7 12:23 PT; 12/8 and 12/9: no new posts, still no owner reply, so no fresh pull)
 IG Reels views: slim or jumbo 136, Black Bolt 118, POV 107, Pikachu 45, myths
 35, Pikachu release 29, Psyduck odds 28, Gem 7 9. YouTube totals unchanged
 (myths 345 leads). Nothing new has gone out since 12/5: no owner reply on the
