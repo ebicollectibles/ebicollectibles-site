@@ -629,3 +629,23 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
   and its test are built from each set's exclusiveCardNumbers). TODO at CM1C launch, together with the post update.
 - CM1C English card names in the revealed-cards table: standard English names, kept as is; recheck against official
   English cards when the CM1C set page is built.
+
+## Draft: ditto-squishy-blind-box-release-news (2026-12-09, owner: "Write blog draft about this ditto toy release")
+- HOLLY BOX 百变怪款毛绒随心捏摆件盲盒 (Pokémon 30th logo), DRAFT, tag 'New release', no blog_post_status row. Title
+  "Ditto Squishy Blind Box: All 5 Plush Ditto Faces From HOLLY BOX"; slug leads with what people search ("Ditto squishy").
+- Official source: HOLLY BOX's own Tmall flagship store (HOLLYBOX旗舰店, seller 2220960938105), listing "HOLLYBOX宝可梦百变怪盲盒
+  毛绒随心捏摆件解压捏捏乐手办圣诞礼物", on sale now (Dec 2026). Its gallery: 5-Ditto group shot, 生气款, 叉腰款, 嚼嚼嚼款, and a
+  promo "购端盒" (buy a display box, Christmas outfit gift, Dec 4 to 25, 150 sets; left out as in-China logistics).
+- Style names 偷笑款 and 呜呜呜款 come from the same HOLLY BOX promo photo set, but those two photos were only found re-hosted by
+  retailer listings, not in the flagship gallery. English names used: Hands on Hips, Angry, Chew Chew, Giggling, Boo-Hoo.
+- Left out (only on reseller pages, not official): release date (a Taiwan pre-order said Nov 2026), size (93 x 71 mm plush,
+  115 mm box, a retailer image marked hand-measured), "5 standard, no hidden" and "display box of 5 never repeats", the 1/5
+  odds line on the display render (too blurry to read for sure), prices. Post says only: 5 styles, no secret shown by HOLLY
+  BOX, 1 random per box, display box of 5 (shown in HOLLY BOX's render), not guaranteed one of each.
+- Competitors: no English page covers this product; "Ditto squishy" results are a different Japanese squeeze toy (left
+  unnamed; FAQ "Does the face change when you squeeze it?" catches that search without naming it).
+- Images: 5 style photos + group shot are HOLLY BOX's 1000px promo images (800px webp). Box and display renders are small
+  soft JPEGs (box ~650px real res, display 581x448); box cut out with a convex-hull mask (ESRGAN upscale garbled the text,
+  not used). Banner v1: box behind Giggling, Angry, Chew Chew (Hands on Hips cut-out was not clean). Scripts and sources in
+  scratchpad ditto/ (tools/banner.py copy of cm1c, cfg.json). Logo test, tsc, vitest, build pass. No product listing: CTA
+  points to Funism Happy Ditto, blind boxes and new-and-upcoming.

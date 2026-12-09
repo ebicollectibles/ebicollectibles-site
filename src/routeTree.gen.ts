@@ -102,6 +102,7 @@ import { Route as BlogCollect151JourneyReleaseNewsRouteImport } from './routes/b
 import { Route as BlogCollect151SetGuideRouteImport } from './routes/blog/collect-151-set-guide'
 import { Route as BlogCollect151SurpriseReleaseNewsRouteImport } from './routes/blog/collect-151-surprise-release-news'
 import { Route as BlogDayNightGiftBoxReleaseNewsRouteImport } from './routes/blog/day-night-gift-box-release-news'
+import { Route as BlogDittoSquishyBlindBoxReleaseNewsRouteImport } from './routes/blog/ditto-squishy-blind-box-release-news'
 import { Route as BlogDreamPainting151Vol1ReleaseNewsRouteImport } from './routes/blog/dream-painting-151-vol-1-release-news'
 import { Route as BlogDreamPaintingWaterVol2ReleaseNewsRouteImport } from './routes/blog/dream-painting-water-vol-2-release-news'
 import { Route as BlogDynamaxClashFlameCardOriginsRouteImport } from './routes/blog/dynamax-clash-flame-card-origins'
@@ -809,6 +810,12 @@ const BlogDayNightGiftBoxReleaseNewsRoute =
   BlogDayNightGiftBoxReleaseNewsRouteImport.update({
     id: '/blog/day-night-gift-box-release-news',
     path: '/blog/day-night-gift-box-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogDittoSquishyBlindBoxReleaseNewsRoute =
+  BlogDittoSquishyBlindBoxReleaseNewsRouteImport.update({
+    id: '/blog/ditto-squishy-blind-box-release-news',
+    path: '/blog/ditto-squishy-blind-box-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogDreamPainting151Vol1ReleaseNewsRoute =
@@ -2015,6 +2022,7 @@ export interface FileRoutesByFullPath {
   '/blog/collect-151-set-guide': typeof BlogCollect151SetGuideRoute
   '/blog/collect-151-surprise-release-news': typeof BlogCollect151SurpriseReleaseNewsRoute
   '/blog/day-night-gift-box-release-news': typeof BlogDayNightGiftBoxReleaseNewsRoute
+  '/blog/ditto-squishy-blind-box-release-news': typeof BlogDittoSquishyBlindBoxReleaseNewsRoute
   '/blog/dream-painting-151-vol-1-release-news': typeof BlogDreamPainting151Vol1ReleaseNewsRoute
   '/blog/dream-painting-water-vol-2-release-news': typeof BlogDreamPaintingWaterVol2ReleaseNewsRoute
   '/blog/dynamax-clash-flame-card-origins': typeof BlogDynamaxClashFlameCardOriginsRoute
@@ -2303,6 +2311,7 @@ export interface FileRoutesByTo {
   '/blog/collect-151-set-guide': typeof BlogCollect151SetGuideRoute
   '/blog/collect-151-surprise-release-news': typeof BlogCollect151SurpriseReleaseNewsRoute
   '/blog/day-night-gift-box-release-news': typeof BlogDayNightGiftBoxReleaseNewsRoute
+  '/blog/ditto-squishy-blind-box-release-news': typeof BlogDittoSquishyBlindBoxReleaseNewsRoute
   '/blog/dream-painting-151-vol-1-release-news': typeof BlogDreamPainting151Vol1ReleaseNewsRoute
   '/blog/dream-painting-water-vol-2-release-news': typeof BlogDreamPaintingWaterVol2ReleaseNewsRoute
   '/blog/dynamax-clash-flame-card-origins': typeof BlogDynamaxClashFlameCardOriginsRoute
@@ -2592,6 +2601,7 @@ export interface FileRoutesById {
   '/blog/collect-151-set-guide': typeof BlogCollect151SetGuideRoute
   '/blog/collect-151-surprise-release-news': typeof BlogCollect151SurpriseReleaseNewsRoute
   '/blog/day-night-gift-box-release-news': typeof BlogDayNightGiftBoxReleaseNewsRoute
+  '/blog/ditto-squishy-blind-box-release-news': typeof BlogDittoSquishyBlindBoxReleaseNewsRoute
   '/blog/dream-painting-151-vol-1-release-news': typeof BlogDreamPainting151Vol1ReleaseNewsRoute
   '/blog/dream-painting-water-vol-2-release-news': typeof BlogDreamPaintingWaterVol2ReleaseNewsRoute
   '/blog/dynamax-clash-flame-card-origins': typeof BlogDynamaxClashFlameCardOriginsRoute
@@ -2882,6 +2892,7 @@ export interface FileRouteTypes {
     | '/blog/collect-151-set-guide'
     | '/blog/collect-151-surprise-release-news'
     | '/blog/day-night-gift-box-release-news'
+    | '/blog/ditto-squishy-blind-box-release-news'
     | '/blog/dream-painting-151-vol-1-release-news'
     | '/blog/dream-painting-water-vol-2-release-news'
     | '/blog/dynamax-clash-flame-card-origins'
@@ -3170,6 +3181,7 @@ export interface FileRouteTypes {
     | '/blog/collect-151-set-guide'
     | '/blog/collect-151-surprise-release-news'
     | '/blog/day-night-gift-box-release-news'
+    | '/blog/ditto-squishy-blind-box-release-news'
     | '/blog/dream-painting-151-vol-1-release-news'
     | '/blog/dream-painting-water-vol-2-release-news'
     | '/blog/dynamax-clash-flame-card-origins'
@@ -3458,6 +3470,7 @@ export interface FileRouteTypes {
     | '/blog/collect-151-set-guide'
     | '/blog/collect-151-surprise-release-news'
     | '/blog/day-night-gift-box-release-news'
+    | '/blog/ditto-squishy-blind-box-release-news'
     | '/blog/dream-painting-151-vol-1-release-news'
     | '/blog/dream-painting-water-vol-2-release-news'
     | '/blog/dynamax-clash-flame-card-origins'
@@ -3747,6 +3760,7 @@ export interface RootRouteChildren {
   BlogCollect151SetGuideRoute: typeof BlogCollect151SetGuideRoute
   BlogCollect151SurpriseReleaseNewsRoute: typeof BlogCollect151SurpriseReleaseNewsRoute
   BlogDayNightGiftBoxReleaseNewsRoute: typeof BlogDayNightGiftBoxReleaseNewsRoute
+  BlogDittoSquishyBlindBoxReleaseNewsRoute: typeof BlogDittoSquishyBlindBoxReleaseNewsRoute
   BlogDreamPainting151Vol1ReleaseNewsRoute: typeof BlogDreamPainting151Vol1ReleaseNewsRoute
   BlogDreamPaintingWaterVol2ReleaseNewsRoute: typeof BlogDreamPaintingWaterVol2ReleaseNewsRoute
   BlogDynamaxClashFlameCardOriginsRoute: typeof BlogDynamaxClashFlameCardOriginsRoute
@@ -4596,6 +4610,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/day-night-gift-box-release-news'
       fullPath: '/blog/day-night-gift-box-release-news'
       preLoaderRoute: typeof BlogDayNightGiftBoxReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/ditto-squishy-blind-box-release-news': {
+      id: '/blog/ditto-squishy-blind-box-release-news'
+      path: '/blog/ditto-squishy-blind-box-release-news'
+      fullPath: '/blog/ditto-squishy-blind-box-release-news'
+      preLoaderRoute: typeof BlogDittoSquishyBlindBoxReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/dream-painting-151-vol-1-release-news': {
@@ -6059,6 +6080,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogCollect151SurpriseReleaseNewsRoute:
     BlogCollect151SurpriseReleaseNewsRoute,
   BlogDayNightGiftBoxReleaseNewsRoute: BlogDayNightGiftBoxReleaseNewsRoute,
+  BlogDittoSquishyBlindBoxReleaseNewsRoute:
+    BlogDittoSquishyBlindBoxReleaseNewsRoute,
   BlogDreamPainting151Vol1ReleaseNewsRoute:
     BlogDreamPainting151Vol1ReleaseNewsRoute,
   BlogDreamPaintingWaterVol2ReleaseNewsRoute:
