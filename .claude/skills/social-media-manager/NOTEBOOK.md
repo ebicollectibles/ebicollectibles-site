@@ -88,6 +88,17 @@ guides); Chinese Exclusive of the day with a question hook.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-10 · Owner: "Change ig up a but now go with question answr question
+  answer back n forth however many time you need ... do research into this
+  method then apply it". Research (practitioner guides, not official): a real
+  information gap beats a rhetorical question; each answer should open the
+  next question (stacked open loops); keep the text big because most Reels
+  are watched muted; ask viewers to comment their pick. Built the Q&A deck
+  (`qa()` in render-hype.js, chat bubbles: Q left, A right in the accent
+  colour; build/make-qa.sh plays Q for 1.8s and A for 2.8s). First one: "Slim or
+  jumbo" Q&A Reel, IG 12/10 09:00 PT. Measure it against the slim or jumbo
+  slideshow Reel (136 views).
+
 - 2026-12-08 · The owner has been silent 3 days. While nothing is posting,
   keep daily review messages to one line so they don't turn into noise.
 
