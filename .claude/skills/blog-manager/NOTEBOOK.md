@@ -837,3 +837,49 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   Welcome Back Pikachu 1/1 086000CN (draft written), Mega Moncolle line (Mega Garchomp, Blaziken, Ampharos, Mawile, Altaria, Gengar,
   Mewtwo X/Y, Absol, Lucario, Gyarados, Charizard Y, Blastoise, Venusaur, Rayquaza), Moncolle Volt Tackle ship 088707CN, Moncolle
   Friendly House bag 994411, Dynamax Band 2026 075974CN, talking companion Pikachu plush 937562/996859, Fluffy Hug Pikachu 996866CN.
+
+## Draft: takara-tomy-china-pokemon-30th-anniversary-toys (2026-12-10, drafts only, not committed)
+- Title: Takara Tomy China’s Pokémon 30th Lineup: Singing Pikachu, Pikachu 1/1 and Bulbasaur, Charmander, Squirtle. Tag 'New release',
+  date 2026-12-10, no blog_post_status row. Route added to routeTree.gen.ts by hand (same blocks as the 1/1 post).
+- 30th items on tomy.cn (all 119 Pokémon items across 24pokemonmc/25pokemonplush/26pokemonothers checked): 088110CN Singing Pikachu
+  (plastic, 4+, box 88x40x88 mm, Vietnam), 996347CN Moncolle Kanto set (Bulbasaur, Charmander, Squirtle; plastic, 4+, 170x70x55 mm,
+  Vietnam), 086000CN Pikachu 1/1, and 996866CN 绒绒捧捧皮卡丘 = Poké-fuwa (no 30周年 in the CN name, but its CN box carries the 30th logo
+  and tomy.cn uses the JP てのひらピカチュウ ぽけふわ promo image; JP 30th page lists Poké-fuwa). Only these carry 30th labelling.
+- Japanese originals (takaratomy.co.jp pokemon_30th, moncolle_ex/lineup/pokemon_30th/{pikachu_selection,utau_pikachu,001}): うたうピカチュウ
+  Apr 18, 2026 (Pikachu Selection, 9 Pikachu, last つづく Dec 5, 2026; えらぶ date conflicts 11/14 vs 11/21 so not stated); モンコレ旅立ちの3匹
+  セット カントー地方 Feb 28, 2026 (9 regions); Evolution Set Kanto + Legendary Sets Johto to Paldea dated early Dec 2026 (Japan only).
+  English names from Takara Tomy Asia (086000, 996347, 088158 Sleeping Pikachu). No China release dates anywhere official: none stated.
+- "Also new (not 30th)" section: talking companion plush 937562/996859 (JP box おうちにポケモン PIKACHU; photos also show Eevee), Moncolle
+  Friendly House Bag 994411 (JP なかよしおへやバッグ ピカチュウ), Captain Pikachu shoulder plush 956518 (JP original not confirmed).
+  Left out: Dynamax Band 2026 075974CN (Mezastar accessory, not Pikachu), Moncolle Brave Asagi ship 088707CN, 宝可摸摸乐 075110CN.
+- Competitors: short news (singing figure, 715 yen, Apr 18), retailer listings, Takara Tomy press release. None covers China versions,
+  item numbers, all nine Pikachu Selection poses, "does it sing" or the Kanto trio names. Post adds all of these.
+- Images (official tomy.cn and takaratomy.co.jp images; cut-outs with transparency): takara-tomy-china-30th-{singing-pikachu,
+  singing-pikachu-box,singing-pikachu-scene,pikachu-selection-nine,kanto-trio,kanto-box,pokefuwa-box,companion-plush,friendly-house-bag,
+  captain-pikachu}-v1.webp; reuses welcome-back-pikachu-front-v1 and -pokefuwa-v2. CN box photos are 800px (largest on tomy.cn).
+  Banner takara-tomy-china-pokemon-30th-hero-v1 (+ -800, share jpg): Singing Pikachu front, Bulbasaur/Squirtle mirrored pair, Charmander
+  tucked behind. Scripts and sources in scratchpad tomy30/ (tools/banner.py copy of jpban, cfg.json). tsc, vitest pass.
+- Links: 4 live 30th posts, the 1/1 draft, and the Mega Moncolle draft.
+- Owner decisions: turn live; keep or drop the "also new" section; stock any of these.
+
+## Draft: takara-tomy-mega-evolution-moncolle-figures-release-news (2026-12-10, owner: "make em nice")
+- Mega Evolution Moncolle in China, DRAFT (no blog_post_status row), tag 'New release', date 2026-12-10. Not committed.
+  Title "Mega Evolution Moncolle: All 17 Takara Tomy Mega Figures in China, From Mega Charizard X to Mega Rayquaza".
+- Official sources: tomy.cn category 24pokemonmc + all 17 Mega item pages (item no., 塑胶, 4岁+, box, 越南, Tmall flagship link,
+  photo height captions); Takara Tomy Japan lineup page products/pokemon/moncolle_ex/lineup/megashinka/ ("メガシンカ モンコレ 大集合",
+  20 figures, transparent 640x580 PNGs, Mega Evolution definition); Pokémon Center Online pages per JAN (JAN = 4904810 + Chinese item
+  no., all 17 match; Japan dates, sizes, PVC, Vietnam, Moncolle description); legends.pokemon.com (Z-A, Oct 16, 2025, Lumiose City).
+- China list (17): Mega line Charizard Y 933120, Mewtwo X 955696, Mewtwo Y 955665, Rayquaza 933144, Gengar 955658, Lucario 955672,
+  Garchomp 096382, Blaziken 096399, Gyarados 955689, Venusaur 952466, Blastoise 952473, Absol 955641, Mawile 990765, Ampharos 990772,
+  Altaria 990789; MS line MS-51 Charizard X 912088, MS-07 Garchomp 911715. Tmall-exclusive badge (天猫限定贩卖品) on Lucario,
+  Gyarados, Mewtwo X photos. Heights from China captions; Japan differs on Charizard Y (7.5 vs 6), Venusaur (5 vs 5.5), MS (3-4 vs 4.5).
+- Japan-only (not on tomy.cn as of Dec 10): Charizard X 990109, Tyranitar 990758, Gardevoir 982685, Yellow Mega Lucario 982715,
+  Sableye 990086, Black Mega Rayquaza 096412, Dragonite 075264 (Jul 25, 2026), Raichu X 075271 / Y 075288 (Sep 26, 2026),
+  Lucario Z 075295 (Nov 21, 2026).
+- Left out: prices, any China release date (none official), MS-51/MS-07 Japan dates (PCO dates may be reissue listings), Tmall stock.
+- Images: mega-moncolle-<name>-v1.webp (27 figures, transparent; 22 from Takara Tomy Japan PNGs, MS-51/MS-07 cut from tomy.cn 800px
+  white shots, 5 Japan-only cut from PCO 750/1100px), plus box-gengar, mawile-scene, tmall-lucario photos (tomy.cn, 800px).
+  Banner mega-evolution-moncolle-release-hero-v1 (+ -800, share JPG): Mega Rayquaza behind mirrored Charizard X (MS-51) / Charizard Y,
+  pill NEW RELEASE, label MAINLAND CHINA, meta MAKER / SERIES / MEGA FIGURES. Scripts and sources in scratchpad megamc/.
+- Route registered by hand in src/routeTree.gen.ts. tsc and vitest pass.
+- Owner decisions: label MAINLAND CHINA vs SIMPLIFIED CHINESE; stock any Mega Moncolle; turn live.

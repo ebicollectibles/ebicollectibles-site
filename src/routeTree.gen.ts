@@ -211,6 +211,8 @@ import { Route as BlogStellarCrystalCardOriginsRouteImport } from './routes/blog
 import { Route as BlogStellarCrystalReleaseNewsRouteImport } from './routes/blog/stellar-crystal-release-news'
 import { Route as BlogStellarCrystalSetGuideRouteImport } from './routes/blog/stellar-crystal-set-guide'
 import { Route as BlogStormEmeraldaReleaseNewsRouteImport } from './routes/blog/storm-emeralda-release-news'
+import { Route as BlogTakaraTomyChinaPokemon30thAnniversaryToysRouteImport } from './routes/blog/takara-tomy-china-pokemon-30th-anniversary-toys'
+import { Route as BlogTakaraTomyMegaEvolutionMoncolleFiguresReleaseNewsRouteImport } from './routes/blog/takara-tomy-mega-evolution-moncolle-figures-release-news'
 import { Route as BlogTeamRocketBriefcaseReleaseNewsRouteImport } from './routes/blog/team-rocket-briefcase-release-news'
 import { Route as BlogTerastalGatheringCardOriginsRouteImport } from './routes/blog/terastal-gathering-card-origins'
 import { Route as BlogTerastalGatheringReleaseNewsRouteImport } from './routes/blog/terastal-gathering-release-news'
@@ -1449,6 +1451,18 @@ const BlogStormEmeraldaReleaseNewsRoute =
     path: '/blog/storm-emeralda-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogTakaraTomyChinaPokemon30thAnniversaryToysRoute =
+  BlogTakaraTomyChinaPokemon30thAnniversaryToysRouteImport.update({
+    id: '/blog/takara-tomy-china-pokemon-30th-anniversary-toys',
+    path: '/blog/takara-tomy-china-pokemon-30th-anniversary-toys',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogTakaraTomyMegaEvolutionMoncolleFiguresReleaseNewsRoute =
+  BlogTakaraTomyMegaEvolutionMoncolleFiguresReleaseNewsRouteImport.update({
+    id: '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news',
+    path: '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogTeamRocketBriefcaseReleaseNewsRoute =
   BlogTeamRocketBriefcaseReleaseNewsRouteImport.update({
     id: '/blog/team-rocket-briefcase-release-news',
@@ -2144,6 +2158,8 @@ export interface FileRoutesByFullPath {
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
   '/blog/stellar-crystal-set-guide': typeof BlogStellarCrystalSetGuideRoute
   '/blog/storm-emeralda-release-news': typeof BlogStormEmeraldaReleaseNewsRoute
+  '/blog/takara-tomy-china-pokemon-30th-anniversary-toys': typeof BlogTakaraTomyChinaPokemon30thAnniversaryToysRoute
+  '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news': typeof BlogTakaraTomyMegaEvolutionMoncolleFiguresReleaseNewsRoute
   '/blog/team-rocket-briefcase-release-news': typeof BlogTeamRocketBriefcaseReleaseNewsRoute
   '/blog/terastal-gathering-card-origins': typeof BlogTerastalGatheringCardOriginsRoute
   '/blog/terastal-gathering-release-news': typeof BlogTerastalGatheringReleaseNewsRoute
@@ -2435,6 +2451,8 @@ export interface FileRoutesByTo {
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
   '/blog/stellar-crystal-set-guide': typeof BlogStellarCrystalSetGuideRoute
   '/blog/storm-emeralda-release-news': typeof BlogStormEmeraldaReleaseNewsRoute
+  '/blog/takara-tomy-china-pokemon-30th-anniversary-toys': typeof BlogTakaraTomyChinaPokemon30thAnniversaryToysRoute
+  '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news': typeof BlogTakaraTomyMegaEvolutionMoncolleFiguresReleaseNewsRoute
   '/blog/team-rocket-briefcase-release-news': typeof BlogTeamRocketBriefcaseReleaseNewsRoute
   '/blog/terastal-gathering-card-origins': typeof BlogTerastalGatheringCardOriginsRoute
   '/blog/terastal-gathering-release-news': typeof BlogTerastalGatheringReleaseNewsRoute
@@ -2727,6 +2745,8 @@ export interface FileRoutesById {
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
   '/blog/stellar-crystal-set-guide': typeof BlogStellarCrystalSetGuideRoute
   '/blog/storm-emeralda-release-news': typeof BlogStormEmeraldaReleaseNewsRoute
+  '/blog/takara-tomy-china-pokemon-30th-anniversary-toys': typeof BlogTakaraTomyChinaPokemon30thAnniversaryToysRoute
+  '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news': typeof BlogTakaraTomyMegaEvolutionMoncolleFiguresReleaseNewsRoute
   '/blog/team-rocket-briefcase-release-news': typeof BlogTeamRocketBriefcaseReleaseNewsRoute
   '/blog/terastal-gathering-card-origins': typeof BlogTerastalGatheringCardOriginsRoute
   '/blog/terastal-gathering-release-news': typeof BlogTerastalGatheringReleaseNewsRoute
@@ -3020,6 +3040,8 @@ export interface FileRouteTypes {
     | '/blog/stellar-crystal-release-news'
     | '/blog/stellar-crystal-set-guide'
     | '/blog/storm-emeralda-release-news'
+    | '/blog/takara-tomy-china-pokemon-30th-anniversary-toys'
+    | '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news'
     | '/blog/team-rocket-briefcase-release-news'
     | '/blog/terastal-gathering-card-origins'
     | '/blog/terastal-gathering-release-news'
@@ -3311,6 +3333,8 @@ export interface FileRouteTypes {
     | '/blog/stellar-crystal-release-news'
     | '/blog/stellar-crystal-set-guide'
     | '/blog/storm-emeralda-release-news'
+    | '/blog/takara-tomy-china-pokemon-30th-anniversary-toys'
+    | '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news'
     | '/blog/team-rocket-briefcase-release-news'
     | '/blog/terastal-gathering-card-origins'
     | '/blog/terastal-gathering-release-news'
@@ -3602,6 +3626,8 @@ export interface FileRouteTypes {
     | '/blog/stellar-crystal-release-news'
     | '/blog/stellar-crystal-set-guide'
     | '/blog/storm-emeralda-release-news'
+    | '/blog/takara-tomy-china-pokemon-30th-anniversary-toys'
+    | '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news'
     | '/blog/team-rocket-briefcase-release-news'
     | '/blog/terastal-gathering-card-origins'
     | '/blog/terastal-gathering-release-news'
@@ -3894,6 +3920,8 @@ export interface RootRouteChildren {
   BlogStellarCrystalReleaseNewsRoute: typeof BlogStellarCrystalReleaseNewsRoute
   BlogStellarCrystalSetGuideRoute: typeof BlogStellarCrystalSetGuideRoute
   BlogStormEmeraldaReleaseNewsRoute: typeof BlogStormEmeraldaReleaseNewsRoute
+  BlogTakaraTomyChinaPokemon30thAnniversaryToysRoute: typeof BlogTakaraTomyChinaPokemon30thAnniversaryToysRoute
+  BlogTakaraTomyMegaEvolutionMoncolleFiguresReleaseNewsRoute: typeof BlogTakaraTomyMegaEvolutionMoncolleFiguresReleaseNewsRoute
   BlogTeamRocketBriefcaseReleaseNewsRoute: typeof BlogTeamRocketBriefcaseReleaseNewsRoute
   BlogTerastalGatheringCardOriginsRoute: typeof BlogTerastalGatheringCardOriginsRoute
   BlogTerastalGatheringReleaseNewsRoute: typeof BlogTerastalGatheringReleaseNewsRoute
@@ -5402,6 +5430,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogStormEmeraldaReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/takara-tomy-china-pokemon-30th-anniversary-toys': {
+      id: '/blog/takara-tomy-china-pokemon-30th-anniversary-toys'
+      path: '/blog/takara-tomy-china-pokemon-30th-anniversary-toys'
+      fullPath: '/blog/takara-tomy-china-pokemon-30th-anniversary-toys'
+      preLoaderRoute: typeof BlogTakaraTomyChinaPokemon30thAnniversaryToysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news': {
+      id: '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news'
+      path: '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news'
+      fullPath: '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news'
+      preLoaderRoute: typeof BlogTakaraTomyMegaEvolutionMoncolleFiguresReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/team-rocket-briefcase-release-news': {
       id: '/blog/team-rocket-briefcase-release-news'
       path: '/blog/team-rocket-briefcase-release-news'
@@ -6274,6 +6316,10 @@ const rootRouteChildren: RootRouteChildren = {
   BlogStellarCrystalReleaseNewsRoute: BlogStellarCrystalReleaseNewsRoute,
   BlogStellarCrystalSetGuideRoute: BlogStellarCrystalSetGuideRoute,
   BlogStormEmeraldaReleaseNewsRoute: BlogStormEmeraldaReleaseNewsRoute,
+  BlogTakaraTomyChinaPokemon30thAnniversaryToysRoute:
+    BlogTakaraTomyChinaPokemon30thAnniversaryToysRoute,
+  BlogTakaraTomyMegaEvolutionMoncolleFiguresReleaseNewsRoute:
+    BlogTakaraTomyMegaEvolutionMoncolleFiguresReleaseNewsRoute,
   BlogTeamRocketBriefcaseReleaseNewsRoute:
     BlogTeamRocketBriefcaseReleaseNewsRoute,
   BlogTerastalGatheringCardOriginsRoute: BlogTerastalGatheringCardOriginsRoute,
