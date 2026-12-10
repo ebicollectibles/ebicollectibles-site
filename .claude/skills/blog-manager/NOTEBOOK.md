@@ -622,7 +622,7 @@ stamp rally section, storage size, fuller merch list, 3 new FAQs, new excerpt an
 
 ## Owner decisions 2026-12-08 ("coin bag title yes, also for the rest do whats best")
 - Coin bag post keeps the title "Chinese Destined Rivals Coin Bag" (draft).
-- Live edit (owner-approved): chasing-glory-release-news coin set section now says 5 featured holos are RR and the other 25
+- Live edit (owner-approved; coin bag link added 2026-12-10 after it went live): chasing-glory-release-news coin set section now says 5 featured holos are RR and the other 25
   come as Poké Ball or Master Ball pattern holos at 99:1 (official pokemon.cn/tcg/product/20012.html). TODO when the coin bag
   post goes live: add a link to it from that section (not before: no links from live posts to drafts).
 - Mega Mawile ex 237 goes into chinese-exclusives.ts only when CM1C gets its set data file + set page at launch (the list
