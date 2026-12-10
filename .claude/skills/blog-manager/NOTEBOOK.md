@@ -832,3 +832,8 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - 2026-12-10 owner: "sold in china tho is a fact". Confirmed on Takara Tomy China's official site (tomy.cn/pokemon/item/25pokemonplush/pm086000cn):
   宝可梦 30周年纪念 欢迎回来！皮卡丘1/1等身大, item 086000CN, Tmall flagship link, fabric super-soft sheared plush, 100% polyester fill,
   box 280x400x290 mm. Post corrected: no more "Japan-only"; Japanese origin kept. China launch date (Mar 27, 2026 per news) NOT stated: not official.
+- 2026-12-10 Takara Tomy China (tomy.cn/pokemon_item/{24pokemonmc,25pokemonplush,26pokemonothers}) Pokémon lineup checked; the site lists
+  no release dates (newest first). Recent/30th items worth posts: 30th Singing Pikachu 088110CN, 30th Moncolle starter 3-pack 996347CN,
+  Welcome Back Pikachu 1/1 086000CN (draft written), Mega Moncolle line (Mega Garchomp, Blaziken, Ampharos, Mawile, Altaria, Gengar,
+  Mewtwo X/Y, Absol, Lucario, Gyarados, Charizard Y, Blastoise, Venusaur, Rayquaza), Moncolle Volt Tackle ship 088707CN, Moncolle
+  Friendly House bag 994411, Dynamax Band 2026 075974CN, talking companion Pikachu plush 937562/996859, Fluffy Hug Pikachu 996866CN.
