@@ -13,8 +13,8 @@ const post = BLOG_POSTS.find((p) => p.slug === 'collect-151-hope-release-news')!
 
 // Collect 151 is one 192-card list released four times (Journey, Hope,
 // Surprise, Gathering). This post is the Hope release. Facts are from
-// Pokémon China's announcement of March 16, 2025 (pokemon.cn) and our card list; Hope's own cards
-// match the per-release Chen Cards pages behind /sets/chinese/collect-151-hope.
+// Pokémon China's announcement of March 16, 2025 (pokemon.cn/tcg/product/15541.html), the printed
+// cards and our card list; Hope's own card matches the per-release card list behind /sets/chinese/collect-151-hope.
 const cardImg = (n: string) => `${R2_IMAGE_HOST}/Chinese/Collect%20151/Cards/0${n}.webp`
 const PACK = `${SITE_URL}/assets/sets/packs/collect-151-hope.webp`
 
@@ -100,6 +100,10 @@ const FAQ = [
     q: 'Does Hope have a Special Art Rare of its own?',
     a: 'No. The three Special Art Rares are in Surprise (Alakazam ex and Mew ex) and Gathering (Zapdos ex).',
   },
+  {
+    q: 'Is Collect 151: Hope also sold under other names?',
+    a: 'Yes. The set has no official English name, so shops translate it differently. Chinese 151 Hope, Collection 151 Hope and 151C Hope all mean this release, 收集啦151 望.',
+  },
 ]
 
 export const Route = createFileRoute('/blog/collect-151-hope-release-news')({
@@ -165,7 +169,7 @@ function Collect151HopeReleasePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Collect 151: Hope released on April 18, 2025, the second of four Collect 151 releases. It has the same card list as Journey, Psyduck and Pikachu on the pack, a new Pikachu Art Rare, and more Water, Dragon and Colorless pattern holos."
+        lede="Psyduck and Pikachu front Collect 151: Hope, out April 18, 2025, with Squirtle, Eevee and Jigglypuff on the pack around them. It keeps the full Kanto list, Charizard ex and the gold Mew ex included, adds a Pikachu and Psyduck Art Rare of its own, and turns up more Water, Dragon and Colorless pattern holos."
         cta={{
           heading: 'Collect 151: Hope',
           body: 'See every card on the full card list, or read the set guide for all four releases.',
@@ -261,20 +265,20 @@ function Collect151HopeReleasePost() {
         <BuyStrip />
 
         <h2 id="products">Products with Hope packs</h2>
-        <p>Pokémon China announced these products with Hope packs inside:</p>
+        <p>Pokémon China announced these products alongside Hope. The coin sets have Hope packs inside:</p>
         <ul>
           <li>
-            <strong>Collect 151 coin sets: Hope (<Zh>收集啦151硬币套装 望</Zh>):</strong> 139 versions, one for each Pokémon in the set that is not an ex. Each has a Poké Ball pattern holo of its Pokémon (1 in 100 is the Master Ball pattern instead), a coin of the same Pokémon (1 in 100 is the hidden version), and three 5-card Hope packs.
+            <strong>Collect 151 coin sets: Hope (<Zh>收集啦151硬币套装 望</Zh>):</strong> 139 versions, one for each Pokémon in the set that is not an ex. Each has a Poké Ball pattern holo of its Pokémon (1 in 100 is the Master Ball pattern instead), a coin of the same Pokémon in one of three regular finishes or the hidden one (1 in 100), and three 5-card Hope packs.
           </li>
           <li>
-            <strong>Collect 151 ex coin sets: Hope (<Zh>收集啦151硬币套装ex 望</Zh>):</strong> 12 versions, one for each Pokémon ex. Each has a holo of its Pokémon ex, a coin, three 5-card Hope packs and one 20-card Hope pack.
+            <strong>Collect 151 ex coin sets: Hope (<Zh>收集啦151硬币套装ex 望</Zh>):</strong> 12 versions, one for each Pokémon ex. Each has a holo of its Pokémon ex (1 in 100 is a special illustration version instead), a coin, three 5-card Hope packs and one 20-card Hope pack.
           </li>
           <li>
-            <strong>Pokémon coin album: Collect 151 (<Zh>宝可梦硬币收藏册 收集啦151</Zh>):</strong> A PU leather album with Pikachu on the cover and 165 coin slots over 11 pages.
+            <strong>Pokémon coin album: Collect 151 (<Zh>宝可梦硬币收藏册 收集啦151</Zh>):</strong> A PU leather album with Pikachu on the cover and 165 coin slots over 11 pages. It holds coins only, no packs.
           </li>
         </ul>
         <p>
-          Hope packs also come in products we have covered: the <Link to="/blog/journey-gift-boxes-release-news">Journey gift boxes</Link>, with three 20-card Hope packs in each box; the <Link to="/blog/collect-151-first-partner-display-sets-release-news">Collect 151 First Partner display sets</Link>, with one Journey, one Hope and one Surprise pack.
+          Hope packs also come in products we have covered: the <Link to="/blog/journey-gift-boxes-release-news">Journey gift boxes</Link>, with three 20-card Hope packs in each box, and the <Link to="/blog/collect-151-first-partner-display-sets-release-news">Collect 151 First Partner display sets</Link>, with one Journey, one Hope and one Surprise pack.
         </p>
 
         <h2 id="chase">The top cards in every release</h2>
@@ -312,7 +316,8 @@ function Collect151HopeReleasePost() {
           </table>
         </div>
         <p>
-          The <Link to="/sets/chinese/collect-151-hope">Collect 151: Hope card list</Link> shows every card.
+          The <Link to="/sets/chinese/collect-151-hope">Collect 151: Hope card list</Link> shows every card. For where Collect 151
+          sits among the other Chinese sets, see <Link to="/blog/chinese-pokemon-sets-in-order">Chinese Pokémon sets in order</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>
@@ -324,6 +329,13 @@ function Collect151HopeReleasePost() {
             </details>
           ))}
         </div>
+
+        <h2 id="our-take">Our take</h2>
+        <p>
+          Hope is the release for Water, Dragon and Colorless pattern holo collectors, and for anyone who wants the Pikachu and
+          Psyduck Art Rare. Everything else in the shared list, from Charizard ex to the gold Mew ex, pulls the same as in any other
+          release. If the Mew ex Special Art Rare is the goal, Surprise is the release to open.
+        </p>
       </BlogPostLayout>
     </>
   )

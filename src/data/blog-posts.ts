@@ -52,7 +52,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'Why live streamers on Whatnot and TikTok rip and give away Chinese Gem Packs, Gem Vol. 6 above all: a hit in every pack, all-holo cards, fast reveals and a Chinese Exclusive Applin chase. What viewers get, and how streamers run them.',
     seoTitle: 'Why Whatnot & TikTok Streamers Open Chinese Gem Packs',
     seoDescription:
-      'Why Whatnot and TikTok Live streamers rip and give away Chinese Gem Pack Vol. 6: a hit in every pack, all holo, the Applin chase, odds and what viewers get.',
+      'Why Whatnot and TikTok streamers rip and give away Chinese Gem Pack Vol. 6: a hit in every pack, all holo, the Applin chase, odds and what viewers get.',
     tag: 'Collecting guide',
     date: '2026-12-02',
     heroImage: `${SITE_URL}/assets/blog/why-streamers-open-gem-packs-hero.webp`,
@@ -878,12 +878,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'collect-151-journey-release-news',
     path: '/blog/collect-151-journey-release-news',
-    title: 'Collect 151: Journey Is Here: All 151 Kanto Pokémon and a Pikachu Art Rare',
+    title: 'Collect 151 Journey Is Here: Pikachu, Mew and All 151 Kanto Pokémon in Chinese',
     excerpt:
-      'Collect 151: Journey is the first of four Collect 151 releases. It brings the 151 original Kanto Pokémon to Simplified Chinese in Pokédex order, with Pikachu on the pack and its own Pikachu Art Rare.',
-    seoTitle: 'Pokémon Collect 151: Journey (151C): Release Info & Pikachu AR',
+      'Pikachu, Charizard, Mew and every original Kanto Pokémon in Simplified Chinese. Collect 151: Journey opened the set on January 17, 2025, with a running Pikachu Art Rare that no other release has.',
+    seoTitle: 'Chinese Collect 151 Journey (151C): Pikachu AR & Release Info',
     seoDescription:
-      'Chinese Pokémon TCG Collect 151: Journey (151C), out January 17, 2025: all 151 Kanto Pokémon, Mew ex, Shiny cards and the Journey Pikachu Art Rare.',
+      'Chinese Pokémon TCG Collect 151 Journey (151C), out January 17, 2025: all 151 Kanto Pokémon, Charizard ex, the gold Mew ex and the Journey Pikachu AR.',
     tag: 'New release',
     date: '2025-01-17',
     heroImage: `${SITE_URL}/assets/blog/collect-151-journey-release-hero-v1.webp`,
@@ -894,12 +894,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'collect-151-hope-release-news',
     path: '/blog/collect-151-hope-release-news',
-    title: 'Collect 151: Hope Is Here: A Second Pikachu Art Rare and More Water, Dragon and Colorless Holos',
+    title: 'Collect 151 Hope Is Here: A Pikachu and Psyduck Art Rare and More Water, Dragon and Colorless Holos',
     excerpt:
-      'Collect 151: Hope is the second Collect 151 release, with Psyduck and Pikachu on the pack. It has the same card list as Journey, a new Pikachu Art Rare, and more Water, Dragon and Colorless pattern holos.',
-    seoTitle: 'Pokémon Collect 151: Hope (151C): Release Info & Pikachu AR',
+      'Psyduck and Pikachu lead Collect 151: Hope, with Squirtle, Eevee and Jigglypuff on the pack. Same 192-card list as Journey, a Pikachu and Psyduck Art Rare of its own, and more Water, Dragon and Colorless pattern holos.',
+    seoTitle: 'Chinese Collect 151 Hope (151C): Pikachu AR & Release Info',
     seoDescription:
-      'Chinese Pokémon TCG Collect 151: Hope (151C), out April 18, 2025: the Hope Pikachu Art Rare, boosted pattern holo types, coin sets and pack sizes.',
+      'Chinese Pokémon TCG Collect 151 Hope (151C), out April 18, 2025: the Pikachu and Psyduck Art Rare, boosted Water, Dragon and Colorless holos and coin sets.',
     tag: 'New release',
     date: '2025-04-18',
     heroImage: `${SITE_URL}/assets/blog/collect-151-hope-release-hero-v1.webp`,
@@ -910,12 +910,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'collect-151-surprise-release-news',
     path: '/blog/collect-151-surprise-release-news',
-    title: 'Collect 151: Surprise Is Here: Mew ex and Alakazam ex Special Art Rares and a Gengar Pikachu',
+    title: 'Collect 151 Surprise Is Here: The Bubble Mew ex, Alakazam ex and a Gengar Pikachu',
     excerpt:
-      'Collect 151: Surprise is the third Collect 151 release, with Gengar and Pikachu on the pack. It has three cards of its own: a Pikachu Art Rare and the Mew ex and Alakazam ex Special Art Rares.',
-    seoTitle: 'Pokémon Collect 151: Surprise (151C): Mew ex SAR & Release Info',
+      'Mew ex, Alakazam ex and a Pikachu hiding from Gengar. Collect 151: Surprise holds three cards no other release has, including the Bubble Mew ex Special Art Rare, plus more Grass, Psychic and Darkness pattern holos.',
+    seoTitle: 'Chinese Collect 151 Surprise (151C): Bubble Mew ex SAR & Info',
     seoDescription:
-      'Chinese Pokémon TCG Collect 151: Surprise (151C), out July 18, 2025: the Mew ex and Alakazam ex Special Art Rares, a Pikachu Art Rare and pack sizes.',
+      'Chinese Pokémon TCG Collect 151 Surprise (151C), out July 18, 2025: the Bubble Mew ex and Alakazam ex Special Art Rares and the Gengar Pikachu Art Rare.',
     tag: 'New release',
     date: '2025-07-18',
     heroImage: `${SITE_URL}/assets/blog/collect-151-surprise-release-hero-v1.webp`,
@@ -926,12 +926,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'collect-151-gathering-release-news',
     path: '/blog/collect-151-gathering-release-news',
-    title: 'Collect 151: Gathering Is Here: A Zapdos ex Special Art Rare and the Last Pikachu Art Rare',
+    title: 'Collect 151 Gathering Is Here: A Zapdos ex Special Art Rare and the Last Pikachu Art Rare',
     excerpt:
-      'Collect 151: Gathering is the fourth and last Collect 151 release, with Pikachu, Vulpix and Cubone on the pack. Its own cards are a Pikachu Art Rare and the Zapdos ex Special Art Rare.',
-    seoTitle: 'Pokémon Collect 151: Gathering (151C): Zapdos ex SAR & Release Info',
+      'Zapdos ex and a crowd of Pikachu close out Collect 151. Gathering has the Zapdos ex Special Art Rare and the last Pikachu Art Rare, with Vulpix and Cubone on the pack and more Fire, Lightning and Fighting pattern holos.',
+    seoTitle: 'Chinese Collect 151 Gathering (151C): Zapdos ex SAR & Info',
     seoDescription:
-      'Chinese Pokémon TCG Collect 151: Gathering (151C), out October 17, 2025: the Zapdos ex Special Art Rare, the last Pikachu Art Rare and boosted holo types.',
+      'Chinese Pokémon TCG Collect 151 Gathering (151C), out October 17, 2025: the Zapdos ex Special Art Rare, the last Pikachu Art Rare and boosted holo types.',
     tag: 'New release',
     date: '2025-10-17',
     heroImage: `${SITE_URL}/assets/blog/collect-151-gathering-release-hero-v1.webp`,
@@ -942,12 +942,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'collect-151-set-guide',
     path: '/blog/collect-151-set-guide',
-    title: 'Collect 151 Set Guide: Journey, Hope, Surprise, Gathering and Which Has Which Chase Card',
+    title: 'Collect 151 Set Guide: Mew ex, Pikachu and Which Release Has Which Chase Card',
     excerpt:
-      'Collect 151 is one 192-card set sold in four releases: Journey, Hope, Surprise and Gathering. This guide explains how they differ, shows which release has which chase card, and covers what a master set takes.',
-    seoTitle: 'Pokémon Collect 151 (151C) Set Guide: Chase Cards by Release',
+      'Mew ex, Alakazam ex, Zapdos ex and four different Pikachu Art Rares, spread over four releases of one 192-card set. Which of Journey, Hope, Surprise and Gathering has which chase card, every secret rare, and what a 470-card master set takes.',
+    seoTitle: 'Chinese Collect 151 (151C) Set Guide: Chase Cards by Release',
     seoDescription:
-      'Chinese Pokémon TCG Collect 151 (151C) set guide: how Journey, Hope, Surprise and Gathering differ, every Special Art Rare and Pikachu Art Rare, and the master set.',
+      'Chinese Pokémon TCG Collect 151 (151C) set guide: which release has the Bubble Mew ex, Alakazam ex, Zapdos ex and each Pikachu Art Rare, and the master set.',
     tag: 'Set guide',
     date: '2025-10-17',
     heroImage: `${SITE_URL}/assets/blog/collect-151-guide-hero-v1.webp`,
@@ -960,10 +960,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/collect-151-card-origins',
     title: 'Where Every Collect 151 Card Comes From',
     excerpt:
-      'All 192 Collect 151 cards matched to Japanese and English: 166 from Pokémon Card 151 (English 151), 22 from Shiny Treasure ex (English Paldean Fates), and 4 new Pikachu Art Rares.',
-    seoTitle: 'Pokémon Collect 151 (151C) Card Origins: Japanese & English Matches',
+      'Charizard ex, the gold Mew ex and the Bubble Mew, matched to Japanese and English: 166 Collect 151 cards come from Pokémon Card 151 (English 151), 22 from Shiny Treasure ex (English Paldean Fates), and 4 Pikachu Art Rares are new.',
+    seoTitle: 'Chinese Collect 151 (151C) Card Origins: Japanese & English',
     seoDescription:
-      'All 192 Pokémon TCG Collect 151 (151C) cards matched to Japanese SV2a and Shiny Treasure ex, and to English 151 and Paldean Fates, plus 4 new Pikachu ARs.',
+      'All 192 Chinese Collect 151 (151C) cards matched to Japanese SV2a and Shiny Treasure ex and English 151 and Paldean Fates, including the Bubble Mew ex.',
     tag: 'Collecting guide',
     date: '2025-10-17',
     heroImage: `${SITE_URL}/assets/blog/collect-151-origins-hero-v1.webp`,
@@ -1042,10 +1042,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/are-chinese-pokemon-cards-real',
     title: 'Are Chinese Pokémon Cards Real? What Official Simplified Chinese Cards Are',
     excerpt:
-      'Simplified Chinese Pokémon cards are official, made for mainland China and on sale there since October 28, 2022. What they are, who makes them, and five checks from Pokémon China’s own pages.',
-    seoTitle: 'Are Chinese Pokémon Cards Real? Official Simplified Chinese TCG',
+      'From the Black Crystal Blaze Charizard ex to the Misty’s Psyduck Gem Pack full art, Simplified Chinese Pokémon cards are official, on sale in mainland China since October 28, 2022. Who makes them, and seven checks to spot a fake.',
+    seoTitle: 'Are Chinese Pokémon Cards Real? How to Spot a Fake',
     seoDescription:
-      'Yes: Simplified Chinese Pokémon cards are official, sold in mainland China since October 2022. Who makes them and how to check a card, from official sources.',
+      'Yes: Simplified Chinese Pokémon cards are official, sold in mainland China since October 2022. Who makes them and seven checks to spot a fake.',
     tag: 'Collecting guide',
     date: '2026-11-24',
     heroImage: `${SITE_URL}/assets/blog/are-chinese-pokemon-cards-real-hero.webp`,
@@ -1074,8 +1074,8 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-vs-english-pokemon-cards',
     title: 'Chinese vs English Pokémon Cards: What Is Actually Different',
     excerpt:
-      'Simplified Chinese Pokémon cards come in their own sets, in slim, jumbo and Gem Packs, with different rarity names and Chinese Exclusive cards. What changes from English, set by set.',
-    seoTitle: 'Chinese vs English Pokémon Cards: Sets, Packs & Rarities Compared',
+      'The Arcanine ex Special Art Rare in Fearless Terastal and the Misty’s Psyduck Gem Pack full art were never printed in English. How Simplified Chinese cards differ: their own sets, slim, jumbo and Gem Packs, rarity names, and which to collect.',
+    seoTitle: 'Chinese vs English Pokémon Cards: Sets, Packs and Rarities',
     seoDescription:
       'How Simplified Chinese Pokémon cards differ from English: their own sets, slim, jumbo and Gem Packs, rarity names and Chinese Exclusive cards.',
     tag: 'Collecting guide',
@@ -1090,10 +1090,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/are-chinese-pokemon-cards-tournament-legal',
     title: 'Can You Play Chinese Pokémon Cards in Tournaments?',
     excerpt:
-      'What the Play! Pokémon TCG Tournament Handbook, Pokémon China and Pokémon’s Hong Kong site say about card languages, quoted word for word: where Chinese cards are legal and where they are not.',
-    seoTitle: 'Are Chinese Pokémon Cards Tournament Legal? The Official Rules',
+      'Can your Chinese Charizard ex or Team Rocket’s Mewtwo ex go in a tournament deck? What the Play! Pokémon handbook, Pokémon China and Pokémon’s Hong Kong site say about card languages, quoted word for word.',
+    seoTitle: 'Are Chinese Pokémon Cards Tournament Legal? The Rules',
     seoDescription:
-      'Are Chinese Pokémon cards tournament legal? The Play! Pokémon handbook’s language rules, the exceptions, and the rules in mainland China, Hong Kong and Macau.',
+      'Are Chinese Pokémon cards tournament legal? The Play! Pokémon handbook’s language rules, the exceptions, and mainland China, Hong Kong and Macau.',
     tag: 'Collecting guide',
     date: '2026-11-24',
     heroImage: `${SITE_URL}/assets/blog/chinese-pokemon-cards-tournament-legal-hero.webp`,
@@ -1106,7 +1106,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-booster-box-guaranteed-hits',
     title: 'Do Chinese Pokémon Booster Boxes Have Guaranteed Hits? Slim and Jumbo Odds',
     excerpt:
-      'No Chinese Pokémon booster box has a guaranteed hit. Every pack has a guaranteed holo, and a jumbo box averages about one top card. The official odds for every Scarlet & Violet set, with the maths and the odds of one chase card.',
+      'Hoping for Charizard ex, Team Rocket’s Mewtwo ex or the Zekrom ex Black White Rare? No Chinese Pokémon booster box has a guaranteed hit. Every pack has a holo, and a jumbo box averages about one top card, with about 3 boxes in 10 holding none. Official odds for every Scarlet & Violet set.',
     seoTitle: 'Do Chinese Pokémon Booster Boxes Have Guaranteed Hits?',
     seoDescription:
       'No box has a guaranteed hit. Every pack has a holo, and a jumbo box averages about 1.2 top cards. Official slim and jumbo odds for every Chinese set.',

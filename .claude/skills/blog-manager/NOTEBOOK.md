@@ -720,3 +720,43 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - 2026-12-10 30th Celebration Pikachu artists: James Turner's TPCi role (Creative Director of Pokémon Art and Design) has no
   official Pokémon release; only his own X post (Aug 24, 2026) plus press. FAQ reworded to "announced in August 2026 that he had
   joined ..."; bio already attributed. Re-check press.pokemon.com later; if an official release appears, it can be stated plainly.
+
+## Draft review pass 2026-12-10: streamers, beginners, are-real, vs-English, tournament, booster-box hits (drafts only)
+- **Embossed logo VERIFIED** (open flag closed): Pokémon China card-craft article, 2022-10-12, pokemon.cn/tcg/product/16377.html:
+  每张闪卡的左下方都印有经过特殊凹凸工艺加工的宝可梦标志，这是正版宝可梦卡牌简中版才有的独特设计. It is not the launch post (16368);
+  attribution fixed in are-real, vs-English, and added to the beginner checklist. Same article: SC designed by Japan + Shanghai teams.
+- Also checked on pokemon.cn: launch 2022-10-28 with 横空出世 GX deck + 赫/苍/泽 (16368); announced 2022-09-21 (16380); company
+  宝可梦（上海）玩具有限公司 (16369, now named in full); Standard from 2026-11-06 = G/H/I/J + 8 basic Energy, Open = SM/SwSh/SV
+  (tcg-rules-regulation, updated 2026-11-16); regulation mark + product code lower left. Top-group counts for all 12 CSV sets,
+  Zekrom ex 174/086 BWR, Charizard ex 155/129, TR Mewtwo ex 268/222, 156 Unova Pokémon across BB/WF, Gem CEs: all match repo data.
+- Not re-verifiable today: Play! Pokémon handbook PDF (pokemon.com returns 403 to us). Quotes left as they were; recheck before live.
+- Fixes: beginners "1.3 full arts per 18-pack box" scoped to Vols 4 to 7 (Vol 3 three-stars include Energy); "seven versions"
+  scoped to Vols 4 to 7. Streamer TikTok rules softened (2026 policy rewrites, approved sellers only; LIVE Giveaway claim dropped,
+  only secondary coverage and it conflicts); "the one you will see most" softened.
+- Added: are-real 7 checks (script/rarity-system check, buying source) + 2 FAQs (Gem Packs real, mixed text); vs-English card back
+  point, "which to collect" section + 2 FAQs; tournament "before you bring Chinese cards" checklist; booster-box "how often a box
+  has no top card" table (slim ~58/32/10%, jumbo ~30/36/34%, independent-draw assumption). Bait ledes/excerpts naming Charizard ex,
+  TR Mewtwo ex, Zekrom ex, Arcanine ex, Misty's Psyduck, Applin. SEO titles/descriptions trimmed to under 60/155.
+- Internal links added to live posts (gem-vol-6-card-origins, what-is-a-gem-pack) and between these drafts. Drafts link to drafts
+  (how-to-read, rarities, slim-vs-jumbo, Exclusives, equivalents, Collect 151 guide): turn those live first or with them.
+- Banners: all six follow the rules; tournament and are-real titles sit close to the packs (tight gap, not touching). Not rebuilt.
+
+## Collect 151 cluster review (2026-12-10, drafts only; 4 release news + set guide + card origins)
+- Facts checked against pokemon.cn (tcg/product 15583, 15584, 15688 Journey products, 15567 acrylic clip set, 15541 Hope,
+  15486 Surprise+Gathering, 15478 coin frame, 15443 Mid-Autumn box, 15454 First Partner sets, 17685 Dream Painting), the
+  special.pokemon.cn/151 gallery (12 ex; Poké Ball + Master Ball versions of the other 139), the printed cards (all 4 Pikachu
+  AR, 3 SAR, UR and SR/SSR illustrators read off the cards; 10 random main/secret illustrators spot-checked vs the origins table)
+  and SV2a 208/165 Mew ex UR. Dates, pack sizes (5/1 holo, 20/7 holo), boosted types, exclusives and AR descriptions all match.
+- Fixed: set guide "no other Chinese set has Shiny" (SwSh CS1a etc. have it) -> "only Chinese Scarlet & Violet set"; Gathering
+  listed the coin display frame as a product "with Gathering packs" (it has no packs; orders opened July 18 with Surprise);
+  Hope listed the coin album the same way; ex coin sets now say 1 in 100 is a special illustration version (official 99:1);
+  Surprise source comment (Mid-Autumn box was announced Aug 17, not September); en dash placeholders in two tables removed.
+- Added: hook ledes/excerpts naming Pikachu, Charizard, Mew, Psyduck, Gengar, Zapdos; "Bubble Mew" (191 = Paldean Fates 232) in
+  Surprise, guide and origins; "Our take" on all four release posts (series match); alternate-name FAQs (Chinese 151,
+  Collection 151, Scare/Shock, Gather); Journey acrylic clip set (Feb 28, 2025); Mid-Autumn plate details; Lead chase cards
+  sections in guide and origins (series match); Bubble Mew and Chinese-vs-English 151 FAQs; links to sets-in-order (live).
+  SEO titles now lead "Chinese Collect 151 ..." (all <= 61 chars), descriptions < 155.
+- Not linked (drafts): chinese-pokemon-card-rarities, chinese-exclusive-pokemon-cards. Add once those are live.
+- Banners: all six pass the logo test. Journey pack on its banner is the old soft cut-out (sharper 416x760 file exists since
+  2026-12-03); rebuild the Journey banner with it when convenient. Origins banner fans Hope/Gathering/Surprise only (no Journey).
+- Verdict: all six ready for the owner to turn live (Journey and guide first; max 3 a week).

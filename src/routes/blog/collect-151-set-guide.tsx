@@ -14,7 +14,8 @@ import setData from '~/data/collect-151.json'
 const post = BLOG_POSTS.find((p) => p.slug === 'collect-151-set-guide')!
 
 // One 192-card list shared by all four releases. Each release's own cards
-// (Chen Cards' per-release pages, matching Pokémon China's announcements):
+// (the per-release card lists, matching Pokémon China's announcements on pokemon.cn,
+// tcg/product/15541.html and 15486.html, and the printed cards):
 const RELEASE_OF: Record<string, string> = {
   '170': 'Journey',
   '171': 'Hope',
@@ -54,7 +55,7 @@ function Gallery({ cards, cols }: { cards: Card[]; cols: number }) {
 
 const packImg = (slug: string) => `${SITE_URL}/assets/sets/packs/collect-151-${slug}.webp`
 
-// From Pokémon China's announcements (pokemon.cn, December 2024 to June 2025)
+// From Pokémon China's announcements (pokemon.cn, December 2024 to August 2025)
 // and the card list. Boosted types: the types whose Poké Ball and Master Ball
 // pattern holos Pokémon China says turn up more often in that release.
 const RELEASES = [
@@ -128,12 +129,13 @@ const LADDER_NAMES = [
 const TIERS = ['Double Rare (RR)', 'Super Rare (SR)', 'Shiny Super Rare (SSR)', 'Special Art Rare (SAR)', 'Ultra Rare (UR)'] as const
 const LADDER = LADDER_NAMES.map((name) => ({
   name,
-  nos: TIERS.map((t) => setData.cards.find((c) => c.name === name && c.rarity === t)?.number.slice(0, 3) ?? '–'),
+  nos: TIERS.map((t) => setData.cards.find((c) => c.name === name && c.rarity === t)?.number.slice(0, 3) ?? 'None'),
 }))
 
 const TOC = [
   { id: 'four-releases', label: 'One card list, four releases' },
   { id: 'which-release', label: 'Which release has which chase card' },
+  { id: 'chase-cards', label: 'Lead chase cards: Mew ex and Pikachu' },
   { id: 'special-art-rares', label: 'All 3 Special Art Rares' },
   { id: 'pikachu', label: 'The 4 Pikachu Art Rares' },
   { id: 'mew', label: 'Gold Mew ex and the Shiny Super Rares' },
@@ -169,6 +171,14 @@ const FAQ = [
   {
     q: 'Does Collect 151 have Trainer cards?',
     a: 'No. Every card in the set is a Pokémon.',
+  },
+  {
+    q: 'Is the Bubble Mew in Collect 151?',
+    a: 'Yes. Mew ex 191/151, the Special Art Rare by USGMEN with Mew curled up in a bubble, is a Surprise card. It is the same art as Paldean Fates 232/091.',
+  },
+  {
+    q: 'Is Chinese Collect 151 the same as English 151?',
+    a: 'Close, but not the same. The main set matches English 151 card for card, 001 to 151. Collect 151 has no Trainer or Energy cards, takes its Shiny cards and the Bubble Mew from Paldean Fates, and adds four new Pikachu Art Rares.',
   },
   {
     q: 'How many cards are in a Collect 151 master set?',
@@ -239,7 +249,7 @@ function Collect151SetGuide() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Collect 151 is one 192-card set sold in four releases: Journey, Hope, Surprise and Gathering. Each release carries chase cards the others do not, from the Mew ex and Alakazam ex Special Art Rares to four different Pikachu Art Rares. Which release has which, and what a master set really takes."
+        lede="The Bubble Mew ex, the gold Mew ex, Charizard ex and four different Pikachu Art Rares all sit in one 192-card set, but not in every pack. Collect 151 came out in four releases, Journey, Hope, Surprise and Gathering, and each one holds chase cards the others do not. Here is which release has which, and what a master set really takes."
         cta={{
           heading: 'See every Collect 151 card',
           body: 'See every card on the full card list for each release.',
@@ -356,14 +366,23 @@ function Collect151SetGuide() {
         </ul>
         <p>
           Our card lists mark each release's own cards with the Chinese Exclusive label. The four Pikachu Art Rares are new art. The three
-          Special Art Rares use art first printed in Japan, which the{' '}
-          <Link to="/blog/collect-151-card-origins">card origins guide</Link> covers.
+          Special Art Rares reuse Japanese art, from Pokémon Card 151 (Alakazam ex and Zapdos ex) and Shiny Treasure ex (Mew ex), as the{' '}
+          <Link to="/blog/collect-151-card-origins">card origins guide</Link> shows.
         </p>
+
+        <h2 id="chase-cards">Lead chase cards: Mew ex and Pikachu</h2>
+        <p>
+          Mew is card 151, the last Pokémon in the set, and it leads the chase. The Bubble Mew ex Special Art Rare 191/151 comes only
+          in Surprise, and the gold Mew ex Ultra Rare 192/151 can come from any release. Pikachu is on all four packs, and each
+          release has its own Pikachu Art Rare. Charizard ex has no Special Art Rare here, so the Super Rare full art 175/151 by
+          PLANETA Mochizuki is its top version.
+        </p>
+        <Gallery cards={pick([191, 192, 175, 172])} cols={4} />
 
         <h2 id="special-art-rares">All 3 Special Art Rares</h2>
         <p>
-          These are numbered 189 to 191. Mew ex 191/151 by USGMEN is the one most collectors want. Alakazam ex 189/151 by Shinya Komatsu
-          is also a Surprise card, and Zapdos ex 190/151 by Shiburingaru is in Gathering.
+          These are numbered 189 to 191. Mew ex 191/151 by USGMEN shows Mew curled up in a bubble, which is why collectors call it the
+          Bubble Mew. Alakazam ex 189/151 by Shinya Komatsu is also a Surprise card, and Zapdos ex 190/151 by Shiburingaru is in Gathering.
         </p>
         <Gallery cards={pick([191, 189, 190])} cols={3} />
 
@@ -390,8 +409,8 @@ function Collect151SetGuide() {
 
         <h2 id="shiny">All 18 Shiny cards</h2>
         <p>
-          No other Chinese set in our card lists has the Shiny rarity. Each Shiny card shows a main-set Pokémon in its shiny colors with star sparkles
-          around it. They are numbered 152 to 169, again in Pokédex order.
+          Collect 151 is the only Chinese Scarlet & Violet set in our card lists with the Shiny rarity. Each Shiny card shows a main-set
+          Pokémon in its shiny colors with star sparkles around it. They are numbered 152 to 169, again in Pokédex order.
         </p>
         <Gallery cards={pick([152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169])} cols={6} />
 
@@ -465,7 +484,9 @@ function Collect151SetGuide() {
           release-only cards are what need planning: you need Journey, Hope, Surprise and Gathering packs for the four Pikachu Art Rares,
           Surprise for two of the Special Art Rares and Gathering for the third. If you collect the pattern holos by type, the boosted
           types above tell you which release to open. Picking up the rarest cards as singles is often the practical route. The{' '}
-          <Link to="/sets/chinese/collect-151-surprise">Collect 151 card list</Link> shows every card.
+          <Link to="/sets/chinese/collect-151-surprise">Collect 151 card list</Link> shows every card, and{' '}
+          <Link to="/blog/chinese-pokemon-sets-in-order">Chinese Pokémon sets in order</Link> shows where Collect 151 sits in the
+          Chinese release timeline.
         </p>
 
         <h2 id="faq">FAQ</h2>

@@ -247,6 +247,7 @@ const COUNT = (s: Src) => rows.filter((r) => r.src === s).length
 
 const TOC = [
   { id: 'at-a-glance', label: 'At a glance' },
+  { id: 'chase-cards', label: 'Lead chase cards: Mew ex and Charizard ex' },
   { id: 'patterns', label: 'Patterns worth knowing' },
   { id: 'not-in-chinese', label: 'What the Japanese set has that Collect 151 does not' },
   { id: 'secret-rares', label: 'All 41 secret rares' },
@@ -269,7 +270,7 @@ const FAQ = [
   },
   {
     q: 'Is the Collect 151 Mew ex Special Art Rare the same as the 151 one?',
-    a: 'No. Mew ex 191/151 by USGMEN matches Shiny Treasure ex 347/190 and Paldean Fates 232/091, not the Mew ex Special Art Rare in Pokémon Card 151.',
+    a: 'No. Mew ex 191/151 by USGMEN is the Bubble Mew: it matches Shiny Treasure ex 347/190 and Paldean Fates 232/091, not the Mew ex Special Art Rare in Pokémon Card 151.',
   },
   {
     q: 'Which Collect 151 cards are new art?',
@@ -390,6 +391,7 @@ function Collect151Origins() {
   }
   const pikachu = rows.filter((r) => r.src === 'NEW')
   const mew = rows.filter((r) => r.cn === '191' || r.cn === '188')
+  const leadCards = ['192', '175', '191'].map((n) => rows.find((r) => r.cn === n)!)
 
   return (
     <>
@@ -399,7 +401,7 @@ function Collect151Origins() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Collect 151 is mostly the Japanese Pokémon Card 151 set, with the Shiny cards from Shiny Treasure ex. We matched all 192 cards to their Japanese and English versions and found four new Pikachu Art Rares."
+        lede="Charizard ex, the gold Mew ex and every Kanto Pokémon in Collect 151 come straight from the Japanese Pokémon Card 151 set, while the Bubble Mew and the shiny cards come from Shiny Treasure ex. We matched all 192 cards to their Japanese and English versions, and four Pikachu Art Rares turned out to be brand new."
         cta={{
           heading: 'See every Collect 151 card',
           body: 'See every card on the full card list.',
@@ -448,9 +450,9 @@ function Collect151Origins() {
               {BY_TIER.map((t) => (
                 <tr key={t.tier}>
                   <th scope="row">{RARITY[t.tier] ?? t.tier}</th>
-                  <td>{t.sv2a || '–'}</td>
-                  <td>{t.sv4a || '–'}</td>
-                  <td>{t.fresh || '–'}</td>
+                  <td>{t.sv2a}</td>
+                  <td>{t.sv4a}</td>
+                  <td>{t.fresh}</td>
                   <td>{t.total}</td>
                 </tr>
               ))}
@@ -462,6 +464,27 @@ function Collect151Origins() {
           matches Special Illustration Rare, and Ultra Rare matches the gold Hyper Rare. Shiny matches Shiny Rare, and Shiny Super Rare
           matches Shiny Ultra Rare.
         </p>
+
+        <h2 id="chase-cards">Lead chase cards: Mew ex and Charizard ex</h2>
+        <p>
+          The gold Mew ex 192/151 is the Pokémon Card 151 Ultra Rare 208/165, which English 151 printed as the Hyper Rare 205/165. The
+          Charizard ex Super Rare 175/151 by PLANETA Mochizuki is SV2a 185/165, the English 151 Ultra Rare 183/165. The Bubble Mew ex
+          Special Art Rare 191/151, a Surprise card, comes from Shiny Treasure ex instead: it is SV4a 347/190, the English Paldean
+          Fates 232/091.
+        </p>
+        <ul className="card-grid cols-3">
+          {leadCards.map((r) => (
+            <li key={r.cn}>
+              <figure>
+                <img src={r.image} alt={`${r.name} ${r.cn}/151 ${rarityFullName(r.rarity)}, Collect 151`} loading="lazy" width={300} height={418} />
+                <figcaption>
+                  <strong>{r.name}</strong>
+                  {r.cn}/151 · {RARITY[r.rarity] ?? r.rarity} · English {EN_SET[r.src]} {r.en}/{EN_TOTAL[r.src]}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
 
         <h2 id="patterns">Patterns worth knowing</h2>
         <p>
@@ -478,7 +501,7 @@ function Collect151Origins() {
           186 to 188, use the Kanto Pokémon from Japanese Shiny Treasure ex, which English printed in Paldean Fates.
         </p>
         <p>
-          <strong>The Mew ex Special Art Rare is the Shiny Treasure ex one.</strong> Mew ex 191/151 by USGMEN, a Surprise card,
+          <strong>The Mew ex Special Art Rare is the Shiny Treasure ex one.</strong> Mew ex 191/151 by USGMEN, the Bubble Mew and a Surprise card,
           matches Shiny Treasure ex 347/190 and Paldean Fates 232/091. The Mew ex Special Art Rare from Pokémon Card 151 is not in
           Collect 151. The Shiny Super Rare Mew ex 188/151 is from Shiny Treasure ex too.
         </p>
@@ -518,7 +541,8 @@ function Collect151Origins() {
           Collect 151 is smaller than Pokémon Card 151: 192 cards against 210. It has no Trainer or Energy cards at all, so the 14
           Trainers from SV2a 152 to 165 and their full arts are not in it, and neither are the gold Switch and Basic Psychic Energy. It
           also leaves out all 18 SV2a Art Rares, from Bulbasaur to Mewtwo, and the Venusaur ex, Charizard ex, Blastoise ex and Mew ex
-          Special Art Rares. In their place it has the four Pikachu Art Rares and the shiny cards from Shiny Treasure ex.
+          Special Art Rares. In their place it has the four Pikachu Art Rares and the shiny cards from Shiny Treasure ex. Our{' '}
+          <Link to="/blog/collect-151-set-guide">set guide</Link> shows which release each chase card comes in.
         </p>
 
         <h2 id="secret-rares">All 41 secret rares</h2>

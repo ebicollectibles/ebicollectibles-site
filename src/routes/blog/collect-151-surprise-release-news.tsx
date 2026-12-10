@@ -13,8 +13,9 @@ const post = BLOG_POSTS.find((p) => p.slug === 'collect-151-surprise-release-new
 
 // Collect 151 is one 192-card list released four times (Journey, Hope,
 // Surprise, Gathering). This post is the Surprise release. Facts are from
-// Pokémon China's announcements of June 8 and September 2025 (pokemon.cn) and our card list; Surprise's own cards
-// match the per-release Chen Cards pages behind /sets/chinese/collect-151-surprise.
+// Pokémon China's announcements (pokemon.cn/tcg/product/15486.html, June 8, 2025; 15478.html, June 27;
+// 15443.html, August 17), the printed cards and our card list; Surprise's own cards match the
+// per-release card list behind /sets/chinese/collect-151-surprise.
 const cardImg = (n: string) => `${R2_IMAGE_HOST}/Chinese/Collect%20151/Cards/0${n}.webp`
 const PACK = `${SITE_URL}/assets/sets/packs/collect-151-surprise.webp`
 
@@ -102,6 +103,10 @@ const FAQ = [
     q: 'Which types are boosted in Collect 151: Surprise?',
     a: 'Grass, Psychic and Darkness. Pokémon China says their Poké Ball and Master Ball pattern holos turn up more often than other types in Surprise.',
   },
+  {
+    q: 'Is Collect 151: Surprise the same as Collect 151 Scare or Shock?',
+    a: 'Yes. The set has no official English name, so shops translate 惊 differently. Surprise, Scare and Shock all mean this release, 收集啦151 惊.',
+  },
 ]
 
 export const Route = createFileRoute('/blog/collect-151-surprise-release-news')({
@@ -167,7 +172,7 @@ function Collect151SurpriseReleasePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Collect 151: Surprise released on July 18, 2025, the third of four Collect 151 releases. Gengar and Pikachu are on the pack, and it has three cards of its own: a Pikachu Art Rare and the Mew ex and Alakazam ex Special Art Rares."
+        lede="Mew ex, Alakazam ex and a Pikachu hiding from Gengar: Collect 151: Surprise, out July 18, 2025, holds three cards no other release has. The Mew ex Special Art Rare, the one collectors call the Bubble Mew, comes only in Surprise packs."
         cta={{
           heading: 'Collect 151: Surprise',
           body: 'See every card on the full card list, or read the set guide for all four releases.',
@@ -242,12 +247,12 @@ function Collect151SurpriseReleasePost() {
 
         <h2 id="own-cards">Surprise's own cards</h2>
         <p>
-          Surprise has more cards of its own than any other release. Pikachu 172/151 is an Art Rare by Oswaldo KATO. Pokémon China describes it as Gengar hiding behind the trees while Pikachu looks around, with Parasect in the distance and Ekans close by, all under a full moon. Surprise also has two of the set's three Special Art Rares: Mew ex 191/151 by USGMEN and Alakazam ex 189/151 by Shinya Komatsu. Mew ex 191 is the one most collectors want.
+          Surprise has more cards of its own than any other release. Pikachu 172/151 is an Art Rare by Oswaldo KATO. Pokémon China describes it as Gengar hiding behind the trees while Pikachu looks around, with Parasect in the distance and Ekans close by, all under a full moon. Surprise also has two of the set's three Special Art Rares: Mew ex 191/151 by USGMEN and Alakazam ex 189/151 by Shinya Komatsu. Mew ex 191 shows Mew curled up in a bubble, which is why collectors call it the Bubble Mew.
         </p>
         <Grid cards={OWN} cols={3} />
         <p>
           Our card lists mark each release's own cards with the Chinese Exclusive label, since you will only find them in that
-          release. The Pikachu Art Rare is new art. The Special Art Rares use art first printed in Japan, which our card origins guide covers. The other three Pikachu Art Rares are in the other releases:
+          release. The Pikachu Art Rare is new art. The Special Art Rares reuse Japanese art: Alakazam ex is the English 151 Special Illustration Rare 201/165, and the Bubble Mew is Paldean Fates 232/091. Our <Link to="/blog/collect-151-card-origins">card origins guide</Link> matches every card. The other three Pikachu Art Rares are in the other releases:
         </p>
         <Grid cards={OTHER_PIKACHU} cols={3} />
 
@@ -266,15 +271,20 @@ function Collect151SurpriseReleasePost() {
         <p>Pokémon China announced these products with Surprise packs inside:</p>
         <ul>
           <li>
-            <strong>Collect 151 coin sets: Surprise (<Zh>收集啦151硬币套装 惊</Zh>):</strong> 139 versions, one for each Pokémon that is not an ex. Each has a Poké Ball pattern holo of its Pokémon (sometimes the Master Ball pattern instead), a coin of the same Pokémon and three 5-card Surprise packs. The regular coins come in three colors, for Grass, Psychic and Darkness, plus one hidden version.
+            <strong>Collect 151 coin sets: Surprise (<Zh>收集啦151硬币套装 惊</Zh>):</strong> 139 versions, one for each Pokémon that is not an ex. Each has a Poké Ball pattern holo of its Pokémon (1 in 100 is the Master Ball pattern instead), a coin of the same Pokémon and three 5-card Surprise packs. The regular coins come in three colors, for Grass, Psychic and Darkness, and 1 in 100 is the hidden version.
           </li>
           <li>
-            <strong>Collect 151 ex coin sets: Surprise (<Zh>收集啦151硬币套装ex 惊</Zh>):</strong> 12 versions, one for each Pokémon ex. Each has a holo of its Pokémon ex, a coin, three 5-card Surprise packs and one 20-card Surprise pack.
+            <strong>Collect 151 ex coin sets: Surprise (<Zh>收集啦151硬币套装ex 惊</Zh>):</strong> 12 versions, one for each Pokémon ex. Each has a holo of its Pokémon ex (1 in 100 is a special illustration version instead), a coin, three 5-card Surprise packs and one 20-card Surprise pack.
           </li>
           <li>
-            <strong>2025 Pokémon Mid-Autumn gift box (<Zh>2025宝可梦中秋礼盒</Zh>):</strong> Released September 12, 2025, with one 20-card Surprise pack, a Mid-Autumn plate set and a Mid-Autumn lamp.
+            <strong>2025 Pokémon Mid-Autumn gift box (<Zh>2025宝可梦中秋礼盒</Zh>):</strong> Released September 12, 2025, with one 20-card Surprise pack, a 15.8 cm bone china plate of Pikachu, Clefairy, Squirtle, Rowlet and Jigglypuff under a full moon (with a stand), and a picture-frame lamp.
           </li>
         </ul>
+        <p>
+          Orders for the <strong>Collect 151 coin display frame</strong> (<Zh>收集啦151 硬币收藏艺术展示框</Zh>) opened the same day as
+          Surprise, at official and certified Pokémon card gyms. It is a 75.5 cm square metal frame in black or white, with 151 coin
+          slots in Pokédex order around a gold Collect 151 logo. It holds coins only, no packs.
+        </p>
         <p>
           Surprise packs also come in products we have covered: the <Link to="/blog/collect-151-first-partner-display-sets-release-news">Collect 151 First Partner display sets</Link>, with one Journey, one Hope and one Surprise pack.
         </p>
@@ -314,7 +324,8 @@ function Collect151SurpriseReleasePost() {
           </table>
         </div>
         <p>
-          The <Link to="/sets/chinese/collect-151-surprise">Collect 151: Surprise card list</Link> shows every card.
+          The <Link to="/sets/chinese/collect-151-surprise">Collect 151: Surprise card list</Link> shows every card. For where Collect 151
+          sits among the other Chinese sets, see <Link to="/blog/chinese-pokemon-sets-in-order">Chinese Pokémon sets in order</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>
@@ -326,6 +337,13 @@ function Collect151SurpriseReleasePost() {
             </details>
           ))}
         </div>
+
+        <h2 id="our-take">Our take</h2>
+        <p>
+          Surprise is the release to open for Collect 151's top chase. The Mew ex and Alakazam ex Special Art Rares live only here, the
+          Gengar Pikachu is the moodiest of the four Art Rares, and the gold Mew ex and Charizard ex Super Rare are in the mix like
+          every release. Grass, Psychic and Darkness pattern holo collectors get the boosted types too.
+        </p>
       </BlogPostLayout>
     </>
   )
