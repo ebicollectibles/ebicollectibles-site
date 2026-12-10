@@ -88,6 +88,12 @@ guides); Chinese Exclusive of the day with a question hook.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-10 · Owner: "The really bad old ones too fast delete". I can't
+  delete live IG/YT posts through Metricool, so I gave the owner a list.
+  Recommended deleting the old 2.8s-per-slide videos that flopped (IG under 50
+  views, Shorts under 90, plus the expired free-pack Shorts) and keeping the
+  ones still pulling views (IG 141/118/108; Shorts 339/287/193/147/126/116).
+
 - 2026-12-10 · Owner asked "aren't they too fast", my call. Yes: answers held
   2.8s but carry 9-16 words, too short to read muted. New rule: time each slide
   by its words, Q = max(2.0, words/3.5 + 0.6)s, A = max(3.0, words/3.5 + 1.4)s
