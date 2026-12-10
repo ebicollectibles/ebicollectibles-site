@@ -98,6 +98,13 @@ guides); Chinese Exclusive of the day with a question hook.
   colour; build/make-qa.sh plays Q for 1.8s and A for 2.8s). First one: "Slim or
   jumbo" Q&A Reel, IG 12/10 09:00 PT. Measure it against the slim or jumbo
   slideshow Reel (136 views).
+  Owner then said "You judge and execute for now" (delegated, within the
+  rules). I added the original lofi (build/lofi.py) to all Q&A videos and
+  scheduled: Slim Q&A IG 12/10 09:00 (id 461951700) + YT 12/11 09:00
+  (461952003); Gem myths Q&A IG + YT 12/10 18:00 (461951765, 461951833);
+  Sylveon Chinese Exclusive Q&A IG + YT 12/11 03:00 (461951876, 461951951;
+  source art is only 320x446, watch how it reads). YT descriptions carry UTM
+  links to the source blog posts. Measure all three IG Reels against 136.
 
 - 2026-12-08 · The owner has been silent 3 days. While nothing is posting,
   keep daily review messages to one line so they don't turn into noise.
