@@ -17,7 +17,7 @@ export const Route = createFileRoute('/account/forgot-password')({
 })
 
 const field: React.CSSProperties = {
-  border: '1px solid #cfd4da',
+  border: '1px solid #858e9a',
   borderRadius: 2,
   padding: '11px 13px',
   // 16px avoids iOS Safari auto-zooming the page in on focus (it does

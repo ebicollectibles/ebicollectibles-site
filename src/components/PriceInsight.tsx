@@ -64,7 +64,7 @@ export const TRACKER_CSS = `
 .pt-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px; }
 .pt-form-title { font-size: 17px; font-weight: 700; margin: 0 0 14px; }
 .pt-form label { display: block; font-size: 13px; font-weight: 600; }
-.pt-form input, .pt-form select { display: block; width: 100%; height: 38px; margin-top: 5px; padding: 0 10px; border: 1px solid #cfd4da; border-radius: 2px; background: #fff; font: inherit; font-size: 14px; color: #131b28; }
+.pt-form input, .pt-form select { display: block; width: 100%; height: 38px; margin-top: 5px; padding: 0 10px; border: 1px solid #858e9a; border-radius: 2px; background: #fff; font: inherit; font-size: 14px; color: #131b28; }
 .pt-help { display: block; font-size: 12.5px; font-weight: 400; color: #3d4756; margin-top: 4px; line-height: 1.35; }
 .pt-form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .pt-alert { margin: 0; padding: 12px 20px; font-size: 13.5px; border-bottom: 1px solid #e3e6ea; }
@@ -146,9 +146,9 @@ export const TRACKER_CSS = `
 .pt-dot--medium { background: #a85b2c; }
 .pt-dot--low { background: #b3261e; }
 .pt-home-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; }
-.pt-search { flex: 1 1 260px; max-width: 440px; height: 42px; padding: 0 16px 0 42px; border: 1px solid #cfd4da; border-radius: 999px; font: inherit; font-size: 14.5px; color: #131b28; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23131b28' stroke-width='1.8'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat 16px center; }
-.pt-search:focus { border-color: #131b28; outline: none; }
-.pt-select { height: 34px; padding: 0 10px; border: 1px solid #cfd4da; border-radius: 999px; background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: #131b28; }
+.pt-search { flex: 1 1 260px; max-width: 440px; height: 42px; padding: 0 16px 0 42px; border: 1px solid #858e9a; border-radius: 999px; font: inherit; font-size: 14.5px; color: #131b28; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23131b28' stroke-width='1.8'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat 16px center; }
+.pt-search:focus { border-color: #131b28; outline: none; box-shadow: 0 0 0 1px #131b28; }
+.pt-select { height: 34px; padding: 0 10px; border: 1px solid #858e9a; border-radius: 999px; background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: #131b28; }
 .pt-home-sort { display: inline-flex; align-items: center; }
 .pt-hero { background: #131b28; color: #fff; border-radius: 2px; padding: 34px 36px 32px; margin-bottom: 0; overflow: visible; position: relative; }
 .pt-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; }
@@ -294,7 +294,7 @@ export const TRACKER_CSS = `
 .pt-panel { scroll-margin-top: 16px; }
 .pt-notice { border: 1px solid #f0e3cc; background: #fffaf1; border-radius: 2px; padding: 12px 16px; font-size: 13.5px; margin: 12px 0 16px; }
 .pt-notice code { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; }
-.pt-input { height: 34px; padding: 0 10px; border: 1px solid #cfd4da; border-radius: 2px; background: #fff; font: inherit; font-size: 13px; color: #131b28; }
+.pt-input { height: 34px; padding: 0 10px; border: 1px solid #858e9a; border-radius: 2px; background: #fff; font: inherit; font-size: 13px; color: #131b28; }
 @keyframes pt-fade { from { opacity: 0; } to { opacity: 1; } }
 .pt-skel { background: linear-gradient(90deg, #eef0f2 25%, #e2e5e9 37%, #eef0f2 63%); background-size: 400% 100%; animation: pt-shimmer 1.3s ease infinite; border-radius: 2px; }
 @keyframes pt-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }

@@ -9,7 +9,7 @@ export const Route = createFileRoute('/account/verify')({
 })
 
 const field: React.CSSProperties = {
-  border: '1px solid #cfd4da',
+  border: '1px solid #858e9a',
   borderRadius: 2,
   padding: '11px 13px',
   fontSize: 22,
