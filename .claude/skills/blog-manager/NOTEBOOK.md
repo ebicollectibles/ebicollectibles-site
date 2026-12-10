@@ -792,3 +792,29 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - 2026-12-10 Radiant Eevee (Brave Stars: Charm 092) "conflict" settled: no conflict. It is a Japanese Pokémon GO set card
   (S10b 055/071); English printed that art as promo SWSH230 instead of in its PGO set; the Chinese card has new art by
   Sanosuke Sakuma. GO_EXCLUSIVE_NOTE and the origins row are both right. Comment added in cs5a-origins.ts; no data change.
+
+## Draft: welcome-back-pikachu-plush-release-news (2026-12-10, owner: "blog draft for the tokara tomy jumbo chokachu tey nbrought backl for 30th")
+- Product: Takara Tomy ポケモン30周年記念 おかえり！ピカチュウ1/1 / "Pokémon 30th Anniversary Welcome back! Pikachu 1/1" (JAN 4904810097181).
+  "Chokachu" = Chonkachu (fan name for the round 1997 Pikachu). DRAFT, tag 'New release', date 2026-12-10, no blog_post_status row. Not committed.
+- Official sources: Takara Tomy press release Jan 16, 2026 (takaratomy.co.jp/product_release/pdf/p260116.pdf and english/.../p260116_en.pdf,
+  also on Kyodo News PR Wire 202601142451, Takara Tomy's own release), product pages takaratomy.co.jp/products/pokemon/plush_okaeri/ and
+  /pokemon_30th/ (lists it 好評発売中, on sale now), official Pokédex (Pikachu 1 ft 4 in / 0.4 m).
+- Facts used: remake of ポケモン ぬいぐるみピカチュウ1/1 (1997, ~450,000 shipped); about 40 cm; age 3+; tag remade close to the original
+  (本物と同じ大きさだよ, Takara Tomy logo, age mark, read off the official image); 30th logo label sewn at the back (official back photo);
+  released Feb 28, 2026 in Japan; channels: toy stores, dept store/mass retailer toy sections, online shops, TOMY MALL. Same day: Palm-sized
+  Pikachu Poké-fuwa (13 cm, talks, cheeks light, 25 voices, 3 mm flocking, 2xAAA not incl.) and 9 Moncolle First Partner sets; POP-UP PARK
+  Tobu Ikebukuro Mar 5 to 11, 2026. Tomy + Takara merged 2006 (general corporate fact, not re-read on the corporate site).
+- Left out (not official or not readable): all prices; materials (not listed by Takara Tomy); TOMY MALL one-per-person, special 30th
+  shipping box, sold-out and lottery sales (May/June, news only, TOMY MALL returned 503); Pokémon Center Online selling it from Aug 2026
+  (news only; PCO behind a queue page, 403); a mid-2026 run through a Japanese clothing retailer (news only). No China/other-region release
+  found on any official channel.
+- Competitors (SoraNews24, Kotaku, Siliconera, Hypebeast, Nintendo Soup): short news, yen price, 40 cm, Feb 28, nostalgia. None has a spec
+  table, original-vs-remake table, tag detail, overseas buying tips or FAQ. Post adds all of these. Searches: fat Pikachu plush, Chonkachu,
+  welcome back Pikachu 1/1, life size Pikachu plush 1997.
+- Images (official Takara Tomy press images, 800px, cut out with transparency): welcome-back-pikachu-{front,back,tag,pokefuwa,moncolle-nine,
+  lifestyle}-v1.webp. Banner welcome-back-pikachu-plush-release-hero-v1(.webp, -800.webp) + share/blog-...-v1.jpg: single plush front
+  (680px from a 728px source, so downscaled, sharp), NEW RELEASE / JAPANESE, meta MAKER / HEIGHT / RELEASED. Scripts and sources in
+  scratchpad tomy/ (tools/banner.py copy of jpban, tools/cutout.py, cfg.json). Logo test, tsc, vitest, build pass. Local render not possible
+  (preview 500s without Clerk keys).
+- CTA: not in our shop; points to the Chinese 30th Pikachu plush keychains, new-and-upcoming, blog. Links to 4 live 30th posts.
+- Owner decisions: stock it? (import from Japan); keep or drop the Pokémon Center Online line (left out); turn live.

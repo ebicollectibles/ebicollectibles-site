@@ -226,6 +226,7 @@ import { Route as BlogVividPortrayalsIndigoSetGuideRouteImport } from './routes/
 import { Route as BlogVividPortrayalsObsidianCardOriginsRouteImport } from './routes/blog/vivid-portrayals-obsidian-card-origins'
 import { Route as BlogVividPortrayalsObsidianReleaseNewsRouteImport } from './routes/blog/vivid-portrayals-obsidian-release-news'
 import { Route as BlogVividPortrayalsObsidianSetGuideRouteImport } from './routes/blog/vivid-portrayals-obsidian-set-guide'
+import { Route as BlogWelcomeBackPikachuPlushReleaseNewsRouteImport } from './routes/blog/welcome-back-pikachu-plush-release-news'
 import { Route as BlogWhatIsAGemPackRouteImport } from './routes/blog/what-is-a-gem-pack'
 import { Route as BlogWhiteFlareCardOriginsRouteImport } from './routes/blog/white-flare-card-origins'
 import { Route as BlogWhiteFlareSetGuideRouteImport } from './routes/blog/white-flare-set-guide'
@@ -1537,6 +1538,12 @@ const BlogVividPortrayalsObsidianSetGuideRoute =
     path: '/blog/vivid-portrayals-obsidian-set-guide',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogWelcomeBackPikachuPlushReleaseNewsRoute =
+  BlogWelcomeBackPikachuPlushReleaseNewsRouteImport.update({
+    id: '/blog/welcome-back-pikachu-plush-release-news',
+    path: '/blog/welcome-back-pikachu-plush-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogWhatIsAGemPackRoute = BlogWhatIsAGemPackRouteImport.update({
   id: '/blog/what-is-a-gem-pack',
   path: '/blog/what-is-a-gem-pack',
@@ -2146,6 +2153,7 @@ export interface FileRoutesByFullPath {
   '/blog/vivid-portrayals-obsidian-card-origins': typeof BlogVividPortrayalsObsidianCardOriginsRoute
   '/blog/vivid-portrayals-obsidian-release-news': typeof BlogVividPortrayalsObsidianReleaseNewsRoute
   '/blog/vivid-portrayals-obsidian-set-guide': typeof BlogVividPortrayalsObsidianSetGuideRoute
+  '/blog/welcome-back-pikachu-plush-release-news': typeof BlogWelcomeBackPikachuPlushReleaseNewsRoute
   '/blog/what-is-a-gem-pack': typeof BlogWhatIsAGemPackRoute
   '/blog/white-flare-card-origins': typeof BlogWhiteFlareCardOriginsRoute
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
@@ -2435,6 +2443,7 @@ export interface FileRoutesByTo {
   '/blog/vivid-portrayals-obsidian-card-origins': typeof BlogVividPortrayalsObsidianCardOriginsRoute
   '/blog/vivid-portrayals-obsidian-release-news': typeof BlogVividPortrayalsObsidianReleaseNewsRoute
   '/blog/vivid-portrayals-obsidian-set-guide': typeof BlogVividPortrayalsObsidianSetGuideRoute
+  '/blog/welcome-back-pikachu-plush-release-news': typeof BlogWelcomeBackPikachuPlushReleaseNewsRoute
   '/blog/what-is-a-gem-pack': typeof BlogWhatIsAGemPackRoute
   '/blog/white-flare-card-origins': typeof BlogWhiteFlareCardOriginsRoute
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
@@ -2725,6 +2734,7 @@ export interface FileRoutesById {
   '/blog/vivid-portrayals-obsidian-card-origins': typeof BlogVividPortrayalsObsidianCardOriginsRoute
   '/blog/vivid-portrayals-obsidian-release-news': typeof BlogVividPortrayalsObsidianReleaseNewsRoute
   '/blog/vivid-portrayals-obsidian-set-guide': typeof BlogVividPortrayalsObsidianSetGuideRoute
+  '/blog/welcome-back-pikachu-plush-release-news': typeof BlogWelcomeBackPikachuPlushReleaseNewsRoute
   '/blog/what-is-a-gem-pack': typeof BlogWhatIsAGemPackRoute
   '/blog/white-flare-card-origins': typeof BlogWhiteFlareCardOriginsRoute
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
@@ -3016,6 +3026,7 @@ export interface FileRouteTypes {
     | '/blog/vivid-portrayals-obsidian-card-origins'
     | '/blog/vivid-portrayals-obsidian-release-news'
     | '/blog/vivid-portrayals-obsidian-set-guide'
+    | '/blog/welcome-back-pikachu-plush-release-news'
     | '/blog/what-is-a-gem-pack'
     | '/blog/white-flare-card-origins'
     | '/blog/white-flare-set-guide'
@@ -3305,6 +3316,7 @@ export interface FileRouteTypes {
     | '/blog/vivid-portrayals-obsidian-card-origins'
     | '/blog/vivid-portrayals-obsidian-release-news'
     | '/blog/vivid-portrayals-obsidian-set-guide'
+    | '/blog/welcome-back-pikachu-plush-release-news'
     | '/blog/what-is-a-gem-pack'
     | '/blog/white-flare-card-origins'
     | '/blog/white-flare-set-guide'
@@ -3594,6 +3606,7 @@ export interface FileRouteTypes {
     | '/blog/vivid-portrayals-obsidian-card-origins'
     | '/blog/vivid-portrayals-obsidian-release-news'
     | '/blog/vivid-portrayals-obsidian-set-guide'
+    | '/blog/welcome-back-pikachu-plush-release-news'
     | '/blog/what-is-a-gem-pack'
     | '/blog/white-flare-card-origins'
     | '/blog/white-flare-set-guide'
@@ -3884,6 +3897,7 @@ export interface RootRouteChildren {
   BlogVividPortrayalsObsidianCardOriginsRoute: typeof BlogVividPortrayalsObsidianCardOriginsRoute
   BlogVividPortrayalsObsidianReleaseNewsRoute: typeof BlogVividPortrayalsObsidianReleaseNewsRoute
   BlogVividPortrayalsObsidianSetGuideRoute: typeof BlogVividPortrayalsObsidianSetGuideRoute
+  BlogWelcomeBackPikachuPlushReleaseNewsRoute: typeof BlogWelcomeBackPikachuPlushReleaseNewsRoute
   BlogWhatIsAGemPackRoute: typeof BlogWhatIsAGemPackRoute
   BlogWhiteFlareCardOriginsRoute: typeof BlogWhiteFlareCardOriginsRoute
   BlogWhiteFlareSetGuideRoute: typeof BlogWhiteFlareSetGuideRoute
@@ -5480,6 +5494,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogVividPortrayalsObsidianSetGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/welcome-back-pikachu-plush-release-news': {
+      id: '/blog/welcome-back-pikachu-plush-release-news'
+      path: '/blog/welcome-back-pikachu-plush-release-news'
+      fullPath: '/blog/welcome-back-pikachu-plush-release-news'
+      preLoaderRoute: typeof BlogWelcomeBackPikachuPlushReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/what-is-a-gem-pack': {
       id: '/blog/what-is-a-gem-pack'
       path: '/blog/what-is-a-gem-pack'
@@ -6255,6 +6276,8 @@ const rootRouteChildren: RootRouteChildren = {
     BlogVividPortrayalsObsidianReleaseNewsRoute,
   BlogVividPortrayalsObsidianSetGuideRoute:
     BlogVividPortrayalsObsidianSetGuideRoute,
+  BlogWelcomeBackPikachuPlushReleaseNewsRoute:
+    BlogWelcomeBackPikachuPlushReleaseNewsRoute,
   BlogWhatIsAGemPackRoute: BlogWhatIsAGemPackRoute,
   BlogWhiteFlareCardOriginsRoute: BlogWhiteFlareCardOriginsRoute,
   BlogWhiteFlareSetGuideRoute: BlogWhiteFlareSetGuideRoute,
