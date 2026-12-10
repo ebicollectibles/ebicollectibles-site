@@ -789,3 +789,6 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   Dynamax Tactics Dragapult with no pack).
 - Readiness: still template pages; best first candidates Nine Colors Gathering: Friends, Shadow of the Blue Sea: Roar, Vivid Portrayals:
   Obsidian (strong searches, verified hooks). Image licence question for SwSh card images still open.
+- 2026-12-10 Radiant Eevee (Brave Stars: Charm 092) "conflict" settled: no conflict. It is a Japanese Pokémon GO set card
+  (S10b 055/071); English printed that art as promo SWSH230 instead of in its PGO set; the Chinese card has new art by
+  Sanosuke Sakuma. GO_EXCLUSIVE_NOTE and the origins row are both right. Comment added in cs5a-origins.ts; no data change.
