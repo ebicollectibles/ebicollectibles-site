@@ -10,7 +10,7 @@ import { BlogPostLayout } from '~/components/blog/BlogPostLayout'
 import { safeJsonLd } from '~/lib/gem-sets/head'
 import { BLOG_SITE_URL, blogSeoDescription, blogSeoTitle, blogShareImage, type BlogPostSummary } from '~/data/blog-posts'
 import blogCssUrl from '~/styles/blog.css?url'
-import { EN_SET_NAME, type EnSet, type SwshBlogSet, type SwshCard } from '~/data/swsh-blog/types'
+import { EN_SET_NAME, type EnSet, type SwshBlogSet, type SwshCard, type SwshOdds } from '~/data/swsh-blog/types'
 
 // Shared layout for the Simplified Chinese Sword & Shield series: a set
 // overview, a card origins guide and a set guide for each booster set. Each
@@ -290,7 +290,128 @@ function stars(set: SwshBlogSet, max = 3): string[] {
   }
   return out
 }
+/** Empty table cell: no card at this rarity. */
+const NONE = 'None'
+const ORDINAL = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']
 const plural = (name: string) => (name === 'Shiny' ? 'Shiny cards' : `${name}s`)
+
+// ---------- Pokémon China's odds chart ----------
+
+/** "RH" -> "random holo", "HR/SAR" -> "Hyper Rare and Special Art Rare". */
+const chartName = (col: string) =>
+  col
+    .split('/')
+    .map((t) => (t === 'RH' ? 'random holo' : (RARITY_NAME[t] ?? t)))
+    .join(' and ')
+const chartRank = (odds: SwshOdds, tier: string) => odds.order.findIndex((col) => col.split('/').includes(tier))
+const groupName = (tiers: string[]) => andList(tiers.map((t) => (t === 'RH' ? 'random holos' : plural(RARITY_NAME[t] ?? t))))
+const pct = (n: number) => `${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}%`
+
+/** Where the secret numbering and the chart disagree: a rarity numbered after another but ranked more common. */
+function oddsSurprises(set: SwshBlogSet, odds: SwshOdds) {
+  const secret = facts(set).tiers.filter((t) => t.inSecret)
+  const out: string[] = []
+  for (let i = 0; i < secret.length; i++)
+    for (let j = i + 1; j < secret.length; j++) {
+      const a = secret[i]
+      const b = secret[j]
+      const ra = chartRank(odds, a.tier)
+      const rb = chartRank(odds, b.tier)
+      if (ra >= 0 && rb >= 0 && rb < ra)
+        out.push(`the ${plural(b.name)} (${b.range}) are numbered after the ${plural(a.name)}, but the chart ranks them as more common`)
+    }
+  return out
+}
+
+/** The chart's top group as "one card in about N packs". */
+function topShare(odds: SwshOdds) {
+  const top = odds.ratio?.[odds.ratio.length - 1]
+  if (!top) return null
+  const packs = Math.round(100 / (top.pct * odds.cardsPerPack))
+  return { top, packs, names: groupName(top.tiers) }
+}
+
+/** One plain answer to "did Pokémon China publish pull rates?", used by the overview and the set guide. */
+function oddsAnswer(set: SwshBlogSet): string {
+  const odds = set.odds
+  if (!odds)
+    return `We have not found an official odds chart for ${set.name}. The Pokémon China product pages we found give the cards and holos in each pack, so we do not estimate pull rates.`
+  const order = andList(odds.order.map(chartName))
+  const share = topShare(odds)
+  if (share)
+    return `Yes. Pokémon China's chart for the ${odds.pack} gives the share of all cards printed: ${odds.ratio!.map((g) => `${groupName(g.tiers)} ${pct(g.pct)}`).join(', ')}. ${share.names} together are ${pct(share.top.pct)} of the cards, which works out to about one in every ${share.packs} packs on average. That is an average, not a guarantee for any box.`
+  return `Not as percentages. Pokémon China published a chart for the ${odds.pack} that ranks the rarities from most to least common (${order}), with the number of cards at each rarity, but it gives no pull rates.`
+}
+
+/** The odds section: the official chart as a table, where the numbering misleads, and the production share. */
+function OddsSection({ set, id }: { set: SwshBlogSet; id: string }) {
+  const odds = set.odds
+  const f = facts(set)
+  if (!odds)
+    return (
+      <>
+        <h2 id={id}>Pull rates</h2>
+        <p>{oddsAnswer(set)} The rarity table above shows how many cards each rarity has, the closest guide we can give to how hard each one is to complete.</p>
+      </>
+    )
+  const count = (col: string) =>
+    col
+      .split('/')
+      .map((t) => (t === 'RH' ? f.reverse : (f.tiers.find((x) => x.tier === t)?.count ?? 0)))
+      .reduce((a, b) => a + b, 0)
+  const surprises = oddsSurprises(set, odds)
+  const share = topShare(odds)
+  return (
+    <>
+      <h2 id={id}>Pull rates: the official chart</h2>
+      <p>
+        Pokémon China's odds chart for the {set.name} {odds.pack} ranks every rarity from most to least common. The random holo is the
+        Commons, Uncommons and Rares again with a holo finish, so it counts the same {f.reverse} cards.
+      </p>
+      <DataTable
+        caption={`${set.name} rarities from most to least common, from Pokémon China's chart`}
+        head={['Rank', 'Rarity', 'Cards']}
+        rows={odds.order.map((col, i) => [i + 1, col === 'RH' ? 'Random holo' : `${chartName(col)} (${col})`, count(col)])}
+      />
+      <p className="table-note">Order and card counts from Pokémon China's official chart. Rank 1 is the most common.</p>
+      {surprises.length > 0 && (
+        <p>
+          <strong>The numbers do not follow the odds.</strong> In {set.name}, {andList(surprises)}.
+        </p>
+      )}
+      {share && (
+        <>
+          <p>The chart also gives the share of all cards printed for each group of rarities:</p>
+          <DataTable
+            caption={`${set.name} share of cards printed by rarity group`}
+            head={['Rarities', 'Share of cards printed']}
+            rows={odds.ratio!.map((g) => [groupName(g.tiers).replace(/^r/, 'R'), pct(g.pct)])}
+          />
+          <p>
+            {share.names} together are {pct(share.top.pct)} of the cards printed. With {odds.cardsPerPack} cards in a pack, that is about one of
+            them in every {share.packs} packs on average. It is an average across all production, not a promise for any one box.
+          </p>
+        </>
+      )}
+    </>
+  )
+}
+
+/** Shiny Vault cards per Simplified Chinese set, counted from each set's card origins (src/data/swsh-blog/*-origins.ts). */
+const SHINY_VAULT_SPLIT =
+  '45 in Dynamax Clash: Thunder, 32 in Dynamax Clash: Flame, 17 in Dynamax Tactics, 6 in each half of Vivid Portrayals and 4 in Brilliant Counterattack'
+
+/** "Is there a Chinese Shiny Star V?" for the sets that carry Shiny Vault cards. */
+function shinyFaq(set: SwshBlogSet): Faq[] {
+  const n = set.origins.filter((o) => o[1] === 'swsh45sv').length
+  if (!n) return []
+  return [
+    {
+      q: 'Is there a Chinese Shiny Star V?',
+      a: `Not as one set. The shiny cards that Japan released in Shiny Star V, and English in the Shining Fates Shiny Vault, were spread across the early Simplified Chinese Sword & Shield sets: ${SHINY_VAULT_SPLIT}. ${set.name} has ${n} of them.`,
+    },
+  ]
+}
 
 // ---------- set overview ----------
 
@@ -309,7 +430,7 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
     { q: `When was ${set.name} released?`, a: `${set.releasedText}, in mainland China. It is a Simplified Chinese set from the Sword & Shield series.` },
     {
       q: `How many cards are in ${set.name}?`,
-      a: `${f.cards.length} numbered cards: ${set.mainCount} in the main set and ${f.secret.length} secret cards numbered above ${set.mainCount}. Counting the reverse type holo of every Common, Uncommon and Rare, the official card database lists ${f.prints} prints.`,
+      a: `${f.cards.length} numbered cards: ${set.mainCount} in the main set and ${f.secret.length} secret cards numbered above ${set.mainCount}. Every Common, Uncommon and Rare also comes as a random holo, so a master set is ${f.prints} cards.`,
     },
     {
       q: `What packs was ${set.name} sold in?`,
@@ -317,25 +438,25 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
     },
     {
       q: `Is ${set.name} the same as an English set?`,
-      a: `No. Its cards match several English Sword & Shield sets, mostly ${enList.join(', ')}${others > 0 ? `, plus ${others} more` : ''}. Our card origins guide lists the English twin of every card${noTwin ? ' that has one' : ''}.`,
+      a: `No. Its cards match several English Sword & Shield sets, mostly ${andList([...enList, ...(others > 0 ? [`${others} other ${others === 1 ? 'source' : 'sources'}`] : [])])}. Our card origins guide lists the English twin of every card${noTwin ? ' that has one' : ''}.`,
     },
     exclusiveFaq(set, noEn.length),
     ...(set.partner
-      ? [{ q: `What is the difference between ${set.name} and ${set.partner.name}?`, a: `They are the two halves of one release, out on the same day with separate card lists and their own packs. ${set.theme}` }]
+      ? [{ q: `What is the difference between ${set.name} and ${set.partner.name}?`, a: `They are the two halves of one release, out on the same day with separate card lists and their own packs. ${set.theme.replace(/^It is /, `${set.name} is `)} Our ${set.partner.name} overview covers the other half.` }]
       : []),
-    {
-      q: `Did Pokémon China publish pull rates for ${set.name}?`,
-      a: 'Not that we could find. Pokémon China publishes odds charts for its newer Scarlet & Violet sets, but its product pages for this set give only the cards and holos per pack.',
-    },
+    { q: `Did Pokémon China publish pull rates for ${set.name}?`, a: oddsAnswer(set) },
+    ...shinyFaq(set),
+    ...(set.faq ?? []),
     { q: `What is ${set.name} called in Chinese?`, a: `${set.zh}, set code ${set.code} (printed on the cards as ${set.mark}). The English name is a translation; the set has no official English name.` },
   ]
   const toc = [
     { id: 'packs', label: 'How it was sold' },
     { id: 'rarities', label: 'Set size and rarities' },
+    { id: 'odds', label: set.odds ? 'Pull rates: the official chart' : 'Pull rates' },
     { id: 'headline', label: 'The cards to know' },
     ...(topTier && topTier.cards.length ? [{ id: 'top-tier', label: `The ${topTier.name}s` }] : []),
     ...(ex.length ? [{ id: 'exclusives', label: 'The Chinese Exclusives' }] : []),
-    { id: 'chinese-only', label: 'What only the Chinese printing has' },
+    { id: 'chinese-only', label: 'Random holos and the master set' },
     { id: 'origins', label: 'Where the cards come from' },
     ...(set.products.length ? [{ id: 'products', label: 'Other products with these packs' }] : []),
     ...(set.take ? [{ id: 'our-take', label: 'Our take' }] : []),
@@ -416,7 +537,7 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
             : `Pokémon China sold ${set.name} in ${set.packs.length} pack sizes with the same card list:`}
         </p>
         <DataTable caption={`${set.name} pack sizes`} head={['Pack', 'Contents']} rows={set.packs.map((p) => [p.label, p.detail])} />
-        <p className="table-note">Holos per pack from Pokémon China's product page. Pokémon China did not publish an odds chart for this set.</p>
+        <p className="table-note">Pack contents from Pokémon China's product pages.</p>
 
         <h2 id="rarities">Set size and rarities</h2>
         <p>
@@ -428,6 +549,8 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
           head={['Rarity', 'Cards', 'Numbers', 'What it is']}
           rows={f.tiers.map((t) => [`${t.name} (${t.tier})`, t.count, t.range, meaning(set, t.tier)])}
         />
+
+        <OddsSection set={set} id="odds" />
 
         <h2 id="headline">The cards to know</h2>
         <p>{set.headlineNote}</p>
@@ -457,10 +580,11 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
           </>
         )}
 
-        <h2 id="chinese-only">What only the Chinese printing has</h2>
+        <h2 id="chinese-only">Random holos and the master set</h2>
         <p>
-          Every Common, Uncommon and Rare in {set.name} also comes as a reverse type holo with the same number, a print that only
-          Simplified Chinese sets have. That adds {f.reverse} cards, so the official card database lists {f.prints} prints in all.
+          Every Common, Uncommon and Rare in {set.name} also comes as a random holo (<Zh>随机闪卡</Zh>): the same card and number with a holo
+          finish{set.odds ? ', which Pokémon China counts as its own column on the odds chart' : ''}. That adds {f.reverse} cards, so a master set
+          is {f.prints} cards in all. Our <Link to={`/blog/${set.key}-set-guide` as never}>set guide</Link> walks through it.
         </p>
 
         <h2 id="origins">Where the cards come from</h2>
@@ -471,7 +595,7 @@ export function SwshOverviewPost({ set, post, status }: { set: SwshBlogSet; post
               : `All but ${noTwin} of the cards in ${set.name} have an English print with the same art`
             : `Every card in ${set.name} has an English print with the same art`}
           , spread across several Sword & Shield sets. By card count the biggest sources
-          are {others > 0 ? `${enList.join(', ')}, with ${others} other English ${others === 1 ? 'source' : 'sources'} supplying the rest` : andList(enList)}. The{' '}
+          are {others > 0 ? `${andList(enList)}, with ${others} other English ${others === 1 ? 'source' : 'sources'} supplying the rest` : andList(enList)}. The{' '}
           <Link to={`/blog/${set.key}-card-origins` as never}>card origins guide</Link> lists every card's English twin.
         </p>
 
@@ -518,7 +642,7 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
   const tierRows = f.tiers.map((t) => {
     const list = rows.filter((r) => r.rarity === t.tier)
     const n = (s: EnSet) => list.filter((r) => r.src === s).length
-    return [`${t.name} (${t.tier})`, ...top.map((s) => n(s) || '–'), list.filter((r) => !(top as string[]).includes(r.src)).length || '–', list.length]
+    return [`${t.name} (${t.tier})`, ...top.map((s) => n(s)), list.filter((r) => !(top as string[]).includes(r.src)).length, list.length]
   })
   const promo = rows.filter((r) => r.src === 'swshp')
   const shiny = rows.filter((r) => r.src === 'swsh45sv').length
@@ -573,7 +697,7 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
         updated={status.liveAt}
         wide
         post={post}
-        lede={`${set.name} collects cards from several English Sword & Shield sets. We matched ${noTwin ? `every card that has one` : `all ${rows.length} cards`} to the English card with the same illustration.`}
+        lede={`${set.originsHook ?? `${set.name} collects cards from several English Sword & Shield sets.`} We matched ${noTwin ? `every ${set.name} card that has one` : `all ${rows.length} ${set.name} cards`} to the English card with the same illustration.`}
         cta={{
           heading: `See every ${set.name} card`,
           body: `The full card list shows all ${rows.length} cards with their numbers and rarities.`,
@@ -628,10 +752,9 @@ export function SwshOriginsPost({ set, post, status }: { set: SwshBlogSet; post:
             <strong>{shinyAll === shiny ? 'The shiny cards are the Shiny Vault.' : 'Most shiny cards are the Shiny Vault.'}</strong> {shiny} cards
             match the Shining Fates Shiny Vault, the English home of the Japanese Shiny Star V cards.
             {shinyAll > shiny &&
-              ` The other ${shinyAll - shiny === 1 ? 'one' : shinyAll - shiny}, ${rows
-                .filter((r) => (r.rarity === 'S' || r.rarity === 'SSR') && r.src !== 'swsh45sv')
-                .map((r) => `${r.name} ${r.cn} (${srcName(r.src)} ${r.en})`)
-                .join(', ')}, ${shinyAll - shiny === 1 ? 'matches another English print' : 'match other English prints'}.`}
+              ` The other ${shinyAll - shiny === 1 ? 'one' : shinyAll - shiny}, ${andList(
+                rows.filter((r) => (r.rarity === 'S' || r.rarity === 'SSR') && r.src !== 'swsh45sv').map((r) => `${r.name} ${r.cn} (${srcName(r.src)} ${r.en})`),
+              )}, ${shinyAll - shiny === 1 ? 'matches another English print' : 'match other English prints'}.`}
           </p>
         )}
         {chr.length > 0 && (
@@ -742,34 +865,51 @@ export function SwshGuidePost({ set, post, status }: { set: SwshBlogSet; post: B
       nos: secretTiers
         .slice()
         .reverse()
-        .map((t) => f.cards.filter((c) => c.name === name && code(c.rarity) === t.tier).map((c) => c.number.slice(0, 3)).join(', ') || '–'),
-      main: f.main.filter((c) => c.name === name).map((c) => c.number.slice(0, 3)).join(', ') || '–',
+        .map((t) => f.cards.filter((c) => c.name === name && code(c.rarity) === t.tier).map((c) => c.number.slice(0, 3)).join(', ') || NONE),
+      main: f.main.filter((c) => c.name === name).map((c) => c.number.slice(0, 3)).join(', ') || NONE,
     }))
-    .filter((l) => l.nos.some((n) => n !== '–'))
+    .filter((l) => l.nos.some((n) => n !== NONE))
   // Only the secret rarities a ladder card actually prints at.
   const ladderCols = secretTiers
     .slice()
     .reverse()
     .map((t, i) => ({ t, i }))
-    .filter(({ i }) => ladder.some((l) => l.nos[i] !== '–'))
+    .filter(({ i }) => ladder.some((l) => l.nos[i] !== NONE))
   const top = secretTiers[0]
+  // The two rarest secret rarities by Pokémon China's chart, rarest first (merged columns such as HR/SAR count once each).
+  const rarest = set.odds
+    ? secretTiers
+        .filter((t) => chartRank(set.odds!, t.tier) >= 0)
+        .sort((a, b) => chartRank(set.odds!, b.tier) - chartRank(set.odds!, a.tier))
+        .slice(0, 2)
+    : []
+  const rankText = (tier: string) => {
+    if (!set.odds) return ''
+    const r = set.odds.order.length - chartRank(set.odds, tier)
+    if (r > set.odds.order.length) return ''
+    const shared = set.odds.order.find((c) => c.split('/').includes(tier))!.includes('/') ? ', a column it shares on the chart,' : ''
+    return r === 1 ? ` It is the rarest column${shared} on Pokémon China's odds chart.` : ` It is the ${ORDINAL[r]} rarest column${shared} on Pokémon China's odds chart.`
+  }
   const faq: Faq[] = [
     {
       q: `What are the rarest cards in ${set.name}?`,
-      a: `The ${secretTiers
-        .slice(0, 2)
-        .map((t) => `${t.count} ${plural(t.name)} (${t.range})`)
-        .join(' and the ')}. Pokémon China did not publish pull rates for this set, so there is no official figure for how rare each one is.`,
+      a: rarest.length
+        ? `On Pokémon China's odds chart the two rarest columns are the ${andList(rarest.map((t) => `${t.count} ${plural(t.name)} (${t.range})`))}. The top chase cards are ${andList(stars(set))}.`
+        : `By number, the ${secretTiers
+            .slice(0, 2)
+            .map((t) => `${t.count} ${plural(t.name)} (${t.range})`)
+            .join(' and the ')}. The top chase cards are ${andList(stars(set))}.`,
     },
     {
       q: `How many cards are in a ${set.name} master set?`,
-      a: `${f.prints}: the ${f.cards.length} numbered cards plus a reverse type holo of each of the ${f.reverse} Commons, Uncommons and Rares.`,
+      a: `${f.prints}: the ${f.cards.length} numbered cards plus a random holo of each of the ${f.reverse} Commons, Uncommons and Rares.`,
     },
-    { q: `How many secret cards are there?`, a: `${f.secret.length}, numbered ${p3(set.mainCount + 1)} to ${p3(f.cards.length)}: ${secretTiers.slice().reverse().map((t) => `${t.count} ${t.name}`).join(', ')}.` },
+    { q: `How many secret cards are there?`, a: `${f.secret.length}, numbered ${p3(set.mainCount + 1)} to ${p3(f.cards.length)}: ${andList(secretTiers.slice().reverse().map((t) => `${t.count} ${t.count === 1 ? t.name : plural(t.name)}`))}.` },
     exclusiveFaq(set, set.origins.filter((o) => o[1] === 'jp').length),
-    { q: 'What are the odds of pulling a Hyper Rare or Ultra Rare?', a: 'Pokémon China did not publish an odds chart for this set, so we do not estimate one. Its product pages give only the cards and holos in each pack.' },
+    { q: `What are the pull rates for ${set.name}?`, a: oddsAnswer(set) },
   ]
   const toc = [
+    ...(set.chase ? [{ id: 'chase', label: 'What to chase' }] : []),
     { id: 'numbering', label: 'How the numbers work' },
     ...secretTiers.map((t) => ({ id: `tier-${t.tier.toLowerCase()}`, label: allOf(t.count, t.name) })),
     ...(ladder.length ? [{ id: 'ladders', label: 'One card, several rarities' }] : []),
@@ -802,14 +942,31 @@ export function SwshGuidePost({ set, post, status }: { set: SwshBlogSet; post: B
 
         <Toc items={toc} />
 
+        {set.chase && (
+          <>
+            <h2 id="chase">What to chase</h2>
+            <p>{set.chase}</p>
+          </>
+        )}
+
         <h2 id="numbering">How the numbers work</h2>
         <p>
-          Every card has one number out of {set.mainCount}. The main set runs 001 to {p3(set.mainCount)} and mixes{' '}
+          Every card is numbered out of {set.mainCount}. The main set runs 001 to {p3(set.mainCount)} and mixes{' '}
           {andList(f.tiers.filter((t) => !t.inSecret).map((t) => MAIN_LABEL[t.tier] ?? meaning(set, t.tier)))} by type. Everything above{' '}
           {set.mainCount} is a secret card, grouped by rarity:
         </p>
         <DataTable caption="How the numbers work" head={['Numbers', 'Rarity', 'Cards', 'What it is']} rows={f.tiers.map((t) => [t.range, `${t.name} (${t.tier})`, t.count, meaning(set, t.tier)])} />
-        <p className="table-note">Pokémon China did not publish an odds chart for this set, so this guide gives card counts, not pull rates.</p>
+        {set.odds ? (
+          <p>
+            Rarer cards get higher numbers, but not always in odds order.{' '}
+            {oddsSurprises(set, set.odds).length
+              ? `In ${set.name}, ${andList(oddsSurprises(set, set.odds))}.`
+              : "Here the secret numbering follows Pokémon China's chart, from the most common secret rarity to the rarest."}{' '}
+            Our <Link to={`/blog/${set.key}-release-news` as never}>set overview</Link> has the full chart.
+          </p>
+        ) : (
+          <p className="table-note">We have not found an official odds chart for this set, so this guide gives card counts, not pull rates.</p>
+        )}
 
         {secretTiers.map((t) => (
           <React.Fragment key={t.tier}>
@@ -817,7 +974,7 @@ export function SwshGuidePost({ set, post, status }: { set: SwshBlogSet; post: B
               {allOf(t.count, t.name)}
             </h2>
             <p>
-              Numbered {t.range}. {meaning(set, t.tier)}.
+              Numbered {t.range}. {meaning(set, t.tier)}.{rankText(t.tier)}
             </p>
             <Gallery set={set} cards={t.cards} cols={t.cards.length > 8 ? 4 : t.cards.length >= 4 ? 4 : 3} />
           </React.Fragment>
@@ -850,7 +1007,7 @@ export function SwshGuidePost({ set, post, status }: { set: SwshBlogSet; post: B
 
         <h2 id="master-set">Chasing a master set</h2>
         <p>
-          The numbered set is {nf(f.cards.length)} cards. A master set adds the reverse type holo of all {f.reverse} Commons, Uncommons and
+          The numbered set is {nf(f.cards.length)} cards. A master set adds the random holo of all {f.reverse} Commons, Uncommons and
           Rares, for {nf(f.prints)} in total. The{' '}
           <Link to={set.cardListPath as never}>{set.name} card list</Link> shows every card and lets you track the ones you have.
         </p>

@@ -74,7 +74,7 @@ const FAQ = [
   },
   {
     q: 'Are card breaks allowed on TikTok Live?',
-    a: 'TikTok Shop cut back chance-based formats in 2026. Personal breaks, where you buy the pack or box and watch it opened for you, are allowed. Pull games and bounty-style formats are not, random team breaks have to run through TikTok’s own tool for them, and giveaways have to be free and run through TikTok’s LIVE Giveaway feature.',
+    a: 'Only in some formats, and only for approved sellers. TikTok Shop rewrote its break rules several times in 2026: personal breaks, where you buy the pack or box and watch it opened for you, are the safe format; pull games and bounty-style formats are out; and random team breaks have to run through TikTok’s own tool. The rules keep changing, so check TikTok Shop’s current policy before you run or buy a break.',
   },
   {
     q: 'How many packs are in a Gem Vol. 6 box?',
@@ -152,7 +152,7 @@ function WhyStreamersPost() {
       <BlogPostLayout
         updated={status.liveAt}
         post={post}
-        lede="Every Gem Vol. 6 pack has a Rare or better, so no pack bricks on camera. That one fact is why Whatnot and TikTok Live sellers rip Chinese Gem Packs and hand them out as giveaways: four holos on camera every time, plus a Chinese Exclusive Applin that turns up about once in 387 packs. Below: how a live room actually works, what a giveaway really costs, the honest odds, and what to check before you bid or go live."
+        lede="Every Gem Vol. 6 pack has a Rare or better, so no pack bricks on camera. That one fact is why Whatnot and TikTok Live sellers rip Chinese Gem Packs and hand them out as giveaways: four holos on camera every time, plus a Chinese Exclusive Applin full art that turns up about once in 387 packs, beside Flapple, Appletun and Dipplin full arts that finish the apple family."
         cta={{
           heading: 'Gem Pack boxes for your stream',
           body: 'Sealed Simplified Chinese Gem Pack boxes: 18 packs, every card holo, a Rare or better in every pack.',
@@ -165,8 +165,8 @@ function WhyStreamersPost() {
         <p>
           Sit in any Pokémon show on Whatnot or TikTok Live long enough and someone will rip a small four-card pack with{' '}
           <Zh>宝可梦</Zh> across the top. That is a Simplified Chinese Gem Pack, and on a lot of streams it is the pack that gets
-          handed out as the giveaway. Gem Vol. 6, the Applin set, is the one you will see most. The reasons are practical: how a live
-          room holds attention, and what a giveaway costs. Platform rules quoted here were last checked on December 3, 2026.
+          handed out as the giveaway. Gem Vol. 6, the Applin set, is a favourite. The reasons are practical: how a live room holds
+          attention, and what a giveaway costs. Platform rules described here were last checked in December 2026.
         </p>
 
         <nav className="toc" aria-label="In this guide">
@@ -236,8 +236,8 @@ function WhyStreamersPost() {
         <h2 id="why-giveaway">Why Gem 6 is the giveaway pack</h2>
         <p>
           Giveaways are how a show holds its audience between sales: people stay to the end for the next one, follow to enter, and
-          share the stream. On Whatnot, Buyer Appreciation giveaways go to people who bought in that show, and on TikTok, giveaways
-          run through the LIVE Giveaway feature. Either way, the giveaway item has three jobs:
+          share the stream. On Whatnot, Buyer Appreciation giveaways go to people who bought in that show. Whatever the platform, the
+          giveaway item has three jobs:
         </p>
         <ul>
           <li>
@@ -263,7 +263,8 @@ function WhyStreamersPost() {
           </li>
           <li>
             <strong>Art people already know.</strong> Most of the illustrations match English Scarlet &amp; Violet cards, mainly from
-            Surging Sparks, so English collectors recognise the cards the moment they flip.
+            Surging Sparks, so English collectors recognise the cards the moment they flip. Our{' '}
+            <Link to="/blog/gem-vol-6-card-origins">Gem Vol. 6 card origins</Link> post matches every one.
           </li>
         </ul>
 
@@ -407,7 +408,7 @@ function WhyStreamersPost() {
         <ul>
           <li>
             <strong>Single packs and personals.</strong> You buy a pack, a stack or a sealed box, the host rips it live and ships you
-            every card. The format every platform allows.
+            every card. The simplest format, and the one platforms restrict least.
           </li>
           <li>
             <strong>Pick-your-Pokémon breaks.</strong> Gem Vol. 6 has exactly 28 Pokémon, so a break can sell 28 spots, one per
@@ -420,9 +421,10 @@ function WhyStreamersPost() {
           </li>
         </ul>
         <p>
-          <strong>On TikTok Live</strong>, the 2026 TikTok Shop rules cut most chance-based formats. Personal breaks are fine, pull
-          games and bounty formats are out, random team breaks have to go through TikTok&rsquo;s own tool, and giveaways run through
-          its LIVE Giveaway feature. That is part of why straight pack rips and personal boxes dominate TikTok. <strong>On Whatnot</strong>,
+          <strong>On TikTok Live</strong>, TikTok Shop rewrote its break rules several times in 2026 and limits breaks to approved
+          sellers. Personal breaks are the safe format, pull games and bounty formats are out, and random team breaks have to go
+          through TikTok&rsquo;s own tool. That is part of why straight pack rips and personal boxes dominate TikTok; check the current
+          policy before you run anything chance-based. <strong>On Whatnot</strong>,
           giveaways must be free to enter, Buyer Appreciation giveaways keep a free entry route open, and a seller cannot raise prices to
           sell entries.
         </p>

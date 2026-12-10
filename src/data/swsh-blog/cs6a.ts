@@ -21,8 +21,8 @@ export const CS6A: SwshBlogSet = {
   cardListPath: '/sets/chinese/shadow-of-the-blue-sea-roar-cs6a',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, sold as single packs, not by the box' },
+    { label: '25-card pack', detail: '5 holos per pack, 6 packs per box' },
   ],
   theme:
     "It is the Grass, Fire, Lightning and Metal half of Shadow of the Blue Sea, with Lugia on the pack, and its Zapdos is a Chinese Exclusive.",
@@ -73,4 +73,7 @@ export const CS6A: SwshBlogSet = {
     HR: 'Rainbow Pokémon VSTAR and VMAX, and rainbow Supporters',
     UR: "Gold Pok\u00e9mon VSTAR and basic Energy",
   },
+  chase: "Lugia V 146 is the card: the alternate art English collectors know as Silver Tempest 186, numbered here as a Super Rare. Lugia VSTAR follows as a rainbow (161) and a gold (167), and Raikou V 156 leads the Special Art Rares.",
+  originsHook: "Lugia V 146 is the Chinese print of the Silver Tempest 186 alternate art, and all four Special Art Rares, Entei V, Simisear VSTAR, Raikou V and Zamazenta V, match the Crown Zenith Galarian Gallery.",
+  faq: [{"q": "Where is the Chinese Lugia V alternate art?", "a": "Lugia V 146/131 in Shadow of the Blue Sea: Roar. In Chinese it is a Super Rare, with the same art as English Silver Tempest 186/195. The rainbow Lugia VSTAR is 161 and the gold is 167."}],
 }

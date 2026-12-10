@@ -64,6 +64,18 @@ const topPerSlimBox = (slimBoxCards * TOP_SLIM) / 100
 const topPerJumboBox = (jumboBoxCards * TOP_JUMBO) / 100
 const slimPacksPerTop = 100 / (SLIM.cards * TOP_SLIM)
 const jumboPacksPerTop = 100 / (JUMBO.cards * TOP_JUMBO)
+// How often a box has no top card, exactly one, or two or more, treating every
+// card in the box as an independent draw at the chart's share. Real boxes are
+// packed in batches, so these are long-run rates, not a promise for any box.
+const spread = (cards: number, share: number) => {
+  const p = share / 100
+  const none = (1 - p) ** cards
+  const one = cards * p * (1 - p) ** (cards - 1)
+  return { none, one, more: 1 - none - one }
+}
+const slimSpread = spread(slimBoxCards, TOP_SLIM)
+const jumboSpread = spread(jumboBoxCards, TOP_JUMBO)
+const pc = (x: number) => `${Math.round(x * 100)}%`
 // Odds of one named top-group card, if every card in the group is printed in
 // equal numbers (the charts do not say).
 const oneCard = (top: number) => {
@@ -89,6 +101,7 @@ const TOC = [
   { id: 'pack', label: 'What every pack guarantees' },
   { id: 'box', label: 'What a box guarantees' },
   { id: 'per-box', label: 'Hits per box, with the maths' },
+  { id: 'empty-box', label: 'How often a box has no top card' },
   { id: 'slim-or-jumbo', label: 'Slim or jumbo for hits' },
   { id: 'one-card', label: 'Odds of pulling one specific chase card' },
   { id: 'other-products', label: 'Gem Packs, Collect 151 and other boxes' },
@@ -116,7 +129,7 @@ const FAQ = [
   },
   {
     q: 'Does a jumbo box guarantee a Special Art Rare?',
-    a: `No. A jumbo box averages about ${fmt(topPerJumboBox)} top cards (6 packs × 20 cards × 1.00%), so many boxes have one, some have two and some have none. That top group also includes the Super Rares and Ultra Rares, not only Special Art Rares.`,
+    a: `No. A jumbo box averages about ${fmt(topPerJumboBox)} top cards (6 packs × 20 cards × 1.00%). Over many boxes, about ${pc(jumboSpread.none)} have none, about ${pc(jumboSpread.one)} have one and about ${pc(jumboSpread.more)} have two or more. That top group also includes the Super Rares and Ultra Rares, not only Special Art Rares.`,
   },
   {
     q: 'Is a slim box or a jumbo box better for hits?',
@@ -207,7 +220,7 @@ function ChineseBoosterBoxGuaranteedHitsPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede={`Chinese Pokémon booster boxes have no guaranteed hit. Every pack has a guaranteed holo, but the top cards, the Super Rares, Special Art Rares and Ultra Rares, are left to chance. A jumbo box averages about ${fmt(topPerJumboBox)} of them and a slim box about ${fmt(topPerSlimBox, 2)}.`}
+        lede={`Hoping a box hands you the Black Crystal Blaze Charizard ex, Team Rocket’s Mewtwo ex or the Zekrom ex Black White Rare? No Chinese Pokémon booster box guarantees one. Every pack has a guaranteed holo, but the top cards, the Super Rares, Special Art Rares and Ultra Rares, are left to chance. A jumbo box averages about ${fmt(topPerJumboBox)} of them and a slim box about ${fmt(topPerSlimBox, 2)}.`}
         cta={{
           heading: 'Shop Chinese booster boxes',
           body: 'Sealed Simplified Chinese slim and jumbo booster boxes, newest set first.',
@@ -241,7 +254,7 @@ function ChineseBoosterBoxGuaranteedHitsPost() {
           </li>
         </ul>
         <p>
-          Every number below comes straight from Pok&eacute;mon China&rsquo;s own odds charts. Gem Packs work
+          Every share below comes straight from Pok&eacute;mon China&rsquo;s own odds charts. Gem Packs work
           differently: see our <Link to="/blog/chinese-gem-pack-hit-rates">Gem Pack hit rates guide</Link>.
         </p>
 
@@ -306,8 +319,8 @@ function ChineseBoosterBoxGuaranteedHitsPost() {
           is 15 packs, so 15 holos. A jumbo box is 6 packs, so 36 holos, or 42 in Black Bolt and White Flare.
         </p>
         <p>
-          You will see listings online saying a box guarantees a Special Art Rare or a &ldquo;hit&rdquo;. That is a seller&rsquo;s
-          claim, not Pok&eacute;mon China&rsquo;s. A jumbo box averages about one top card, so many boxes do have one, but an average is
+          If a listing says a box guarantees a Special Art Rare or a &ldquo;hit&rdquo;, that is the seller&rsquo;s claim, not
+          Pok&eacute;mon China&rsquo;s. A jumbo box averages about one top card, so many boxes do have one, but an average is
           not a promise.
         </p>
 
@@ -365,6 +378,49 @@ function ChineseBoosterBoxGuaranteedHitsPost() {
           its full chart is in its <Link to="/blog/true-mystery-set-guide">set guide</Link>. The Double Rare group also holds Art Rares,
           Master Ball pattern holos and, in {names(['CSV7C', 'CSV8C', 'CSV9C'])}, ACE SPEC Rares. The top group is Super Rare, Special
           Art Rare and Ultra Rare, or Black White Rare in Black Bolt and White Flare.
+        </p>
+
+        <h2 id="empty-box">How often a box has no top card</h2>
+        <p>
+          An average of about one top card per jumbo box does not mean one in every box. Spread over many boxes, the same shares give
+          this:
+        </p>
+        <div className="table-scroll" role="group" aria-labelledby="tbl-spread" tabIndex={0}>
+          <table className="data-table">
+            <caption id="tbl-spread" className="sr-only">
+              Share of slim and jumbo boxes with no top card, one top card, or two or more
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Box</th>
+                <th scope="col">No top card</th>
+                <th scope="col">Exactly one</th>
+                <th scope="col">Two or more</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Slim box (15 packs)</th>
+                <td>About {pc(slimSpread.none)}</td>
+                <td>About {pc(slimSpread.one)}</td>
+                <td>About {pc(slimSpread.more)}</td>
+              </tr>
+              <tr>
+                <th scope="row">Jumbo box (6 packs)</th>
+                <td>About {pc(jumboSpread.none)}</td>
+                <td>About {pc(jumboSpread.one)}</td>
+                <td>About {pc(jumboSpread.more)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="table-note">
+          Worked out from the top group share ({pct(TOP_SLIM)} slim, {pct(TOP_JUMBO)} jumbo), treating each card as an independent
+          draw. Real boxes are packed in batches, so read these as long-run rates, not a forecast for one box.
+        </p>
+        <p>
+          The test: if a box with no Super Rare, Special Art Rare or Ultra Rare would ruin your night, buy the single you want, or
+          open a Gem Pack box, where every pack has a Rare or better.
         </p>
 
         <h2 id="slim-or-jumbo">Slim or jumbo for hits</h2>
@@ -479,6 +535,8 @@ function ChineseBoosterBoxGuaranteedHitsPost() {
         <p>
           For what each rarity means, see <Link to="/blog/chinese-pokemon-card-rarities">Chinese Pokémon card rarities explained</Link>,
           and for where each set falls, <Link to="/blog/chinese-pokemon-sets-in-order">every Simplified Chinese set in order</Link>.
+          Opening your first Chinese box? Our <Link to="/blog/chinese-pokemon-cards-for-beginners">beginner&rsquo;s guide</Link>{' '}
+          picks one by what you want from it.
         </p>
 
         <h2 id="faq">FAQ</h2>

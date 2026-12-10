@@ -72,4 +72,7 @@ export const CS2A: SwshBlogSet = {
     'Snorlax',
   ],
   tierMeaning: { UR: 'Gold Pokémon and Tools' },
+  chase: "The shiny Charizard VMAX 134 is the card: the Chinese twin of English Shining Fates SV107, numbered here as a Shiny Super Rare. The shiny Charizard V 133 sits beside it, and Leon 141 is the rainbow Supporter to pair with them.",
+  originsHook: "Two shiny Charizards, two English homes: Charizard VMAX 134 matches the Shining Fates Shiny Vault (SV107), while Charizard V 133 matches Champion's Path 79.",
+  odds: {"order": ["C", "U", "R", "RH", "RR", "RRR", "S", "A", "SR", "HR", "SSR", "UR"], "pack": "5-card and 25-card packs", "cardsPerPack": 5, "source": "pokemon.cn/tcg/product/16170 and 16174"},
 }

@@ -21,8 +21,8 @@ export const CS6B: SwshBlogSet = {
   cardListPath: '/sets/chinese/shadow-of-the-blue-sea-banish-cs6b',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, sold as single packs, not by the box' },
+    { label: '25-card pack', detail: '5 holos per pack, 6 packs per box' },
   ],
   theme:
     "It is the Water, Psychic, Fighting and Darkness half of Shadow of the Blue Sea, with Origin Forme Giratina on the pack.",
@@ -74,4 +74,8 @@ export const CS6B: SwshBlogSet = {
     HR: 'Rainbow Pokémon VSTAR and VMAX, and rainbow Supporters',
     UR: "Gold Pok\u00e9mon VSTAR, Items and basic Energy",
   },
+  chase: "Giratina V 150 is the alternate art to chase, the same art as English Lost Origin 186, numbered as a Super Rare. Giratina VSTAR follows as a rainbow (164) and a gold (169), and Colress's Experiment 158 is the Special Art Rare Supporter.",
+  originsHook: "Giratina V 150 is the Chinese print of the Lost Origin 186 alternate art, and the rainbow Dragonite VSTAR 163 matches the English Pokémon GO set (81).",
+  odds: {"order": ["C", "U", "R", "RH", "RR", "RRR", "K", "AR", "SR", "HR/SAR", "UR"], "pack": "5-card pack", "cardsPerPack": 5, "ratio": [{"tiers": ["C", "U"], "pct": 80}, {"tiers": ["R", "RH"], "pct": 13.75}, {"tiers": ["RR", "RRR", "K", "AR"], "pct": 5.5}, {"tiers": ["SR", "HR", "SAR", "UR"], "pct": 0.75}], "source": "pokemon.cn/tcg/product/15723"},
+  faq: [{"q": "Where is the Chinese Giratina V alternate art?", "a": "Giratina V 150/131 in Shadow of the Blue Sea: Banish. In Chinese it is a Super Rare, with the same art as English Lost Origin 186/196. The rainbow Giratina VSTAR is 164 and the gold is 169."}],
 }

@@ -122,4 +122,32 @@ export type SwshBlogSet = {
   tierMeaning?: Partial<Record<string, string>>
   /** Cards whose printed Chinese illustrator credit differs from the English print of the same art. */
   creditNotes?: { cn: string; name: string; zhCredit: string; enCredit: string }[]
+  /** Pokémon China's official "odds and types" chart (概率及种类说明) for the set, where we found it. */
+  odds?: SwshOdds
+  /** The Pokémon on the booster pack, from Pokémon China's product page, when it is not already the set's lead card. */
+  coverPokemon?: string
+  /** Set guide: one or two sentences on what to chase in this set, in our words (per set, so each guide says something of its own). */
+  chase?: string
+  /** Card origins: one or two sentences on the most interesting English match in this set. */
+  originsHook?: string
+  /** Extra questions collectors search for, answered for this set only (shown on the overview). */
+  faq?: { q: string; a: string }[]
+}
+
+/**
+ * Pokémon China's chart ranks the rarities from most to least common, left to right, and lists how
+ * many cards each rarity has. "RH" is the random holo (随机闪卡): the same cards as the Commons,
+ * Uncommons and Rares with a holo finish. Columns the chart merges are written "HR/SAR".
+ */
+export type SwshOdds = {
+  /** Rarity columns in the chart's order, most common first. */
+  order: string[]
+  /** Which pack the chart is for, e.g. "6-card enhanced pack". */
+  pack: string
+  /** Cards in that pack, for turning a production share into packs. */
+  cardsPerPack: number
+  /** Share of all cards printed, by group of rarities, where the chart gives it (生产配比). */
+  ratio?: { tiers: string[]; pct: number }[]
+  /** Product page the chart is on (pokemon.cn article id), for our records. */
+  source: string
 }

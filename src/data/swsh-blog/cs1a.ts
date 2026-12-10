@@ -42,4 +42,7 @@ export const CS1A: SwshBlogSet = {
   take:
     "Dynamax Clash: Thunder is where the Simplified Chinese Sword & Shield series begins, and Pikachu carries it. Gigantamax Pikachu is on the pack, Pikachu V and VMAX climb all the way to a rainbow Hyper Rare, and Marnie heads the Supporter secret cards. For a first Sword & Shield set in Chinese, this is the one with the most recognisable chase.",
   ladderNames: ['Pikachu V', 'Pikachu VMAX', 'Lapras V', 'Lapras VMAX', 'Toxtricity V', 'Toxtricity VMAX', 'Gardevoir V', 'Gardevoir VMAX', 'Snorlax V', 'Snorlax VMAX', 'Marnie', "Boss's Orders"],
+  chase: "Pikachu VMAX 202 is the card to pull: the rainbow Hyper Rare with the same art as English Vivid Voltage 188. Marnie 211 and Boss's Orders 210 are the Supporter rainbows, and the 39 Shiny cards at 136 to 174 give Thunder the biggest shiny page of any Sword & Shield set in Chinese.",
+  originsHook: "Thunder carries more of the Shiny Vault than any other Simplified Chinese set: 45 of its cards match the English Shining Fates Shiny Vault, from the shiny Lapras VMAX to Toxtricity VMAX.",
+  odds: {"order": ["C", "U", "R", "RH", "RR", "RRR", "S", "SR", "HR", "SSR", "UR"], "pack": "25-card pack", "cardsPerPack": 25, "source": "pokemon.cn/tcg/product/16231"},
 }

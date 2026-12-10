@@ -21,7 +21,7 @@ export const CS3_5: SwshBlogSet = {
   origins: ORIGINS,
   packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
-    'It is the enhanced pack set that followed Primordial Arts, with Victini VMAX and Dracozolt VMAX as its rainbow Pokémon and alternate art Super Rares of Empoleon V and Galarian Moltres V.',
+    'It is the enhanced pack set that followed Primordial Arts, with Galarian Moltres V on the pack, Victini VMAX and Dracozolt VMAX as its rainbow Pokémon and alternate art Super Rares of Empoleon V and Galarian Moltres V.',
   japaneseSources:
     'Most of its cards were first printed in the Japanese Sword & Shield sets Peerless Fighters (S5a), Rapid Strike Master (S5R), Jet-Black Spirit (S6K) and Single Strike Master (S5I).',
   products: [VARIETY_TREASURE_BOX('Scorching Skies'), PARTNERS_GATHERING_BOX('two Scorching Skies packs')],
@@ -51,4 +51,8 @@ export const CS3_5: SwshBlogSet = {
     SR: 'Full art and alternate art Pokémon V, and full art Supporters',
     UR: 'Gold Pokémon, Items and Stadiums',
   },
+  coverPokemon: "Galarian Moltres V",
+  chase: "Galarian Moltres V, the Pokémon on the pack, is the one to look for: its alternate art Super Rare 077 matches Chilling Reign 177. Empoleon V 073 is the other alternate art (Battle Styles 146), and Victini VMAX 083 and Dracozolt VMAX 084 are the rainbows.",
+  originsHook: "The two alternate art Super Rares, Galarian Moltres V 077 and Empoleon V 073, match Chilling Reign 177 and Battle Styles 146, and the gold Path to the Peak 090 comes from Astral Radiance.",
+  odds: {"order": ["C", "U", "RH", "R", "RR", "RRR", "CHR", "SR/CSR", "HR", "UR"], "pack": "6-card enhanced pack", "cardsPerPack": 6, "source": "pokemon.cn/tcg/product/16002"},
 }

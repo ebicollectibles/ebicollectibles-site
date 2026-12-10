@@ -15,7 +15,9 @@ const post = BLOG_POSTS.find((p) => p.slug === 'are-chinese-pokemon-cards-real')
 //
 // Everything else is from official sources:
 // Pokémon China's launch posts (pokemon.cn, September and October 2022), its
-// card guide and format pages, its tournament rules (Ver.3.0.0) and the
+// card craft article of October 12, 2022 (pokemon.cn/tcg/product/16377.html:
+// 在每张闪卡的左下方都印有经过特殊凹凸工艺加工的宝可梦标志，这是正版宝可梦卡牌简中版
+// 才有的独特设计, checked 2026-12-10), its card guide and format pages, its tournament rules (Ver.3.0.0) and the
 // Play! Pokémon TCG Tournament Handbook (revised September 1, 2026).
 // ---------------------------------------------------------------------------
 
@@ -43,7 +45,7 @@ const FAQ = [
   },
   {
     q: 'Who makes Simplified Chinese Pokémon cards?',
-    a: 'Pokémon China says the Simplified Chinese edition was designed by the Pokémon Card team in Japan together with a team in Shanghai. Its own pages name the company 宝可梦（上海）, Pokémon (Shanghai).',
+    a: 'Pokémon China says the Simplified Chinese edition was designed by the Pokémon Card team in Japan together with a team in Shanghai. The company behind it is 宝可梦（上海）玩具有限公司, Pokémon (Shanghai) Toys Co., Ltd.',
   },
   {
     q: 'When did official Simplified Chinese Pokémon cards start?',
@@ -55,7 +57,15 @@ const FAQ = [
   },
   {
     q: 'How can I tell a real Simplified Chinese holo card?',
-    a: 'Pokémon China’s 2022 launch post says every Simplified Chinese holo card has an embossed Pokémon logo in its lower left corner, and calls it a design only genuine Simplified Chinese cards have. Also check that the set code and card number match the official card list.',
+    a: 'Look at the lower left corner. Pokémon China’s October 2022 article on the edition’s card craft says every Simplified Chinese holo card carries a Pokémon logo there, pressed in with a special embossing process, and calls it a design only genuine Simplified Chinese cards have. Check it on the card itself, since a flat photo may not show it, and check that the set code and card number match the official card list.',
+  },
+  {
+    q: 'Are Chinese Gem Packs real Pokémon cards?',
+    a: 'Yes. Gem Packs are an official Pokémon China collector line, sold as Pokémon宝石包 (Pokémon Gem Pack). Their set codes start with CBB, such as CBB7C for Gem Pack Vol. 7, and their rarity marks are symbols (● ◆ ★ ★★ ★★★) instead of letters.',
+  },
+  {
+    q: 'Can a real Chinese card mix Chinese and Japanese text?',
+    a: 'No. A Simplified Chinese card is printed in Simplified Chinese, with 宝可梦 for Pokémon. A card that mixes Simplified characters with Japanese kana, or with the Traditional 寶可夢, is not a real card of any language.',
   },
   {
     q: 'Are fake Chinese cards allowed at tournaments?',
@@ -63,7 +73,7 @@ const FAQ = [
   },
   {
     q: 'Are Traditional Chinese cards the same thing?',
-    a: 'No. Traditional Chinese cards are a separate official version with their own sets. This article is about Simplified Chinese cards.',
+    a: 'No. Traditional Chinese cards are a separate official version for Taiwan, Hong Kong and Macau, with their own sets. They print 寶可夢 where Simplified Chinese cards print 宝可梦.',
   },
 ]
 
@@ -100,7 +110,7 @@ const TOC = [
   { id: 'short-answer', label: 'The short answer' },
   { id: 'what-they-are', label: 'What official Simplified Chinese cards are' },
   { id: 'sets', label: 'The sets, and how to look one up' },
-  { id: 'check', label: 'Five checks you can make' },
+  { id: 'check', label: 'Seven checks you can make' },
   { id: 'rules', label: 'What the official rules say about fakes' },
   { id: 'faq', label: 'FAQ' },
 ]
@@ -139,7 +149,7 @@ function AreChineseCardsRealPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede={`Yes. Simplified Chinese Pokémon cards are an official version of the Pokémon Trading Card Game, made for mainland China and on sale there since ${formatDate(LAUNCH)}. Fakes exist in every language, so it pays to know what a real one looks like.`}
+        lede={`Yes. The Charizard ex in Black Crystal Blaze, Team Rocket’s Mewtwo ex in Chasing Glory and the Misty’s Psyduck full art in Gem Pack Vol. 7 are all official Pokémon cards. Simplified Chinese is an official version of the Pokémon Trading Card Game, made for mainland China and on sale there since ${formatDate(LAUNCH)}. Fakes exist in every language, so here is how to tell a real one.`}
         cta={{
           heading: 'Explore the Chinese sets',
           body: `Every Simplified Chinese set we have a card list for, ${num(SETS.length)} in all.`,
@@ -188,7 +198,7 @@ function AreChineseCardsRealPost() {
         </p>
         <p>
           Pokémon China says the Simplified Chinese edition was designed by the Pokémon Card team in Japan together with a team in
-          Shanghai. Its pages name the company <Zh>宝可梦（上海）</Zh>, Pokémon (Shanghai). Every page on pokemon.cn carries the same
+          Shanghai. The company behind it is <Zh>宝可梦（上海）玩具有限公司</Zh>, Pokémon (Shanghai) Toys Co., Ltd. Every page on pokemon.cn carries the same
           line: “Pokémon” and “<Zh>宝可梦</Zh>” are both Nintendo trademarks.
         </p>
         <p>
@@ -222,10 +232,10 @@ function AreChineseCardsRealPost() {
           <Link to="/sets/chinese">Chinese sets page</Link> has every list.
         </p>
 
-        <h2 id="check">Five checks you can make</h2>
+        <h2 id="check">Seven checks you can make</h2>
         <p>
-          These checks come from what Pokémon China publishes about its own cards. None of them alone proves a card is real, but a card
-          that fails one is worth a closer look.
+          The first five come from what Pokémon China publishes about its own cards; the last two are the buying habits that keep fakes
+          out of your binder. None of them alone proves a card is real, but a card that fails one is worth a closer look.
         </p>
         <ol>
           <li>
@@ -242,15 +252,30 @@ function AreChineseCardsRealPost() {
             illustrator. The product code is the set code, such as {MAIN[0].code}.
           </li>
           <li>
-            <strong>The embossed logo on holo cards.</strong> Pokémon China’s 2022 launch post says every Simplified Chinese holo card has a Pokémon logo
-            pressed into its lower left corner with a raised printing process, and calls it a design only genuine Simplified Chinese
-            cards have: <Zh>这是正版宝可梦卡牌简中版才有的独特设计</Zh>.
+            <strong>The embossed logo on holo cards.</strong> Pokémon China’s October 2022 article on the card craft of the Simplified
+            Chinese edition says every holo card carries a Pokémon logo in its lower left corner, pressed in with a special embossing
+            process, and calls it a design only genuine Simplified Chinese cards have: <Zh>这是正版宝可梦卡牌简中版才有的独特设计</Zh>.
+            Check it on the card in your hand, tilted under a light; a flat photo or scan may not show it.
           </li>
           <li>
             <strong>The back.</strong> Pokémon China’s card guide says every card has the same back design (
             <Zh>所有卡牌的反面图案皆相同</Zh>). Set a card you doubt next to one from a sealed pack and compare the backs.
           </li>
+          <li>
+            <strong>One script, one system.</strong> A Simplified Chinese card prints <Zh>宝可梦</Zh>, never the Traditional{' '}
+            <span lang="zh-Hant">寶可夢</span> or Japanese kana. Its rarity mark also has to fit the set: letters such as RR or SAR on
+            main set cards, symbols such as ★ or ★★★ on Gem Pack cards. A card that mixes the two is not real.
+          </li>
+          <li>
+            <strong>Where it came from.</strong> Sealed boxes from an established shop are the safest source. Loose packs and prices far
+            below the going rate are where fakes turn up most, in every language.
+          </li>
         </ol>
+        <p>
+          New to the bottom line of a Chinese card? Our{' '}
+          <Link to="/blog/how-to-read-chinese-pokemon-cards">guide to reading a Chinese Pokémon card</Link> labels every part, and{' '}
+          <Link to="/blog/what-is-a-gem-pack">what is a Gem Pack</Link> explains the collector line with the symbol rarities.
+        </p>
 
         <h2 id="rules">What the official rules say about fakes</h2>
         <p>
@@ -271,7 +296,8 @@ function AreChineseCardsRealPost() {
           Where Simplified Chinese cards can be played is a separate question.{' '}
           <Link to="/blog/are-chinese-pokemon-cards-tournament-legal">Can you play Chinese Pokémon cards in tournaments?</Link> covers
           it. For how they differ from English cards, see{' '}
-          <Link to="/blog/chinese-vs-english-pokemon-cards">Chinese vs English Pokémon cards</Link>.
+          <Link to="/blog/chinese-vs-english-pokemon-cards">Chinese vs English Pokémon cards</Link>, and if you are about to open
+          your first box, start with our <Link to="/blog/chinese-pokemon-cards-for-beginners">beginner&rsquo;s guide</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>

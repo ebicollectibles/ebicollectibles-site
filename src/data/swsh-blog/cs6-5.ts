@@ -21,7 +21,7 @@ export const CS6_5: SwshBlogSet = {
   origins: ORIGINS,
   packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
-    'It is the enhanced pack set that followed Shadow of the Blue Sea, with Hatterene VMAX as its Special Art Rare Pokémon, Regidrago, Unown and Alolan Vulpix VSTAR, and one Chinese Exclusive, Articuno.',
+    'It is the enhanced pack set that followed Shadow of the Blue Sea and closed the Sword & Shield series in Simplified Chinese, with Unown on the pack, Hatterene VMAX as its Special Art Rare Pokémon, rainbow Regidrago, Unown and Alolan Vulpix VSTAR, and one Chinese Exclusive, Articuno.',
   japaneseSources:
     'Most of its cards were first printed in the Japanese Sword & Shield sets Incandescent Arcana (S11a), Paradigm Trigger (S12) and Lost Abyss (S11).',
   products: [
@@ -38,7 +38,7 @@ export const CS6_5: SwshBlogSet = {
   headlineNote:
     "Hatterene VMAX is the Special Art Rare Pokémon, Regidrago V has a full art and an alternate art, and Gardenia's Vigor prints at four rarities, up to a Special Art Rare and a rainbow. Articuno is the Chinese Exclusive.",
   take:
-    "Victory Stars is the last enhanced pack set of the series, with a Hatterene VMAX Special Art Rare at the top, with Regidrago and Alolan Vulpix VSTAR among its rainbow cards. One Chinese Exclusive and a short card list make it a neat set to finish.",
+    "Victory Stars is the last Sword & Shield set in Simplified Chinese before Scarlet & Violet took over in January 2025. Unown is on the pack, a Hatterene VMAX Special Art Rare sits at the top, and Regidrago and Alolan Vulpix VSTAR are among its rainbow cards. One Chinese Exclusive and a short card list make it a neat set to finish.",
   ladderNames: [
     'Regidrago V',
     'Regidrago VSTAR',
@@ -69,4 +69,8 @@ export const CS6_5: SwshBlogSet = {
     HR: 'Rainbow Pokémon VSTAR and rainbow Supporters',
     UR: 'Gold Items, Stadiums and Energy',
   },
+  coverPokemon: "Unown",
+  chase: "Unown, the Pokémon on the pack, has a rainbow VSTAR at 090, and Hatterene VMAX 085 is the Special Art Rare Pokémon. Regidrago VSTAR 091 and Alolan Vulpix VSTAR 089 are the other rainbows, and Articuno 015 is the Chinese Exclusive.",
+  originsHook: "46 cards match Silver Tempest, and the four Special Art Rares, Hatterene VMAX, Raihan, Gardenia's Vigor and Melony, match the Crown Zenith Galarian Gallery.",
+  odds: {"order": ["C", "U", "RH", "R", "RR", "RRR", "K", "SR", "HR/SAR", "UR"], "pack": "6-card enhanced pack", "cardsPerPack": 6, "ratio": [{"tiers": ["C", "U"], "pct": 66.67}, {"tiers": ["RH", "R"], "pct": 24.79}, {"tiers": ["RR", "RRR", "K"], "pct": 7.71}, {"tiers": ["SR", "HR", "SAR", "UR"], "pct": 0.83}], "source": "pokemon.cn/tcg/product/15667"},
 }

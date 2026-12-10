@@ -21,7 +21,7 @@ export const CS5_5: SwshBlogSet = {
   origins: ORIGINS,
   packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
-    'It is the enhanced pack set that followed Brave Stars, led by Hisuian Zoroark VSTAR, with Radiant Charizard and five Chinese Exclusives, among them the Squirtle line and Radiant Blastoise.',
+    'It is the enhanced pack set that followed Brave Stars, with Hisuian Zoroark on the pack and its VSTAR at four rarities, plus Radiant Charizard and five Chinese Exclusives, among them the Squirtle line and Radiant Blastoise.',
   japaneseSources:
     'Most of its cards were first printed in the Japanese Sword & Shield sets Dark Phantasma (S10a), Time Gazer (S10D) and Battle Region (S9a).',
   products: [
@@ -65,4 +65,7 @@ export const CS5_5: SwshBlogSet = {
     HR: 'Rainbow Pokémon VSTAR and rainbow Supporters',
     UR: 'Gold Pokémon VSTAR, Items and Stadiums',
   },
+  chase: "Hisuian Zoroark VSTAR is the set: Special Art Rare 077, rainbow 083 and gold 087. Radiant Charizard 007 is the Radiant Rare to find, and Radiant Blastoise 015 is a Chinese Exclusive with art English never printed.",
+  originsHook: "Jirachi V 036 has no English print: its art comes from the Japanese set Time Gazer. Radiant Charizard 007 matches English Crown Zenith 20, and five Pokémon GO cards were redrawn for China.",
+  odds: {"order": ["C", "U", "RH", "R", "RR", "RRR", "K", "SR", "HR/SAR", "UR"], "pack": "6-card enhanced pack", "cardsPerPack": 6, "ratio": [{"tiers": ["C", "U"], "pct": 66.67}, {"tiers": ["RH", "R"], "pct": 24.72}, {"tiers": ["RR", "RRR", "K"], "pct": 7.69}, {"tiers": ["SR", "HR", "SAR", "UR"], "pct": 0.92}], "source": "pokemon.cn/tcg/product/15772"},
 }
