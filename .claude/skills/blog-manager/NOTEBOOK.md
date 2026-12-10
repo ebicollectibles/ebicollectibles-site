@@ -818,3 +818,14 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   (preview 500s without Clerk keys).
 - CTA: not in our shop; points to the Chinese 30th Pikachu plush keychains, new-and-upcoming, blog. Links to 4 live 30th posts.
 - Owner decisions: stock it? (import from Japan); keep or drop the Pokémon Center Online line (left out); turn live.
+- 2026-12-10 revision (owner: "some images for takara came super blurry", "make sure emphasis on Japanese"). Not committed.
+  Images: Kyodo PR Wire 202601142451 serves full-size "fl" files (the "lg" ones are 800px). Blurry: lifestyle-v1 (PI8, an upscaled
+  800x532, blurry at every size; no sharper official copy) -> lifestyle-v2 = table photo PI7fl 500x333 native, shown max 500px.
+  Soft: pokefuwa-v1 -> v2 cut from PI3fl 3646x3646, saved 680x932; moncolle-nine-v1 -> v2 cut from PI10fl 1100x938 (1023x838);
+  tag-v1 -> v2 cut from PI6fl 900x900 (778x710). Front and back stay v1: largest official copies are 800px (PI1/PI2 fl = lg), native,
+  not upscaled. Banner not rebuilt (same 800px front source). TOMY MALL unreachable; product page and PDF images are smaller.
+  Japanese emphasis: title/seoTitle/excerpt/seoDescription/lede name Japan; new section "A Japanese release from start to finish"
+  (Takara Tomy, Tokyo, Pokémon toys since 1997 per press release; 1997 Japanese original; okaeri; Japanese tag; Japan-only stores);
+  key facts add Release (Japan only), Japanese maker name, Tag, JAN 4904810097181 (official product page); tag section adds
+  対象年齢 3才以上 and the product page line なつかしいあのタグもほぼ再現; outside-Japan section adds full Japanese name and JAN search;
+  2 new FAQs (Japanese release?, buying from outside Japan). v1 images for tag/pokefuwa/moncolle/lifestyle now unused.

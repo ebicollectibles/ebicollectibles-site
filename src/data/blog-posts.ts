@@ -1280,12 +1280,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'welcome-back-pikachu-plush-release-news',
     path: '/blog/welcome-back-pikachu-plush-release-news',
-    title: 'Welcome Back! Pikachu 1/1: The Round 1997 Pikachu Plush Returns for Pokémon’s 30th',
+    title: 'Welcome Back! Pikachu 1/1: Japan’s Round 1997 Pikachu Plush Returns for Pokémon’s 30th',
     excerpt:
-      'Fat Pikachu is back. Takara Tomy has remade its round, life-size 1997 Pikachu plush for Pokémon’s 30th anniversary: about 40 cm tall, with a tag made to look like the original. It came out in Japan on February 28, 2026.',
-    seoTitle: 'Fat Pikachu Plush Is Back: Welcome Back! Pikachu 1/1',
+      'Fat Pikachu is back in Japan. Japanese toy maker Takara Tomy has remade its round, life-size 1997 Pikachu plush for Pokémon’s 30th anniversary: about 40 cm tall, with the Japanese tag remade close to the original. A Japan-only release, out February 28, 2026.',
+    seoTitle: 'Fat Pikachu Plush Is Back: Japan’s Welcome Back! Pikachu 1/1',
     seoDescription:
-      "Takara Tomy remakes the round 1997 life-size Pikachu plush for Pokémon's 30th: Welcome Back! Pikachu 1/1, about 40 cm, old tag, out Feb 28, 2026.",
+      'Japan-only remake of the round 1997 life-size Pikachu plush (Chonkachu) by Takara Tomy: about 40 cm, Japanese tag, out in Japan Feb 28, 2026.',
     tag: 'New release',
     date: '2026-12-10',
     heroImage: `${SITE_URL}/assets/blog/welcome-back-pikachu-plush-release-hero-v1.webp`,

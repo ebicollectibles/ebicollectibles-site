@@ -9,7 +9,9 @@ import { SITE_URL } from '~/lib/gem-sets/constants'
 
 const post = BLOG_POSTS.find((p) => p.slug === 'welcome-back-pikachu-plush-release-news')!
 
-const img = (name: string) => `${SITE_URL}/assets/blog/welcome-back-pikachu-${name}-v1.webp`
+// v2 images (tag, Poké-fuwa, Moncolle, table photo) are cut from the full-size Takara Tomy press images; front and back
+// stay v1 because Takara Tomy's largest front and back photos are 800px.
+const img = (name: string, v = 1) => `${SITE_URL}/assets/blog/welcome-back-pikachu-${name}-v${v}.webp`
 
 /** A Japanese snippet in English copy, marked so screen readers pronounce it in Japanese. */
 function Ja({ children }: { children: React.ReactNode }) {
@@ -30,11 +32,12 @@ function ja(text: string): React.ReactNode {
 
 const TOC = [
   { id: 'what-it-is', label: 'What is Welcome Back! Pikachu 1/1?' },
-  { id: 'original', label: 'The 1997 Pikachu plush it brings back' },
+  { id: 'made-in-japan', label: 'A Japanese release from start to finish' },
+  { id: 'original', label: 'The 1997 Japanese Pikachu plush it brings back' },
   { id: 'size', label: 'How big is it?' },
   { id: 'tag', label: 'The tag, remade' },
   { id: 'tell-apart', label: '1997 original or 2026 remake?' },
-  { id: 'where-sold', label: 'Where it is sold' },
+  { id: 'where-sold', label: 'Where it is sold in Japan' },
   { id: 'outside-japan', label: 'Buying one from outside Japan' },
   { id: 'released-with', label: 'What else came out the same day' },
   { id: 'faq', label: 'FAQ' },
@@ -51,20 +54,27 @@ const COMPARE = [
 ]
 
 const SPECS = [
+  { k: 'Release', v: 'Japanese, sold in Japan only' },
   { k: 'Japanese name', v: 'ポケモン30周年記念 おかえり！ピカチュウ1/1' },
   { k: 'English name', v: 'Pokémon 30th Anniversary Welcome back! Pikachu 1/1' },
-  { k: 'Maker', v: 'Takara Tomy' },
+  { k: 'Maker', v: 'Takara Tomy (タカラトミー), Tokyo, Japan' },
   { k: 'Height', v: 'About 40 cm (about 16 in)' },
   { k: 'Recommended age', v: '3 years and up' },
-  { k: 'Announced', v: 'January 16, 2026' },
+  { k: 'Tag', v: 'Japanese text, remade close to the 1997 tag' },
+  { k: 'JAN code', v: '4904810097181' },
+  { k: 'Announced', v: 'January 16, 2026, in Japan' },
   { k: 'Released', v: 'February 28, 2026, in Japan' },
-  { k: 'Based on', v: 'Pokémon Pikachu Plush 1/1, released in 1997' },
+  { k: 'Based on', v: 'Pokémon Pikachu Plush 1/1, released in Japan in 1997' },
 ]
 
 const FAQ = [
   {
     q: 'What is Welcome Back! Pikachu 1/1?',
-    a: 'A life-size Pikachu plush from Takara Tomy, made for Pokémon’s 30th anniversary. It remakes the Pokémon Pikachu Plush 1/1 that Tomy released in 1997, with the same round shape and a tag close to the original. The Japanese name is ポケモン30周年記念 おかえり！ピカチュウ1/1.',
+    a: 'A Japanese life-size Pikachu plush from Takara Tomy, made for Pokémon’s 30th anniversary and sold in Japan. It remakes the Pokémon Pikachu Plush 1/1 that Tomy released in Japan in 1997, with the same round shape and a tag close to the original. The Japanese name is ポケモン30周年記念 おかえり！ピカチュウ1/1.',
+  },
+  {
+    q: 'Is Welcome Back! Pikachu 1/1 a Japanese release?',
+    a: 'Yes. It is made by the Japanese toy maker Takara Tomy, announced in Japan and sold through stores in Japan. Its name, its tag and its sales channels are all Japanese, and Takara Tomy has not announced a release in any other country.',
   },
   {
     q: 'Is this the fat Pikachu plush?',
@@ -88,15 +98,19 @@ const FAQ = [
   },
   {
     q: 'Where is it sold?',
-    a: 'In Japan: toy stores, the toy sections of department stores and large retailers, online shops, and Takara Tomy’s official online store, TOMY MALL. Takara Tomy has not announced a release outside Japan.',
+    a: 'Only in Japan: toy stores across Japan, the toy sections of department stores and large retailers, online shops, and Takara Tomy’s official online store, TOMY MALL. Takara Tomy has not announced a release outside Japan.',
   },
   {
     q: 'Is there a Chinese or English release?',
-    a: 'Not so far. Takara Tomy’s announcement covers Japan only, and no other region has been announced.',
+    a: 'Not so far. Takara Tomy’s announcement covers Japan only, and no other region has been announced. Every Welcome Back! Pikachu 1/1 is the Japanese release, with the Japanese tag.',
+  },
+  {
+    q: 'How can I get one from outside Japan?',
+    a: 'Through a shop or service that buys goods in Japan and ships them abroad, since Takara Tomy sells it only through Japanese stores and its Japanese online store, TOMY MALL. Searching the Japanese name おかえり！ピカチュウ1/1 or the JAN code 4904810097181 finds the right item.',
   },
   {
     q: 'What does the tag say?',
-    a: 'The big lettering reads PIKACHU 1/1, and the speech bubble says 本物と同じ大きさだよ, which means “I’m the same size as the real thing!” The tag also shows the age mark, 3 and up, and the Takara Tomy logo.',
+    a: 'The big lettering reads PIKACHU 1/1, and the Japanese speech bubble says 本物と同じ大きさだよ, which means “I’m the same size as the real thing!” The top corner has the Japanese age mark 対象年齢 3才以上 (for ages 3 and up) and the Takara Tomy logo.',
   },
 ]
 
@@ -163,10 +177,10 @@ function WelcomeBackPikachuPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Fat Pikachu is back. The round, life-size Pikachu plush that Tomy sold in 1997 has been remade by Takara Tomy for Pokémon's 30th anniversary: about 40 cm tall, the same chubby shape, and a tag made to look like the one from back then."
+        lede="Fat Pikachu is back in Japan. The round, life-size Pikachu plush that Tomy sold in Japan in 1997 has been remade by Japanese toy maker Takara Tomy for Pokémon's 30th anniversary: about 40 cm tall, the same chubby shape, and the Japanese tag made to look like the one from back then. It is a Japan-only release, out since February 28, 2026."
         cta={{
           heading: 'Looking for Pikachu plush?',
-          body: 'Welcome Back! Pikachu 1/1 is a Japan release and is not in our shop. Our 30th anniversary Pikachu plush keychains are, in 30 styles.',
+          body: 'Welcome Back! Pikachu 1/1 is a Japan-only release and is not in our shop. Our 30th anniversary Pikachu plush keychains are, in 30 styles.',
           links: [
             { to: '/products/$id', params: { id: 'pokemon-chinese-pikachu-30th-celebration-plush-keychain' }, label: 'See the Pikachu plush keychains' },
             { to: '/new-and-upcoming', label: 'New and upcoming', variant: 'ghost' },
@@ -176,13 +190,13 @@ function WelcomeBackPikachuPost() {
       >
         <h2 id="what-it-is">What is Welcome Back! Pikachu 1/1?</h2>
         <p>
-          It is a life-size Pikachu plush from Takara Tomy, one of its products for the 30th anniversary of Pokémon Red and Pokémon
-          Green. The Japanese name is <Ja>ポケモン30周年記念 おかえり！ピカチュウ1/1</Ja>, and Takara Tomy's English name is Pokémon 30th
-          Anniversary Welcome back! Pikachu 1/1. It went on sale in Japan on February 28, 2026.
+          It is a Japanese life-size Pikachu plush from Takara Tomy, one of its products for the 30th anniversary of Pokémon Red and
+          Pokémon Green. Its Japanese name is <Ja>ポケモン30周年記念 おかえり！ピカチュウ1/1</Ja> (Pokémon 30th Anniversary Okaeri!
+          Pikachu 1/1), and Takara Tomy's English name for it is Pokémon 30th Anniversary Welcome back! Pikachu 1/1. It went on sale in
+          Japan on February 28, 2026, and it is sold only in Japan.
         </p>
         <p>
-          The name says what it is. <Ja>おかえり</Ja> is what you say in Japanese when someone comes home, and this is a remake of the
-          Pikachu plush Tomy released in 1997, brought back with the round shape Pikachu had then. Collectors know it as fat Pikachu or
+          The name says what it is: a welcome home. This is a remake of the Pikachu plush Tomy released in Japan in 1997, brought back with the round shape Pikachu had then. Collectors know it as fat Pikachu or
           Chonkachu. Takara Tomy says it wanted fans who remember that Pikachu to want to say “welcome back!” when they see it.
         </p>
 
@@ -213,10 +227,37 @@ function WelcomeBackPikachuPost() {
           </ol>
         </nav>
 
-        <h2 id="original">The 1997 Pikachu plush it brings back</h2>
+        <h2 id="made-in-japan">A Japanese release from start to finish</h2>
         <p>
-          The original is the Pokémon Pikachu Plush 1/1 (<Ja>ポケモン ぬいぐるみピカチュウ1/1</Ja>), released by Tomy in 1997, the year
-          after Pokémon Red and Green came out in Japan. Takara Tomy says it shipped about 450,000 of them. It was a life-size Pikachu
+          Everything about this plush is Japanese, which is part of its appeal to collectors abroad:
+        </p>
+        <ul>
+          <li>
+            <strong>A Japanese maker.</strong> Takara Tomy (<Ja>タカラトミー</Ja>) is a Japanese toy company based in Tokyo. It has
+            made Pokémon toys since 1997 and announced this plush in a Japanese press release on January 16, 2026.
+          </li>
+          <li>
+            <strong>A Japanese original.</strong> It remakes a plush Tomy released in Japan in 1997, the year after Pokémon Red and
+            Green came out there.
+          </li>
+          <li>
+            <strong>A Japanese name.</strong> <Ja>おかえり</Ja> (okaeri) is what you say in Japanese to welcome someone home, which is
+            where the English name Welcome back! comes from.
+          </li>
+          <li>
+            <strong>A Japanese tag.</strong> The speech bubble and the age mark on the remade tag are in Japanese, with small kana
+            reading guides over the kanji.
+          </li>
+          <li>
+            <strong>Japanese stores only.</strong> Takara Tomy sells it through toy stores and retailers in Japan and its Japanese
+            online store, TOMY MALL. No release outside Japan has been announced.
+          </li>
+        </ul>
+
+        <h2 id="original">The 1997 Japanese Pikachu plush it brings back</h2>
+        <p>
+          The original is the Pokémon Pikachu Plush 1/1 (<Ja>ポケモン ぬいぐるみピカチュウ1/1</Ja>), released by Tomy in Japan in 1997, the
+          year after Pokémon Red and Green came out in Japan. Takara Tomy says it shipped about 450,000 of them. It was a life-size Pikachu
           you could hug, made in the round, heavy-set shape Pikachu had in the 1990s.
         </p>
         <p>
@@ -263,16 +304,16 @@ function WelcomeBackPikachuPost() {
             </figure>
           </li>
         </ul>
-        <figure style={{ margin: '28px auto', maxWidth: 800 }}>
+        <figure style={{ margin: '28px auto', maxWidth: 500 }}>
           <img
-            src={img('lifestyle')}
-            alt="A woman lying on the floor next to Welcome Back! Pikachu 1/1, which is about as tall as her head and shoulders"
+            src={img('lifestyle', 2)}
+            alt="Welcome Back! Pikachu 1/1 sitting at a family table set for a meal, as tall as the diners' shoulders"
             loading="lazy"
-            width={800}
-            height={532}
+            width={500}
+            height={333}
             style={{ width: '100%', height: 'auto', borderRadius: 10 }}
           />
-          <figcaption className="table-note">At about 40 cm, it is Pikachu at Pokédex size.</figcaption>
+          <figcaption className="table-note">At about 40 cm, it is Pikachu at Pokédex size: tall enough to take a seat at the table.</figcaption>
         </figure>
 
         <h2 id="tag">The tag, remade</h2>
@@ -280,19 +321,20 @@ function WelcomeBackPikachuPost() {
           The tag is a big part of the nostalgia. Takara Tomy remade it close to the original design: the green oval with PIKACHU 1/1
           in red, a lightning bolt, a Pikachu drawn in the old style, and a speech bubble that says{' '}
           <Ja>本物と同じ大きさだよ</Ja>, “I'm the same size as the real thing!” Anyone who had the 1997 plush will know it at once.
+          Takara Tomy's product page calls it <Ja>なつかしいあのタグもほぼ再現</Ja>: that nostalgic tag, almost exactly reproduced.
         </p>
         <figure style={{ margin: '24px auto 30px', maxWidth: 460 }}>
           <img
-            src={img('tag')}
-            alt="The remade Pikachu 1/1 tag: a green oval with PIKACHU 1/1 in red, a Pikachu drawing and a speech bubble, with the Takara Tomy logo at the top"
+            src={img('tag', 2)}
+            alt="The remade Pikachu 1/1 tag: a green oval with PIKACHU 1/1 in red, a Pikachu drawing and a Japanese speech bubble, with the Japanese age mark and the Takara Tomy logo at the top"
             loading="lazy"
-            width={696}
-            height={632}
+            width={778}
+            height={710}
             style={{ width: '100%', height: 'auto' }}
           />
         </figure>
         <p>
-          It is close, not identical. The top corner carries the age mark (3 and up) and the Takara Tomy logo, and the plush has a small
+          It is close, not identical. The top corner carries the Japanese age mark, <Ja>対象年齢 3才以上</Ja> (for ages 3 and up), and the Takara Tomy logo, and the plush has a small
           label with the Pokémon 30th anniversary logo sewn in at the back, near the tail.
         </p>
 
@@ -328,13 +370,13 @@ function WelcomeBackPikachuPost() {
           Tomy and Takara merged into Takara Tomy in 2006, so a Takara Tomy logo on the tag means a plush made after that.
         </p>
 
-        <h2 id="where-sold">Where it is sold</h2>
+        <h2 id="where-sold">Where it is sold in Japan</h2>
         <p>
-          Welcome Back! Pikachu 1/1 is a Japan release. Takara Tomy lists these places to buy it:
+          Welcome Back! Pikachu 1/1 is a Japan-only release. Takara Tomy lists these places to buy it, all in Japan:
         </p>
         <ul>
           <li>Toy stores across Japan</li>
-          <li>The toy sections of department stores and large retailers</li>
+          <li>The toy sections of Japanese department stores and large retailers</li>
           <li>Online shops</li>
           <li>
             Takara Tomy's official online store, TOMY MALL (<Ja>タカラトミーモール</Ja>)
@@ -346,11 +388,19 @@ function WelcomeBackPikachuPost() {
         </p>
 
         <h2 id="outside-japan">Buying one from outside Japan</h2>
-        <p>Because it is sold only in Japan, overseas collectors buy it through shops and services that bring goods in from Japan. A few things help:</p>
+        <p>
+          Because it is sold only in Japan, overseas collectors buy it through shops and services that buy goods in Japan and ship
+          them abroad. Expect the Japanese version only: there is no English or Chinese edition. A few things help:
+        </p>
         <ul>
           <li>
             <strong>Search the right names.</strong> Welcome Back Pikachu 1/1, Okaeri Pikachu, fat Pikachu plush and the Japanese name{' '}
-            <Ja>おかえり！ピカチュウ1/1</Ja> all find it.
+            <Ja>おかえり！ピカチュウ1/1</Ja> all find it. Japanese shops list it under the full name,{' '}
+            <Ja>ポケモン30周年記念 おかえり！ピカチュウ1/1</Ja>.
+          </li>
+          <li>
+            <strong>Use the JAN code.</strong> 4904810097181 is the barcode number for this plush. Searching it filters out the 1997
+            plush and other Pikachu plush.
           </li>
           <li>
             <strong>Check it is the remake you want.</strong> The Takara Tomy logo on the tag and the 30th label at the back mark the
@@ -371,12 +421,12 @@ function WelcomeBackPikachuPost() {
           <li>
             <figure>
               <img
-                src={img('pokefuwa')}
+                src={img('pokefuwa', 2)}
                 alt="Palm-sized Pikachu Poké-fuwa: a small flocked Pikachu figure sitting with one ear bent"
                 loading="lazy"
-                width={504}
-                height={688}
-                style={{ aspectRatio: '504 / 688', objectFit: 'contain' }}
+                width={680}
+                height={932}
+                style={{ aspectRatio: '680 / 932', objectFit: 'contain' }}
               />
               <figcaption>
                 <strong>Palm-sized Pikachu Poké-fuwa</strong>
@@ -387,12 +437,12 @@ function WelcomeBackPikachuPost() {
           <li>
             <figure>
               <img
-                src={img('moncolle-nine')}
+                src={img('moncolle-nine', 2)}
                 alt="The nine Moncolle First Partner Pokémon Sets, each box holding the three first partner Pokémon of one region"
                 loading="lazy"
-                width={747}
-                height={612}
-                style={{ aspectRatio: '747 / 612', objectFit: 'contain' }}
+                width={1023}
+                height={838}
+                style={{ aspectRatio: '1023 / 838', objectFit: 'contain' }}
               />
               <figcaption>
                 <strong>Moncolle First Partner Pokémon Set</strong>Nine sets, Kanto to Paldea
