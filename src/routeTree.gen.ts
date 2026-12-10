@@ -39,6 +39,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAffiliatesRouteImport } from './routes/admin/affiliates'
 import { Route as AdminBestSellingRouteImport } from './routes/admin/best-selling'
 import { Route as AdminBlogRouteImport } from './routes/admin/blog'
+import { Route as AdminBlogCalendarRouteImport } from './routes/admin/blog-calendar'
 import { Route as AdminBulkVariantsRouteImport } from './routes/admin/bulk-variants'
 import { Route as AdminLinksRouteImport } from './routes/admin/links'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
@@ -446,6 +447,11 @@ const AdminBestSellingRoute = AdminBestSellingRouteImport.update({
 const AdminBlogRoute = AdminBlogRouteImport.update({
   id: '/admin/blog',
   path: '/admin/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminBlogCalendarRoute = AdminBlogCalendarRouteImport.update({
+  id: '/admin/blog-calendar',
+  path: '/admin/blog-calendar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminBulkVariantsRoute = AdminBulkVariantsRouteImport.update({
@@ -1967,6 +1973,7 @@ export interface FileRoutesByFullPath {
   '/admin/affiliates': typeof AdminAffiliatesRoute
   '/admin/best-selling': typeof AdminBestSellingRoute
   '/admin/blog': typeof AdminBlogRoute
+  '/admin/blog-calendar': typeof AdminBlogCalendarRoute
   '/admin/bulk-variants': typeof AdminBulkVariantsRoute
   '/admin/links': typeof AdminLinksRoute
   '/admin/login': typeof AdminLoginRoute
@@ -2257,6 +2264,7 @@ export interface FileRoutesByTo {
   '/admin/affiliates': typeof AdminAffiliatesRoute
   '/admin/best-selling': typeof AdminBestSellingRoute
   '/admin/blog': typeof AdminBlogRoute
+  '/admin/blog-calendar': typeof AdminBlogCalendarRoute
   '/admin/bulk-variants': typeof AdminBulkVariantsRoute
   '/admin/links': typeof AdminLinksRoute
   '/admin/login': typeof AdminLoginRoute
@@ -2548,6 +2556,7 @@ export interface FileRoutesById {
   '/admin/affiliates': typeof AdminAffiliatesRoute
   '/admin/best-selling': typeof AdminBestSellingRoute
   '/admin/blog': typeof AdminBlogRoute
+  '/admin/blog-calendar': typeof AdminBlogCalendarRoute
   '/admin/bulk-variants': typeof AdminBulkVariantsRoute
   '/admin/links': typeof AdminLinksRoute
   '/admin/login': typeof AdminLoginRoute
@@ -2840,6 +2849,7 @@ export interface FileRouteTypes {
     | '/admin/affiliates'
     | '/admin/best-selling'
     | '/admin/blog'
+    | '/admin/blog-calendar'
     | '/admin/bulk-variants'
     | '/admin/links'
     | '/admin/login'
@@ -3130,6 +3140,7 @@ export interface FileRouteTypes {
     | '/admin/affiliates'
     | '/admin/best-selling'
     | '/admin/blog'
+    | '/admin/blog-calendar'
     | '/admin/bulk-variants'
     | '/admin/links'
     | '/admin/login'
@@ -3420,6 +3431,7 @@ export interface FileRouteTypes {
     | '/admin/affiliates'
     | '/admin/best-selling'
     | '/admin/blog'
+    | '/admin/blog-calendar'
     | '/admin/bulk-variants'
     | '/admin/links'
     | '/admin/login'
@@ -3711,6 +3723,7 @@ export interface RootRouteChildren {
   AdminAffiliatesRoute: typeof AdminAffiliatesRoute
   AdminBestSellingRoute: typeof AdminBestSellingRoute
   AdminBlogRoute: typeof AdminBlogRoute
+  AdminBlogCalendarRoute: typeof AdminBlogCalendarRoute
   AdminBulkVariantsRoute: typeof AdminBulkVariantsRoute
   AdminLinksRoute: typeof AdminLinksRoute
   AdminLoginRoute: typeof AdminLoginRoute
@@ -4183,6 +4196,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/blog'
       fullPath: '/admin/blog'
       preLoaderRoute: typeof AdminBlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/blog-calendar': {
+      id: '/admin/blog-calendar'
+      path: '/admin/blog-calendar'
+      fullPath: '/admin/blog-calendar'
+      preLoaderRoute: typeof AdminBlogCalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/bulk-variants': {
@@ -6023,6 +6043,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminAffiliatesRoute: AdminAffiliatesRoute,
   AdminBestSellingRoute: AdminBestSellingRoute,
   AdminBlogRoute: AdminBlogRoute,
+  AdminBlogCalendarRoute: AdminBlogCalendarRoute,
   AdminBulkVariantsRoute: AdminBulkVariantsRoute,
   AdminLinksRoute: AdminLinksRoute,
   AdminLoginRoute: AdminLoginRoute,
