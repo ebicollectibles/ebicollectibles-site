@@ -21,7 +21,7 @@ export const CS6_5: SwshBlogSet = {
   origins: ORIGINS,
   packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
-    'It is the enhanced pack set that followed Shadow of the Blue Sea and closed the Sword & Shield series in Simplified Chinese, with Unown on the pack, Hatterene VMAX as its Special Art Rare Pokémon, rainbow Regidrago, Unown and Alolan Vulpix VSTAR, and one Chinese Exclusive, Articuno.',
+    'It is the enhanced pack set that followed Shadow of the Blue Sea and closed the Sword & Shield series in Simplified Chinese, with Unown on the pack, a Hatterene VMAX Special Art Rare, rainbow Regidrago, Unown and Alolan Vulpix VSTAR, and one Chinese Exclusive, Articuno.',
   japaneseSources:
     'Most of its cards were first printed in the Japanese Sword & Shield sets Incandescent Arcana (S11a), Paradigm Trigger (S12) and Lost Abyss (S11).',
   products: [

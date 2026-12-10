@@ -760,3 +760,32 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - Banners: all six pass the logo test. Journey pack on its banner is the old soft cut-out (sharper 416x760 file exists since
   2026-12-03); rebuild the Journey banner with it when convenient. Origins banner fans Hope/Gathering/Surprise only (no Journey).
 - Verdict: all six ready for the owner to turn live (Journey and guide first; max 3 a week).
+
+## Live-post update: pokemon-30th-shanghai-gold-pikachu-cards-news (2026-12-10, OWNER-APPROVED change to a live post)
+- Owner: "Update the shanghai final one, maybe longer now that there's full info, tons of merch were released, cover it all." Approved as a live-post change. Not committed.
+- New sections (official pokemon.cn only, pages and images re-read Dec 10): Event-only merch (tcg/24911: TCG accessories, plush/keychains, 4 badges, magnet, 3 transit card designs, 2 scarf charms, apparel/bags, where sold, store-set limits, woven bag GWP 19,100 across 11 locations); Free gifts and activities (tcg/event/25034 trainer pass + Winter Doubles magnet + streamer battles; tcg/campaign/25022 Ditto's Discovery Paradise badge/sash, 30th greeting cards + swap, Dream Workshop winter kits); The tournament and its bird promos (tcg/event/24869: teams, promo rule, winning team gets all three, prelims, finals Dec 27 Zhongshan Park, 62 seats, prizes table, Team Masters 2027 Seoul; Lucario 040/30th-P from tcg/event/24711); How to get these outside China. TOC added, FAQ 9 -> 17, finals Event JSON-LD added.
+- House-style fixes in the same pass: dateline em dash removed; all yuan figures removed (gold table USD only, FAQ reworded); "widely shared" wording gone; CNY offer removed from Event JSON-LD; en dashes in the events table replaced. Removed link to the draft 30th-celebration-pikachu-cards-artists; added card-origins, plush keychain, sets-in-order links.
+- Title/excerpt/seo updated (bait: Gold Pikachu, Articuno, Zapdos, Moltres). Slug and banner (v6, gold Pikachu) unchanged: banner headline still accurate.
+- Images (new, WebP, transparent cut-outs from official images): shanghai-gold-pikachu-cards-{event-merch-tcg-v1, event-merch-goods-v1, free-gifts-v1, tournament-prizes-v1, promo-articuno-037-v1, promo-zapdos-038-v1, promo-moltres-039-v1, promo-lucario-040-v1}.webp. Merch cut from 2876px official posters (price labels cropped out).
+- Left out: prices; "lucky draw" (not on any official page checked); the five partner store names; Xiaohongshu post campaign. Illustrators read from the official card images: Taira Akitsu, SIE NANAHARA, Krgc, Taiga Kasai.
+- Follow-up idea (not promised in post): winner/champion news after Dec 27.
+
+## Sword & Shield drafts: review pass (2026-12-10, drafts only, nothing turned live)
+- **Official odds charts found** (pokemon.cn product articles; charts are images "概率及种类说明"): CS1a/b (16231, 25-card), CS1.5 (16220),
+  CS2a/b (16170/16174), CS2.5 (16111), CS3a/b (16063), CS3.5 (16002), CS5a/b (15829, with production shares), CS5.5 (15772, shares),
+  CS6b (15723, shares, 5-card), CS6.5 (15667, shares). Not found: CS4a/b, CS4.5, CS6a. Every chart's per-rarity counts match our JSON.
+  The old template line "Pokémon China did not publish an odds chart" was wrong for 14 sets; now data (`odds` in each set file) drives a
+  chart table, FAQ answers and a "numbers do not follow the odds" note (e.g. CSR ranks more common than SR in CS3; HR more common than SSR in CS1/CS2).
+- **Fact fixes (official source):** CS3a onward 25-card packs are 6 per box and 5-card packs are not sold by the box (16063: change from
+  Nov 17, 2023); was "24 per box / 30 per box" on CS3a/b, CS4a/b, CS5a/b, CS6a/b. Pack covers: CS1.5 Eldegoss V (16220), CS2.5 Galarian
+  Sirfetch'd V (16117), CS3.5 Galarian Moltres V (16002), CS4.5 Volcarona V (15904), CS6.5 Unown (15667). "Random holo" (随机闪卡) replaces
+  the unsupported "reverse type holo, a print only Simplified Chinese sets have". S&V began Jan 17, 2025 (15585), so Victory Stars closes SwSh.
+  CS4a take wrongly said every Pokémon V has two Super Rares (Tsareena V, Crabominable V have one).
+- **Same wrong box counts are still on the hidden SwSh set pages** (src/routes/sets/chinese/*-cs3a..cs6b FAQ "24 packs per box"): not edited (out of scope).
+- Per-set `chase`, `originsHook`, `coverPokemon`, `faq` added (Moonbreon = CS4a 173, Rayquaza VMAX alt CS4b 165, Lugia V alt CS6a 146,
+  Giratina V alt CS6b 150, Shiny Star V split across CS1a/1b/1.5/2a/2b/2.5). 54 excerpts/seoTitles/seoDescriptions rewritten (<155).
+- Banners not changed. Problems: backgrounds are blurred colourful artwork, not an even dark wash (Dynamax Tactics, Nine Colors Friends guide
+  worst); enhanced-set overview banners lead with a non-mascot card (Scorching Skies Victini, Final Flame Dance Inteleon, Victory Stars Hatterene,
+  Dynamax Tactics Dragapult with no pack).
+- Readiness: still template pages; best first candidates Nine Colors Gathering: Friends, Shadow of the Blue Sea: Roar, Vivid Portrayals:
+  Obsidian (strong searches, verified hooks). Image licence question for SwSh card images still open.

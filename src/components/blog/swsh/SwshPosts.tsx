@@ -339,7 +339,7 @@ function oddsAnswer(set: SwshBlogSet): string {
   const order = andList(odds.order.map(chartName))
   const share = topShare(odds)
   if (share)
-    return `Yes. Pokémon China's chart for the ${odds.pack} gives the share of all cards printed: ${odds.ratio!.map((g) => `${groupName(g.tiers)} ${pct(g.pct)}`).join(', ')}. ${share.names} together are ${pct(share.top.pct)} of the cards, which works out to about one in every ${share.packs} packs on average. That is an average, not a guarantee for any box.`
+    return `Yes. Pokémon China's chart for the ${odds.pack} gives the share of all cards printed: ${odds.ratio!.map((g) => `${groupName(g.tiers)} ${pct(g.pct)}`).join(', ')}. With ${odds.cardsPerPack} cards in a pack, that top group works out to about one card in every ${share.packs} packs on average. That is an average, not a guarantee for any box.`
   return `Not as percentages. Pokémon China published a chart for the ${odds.pack} that ranks the rarities from most to least common (${order}), with the number of cards at each rarity, but it gives no pull rates.`
 }
 
@@ -933,7 +933,7 @@ export function SwshGuidePost({ set, post, status }: { set: SwshBlogSet; post: B
       >
         <p>
           {set.name} (<Zh>{set.zh}</Zh>, set code {set.code}) released on {set.releasedText}. It has {f.cards.length} numbered cards, and{' '}
-          {f.secret.length} of them are secret cards above {set.mainCount}. Use this guide to sort your pulls or plan a master set.
+          {f.secret.length} of them are secret cards above {set.mainCount}.{stars(set).length ? ` The cards most collectors chase here are ${andList(stars(set))}.` : ''}
         </p>
         <p>
           Our <Link to={`/blog/${set.key}-release-news` as never}>set overview</Link> covers how the set was sold, and our{' '}
