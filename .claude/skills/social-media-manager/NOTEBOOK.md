@@ -60,6 +60,7 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 12/10 | Q&A back-and-forth Reel (slower, word-timed, original lofi) vs slideshow Reels (slim or jumbo 136, best 141) | IG Reel views at 24h: slim Q&A 12/10 09:00, Gem myths Q&A 12/10 18:00, Sylveon exclusive Q&A 12/11 03:00 | 12/11 and 12/12 reviews | 12/10 12:23 PT: Metricool has no rows yet for the 09:00 Reel (sync lag). |
 | 12/5 | Edu odds Reel (Psyduck ladder 12/4 18:00, slim or jumbo, POV) vs hype Reel (Black Bolt 117) | IG Reel views at 24h | 12/6 review | Mixed: slim or jumbo 135 and POV 86 beat Black Bolt 118 and 45, but Psyduck odds got 28. A clear question hook ("Slim or jumbo?", "POV") wins either way. |
 | 12/3 | Same video as an IG REEL vs our IG carousels (Pikachu Reel 03:00 PT, Gem 7 Reel 09:00 PT) | IG views at 24h vs the 2 to 9 carousel median | 12/4 review | WIN for Reels: 9 to 117 views vs 5 to 11 for carousels. Video first on IG from now on. |
 | 12/2 | YouTube Short title: question ("Slim or jumbo? ...") vs statement ("Your odds of pulling this Psyduck") | YouTube views at 24h | 12/3 review | |
