@@ -75,7 +75,7 @@ const FAQ = [
   },
   {
     q: 'Is Welcome Back! Pikachu 1/1 a Japanese release?',
-    a: 'Yes. It is made by the Japanese toy maker Takara Tomy, announced in Japan and sold through stores in Japan. Its name, its tag and its sales channels are all Japanese, and Takara Tomy has not announced a release in any other country.',
+    a: 'Yes. It is made by the Japanese toy maker Takara Tomy, announced in Japan and sold through stores in Japan. Its name and tag are Japanese. Takara Tomy China also sells it in mainland China as item 086000CN.',
   },
   {
     q: 'Is this the fat Pikachu plush?',
