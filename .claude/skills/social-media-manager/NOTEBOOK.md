@@ -88,6 +88,14 @@ guides); Chinese Exclusive of the day with a question hook.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-10 · Owner asked "aren't they too fast", my call. Yes: answers held
+  2.8s but carry 9-16 words, too short to read muted. New rule: time each slide
+  by its words, Q = max(2.0, words/3.5 + 0.6)s, A = max(3.0, words/3.5 + 1.4)s
+  (`DURS` env in build/make-qa.sh). The Q&A videos now run 26-38s. All six
+  scheduled posts swapped to the slower cuts (new ids: IG slim 462104621, IG
+  myths 462109412, YT myths 462109471, IG Sylveon 462112784, YT Sylveon
+  462109712, YT slim 462112162).
+
 - 2026-12-10 · Owner: "Change ig up a but now go with question answr question
   answer back n forth however many time you need ... do research into this
   method then apply it". Research (practitioner guides, not official): a real
