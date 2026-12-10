@@ -1,3 +1,4 @@
+import { Zh } from '~/components/blog/Zh'
 import * as React from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import blogCssUrl from '~/styles/blog.css?url'
@@ -38,7 +39,7 @@ const TOC = [
   { id: 'tag', label: 'The tag, remade' },
   { id: 'tell-apart', label: '1997 original or 2026 remake?' },
   { id: 'where-sold', label: 'Where it is sold in Japan' },
-  { id: 'outside-japan', label: 'Buying one from outside Japan' },
+  { id: 'outside-japan', label: 'Buying one outside Japan, including from China' },
   { id: 'released-with', label: 'What else came out the same day' },
   { id: 'faq', label: 'FAQ' },
 ]
@@ -54,7 +55,7 @@ const COMPARE = [
 ]
 
 const SPECS = [
-  { k: 'Release', v: 'Japanese, sold in Japan only' },
+  { k: 'Release', v: 'Japan, Feb 28, 2026; also sold in mainland China by Takara Tomy China (item 086000CN)' },
   { k: 'Japanese name', v: 'ポケモン30周年記念 おかえり！ピカチュウ1/1' },
   { k: 'English name', v: 'Pokémon 30th Anniversary Welcome back! Pikachu 1/1' },
   { k: 'Maker', v: 'Takara Tomy (タカラトミー), Tokyo, Japan' },
@@ -98,15 +99,15 @@ const FAQ = [
   },
   {
     q: 'Where is it sold?',
-    a: 'Only in Japan: toy stores across Japan, the toy sections of department stores and large retailers, online shops, and Takara Tomy’s official online store, TOMY MALL. Takara Tomy has not announced a release outside Japan.',
+    a: 'In Japan: toy stores, the toy sections of department stores and large retailers, online shops, and Takara Tomy’s official online store, TOMY MALL. In mainland China, Takara Tomy China (多美) sells it as item 086000CN through its official Tmall flagship store.',
   },
   {
-    q: 'Is there a Chinese or English release?',
-    a: 'Not so far. Takara Tomy’s announcement covers Japan only, and no other region has been announced. Every Welcome Back! Pikachu 1/1 is the Japanese release, with the Japanese tag.',
+    q: 'Is it sold in China?',
+    a: 'Yes. Takara Tomy China (多美) lists it as 宝可梦 30周年纪念 欢迎回来！皮卡丘1/1等身大, item 086000CN, sold through its official Tmall flagship store. The plush is a Japanese design from Takara Tomy’s Japanese 1997 original; no English edition has been announced.',
   },
   {
     q: 'How can I get one from outside Japan?',
-    a: 'Through a shop or service that buys goods in Japan and ships them abroad, since Takara Tomy sells it only through Japanese stores and its Japanese online store, TOMY MALL. Searching the Japanese name おかえり！ピカチュウ1/1 or the JAN code 4904810097181 finds the right item.',
+    a: 'Through a shop or service that buys in Japan or mainland China and ships abroad, since Takara Tomy sells it through stores in Japan and TOMY MALL, and Takara Tomy China sells it on Tmall. Search the Japanese name おかえり！ピカチュウ1/1, the JAN code 4904810097181, or the Chinese item number 086000CN.',
   },
   {
     q: 'What does the tag say?',
@@ -177,10 +178,10 @@ function WelcomeBackPikachuPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Fat Pikachu is back in Japan. The round, life-size Pikachu plush that Tomy sold in Japan in 1997 has been remade by Japanese toy maker Takara Tomy for Pokémon's 30th anniversary: about 40 cm tall, the same chubby shape, and the Japanese tag made to look like the one from back then. It is a Japan-only release, out since February 28, 2026."
+        lede="Fat Pikachu is back in Japan. The round, life-size Pikachu plush that Tomy sold in Japan in 1997 has been remade by Japanese toy maker Takara Tomy for Pokémon's 30th anniversary: about 40 cm tall, the same chubby shape, and the Japanese tag made to look like the one from back then. It went on sale in Japan on February 28, 2026, and Takara Tomy China sells it in mainland China too."
         cta={{
           heading: 'Looking for Pikachu plush?',
-          body: 'Welcome Back! Pikachu 1/1 is a Japan-only release and is not in our shop. Our 30th anniversary Pikachu plush keychains are, in 30 styles.',
+          body: 'Welcome Back! Pikachu 1/1 is not in our shop. Our 30th anniversary Pikachu plush keychains are, in 30 styles.',
           links: [
             { to: '/products/$id', params: { id: 'pokemon-chinese-pikachu-30th-celebration-plush-keychain' }, label: 'See the Pikachu plush keychains' },
             { to: '/new-and-upcoming', label: 'New and upcoming', variant: 'ghost' },
@@ -193,7 +194,8 @@ function WelcomeBackPikachuPost() {
           It is a Japanese life-size Pikachu plush from Takara Tomy, one of its products for the 30th anniversary of Pokémon Red and
           Pokémon Green. Its Japanese name is <Ja>ポケモン30周年記念 おかえり！ピカチュウ1/1</Ja> (Pokémon 30th Anniversary Okaeri!
           Pikachu 1/1), and Takara Tomy's English name for it is Pokémon 30th Anniversary Welcome back! Pikachu 1/1. It went on sale in
-          Japan on February 28, 2026, and it is sold only in Japan.
+          Japan on February 28, 2026. Takara Tomy China (<Zh>多美</Zh>) also sells it in mainland China as{' '}
+          <Zh>宝可梦 30周年纪念 欢迎回来！皮卡丘1/1等身大</Zh>, item 086000CN.
         </p>
         <p>
           The name says what it is: a welcome home. This is a remake of the Pikachu plush Tomy released in Japan in 1997, brought back with the round shape Pikachu had then. Collectors know it as fat Pikachu or
@@ -249,8 +251,8 @@ function WelcomeBackPikachuPost() {
             reading guides over the kanji.
           </li>
           <li>
-            <strong>Japanese stores only.</strong> Takara Tomy sells it through toy stores and retailers in Japan and its Japanese
-            online store, TOMY MALL. No release outside Japan has been announced.
+            <strong>Japan first.</strong> Takara Tomy launched it through toy stores and retailers in Japan and its Japanese online
+            store, TOMY MALL. Takara Tomy China then listed it for mainland China.
           </li>
         </ul>
 
@@ -372,7 +374,7 @@ function WelcomeBackPikachuPost() {
 
         <h2 id="where-sold">Where it is sold in Japan</h2>
         <p>
-          Welcome Back! Pikachu 1/1 is a Japan-only release. Takara Tomy lists these places to buy it, all in Japan:
+          Takara Tomy lists these places to buy it in Japan:
         </p>
         <ul>
           <li>Toy stores across Japan</li>
@@ -383,20 +385,22 @@ function WelcomeBackPikachuPost() {
           </li>
         </ul>
         <p>
-          Takara Tomy's product page lists it as on sale now. It has not announced a release in China, in English-speaking countries
-          or anywhere else outside Japan.
+          Takara Tomy's product page lists it as on sale now. In mainland China, Takara Tomy China lists it as item 086000CN with a link
+          to its official Tmall flagship store, and gives the fabric as super-soft sheared plush with 100% polyester filling and the
+          box as 280 × 400 × 290 mm. No English edition has been announced.
         </p>
 
-        <h2 id="outside-japan">Buying one from outside Japan</h2>
+        <h2 id="outside-japan">Buying one outside Japan, including from China</h2>
         <p>
-          Because it is sold only in Japan, overseas collectors buy it through shops and services that buy goods in Japan and ship
-          them abroad. Expect the Japanese version only: there is no English or Chinese edition. A few things help:
+          It is sold in Japan and mainland China, so overseas collectors buy it through shops and services that buy goods there and
+          ship them abroad. No English edition has been announced. A few things help:
         </p>
         <ul>
           <li>
             <strong>Search the right names.</strong> Welcome Back Pikachu 1/1, Okaeri Pikachu, fat Pikachu plush and the Japanese name{' '}
             <Ja>おかえり！ピカチュウ1/1</Ja> all find it. Japanese shops list it under the full name,{' '}
-            <Ja>ポケモン30周年記念 おかえり！ピカチュウ1/1</Ja>.
+            <Ja>ポケモン30周年記念 おかえり！ピカチュウ1/1</Ja>, and Chinese shops as{' '}
+            <Zh>欢迎回来！皮卡丘1/1</Zh> (item 086000CN).
           </li>
           <li>
             <strong>Use the JAN code.</strong> 4904810097181 is the barcode number for this plush. Searching it filters out the 1997

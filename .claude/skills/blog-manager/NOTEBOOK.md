@@ -829,3 +829,6 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   key facts add Release (Japan only), Japanese maker name, Tag, JAN 4904810097181 (official product page); tag section adds
   対象年齢 3才以上 and the product page line なつかしいあのタグもほぼ再現; outside-Japan section adds full Japanese name and JAN search;
   2 new FAQs (Japanese release?, buying from outside Japan). v1 images for tag/pokefuwa/moncolle/lifestyle now unused.
+- 2026-12-10 owner: "sold in china tho is a fact". Confirmed on Takara Tomy China's official site (tomy.cn/pokemon/item/25pokemonplush/pm086000cn):
+  宝可梦 30周年纪念 欢迎回来！皮卡丘1/1等身大, item 086000CN, Tmall flagship link, fabric super-soft sheared plush, 100% polyester fill,
+  box 280x400x290 mm. Post corrected: no more "Japan-only"; Japanese origin kept. China launch date (Mar 27, 2026 per news) NOT stated: not official.
