@@ -86,6 +86,10 @@ const FAQ = [
     a: 'Mega Rayquaza ex has four versions: the Double Rare 058/076, the Super Rare 095/076, the Special Art Rare 110/076 by Kazuki Minami, and the gold Mega Ultra Rare 113/076, the last card in the set.',
   },
   {
+    q: 'What are the pull rates for Storm Emeralda?',
+    a: 'The Pokémon Company has not published pull rates for the Japanese set. The official facts are the pack and box: 5 cards a pack, packed at random, and 30 packs a box. The top of the set is the six Special Art Rares and the gold Mega Rayquaza ex 113/076.',
+  },
+  {
     q: 'Does Storm Emeralda have basic Energy cards?',
     a: 'No. The official site says the set has no basic Energy cards. It does have three special Energy cards.',
   },
@@ -542,7 +546,9 @@ function StormEmeraldaPost() {
         <h2 id="our-take">Our take</h2>
         <p>
           Mega Rayquaza ex is on every pack and has four versions, from the Double Rare to the gold Mega Ultra Rare. The Kazuki Minami
-          Special Art Rare and the gold card are the two most collectors will look for.
+          Special Art Rare and the gold card are the two to chase, and Raikou ex by Oku is the best of the rest. Players get something
+          new too: Legendary Summit cuts what a Knocked Out Mega Rayquaza ex gives up from 3 Prize cards to 2. For a newer Japanese
+          set, see our <Link to="/blog/aura-seeker-release-news">Aura Seeker release news</Link>.
         </p>
       </BlogPostLayout>
     </>

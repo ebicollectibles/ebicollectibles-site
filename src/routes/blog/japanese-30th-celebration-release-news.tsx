@@ -84,6 +84,10 @@ const FAQ = [
     a: '173: cards 001 to 165 with the set number 103, plus 8 basic Energy cards that print no number. The main set is 001 to 103, and 104 to 165 are numbered after it.',
   },
   {
+    q: 'What are the pull rates for 30th Celebration?',
+    a: 'The Pokémon Company has not published pull rates for the Japanese set. What is official is the pack itself: 6 holo cards, with one special 30th Pikachu and one basic Energy in every pack, and 20 packs in a box.',
+  },
+  {
     q: 'What is a Futuristic Rare?',
     a: 'A new rarity in this set, marked FUR on the card. There are two, Mewtwo ex 134/103 and Mew ex 135/103, both illustrated by graphic artist YOSHIROTTEN.',
   },
@@ -424,7 +428,7 @@ function Japanese30thCelebrationPost() {
         <h2 id="classics">30 classic cards</h2>
         <p>
           Cards 136 to 165 bring back 30 cards that the official site says symbolize the game's 30 years, printed again in their
-          original-style frames. They start with Pikachu and Charizard in the frame of the first expansion pack from 1996, both
+          original-style frames. They start with Pikachu and Charizard in the original 1996 card frame, both
           illustrated by Mitsuhiro Arita, and end with Magikarp at 165. Darkrai &amp; Cresselia LEGEND is made of two cards, 151 and 152.
         </p>
         <p>
@@ -542,7 +546,7 @@ function Japanese30thCelebrationPost() {
         </ul>
         <p>
           The official FUTURISTIC BOX contents are: two Pikachu ex promos (one of each), 2 Pokémon coins, 12 metal damage-counter dice,
-          a metal Poison marker and a metal Burn marker, 64 deck sleeves, a flip deck case, a display frame, a rubber playmat, a flip
+          a metal Poison marker and a metal Burn marker, 64 deck sleeves, a flip deck case, a display frame, a half-size rubber playmat, a flip
           damage-counter case and a flip playmat case. No booster packs are listed.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 728 }}>
@@ -620,8 +624,9 @@ function Japanese30thCelebrationPost() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          Every pack is all holo and has a special Pikachu in it, so this is an easy set to open for fun. The two YOSHIROTTEN
-          Futuristic Rares and the kantaro Pikachu ex pair are the cards most people will be looking for.
+          Every pack is all holo and has a special Pikachu in it, so no pack feels empty. The chase is clear: the two YOSHIROTTEN
+          Futuristic Rares and the kantaro Pikachu ex pair, with the 1996-frame Charizard close behind. For the set that came next
+          in Japan, see our <Link to="/blog/aura-seeker-release-news">Aura Seeker release news</Link>.
         </p>
       </BlogPostLayout>
     </>

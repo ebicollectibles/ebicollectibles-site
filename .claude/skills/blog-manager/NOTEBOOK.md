@@ -659,3 +659,61 @@ Ranked backlog (official sources on pokemon.cn unless noted; raw research in scr
 5. Shanghai 30th event-only merch (tcg/24911), plus freebies as a section.
 6. Evergreen: how overseas collectors get Chinese event promos (passport accepted in 宝可梦卡牌会员; ships in China only, apparently).
 7. Black & White Energy Set (tcg/product/22850); fridge magnet sets (23021); Happy Deck Trainer's Pokémon (23939); Gym Star (Victini); Fuzhou Super Event (no results published); Team Masters Seoul Jan 23-24 (unofficial dates); dojo badges; 30th binder; Funism Shining Moment (unverified).
+
+## Final review: CM1C + JP release news drafts (2026-12-10, drafts only, not committed)
+- **chinese-ascended-heroes-cm1c-release-news:** pokemon.cn rechecked: nothing new since Dec 6 (24995 still 12 images; new
+  catalog page 补充包 超群划空 is empty; Dec 9 posts are events). Box sizes still unannounced. Fixed: "and and" in the lede;
+  "CM1C closes the S&V era ... Eternal Birth to Chasing Glory" (wrong: CM1C opens the Mega era; S&V ran to Black Bolt / White
+  Flare, Nov 6, 2026, per black-bolt.json); "Chasing Glory, the last main Simplified Chinese set" -> "Chasing Glory (July 2026)".
+  Japan card DB check: every revealed card is in M1L/M1S/M2/M2a (Mega Gengar ex M2a; Meganium, Alakazam, Kadabra, Forest of
+  Vitality 活力の森, Mystery Garden M1S; Premium Power Pro = パワープロテイン M1L; Mega Sharpedo ex M2); added them to the
+  "Which Japanese sets" table. H2 renamed "Gold Mega Dragonite ex" to match TOC. seoTitle 64 -> 62 chars. Odds maths rechecked.
+- **storm-emeralda / japanese-30th-celebration:** pokemon-card.com news has nothing new since Dec 6. Rechecked on the official
+  30th site: FUTURISTIC BOX contents (playmat is half-size, now said), Premium Deck Set contents, 9 Card Sets Oct 16, 1 basic
+  Energy per pack, classic cards not Standard-legal. "1 special Pikachu + 1 basic Energy per 6-card pack, 20 packs a box" and the
+  Storm Emeralda box lottery resale confirmed by Pokémon Center Online listings. Excerpts rewritten bait-first (dropped "This post
+  covers"), seoDescriptions name Pokémon instead of pack counts. Added "What are the pull rates?" FAQ to both (no official
+  Japanese rates; competitors rank on "pull rates"). "frame of the first expansion pack" -> "original 1996 card frame".
+  Our take: links to live Aura Seeker post.
+- **Banners (not changed, report):** JP banners predate Aura Seeker v4: meta row has a label only over the date, subtitles are
+  logistics ("Pack, box and top cards"), front card is the RR not the SAR. Rebuild to the v4 layout before going live.
+  CM1C banner OK. CM1C links to evergreen drafts (slim vs jumbo, rarities, exclusives, English equivalents, Chinese vs English):
+  turn those live first or with it.
+
+## Review pass: Eevee sub-products, 30th Pikachu artists, Ditto squishy (2026-12-10, drafts only)
+- Eevee coin/collection/badge/pendant re-checked against pokemon.cn/tcg/product/19699.html and set gift box + Exclusive
+  box against 19731.html (both May 25, 2026; release 2026-06-12 10:00): contents, 9 versions, coin 9 regular + gold 1%,
+  collection 7.5%/2.5% (9/9/9 sets), badges 72 + 9 hidden 1%, pendants 9 + 9 Terastallized 10% (regular -> Poké Ball
+  pattern holo, hidden -> that Pokémon's ex). All matched. Fixed: same-day lists left out the Set Gift Box (added to 4 posts).
+- Excerpts rewritten hook-first (no "This post covers"), naming Eevee/Umbreon/Sylveon; collection and pendant ledes too;
+  seoTitles trimmed to ~60. Added worked-out "how many to finish" maths (badges ~354 sets for 72 regular; coin ~26 sets per
+  Pokémon; pendant/collection multi-box chances), "cheap" wording dropped, links to Dream Painting figure blind box product,
+  Day & Night gift box and Greninja/Sylveon display posts.
+- 30th Pikachu artists: all 30 illustrators, HP, Retreat Cost and moves verified on Japan's official database (pokemon-card.com
+  M6a 017-046, card IDs 50629-50658). Removed every career card count, "earliest set" and "only Pikachu among them" claim
+  (fan-database only), the Jungle Pikachu line, Turner's Pokémon design list and studio detail; en dashes in the languages
+  table and seoDescription. Bios now optional (13 artists have no bio). Turner's TPCi role rests on his own Aug 2026
+  announcement plus press coverage, no official TPCi release found: owner may want it cut.
+- Ditto squishy: no changes needed beyond review; 偷笑款/呜呜呜款 photos carry HOLLY BOX branding (rehosted by retailers).
+- Banners (not rebuilt): the five Eevee banners use a pale, colourful blurred product photo as background, not an even dark
+  wash (CLAUDE.md), and Eevee filenames are unversioned (bump to -v2 when rebuilt). Ditto banner pill says SIMPLIFIED CHINESE
+  on a non-TCG toy. Pikachu banner fine.
+
+## Evergreen guide review pass (2026-12-10, drafts only, not committed)
+Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equivalents, SwSh sets in order.
+- Facts rechecked against repo data/notes: Kirlia 054/128 card details (annotated image), SVI 085/198 kawayoo, Gem symbols,
+  Vol 6 marks I/H, 067/SV-P, 30th Pikachu 017-046 and FUR 134/135, 151 SSR, all odds charts (csv2/7/8/9/10 notes, BB/WF guides),
+  Gem RRR 2.17/1.81%, pack sizes (151 jumbo 7 holos, TG 10-card, 30th 6-card), SwSh exclusives (cs5a/5b/5-5/6a/6-5 data),
+  CM1C facts from the CM1C notebook entry. No wrong facts found. Dropped an unverifiable "cbb7C" print example.
+- Competitors (retailer/fan pages) are thin: no odds, no tables, no reverse set lookup. Added: four-step identify checklist +
+  2 FAQs (how-to-read); MUR "coming next" section + FAQ, Pikachu artists and Exclusives links (rarities); "which to open"
+  section, CM1C pack line, 2 FAQs (slim-vs-jumbo); SwSh-era exclusives section (21 cards, counts from sets-index), Mega Mawile
+  "coming next", 2 FAQs (Exclusives); reverse lookup table English set -> Chinese set, CM1C section, SwSh pointer, CM1C FAQ
+  (equivalents). Bait ledes on all six; removed "In this article we" filler; "according to" FAQ reworded; en dashes removed
+  (rarities table cells, SwSh title/seoTitle); repeated "Led by" in equivalents Gem rows reworded; seoDescriptions under 155.
+- Data files unchanged. CM1C not added to data. Links to the CM1C draft from rarities, slim-vs-jumbo, Exclusives, equivalents:
+  turn CM1C live first or with them.
+- Banners: slim-vs-jumbo packs overlap slightly at the centre bottom (pair rule); Exclusives banner has an olive/brown glow behind
+  the title (not an even dark wash). Others fine. Not rebuilt.
+- Verdicts: how-to-read, rarities, slim-vs-jumbo, equivalents ready; Exclusives ready (banner rebuild recommended); SwSh hub hold
+  with the SwSh drafts. Gap left: equivalents has no Japanese set column for CSV sets and no SwSh mapping.

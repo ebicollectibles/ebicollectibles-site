@@ -41,6 +41,8 @@ function formatDate(iso: string): string {
 const MAIN_SHARE = 0.1
 const mainSources = (e: SetEquivalent) => e.english.filter((x) => x.cards >= e.total * MAIN_SHARE)
 const EQUIV = new Map(MAIN_SET_EQUIVALENTS.map((e) => [e.key, e]))
+// The English set most of a main expansion's cards come from.
+const topOf = (key: string) => [...EQUIV.get(key)!.english].sort((a, b) => b.cards - a.cards)[0]
 
 // One row per set, newest first. The four Collect 151 releases share one card
 // list and one row, dated from the first release.
@@ -54,11 +56,11 @@ const C151_RELEASES = GEM_SETS.filter((s) => lineOf(s) === '151').sort((a, b) =>
 const GEM_ORIGIN: Record<string, string> = {
   'gem-vol-1': 'Mostly English Scarlet & Violet cards, nearly half of them from Paldea Evolved',
   'gem-vol-2': 'Mostly Sword & Shield sets and promos; eight of the nine VMAX use Evolving Skies art',
-  'gem-vol-3': 'Mostly 2023 Scarlet & Violet sets, led by Obsidian Flames and Scarlet & Violet',
-  'gem-vol-4': 'Led by Temporal Forces',
-  'gem-vol-5': 'Led by Surging Sparks',
-  'gem-vol-6': 'Led by Surging Sparks',
-  'gem-vol-7': 'Led by Destined Rivals, with Journey Together and four Black Star Promos',
+  'gem-vol-3': 'Mostly 2023 Scarlet & Violet sets, above all Obsidian Flames and Scarlet & Violet',
+  'gem-vol-4': 'Biggest source: Temporal Forces',
+  'gem-vol-5': 'Biggest source: Surging Sparks',
+  'gem-vol-6': 'Biggest source: Surging Sparks',
+  'gem-vol-7': 'Biggest source: Destined Rivals, with Journey Together and four Black Star Promos',
 }
 
 const MAIN_ROWS = ROW_SETS.filter((s) => lineOf(s) === 'main')
@@ -68,6 +70,36 @@ const ONE_TO_ONE = MAIN_ROWS.filter((s) => {
 })
 const MIXED = MAIN_ROWS.filter((s) => !ONE_TO_ONE.includes(s))
 const GEM_ROWS = ROW_SETS.filter((s) => lineOf(s) === 'gem')
+
+// The other way round: for each English set, the Chinese main expansions that
+// hold at least 20 of its cards, most first. English sets in release order;
+// 151 and Paldean Fates go to Collect 151, whose card list is not in
+// chinese-set-equivalents.ts.
+const REVERSE_MIN = 20
+const ENGLISH_ORDER = [
+  'Scarlet & Violet',
+  'Paldea Evolved',
+  'Obsidian Flames',
+  '151',
+  'Paradox Rift',
+  'Paldean Fates',
+  'Temporal Forces',
+  'Twilight Masquerade',
+  'Shrouded Fable',
+  'Stellar Crown',
+  'Surging Sparks',
+  'Prismatic Evolutions',
+  'Journey Together',
+  'Destined Rivals',
+  'Black Bolt',
+  'White Flare',
+]
+const REVERSE = ENGLISH_ORDER.map((english) => ({
+  english,
+  chinese: MAIN_ROWS.map((s) => ({ s, cards: EQUIV.get(setKey(s))?.english.find((x) => x.set === english)?.cards ?? 0 }))
+    .filter((x) => x.cards >= REVERSE_MIN)
+    .sort((a, b) => b.cards - a.cards),
+}))
 
 const originsPost = (s: GemSetSummary) => BLOG_POSTS.find((p) => p.slug === `${setKey(s)}-card-origins`)
 
@@ -89,6 +121,10 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: 'What is Collect 151 in English and Japanese?',
     a: 'Its cards match English 151 (166 cards) and Paldean Fates (22 cards), and Japanese Pokémon Card 151 (SV2a) and Shiny Treasure ex (SV4a). The other 4 cards are new Pikachu Art Rares. The main set has the same numbers as English 151, 001 to 151.',
+  },
+  {
+    q: 'What is the Chinese Mega Evolution set CM1C in English?',
+    a: 'There is no single English set. The cards Pokémon China has shown for CM1C, out January 15, 2027, are in English Mega Evolution, Phantasmal Flames and Ascended Heroes, and in Japanese Mega Brave, Mega Symphonia, Inferno X and MEGA Dream ex. Its Mega Mawile ex Special Art Rare is a Chinese Exclusive with no English version.',
   },
   {
     q: 'What is the Chinese 30th Celebration in Japanese and English?',
@@ -207,7 +243,7 @@ function EnglishEquivalentsPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede={`Most Simplified Chinese Pokémon sets have no single English equivalent. Only ${joinList(ONE_TO_ONE.map((s) => s.name))} share a name with the English set most of their cards come from. The other main expansions draw on several English sets, and Gem Packs reprint art from many. This table shows where each set's cards come from.`}
+        lede={`Looking for the Chinese Prismatic Evolutions, the Eeveelution set? That is Terastal Gathering: ${num(topOf('terastal-gathering').cards)} of its ${num(EQUIV.get('terastal-gathering')!.total)} cards share Prismatic Evolutions art. Chasing Glory is mostly ${topOf('chasing-glory').set}, Stellar Crystal mostly ${topOf('stellar-crystal').set}, and only ${joinList(ONE_TO_ONE.map((s) => s.name))} share a name with the English set most of their cards come from. Every Simplified Chinese set is matched below, counted card by card.`}
         cta={{
           heading: 'Explore the Chinese sets',
           body: 'Every card list, with the English card each one matches in its card origins post.',
@@ -316,6 +352,55 @@ function EnglishEquivalentsPost() {
           })}
         </ul>
 
+        <h2 id="reverse">Find the Chinese version of an English set</h2>
+        <p>
+          Start from the English set you know. Each row lists the Simplified Chinese sets that reprint at least {REVERSE_MIN} of its
+          cards, with the number of cards.
+        </p>
+        <div className="table-scroll" role="group" aria-labelledby="tbl-rev" tabIndex={0}>
+          <table className="data-table">
+            <caption id="tbl-rev" className="sr-only">
+              English Scarlet &amp; Violet sets and the Simplified Chinese sets that reprint their cards
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">English set</th>
+                <th scope="col">Chinese set(s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {REVERSE.map((r) => {
+                const c151 = r.english === '151' ? 166 : r.english === 'Paldean Fates' ? 22 : 0
+                if (r.chinese.length === 0 && c151 === 0) return null
+                return (
+                  <tr key={r.english}>
+                    <th scope="row">{r.english}</th>
+                    <td>
+                      {c151 > 0 && (
+                        <>
+                          <Link to={C151_RELEASES[0].path}>Collect 151</Link> ({num(c151)})
+                        </>
+                      )}
+                      {r.chinese.map((x, i) => (
+                        <React.Fragment key={x.s.slug}>
+                          {(i > 0 || c151 > 0) && ', '}
+                          <Link to={x.s.path}>{x.s.name}</Link> ({num(x.cards)})
+                        </React.Fragment>
+                      ))}
+                    </td>
+                  </tr>
+                )
+              })}
+              <tr>
+                <th scope="row">Ascended Heroes</th>
+                <td>
+                  Partly in CM1C, out January 15, 2027 (see <a href="#cm1c">below</a>)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2 id="gem-packs">Gem Packs</h2>
         <p>
           A Gem Pack is a Simplified Chinese line of 4-card all-holo packs, and no English set lines up with one. Each volume reprints
@@ -336,6 +421,23 @@ function EnglishEquivalentsPost() {
             )
           })}
         </ul>
+
+        <h2 id="cm1c">Coming next: CM1C, the Chinese Mega Evolution set</h2>
+        <p>
+          The Simplified Chinese Mega Evolution set, CM1C, lands on January 15, 2027 with Mega Dragonite ex as its face. Collectors call it the
+          Chinese Ascended Heroes, but it is not a one to one match. The cards Pokémon China has shown come from four Japanese releases:
+          Mega Brave and Mega Symphonia, Inferno X and MEGA Dream ex. In English, those cards are spread across Mega Evolution,
+          Phantasmal Flames and Ascended Heroes. One card has no print anywhere else: the Chinese Exclusive Mega Mawile ex Special Art
+          Rare. Our <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">CM1C release news</Link> lists every card revealed so
+          far.
+        </p>
+
+        <h2 id="older">Older sets: the Sword &amp; Shield era</h2>
+        <p>
+          Before the Scarlet &amp; Violet sets on this page, Simplified Chinese had its own Sword &amp; Shield era, from Dynamax Clash in
+          2023 to Victory Stars in 2024. Those sets, with dates and codes, are in our{' '}
+          <Link to="/blog/chinese-pokemon-sword-shield-sets-in-order">Sword &amp; Shield sets in order</Link>.
+        </p>
 
         <h2 id="faq">FAQ</h2>
         <div className="faq">

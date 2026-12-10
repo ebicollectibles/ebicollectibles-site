@@ -33,6 +33,7 @@ const TOC = [
   { id: "cards", label: "The holo cards" },
   { id: "coins", label: "The coins" },
   { id: "odds", label: "Hidden coin odds" },
+  { id: "complete", label: "How many sets for a full coin run" },
   { id: "released-with", label: "What else came out the same day" },
   { id: "faq", label: "FAQ" },
 ]
@@ -309,8 +310,20 @@ function PostCoin() {
           Worked out from the printed 1% hidden rate. It describes the whole print run, so a case of sets can have more or fewer hidden coins.
         </p>
 
+        <h2 id="complete">How many sets for a full coin run</h2>
+        <p>
+          Because you pick the Pokémon, a coin run is per Pokémon: 9 regular coins, made in equal numbers, plus the gold one. Worked
+          out from Pokémon China’s rates, seeing all 9 regular coins for one Pokémon takes about 26 sets on average. The first few
+          come fast; the last one alone takes about 9 sets. The gold coin is separate luck: about a 10% chance in 10 sets, 40% in
+          50 and 63% in 100. Most collectors finish their favourite Pokémon with singles.
+        </p>
+        <p className="table-note">
+          26 sets is 9 × (1 + 1/2 + … + 1/9) ÷ 99%. Chance of at least one gold coin = 1 − 0.99 to the power of the sets opened. Both
+          assume the equal print Pokémon China states.
+        </p>
+
         <h2 id="released-with">What else came out the same day</h2>
-        <p>Pokémon China announced this coin set on May 25, 2026, alongside three other Eevee products with Terastal Gathering packs. All released on June 12, 2026:</p>
+        <p>Pokémon China announced this coin set on May 25, 2026, together with the other Eevee products below, all with Terastal Gathering packs and all released on June 12, 2026:</p>
         <ul>
           <li>
             <strong>Eevee and Friends Collection Goods Gift Box.</strong> 2 packs, a damage counter box and a metal magnet. See our <Link to="/blog/eevee-collection-gift-box-release-news">Eevee and Friends Collection Goods Gift Box post</Link>.
@@ -322,6 +335,9 @@ function PostCoin() {
             <strong>Eevee and Friends Quicksand Card Display Pendant Gift Box.</strong> 2 packs, a holo card and one of 18 glitter sand pendants. See our <Link to="/blog/eevee-quicksand-pendant-gift-box-release-news">Eevee and Friends Quicksand Card Display Pendant Gift Box post</Link>.
           </li>
           <li>
+            <strong>Eevee and Friends Set Gift Box.</strong> 8 Terastal Gathering packs, a binder and 64 sleeves, in nine versions. See our <Link to="/blog/eevee-set-gift-box-release-news">Eevee and Friends Set Gift Box post</Link>.
+          </li>
+          <li>
             <strong>Eevee and Friends Exclusive Gift Box.</strong> 15 Terastal Gathering packs, Espeon ex and Umbreon ex promos and play
             accessories. See our <Link to="/blog/eevee-gift-box-release-news">Eevee and Friends gift box post</Link>.
           </li>
@@ -331,8 +347,14 @@ function PostCoin() {
           </li>
         </ul>
         <p>
-          The Eevee family also has its own figure line, covered in our{' '}
-          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link>.
+          The Eevee family also has its own figure line: see our{' '}
+          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link> or{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-eevee-friends-dream-painting-figures-blind-box' }}>
+            shop the figure blind box
+          </Link>
+          . Espeon ex and Umbreon ex came back as promos in the{' '}
+          <Link to="/blog/day-night-gift-box-release-news">Day &amp; Night gift box</Link>, and Sylveon ex has its own keychain
+          display set in our <Link to="/blog/greninja-sylveon-display-set-release-news">Greninja ex and Sylveon ex post</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>
@@ -350,7 +372,7 @@ function PostCoin() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          A small, cheap way to collect the Eevee family: you choose your Pokémon, get one Terastal Gathering pack and a matching holo card, and the only random part is the coin. With nine regular designs per Pokémon and a 1 in 100 gold coin, a full run for even one Pokémon takes a lot of sets.
+          The easiest way into Eevee family merch: you choose your Pokémon, get one Terastal Gathering pack and a matching holo card, and the only random part is the coin. With nine regular designs per Pokémon and a 1 in 100 gold coin, a full run for even one Pokémon takes about 26 sets, and the gold coin is pure luck on top.
         </p>
       </BlogPostLayout>
     </>

@@ -332,8 +332,14 @@ function PostSetBox() {
           </li>
         </ul>
         <p>
-          The Eevee family also has its own figure line, covered in our{' '}
-          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link>.
+          The Eevee family also has its own figure line: see our{' '}
+          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link> or{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-eevee-friends-dream-painting-figures-blind-box' }}>
+            shop the figure blind box
+          </Link>
+          . Espeon ex and Umbreon ex came back as promos in the{' '}
+          <Link to="/blog/day-night-gift-box-release-news">Day &amp; Night gift box</Link>, and Sylveon ex has its own keychain
+          display set in our <Link to="/blog/greninja-sylveon-display-set-release-news">Greninja ex and Sylveon ex post</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>

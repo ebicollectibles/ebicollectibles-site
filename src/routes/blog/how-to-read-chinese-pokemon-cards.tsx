@@ -50,6 +50,7 @@ const TOC = [
   { id: 'number-strip', label: 'The bottom strip: set code, number and rarity' },
   { id: 'ex', label: 'What changes on a Pokémon ex' },
   { id: 'other-numbers', label: 'Gem Pack and promo numbers' },
+  { id: 'identify', label: 'Identify any Chinese card in four steps' },
   { id: 'words', label: 'Chinese words you will see on cards' },
   { id: 'faq', label: 'FAQ' },
 ]
@@ -82,6 +83,14 @@ const FAQ = [
   {
     q: 'Do Chinese cards use the same art as English cards?',
     a: 'Many do. Kirlia 054/128 uses the same illustration as the English Kirlia 085/198 from Scarlet & Violet. Each of our card origins posts matches a set card by card, including the Chinese Exclusives that have no English version.',
+  },
+  {
+    q: 'How do I find the English name of a Chinese Pokémon card?',
+    a: 'Read the set code and the collector number in the bottom left corner, open that set on our Chinese set lists and go to the same number. Every card there is listed with its English name and rarity.',
+  },
+  {
+    q: 'Do I need to read Chinese to use Chinese Pokémon cards?',
+    a: 'No. HP, damage, Energy costs, weakness, resistance and retreat use the same numbers and symbols as English cards. For longer attack and Ability text, a phone camera translation app gives a usable reading.',
   },
 ]
 
@@ -163,7 +172,7 @@ function HowToReadChineseCardsPost() {
       <BlogPostLayout
         updated={status.liveAt}
         post={post}
-        lede="A Simplified Chinese Pokémon card is laid out like an English one. The name, HP and type are at the top, the attacks are in the middle, and the bottom left corner holds the illustrator, regulation mark, set code, collector number and rarity mark."
+        lede="Pick up a Simplified Chinese Gardevoir ex, Kirlia or Ralts and the layout is the one you know from English cards. Name, HP and type sit at the top, attacks in the middle, and the bottom left corner holds the five things a collector needs: illustrator, regulation mark, set code, collector number and rarity mark. Read that corner and you can identify any card without a word of Chinese."
         cta={{
           heading: 'Explore the Chinese sets',
           body: 'Every card list shows each card with its number and rarity.',
@@ -174,10 +183,10 @@ function HowToReadChineseCardsPost() {
         }}
       >
         <p>
-          In this article we take one real card, Kirlia 054/128 from {MJ.name} (<Zh>奇迹启程</Zh>, set code {MJ.code}), and label
-          every part of it. {MJ.name} released on {formatDate(MJ.releaseDate)}. Kirlia is a Common, so it shows the basics without
-          any special frame. Further down we cover what changes on a Pokémon ex, how Gem Pack and promo numbers work, and the Chinese
-          words you will meet most often.
+          Our example is a real card, Kirlia 054/128 from {MJ.name} (<Zh>奇迹启程</Zh>, set code {MJ.code}), released on{' '}
+          {formatDate(MJ.releaseDate)}. Kirlia is a Common, so nothing on it distracts from the layout. Below it: what changes on a
+          Pokémon ex, how Gem Pack and promo numbers work, a four-step way to identify any card, and the Chinese words you will meet
+          most often.
         </p>
         <p>
           This guide is for Simplified Chinese cards, the version made for mainland China. If your card spells Pokémon{' '}
@@ -359,7 +368,8 @@ function HowToReadChineseCardsPost() {
         <p>
           Gem Packs number their cards differently. Each card number has two parts: the first two digits are the Pokémon and the next
           two are its version. In Gem Vol 7, 0307/07 is Misty&rsquo;s Psyduck, version 07 of 7, the full art. The rarity is a symbol
-          after the number, not a letter: ● Common, ◆ Uncommon, ★ Rare, ★★ Double Rare and ★★★ Triple Rare. Our{' '}
+          after the number, not a letter: ● Common, ◆ Uncommon, ★ Rare, ★★ Double Rare and ★★★ Triple Rare. New to Gem Packs? Start
+          with <Link to="/blog/what-is-a-gem-pack">what a Gem Pack is</Link>. Our{' '}
           <Link to="/blog/gem-vol-7-set-guide">Gem Vol 7 set guide</Link> shows how to tell the seven versions apart, and our{' '}
           <Link to="/blog/chinese-gem-pack-hit-rates">Gem Pack hit rates guide</Link> covers the odds.
         </p>
@@ -379,6 +389,29 @@ function HowToReadChineseCardsPost() {
           />
           <figcaption className="table-note">Charmander 067/SV-P, a promo: PROMO in place of a set code.</figcaption>
         </figure>
+
+        <h2 id="identify">Identify any Chinese card in four steps</h2>
+        <ol>
+          <li>
+            <strong>Read the set code.</strong> Bottom left, in the black box. csv2C is {MJ.name}, and PROMO in place of a code means a
+            promo. Match it on our <Link to="/blog/chinese-pokemon-sets-in-order">Chinese sets in order</Link> list.
+          </li>
+          <li>
+            <strong>Read the number.</strong> 054/128 is card 54. Open that set&rsquo;s card list and go to the same number: the
+            English name is next to it.
+          </li>
+          <li>
+            <strong>Read the rarity mark.</strong> A letter after the number, or a symbol on Gem Pack cards. A number above the printed
+            total, such as 155/128, marks a secret rare.
+          </li>
+          <li>
+            <strong>Check the art.</strong> Compare the card with the image on the card list. If no English card shares the art, it may
+            be one of the <Link to="/blog/chinese-exclusive-pokemon-cards">Chinese Exclusive cards</Link>.
+          </li>
+        </ol>
+        <p>
+          The test: if you can name the set, the number and the rarity, you can find the card&rsquo;s English match in under a minute.
+        </p>
 
         <h2 id="words">Chinese words you will see on cards</h2>
         <div className="table-scroll" role="group" aria-labelledby="tbl-words" tabIndex={0}>

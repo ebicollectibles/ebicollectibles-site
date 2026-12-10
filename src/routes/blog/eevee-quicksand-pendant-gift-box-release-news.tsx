@@ -156,7 +156,7 @@ function PostPendant() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Each box holds two Terastal Gathering packs, a holo card and one of 18 glitter sand pendants of Eevee and its evolutions. Land one of the 9 hidden, Terastallized pendants, about 1 box in 10, and the holo card is that Pokémon's ex. Pokémon China released it on June 12, 2026, alongside Terastal Gathering."
+        lede="Eevee, Umbreon, Sylveon and the rest of the Eevee family hang in glitter sand card frames: 18 pendants, one at random in every box with two Terastal Gathering packs and a holo card. Land one of the 9 hidden, Terastallized pendants, about 1 box in 10, and the holo card is that Pokémon's ex. Pokémon China released it on June 12, 2026."
         cta={{
           heading: 'Shop Terastal Gathering',
           body: "Each pendant box holds two Terastal Gathering packs. A full booster box holds 10.",
@@ -306,9 +306,14 @@ function PostPendant() {
         <p className="table-note">
           Worked out from the printed 10% hidden rate. It describes the whole print run, so a case of boxes can have more or fewer hidden pendants.
         </p>
+        <p>
+          Over several boxes the hidden rate adds up quickly: about a 41% chance of at least one hidden pendant in 5 boxes and 65% in
+          10. You cannot pick the Pokémon, so seeing all 9 regular pendants takes about 28 boxes on average, and all 9 hidden ones far
+          more. If you want one Pokémon in particular, a single is the sure route.
+        </p>
 
         <h2 id="released-with">What else came out the same day</h2>
-        <p>Pokémon China announced this gift box on May 25, 2026, alongside three other Eevee products with Terastal Gathering packs. All released on June 12, 2026:</p>
+        <p>Pokémon China announced this gift box on May 25, 2026, together with the other Eevee products below, all with Terastal Gathering packs and all released on June 12, 2026:</p>
         <ul>
           <li>
             <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon. See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
@@ -320,6 +325,9 @@ function PostPendant() {
             <strong>Eevee and Friends Badge Set.</strong> 1 pack and one of 81 badges. See our <Link to="/blog/eevee-badge-set-release-news">Eevee and Friends Badge Set post</Link>.
           </li>
           <li>
+            <strong>Eevee and Friends Set Gift Box.</strong> 8 Terastal Gathering packs, a binder and 64 sleeves, in nine versions. See our <Link to="/blog/eevee-set-gift-box-release-news">Eevee and Friends Set Gift Box post</Link>.
+          </li>
+          <li>
             <strong>Eevee and Friends Exclusive Gift Box.</strong> 15 Terastal Gathering packs, Espeon ex and Umbreon ex promos and play
             accessories. See our <Link to="/blog/eevee-gift-box-release-news">Eevee and Friends gift box post</Link>.
           </li>
@@ -329,8 +337,14 @@ function PostPendant() {
           </li>
         </ul>
         <p>
-          The Eevee family also has its own figure line, covered in our{' '}
-          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link>.
+          The Eevee family also has its own figure line: see our{' '}
+          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link> or{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-eevee-friends-dream-painting-figures-blind-box' }}>
+            shop the figure blind box
+          </Link>
+          . Espeon ex and Umbreon ex came back as promos in the{' '}
+          <Link to="/blog/day-night-gift-box-release-news">Day &amp; Night gift box</Link>, and Sylveon ex has its own keychain
+          display set in our <Link to="/blog/greninja-sylveon-display-set-release-news">Greninja ex and Sylveon ex post</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>

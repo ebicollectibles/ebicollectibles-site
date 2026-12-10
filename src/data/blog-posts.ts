@@ -95,12 +95,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'chinese-pokemon-sword-shield-sets-in-order',
     path: '/blog/chinese-pokemon-sword-shield-sets-in-order',
-    title: 'Every Simplified Chinese Sword & Shield Pokémon Set in Order (2023–2024)',
+    title: 'Every Simplified Chinese Sword & Shield Pokémon Set in Order, 2023 to 2024',
     excerpt:
       'A release timeline of the Simplified Chinese Pokémon TCG Sword & Shield era, from Dynamax Clash in 2023 to Victory Stars in 2024, home to Charizard VMAX, Umbreon VMAX and Radiant Charizard: main expansions and enhanced pack sets, with dates, set codes and card counts.',
-    seoTitle: 'Chinese Sword & Shield Pokémon Sets in Order (CS1a–CS6.5)',
+    seoTitle: 'Chinese Sword & Shield Pokémon Sets in Order: CS1a to CS6.5',
     seoDescription:
-      'Simplified Chinese Sword & Shield Pokémon TCG sets in release order, CS1a to CS6.5: dates, set codes, card counts and Chinese Exclusives for every set.',
+      'Simplified Chinese Sword & Shield Pokémon sets in release order, CS1a to CS6.5, with Charizard VMAX and Umbreon VMAX: dates, codes and card counts.',
     tag: 'Collecting guide',
     date: '2026-11-29',
     heroImage: `${SITE_URL}/assets/blog/chinese-sword-shield-sets-timeline-hero-v2.webp`,
@@ -114,10 +114,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-exclusive-pokemon-cards',
     title: 'Every Chinese Exclusive Pokémon Card, Set by Set',
     excerpt:
-      'Every card our Simplified Chinese set lists mark as a Chinese Exclusive, including Misty\'s Psyduck, Applin, Ponyta and Captain Pikachu, grouped by set and newest first, with card numbers, rarities and a link to each card.',
+      'Every card our Simplified Chinese set lists mark as a Chinese Exclusive, including Misty\'s Psyduck, Applin, Umbreon and Captain Pikachu, grouped by set and newest first, with card numbers, rarities and a link to each card, plus the Sword & Shield era and the upcoming Mega Mawile ex.',
     seoTitle: 'Chinese Exclusive Pokémon Cards: Full List by Set',
     seoDescription:
-      'Every Chinese Exclusive Pokémon card in the Simplified Chinese TCG, set by set: Gem Packs, CSV main sets and Collect 151, with numbers, rarities and images.',
+      'Every Chinese Exclusive Pokémon card, set by set: Captain Pikachu, Umbreon, Misty\'s Psyduck and more from Gem Packs, CSV sets, Collect 151 and SwSh.',
     tag: 'Collecting guide',
     date: '2026-11-24',
     heroImage: `${SITE_URL}/assets/blog/chinese-exclusive-cards-hero.webp`,
@@ -146,10 +146,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-pokemon-set-english-equivalents',
     title: 'Chinese Pokémon Sets and Their English Equivalents',
     excerpt:
-      'Which English sets each Simplified Chinese Pokémon set takes its cards from, counted card by card, with the Japanese sets for Collect 151 and 30th Celebration and the Gem Packs marked as their own line.',
+      'The Chinese Prismatic Evolutions is Terastal Gathering, and Chasing Glory is mostly Destined Rivals. Which English sets every Simplified Chinese Pokémon set takes its cards from, counted card by card, plus the reverse lookup and the upcoming Mega set CM1C.',
     seoTitle: 'Chinese Pokémon Sets: English Equivalents for Every Set',
     seoDescription:
-      'Each Simplified Chinese Pokémon TCG set and the English sets its cards come from, with card counts: CSV main sets, Collect 151, 30th Celebration and Gem Packs.',
+      'Every Simplified Chinese Pokémon set and its English equivalent, card by card: Terastal Gathering is Prismatic Evolutions, plus each CSV set and Gem Pack.',
     tag: 'Collecting guide',
     date: '2026-11-24',
     heroImage: `${SITE_URL}/assets/blog/chinese-set-english-equivalents-hero.webp`,
@@ -451,10 +451,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-coin-set-release-news',
     title: "Chinese Eevee and Friends Coin Set: A Terastal Gathering Pack, a Holo Card and a Coin, 9 Versions",
     excerpt:
-      "Pokémon China's Eevee and Friends Coin Set released on June 12, 2026, with Terastal Gathering. This post covers what is in it: one Terastal Gathering pack, a holo card and a coin in nine versions, from Eevee to Umbreon and Sylveon, with the official 1% gold hidden coin rate.",
-    seoTitle: "Chinese Eevee Coin Set: Contents, 9 Versions & Gold Hidden Coin",
+      "Eevee, Umbreon, Sylveon and the rest of the Eevee family each get their own coin set: one Terastal Gathering pack, a matching holo card and a coin, with a 1 in 100 chance the coin is gold. All nine versions and every coin, from Pokémon China's June 12, 2026 release.",
+    seoTitle: "Chinese Eevee Coin Set: All 9 Versions, 90 Coins & Gold Odds",
     seoDescription:
-      "The Chinese Eevee and Friends Coin Set: 1 Terastal Gathering pack, a matching holo card and 1 of 10 coins per Pokémon, with the 1% gold coin rate.",
+      "Every coin in the Chinese Eevee and Friends Coin Set, from Eevee to Umbreon and Sylveon: a Terastal Gathering pack, a holo card and the 1% gold coin.",
     tag: 'New release',
     date: '2026-06-12',
     heroImage: `${SITE_URL}/assets/blog/eevee-coin-set-release-hero.webp`,
@@ -483,8 +483,8 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-collection-gift-box-release-news',
     title: "Chinese Eevee and Friends Collection Goods Gift Box: 2 Terastal Gathering Packs, a Damage Counter Box and a Magnet",
     excerpt:
-      "Pokémon China's Eevee and Friends Collection Goods Gift Box released on June 12, 2026, with Terastal Gathering. This post covers what is in it: two Terastal Gathering packs and a matching damage counter box and metal magnet, in nine versions from Eevee to Umbreon and Sylveon, with the official hidden and super hidden rates.",
-    seoTitle: "Chinese Eevee Collection Goods Gift Box: Contents & Hidden Odds",
+      "Eevee, Umbreon, Sylveon and six more each get a Collection Goods Gift Box: two Terastal Gathering packs plus a matching damage counter box and metal magnet, with a 7.5% hidden and 2.5% super hidden design to chase. All 27 designs and the odds.",
+    seoTitle: "Chinese Eevee Collection Gift Box: Contents & Hidden Odds",
     seoDescription:
       "The Chinese Eevee and Friends Collection Goods Gift Box: 2 Terastal Gathering packs, a damage counter box and a magnet, 7.5% hidden and 2.5% super hidden.",
     tag: 'New release',
@@ -499,8 +499,8 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-badge-set-release-news',
     title: "Chinese Eevee and Friends Badge Set: A Terastal Gathering Pack and 1 of 81 Badges",
     excerpt:
-      "Pokémon China's Eevee and Friends Badge Set released on June 12, 2026, with Terastal Gathering. This post covers what is in it: one Terastal Gathering pack and one of 81 Eevee family badges, 9 of them hidden, with the official hidden badge rate.",
-    seoTitle: "Chinese Eevee Badge Set: Contents & All 81 Badges",
+      "81 badges of Eevee, Umbreon, Sylveon and the rest of the Eevee family, 9 of them hidden at 1%, and one comes in every Badge Set with a Terastal Gathering pack. Every design, the odds and what a full run takes.",
+    seoTitle: "Chinese Eevee Badge Set: All 81 Badges & Hidden Odds",
     seoDescription:
       "The Chinese Eevee and Friends Badge Set: 1 Terastal Gathering pack and 1 of 81 badges of Eevee and its evolutions, 9 hidden, with the 1% hidden rate.",
     tag: 'New release',
@@ -515,7 +515,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-set-gift-box-release-news',
     title: "Chinese Eevee and Friends Set Gift Box: 8 Terastal Gathering Packs, a Binder and 64 Sleeves, 9 Versions",
     excerpt:
-      "Pokémon China's Eevee and Friends Set Gift Box released on June 12, 2026, with Terastal Gathering, in nine versions. This post covers what is in each one: 8 Terastal Gathering packs, a collection binder and 64 sleeves in that Pokémon's design, from Eevee to Umbreon and Sylveon.",
+      "Eevee, Umbreon, Sylveon or any other Eevee evolution: pick your favourite and its Set Gift Box holds a matching binder, 64 sleeves and 8 Terastal Gathering packs. All nine versions from Pokémon China's June 12, 2026 release.",
     seoTitle: "Chinese Eevee Set Gift Box: Binder, Sleeves & 8 Packs",
     seoDescription:
       "The Chinese Eevee and Friends Set Gift Box: 8 Terastal Gathering packs, a binder and 64 sleeves for Eevee or any of its 8 evolutions. All 9 versions.",
@@ -531,8 +531,8 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-quicksand-pendant-gift-box-release-news',
     title: "Chinese Eevee and Friends Quicksand Card Display Pendant Gift Box: 2 Packs, a Holo Card and 1 of 18 Pendants",
     excerpt:
-      "Pokémon China's Eevee and Friends Quicksand Card Display Pendant Gift Box released on June 12, 2026, with Terastal Gathering. This post covers what is in it: two Terastal Gathering packs, a holo card and one of 18 glitter sand pendants, and how a hidden pendant comes with a Pokémon ex.",
-    seoTitle: "Chinese Eevee Quicksand Pendant Gift Box: Contents & Hidden Odds",
+      "Eevee, Umbreon, Sylveon and their family in glitter sand card frames: 18 pendants, 9 of them hidden Terastallized designs that come with that Pokémon's ex card. Two Terastal Gathering packs in every box, and a 10% hidden rate.",
+    seoTitle: "Chinese Eevee Quicksand Pendant Box: Contents & Hidden Odds",
     seoDescription:
       "The Chinese Eevee and Friends quicksand pendant gift box: 2 Terastal Gathering packs, a holo card and 1 of 18 glitter sand pendants, 10% hidden.",
     tag: 'New release',
@@ -631,7 +631,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'One Pikachu in every pack, 30 artists, 30 different illustrations. The full checklist of the 30 Pikachu Rares in Pokémon TCG 30th Celebration, with English, Chinese and Japanese numbers, attacks and who drew each card, from Ken Sugimori and Atsuko Nishida, who designed Pikachu, to the winners of Pokémon\'s illustration contests. Plus every other Pikachu in the set and what a full run of 30 takes.',
     seoTitle: '30th Celebration Pikachu Cards: All 30 Artists & Checklist',
     seoDescription:
-      'Checklist of all 30 Pikachu in Pokémon 30th Celebration: who drew each one, English 023–052 and Chinese 017–046 numbers, attacks, and every Pikachu ex.',
+      'All 30 Pikachu in Pokémon 30th Celebration, from Ken Sugimori to Atsuko Nishida: who drew each, English and Chinese numbers, attacks and every Pikachu ex.',
     tag: 'Set guide',
     date: '2026-11-23',
     heroImage: `${SITE_URL}/assets/blog/pikachu-30-artists-hero-v2.webp`,
@@ -695,7 +695,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     title: 'Chinese Ascended Heroes (CM1C): Mega Dragonite ex, a Chinese Exclusive Mega Mawile ex SAR and the January 15 Release',
     excerpt:
       'Mega Dragonite ex, Mega Charizard X ex, Mega Gengar ex and a Chinese Exclusive Mega Mawile ex Special Art Rare headline the Chinese Ascended Heroes set (CM1C), out on January 15, 2027.',
-    seoTitle: 'Chinese Ascended Heroes (CM1C): Release Date, Odds & Chase Cards',
+    seoTitle: 'Chinese Ascended Heroes CM1C: Release Date, Odds & Chase Cards',
     seoDescription:
       'Chinese Ascended Heroes (CM1C), Jan 15, 2027: Mega Dragonite ex SAR and gold MUR, Chinese Exclusive Mega Mawile ex SAR, every card revealed and the odds.',
     tag: 'New release',
@@ -779,14 +779,14 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/japanese-30th-celebration-release-news',
     title: 'Japanese 30th Celebration (M6a): Pikachu ex, Futuristic Rares and Everything Released With It',
     excerpt:
-      'The Japanese Pokémon TCG set 30th Celebration (M6a) released on September 16, 2026. This post covers the pack and box, Pikachu ex, the two Futuristic Rares, the 30 Pikachu cards, the 30 classic cards and the other products released with it.',
-    seoTitle: 'Japanese 30th Celebration (M6a): Release Date, Cards & Box',
+      'Pikachu ex, Futuristic Rare Mew ex and Mewtwo ex by YOSHIROTTEN, 30 different Pikachu and a classic Charizard: Japan\'s all-holo 30th Celebration set (M6a) arrived on September 16, 2026.',
+    seoTitle: 'Japanese 30th Celebration (M6a): Pikachu ex, FUR & Card List',
     seoDescription:
-      'Japanese Pokémon TCG 30th Celebration (M6a), released September 16, 2026: 6 holo cards a pack, 20 packs a box, Pikachu ex, Futuristic Rares and 173 cards.',
+      'Japanese 30th Celebration (M6a), out Sept 16, 2026: Pikachu ex, Futuristic Rare Mew ex and Mewtwo ex, 30 Pikachu cards, 30 classics and the 20-pack box.',
     tag: 'New release',
     date: '2026-09-16',
-    heroImage: `${SITE_URL}/assets/blog/japanese-30th-celebration-release-hero.webp`,
-    heroAlt: 'The Pikachu ex card standing in front of a Japanese 30th Celebration booster pack, which shows Pikachu, Mew and Mewtwo on the front',
+    heroImage: `${SITE_URL}/assets/blog/japanese-30th-celebration-release-hero-v2.webp`,
+    heroAlt: 'A Japanese 30th Celebration booster pack with the Pikachu ex Special Art Rare 126/103 in front and the Futuristic Rare Mewtwo ex behind',
     glow1: 'rgb(244 200 66 / .28)',
     glow2: 'rgb(90 150 230 / .22)',
   },
@@ -796,14 +796,14 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/storm-emeralda-release-news',
     title: 'Storm Emeralda (Japanese M6): Release Date, Mega Rayquaza ex and the 113-Card List',
     excerpt:
-      'The Japanese Pokémon TCG set Storm Emeralda (M6) released on July 31, 2026. This post covers the pack and box, the 113-card list, all four Mega Rayquaza ex cards and the other Special Art Rares.',
+      'Mega Rayquaza ex comes four ways in Storm Emeralda (M6), up to a gold Mega Ultra Rare, with Special Art Rares of Raikou ex, Mega Golisopod ex and Mega Golurk ex. Japan\'s set arrived on July 31, 2026.',
     seoTitle: 'Storm Emeralda (Japanese M6): Mega Rayquaza ex & Card List',
     seoDescription:
-      'Japanese Pokémon TCG Storm Emeralda (M6), released July 31, 2026: 5 cards a pack, 30 packs a box, 113 cards and four Mega Rayquaza ex versions.',
+      'Japanese Storm Emeralda (M6), out July 31, 2026: all four Mega Rayquaza ex cards, Raikou ex and Mega Golurk ex SARs, the 113-card rarity count and box.',
     tag: 'New release',
     date: '2026-07-31',
-    heroImage: `${SITE_URL}/assets/blog/storm-emeralda-release-hero.webp`,
-    heroAlt: 'The Mega Rayquaza ex card standing in front of a Japanese Storm Emeralda booster pack, which shows Mega Rayquaza on the front',
+    heroImage: `${SITE_URL}/assets/blog/storm-emeralda-release-hero-v2.webp`,
+    heroAlt: 'A Japanese Storm Emeralda booster pack with the Mega Rayquaza ex Special Art Rare 110/076 in front and the gold Mega Rayquaza ex Mega Ultra Rare behind',
     glow1: 'rgb(96 214 140 / .28)',
     glow2: 'rgb(236 72 60 / .20)',
   },
@@ -1141,7 +1141,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'A labelled walkthrough of a real Simplified Chinese card, Kirlia 054/128 from Miracle Journey: the name, HP, type, attacks, regulation mark, set code, collector number, rarity mark and illustrator, with the Chinese words you will see.',
     seoTitle: 'How to Read Chinese Pokémon Cards: Set Codes, Numbers & Rarity',
     seoDescription:
-      'How to read a Simplified Chinese Pokémon card: name, HP, attacks, set code such as CSV2C, collector number, rarity mark, regulation mark and illustrator, labelled.',
+      'How to read a Chinese Pokémon card, labelled: name, HP, attacks, set code such as CSV2C, card number, rarity mark, regulation mark and illustrator.',
     tag: 'Collecting guide',
     date: '2026-11-24',
     heroImage: `${SITE_URL}/assets/blog/how-to-read-chinese-pokemon-cards-hero.webp`,
@@ -1154,7 +1154,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-pokemon-card-rarities',
     title: 'Chinese Pokémon Card Rarities Explained: C, U, R, RR, AR, SR, SAR, UR and More',
     excerpt:
-      'Every rarity in the Simplified Chinese Pokémon TCG sets, from Common to Ultra Rare, plus ACE SPEC, Black White Rare, Shiny, Pikachu Rare, Futuristic Rare and the Gem Pack star marks, with example cards and counts for every set.',
+      'Every rarity on Simplified Chinese Pokémon cards, from a Common Kirlia to the Zekrom ex Black White Rare: C to UR, ACE SPEC, Shiny, Pikachu Rare, Futuristic Rare, the Gem Pack stars and the new Mega Ultra Rare, with example cards and counts for every set.',
     seoTitle: 'Chinese Pokémon Card Rarities: SR, SAR, UR, RR Chart and Odds',
     seoDescription:
       'Every rarity code on Simplified Chinese Pokémon cards, C to SAR and UR, with English names, official odds, Gem Pack stars and example cards.',
@@ -1170,7 +1170,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-pokemon-slim-vs-jumbo',
     title: 'Slim vs Jumbo: The Two Pack Sizes in Chinese Pokémon Sets',
     excerpt:
-      'Simplified Chinese Pokémon expansions come in a 5-card slim pack with 1 holo and a 20-card jumbo pack with 6 or 7 holos. What each pack and box holds, which sets have both, and how the official odds differ.',
+      'Zekrom ex, Reshiram ex and every other chase card can come from either size: a 5-card slim pack with 1 holo or a 20-card jumbo pack with 6 or 7. What each pack and box holds, the official odds side by side, and which to open.',
     seoTitle: 'Chinese Pokémon Slim vs Jumbo Packs: Cards, Holos and Odds',
     seoDescription:
       'Chinese Pokémon slim vs jumbo: a 5-card slim pack has 1 holo, a 20-card jumbo pack has 6 or 7. Box contents, which sets have both, and the official odds.',

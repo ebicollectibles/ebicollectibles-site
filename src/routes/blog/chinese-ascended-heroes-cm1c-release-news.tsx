@@ -147,13 +147,13 @@ const SOURCES = [
   {
     jp: 'Mega Brave',
     date: 'August 1, 2025',
-    cards: "Mega Lucario ex, Mega Mawile ex (Double Rare), Mega Venusaur ex SAR with Bulbasaur and Ivysaur, Lillie's Determination",
+    cards: "Mega Lucario ex, Mega Mawile ex (Double Rare), Mega Venusaur ex SAR with Bulbasaur and Ivysaur, Lillie's Determination, Premium Power Pro",
     en: 'Mega Evolution (September 26, 2025)',
   },
   {
     jp: 'Mega Symphonia',
     date: 'August 1, 2025',
-    cards: 'Mega Gardevoir ex, Mega Kangaskhan ex, Buddy-Buddy Poffin and Mega Signal Super Rares',
+    cards: 'Mega Gardevoir ex, Mega Kangaskhan ex, Meganium, Alakazam, Buddy-Buddy Poffin and Mega Signal Super Rares, Forest of Vitality, Mystery Garden',
     en: 'Mega Evolution (September 26, 2025)',
   },
   {
@@ -165,7 +165,7 @@ const SOURCES = [
   {
     jp: 'MEGA Dream ex',
     date: 'November 28, 2025',
-    cards: 'Mega Dragonite ex SAR and gold MUR, Canari',
+    cards: 'Mega Dragonite ex SAR and gold MUR, Mega Gengar ex, Canari',
     en: 'Ascended Heroes (January 30, 2026)',
   },
 ]
@@ -224,7 +224,7 @@ const FAQ = [
   },
   {
     q: 'How many packs are in a booster box?',
-    a: 'Pokémon China has not announced box sizes for CM1C yet. Chasing Glory, the last main Simplified Chinese set, came in 15-pack slim boxes and 6-pack jumbo boxes.',
+    a: 'Pokémon China has not announced box sizes for CM1C yet. For reference, Chasing Glory (July 2026) came in 15-pack slim boxes and 6-pack jumbo boxes.',
   },
   {
     q: 'Can I play CM1C cards in tournaments?',
@@ -299,7 +299,7 @@ function ChineseAscendedHeroesReleasePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Mega Dragonite ex is the face of CM1C, the Simplified Chinese Mega Evolution set collectors are calling the Chinese Ascended Heroes. Behind it come Mega Charizard X ex, Mega Gengar ex, Mega Lucario ex and Mega Gardevoir ex, a gold Mega Dragonite ex, and and a Mega Mawile ex Special Art Rare made for the Chinese set. It lands on January 15, 2027."
+        lede="Mega Dragonite ex is the face of CM1C, the Simplified Chinese Mega Evolution set collectors are calling the Chinese Ascended Heroes. Mega Charizard X ex, Mega Gengar ex, Mega Lucario ex and Mega Gardevoir ex come with it, along with a gold Mega Dragonite ex and a Mega Mawile ex Special Art Rare drawn for the Chinese set alone. It lands on January 15, 2027."
         cta={{
           heading: 'More new releases',
           body: 'See what is new and what is coming up at EBI Collectibles.',
@@ -506,7 +506,7 @@ function ChineseAscendedHeroesReleasePost() {
         </p>
         <Grid cards={LINKED} cols={3} />
 
-        <h2 id="mega-ultra-rare">Gold Mega Ultra Rare</h2>
+        <h2 id="mega-ultra-rare">Gold Mega Dragonite ex</h2>
         <p>
           The Mega Evolution series brings a new rarity to Simplified Chinese: the Mega Ultra Rare (MUR), printed all in gold with a
           new finish. There are 3 in the set. Pokémon China has shown one, Mega Dragonite ex 251/189 by aky CG Works, the last
@@ -662,9 +662,9 @@ function ChineseAscendedHeroesReleasePost() {
 
         <h2 id="japanese-sets">Which Japanese sets are in CM1C?</h2>
         <p>
-          CM1C closes the Scarlet &amp; Violet era in Simplified Chinese, which ran from{' '}
+          CM1C opens the Mega Evolution era in Simplified Chinese, after a Scarlet &amp; Violet run that went from{' '}
           <Link to="/blog/eternal-birth-release-news">Eternal Birth</Link> to{' '}
-          <Link to="/blog/chasing-glory-release-news">Chasing Glory</Link>. It is not a translation of one Japanese set. The cards Pokémon China has shown pull from four Japanese releases, which map onto three English ones:
+          <Link to="/blog/black-bolt-white-flare-release-news">Black Bolt and White Flare</Link>. It is not a translation of one Japanese set. The cards Pokémon China has shown pull from four Japanese releases, which map onto three English ones:
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-jp" tabIndex={0}>
           <table className="data-table">

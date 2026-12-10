@@ -103,6 +103,7 @@ const TOC = [
   { id: 'sets', label: 'Which sets have slim and jumbo packs' },
   { id: 'odds', label: 'The official odds, side by side' },
   { id: 'per-box', label: 'Top cards per box, with the maths' },
+  { id: 'which', label: 'Slim or jumbo: which to open' },
   { id: 'other-sizes', label: 'Sets with other pack sizes' },
   { id: 'faq', label: 'FAQ' },
 ]
@@ -119,6 +120,14 @@ const FAQ = [
   {
     q: 'Do jumbo packs have better odds than slim packs?',
     a: 'Yes, per card. In every chart, Super Rares, Special Art Rares and Ultra Rares are 0.73% of slim-pack cards and 1.00% of jumbo-pack cards, and each holo group has a higher share in the jumbo pack.',
+  },
+  {
+    q: 'Should I buy a slim box or a jumbo box?',
+    a: 'For chase cards, jumbo: a jumbo box averages about 1.2 Super Rares, Special Art Rares or Ultra Rares against about 0.55 in a slim box, and holds more than twice the holos. For more packs to open or share, slim: 15 packs against 6. For one particular card, buy the single.',
+  },
+  {
+    q: 'How do I tell a slim pack from a jumbo pack?',
+    a: 'Read the top corner of the pack. A slim pack prints 随机封入5张卡牌 (5 cards packed at random) and a jumbo pack 随机封入20张卡牌 (20 cards). On Chasing Glory, as on Miracle Journey, the pack art is the same on both sizes.',
   },
   {
     q: 'Do slim and jumbo packs have different cards?',
@@ -200,7 +209,7 @@ function SlimVsJumboPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Simplified Chinese Pokémon expansions come in two pack sizes with the same card list. A slim pack has 5 cards with 1 holo. A jumbo pack has 20 cards with 6 holos, or 7 in Black Bolt and White Flare, and better published odds for every holo group."
+        lede="The Zekrom ex Black White Rare in Black Bolt, the Reshiram ex in White Flare and every other chase card can come from either pack size: slim and jumbo share one card list. A slim pack has 5 cards with 1 holo. A jumbo pack has 20 cards with 6 holos, or 7 in Black Bolt and White Flare, and better official odds for every holo group."
         cta={{
           heading: 'Shop Chinese booster boxes',
           body: 'Sealed Simplified Chinese booster boxes, including Black Bolt and White Flare jumbo boxes.',
@@ -232,10 +241,6 @@ function SlimVsJumboPost() {
             about {fmt(topPerSlimBox, 2)} top cards per slim box and about {fmt(topPerJumboBox)} per jumbo box.
           </li>
         </ul>
-        <p>
-          In this article we cover what each pack and box holds, which sets come in both sizes and how the official odds compare, set
-          by set.
-        </p>
 
         <nav className="toc" aria-label="In this article">
           <p className="toc-title">In this article</p>
@@ -336,6 +341,11 @@ function SlimVsJumboPost() {
         <p>
           Every main expansion on our card lists, from {setBy(BOTH[0]).name} to {setBy(BOTH[BOTH.length - 1]).name}, comes in both
           sizes, except {tg.name}, which has a single 10-card pack. So do three of the four Collect 151 releases.
+        </p>
+        <p>
+          The upcoming Mega Evolution set, CM1C, keeps the same two sizes when it lands on January 15, 2027: a 5-card pack with 1 holo
+          and a 20-card pack with 6 holos, with the same 0.73% and 1.00% top-group shares. Our{' '}
+          <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">CM1C release news</Link> has its full odds.
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-sets" tabIndex={0}>
           <table className="data-table">
@@ -463,6 +473,28 @@ function SlimVsJumboPost() {
           odds of one named card. For what each rarity means, see{' '}
           <Link to="/blog/chinese-pokemon-card-rarities">Chinese Pokémon card rarities explained</Link>.
         </p>
+
+        <h2 id="which">Slim or jumbo: which to open</h2>
+        <ul>
+          <li>
+            <strong>Chasing Special Art Rares? Open jumbo.</strong> A jumbo box averages about {fmt(topPerJumboBox)} cards from the top
+            group against about {fmt(topPerSlimBox, 2)} in a slim box, and holds {JUMBO.perBox * 6} or more holos against{' '}
+            {SLIM.perBox}.
+          </li>
+          <li>
+            <strong>Want more rips? Open slim.</strong> {SLIM.perBox} packs make a longer opening, split easily between friends and work
+            well as single-pack gifts.
+          </li>
+          <li>
+            <strong>Want one named card? Buy the single.</strong> The charts give one share for the whole top group, so no box size
+            promises a particular card.
+          </li>
+          <li>
+            <strong>Want a hit in every pack? Look at Gem Packs.</strong> Every Gem Pack holds 4 holos, one of them Rare or better. See{' '}
+            <Link to="/blog/what-is-a-gem-pack">what a Gem Pack is</Link>.
+          </li>
+        </ul>
+        <p>The short version: jumbo for the hits, slim for the opening.</p>
 
         <h2 id="other-sizes">Sets with other pack sizes</h2>
         <ul>

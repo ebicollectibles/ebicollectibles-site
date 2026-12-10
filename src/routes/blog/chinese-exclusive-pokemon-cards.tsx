@@ -4,6 +4,7 @@ import blogCssUrl from '~/styles/blog.css?url'
 import { BLOG_POSTS, BLOG_SITE_URL, blogSeoDescription, blogSeoTitle, blogShareImage } from '~/data/blog-posts'
 import { GEM_SETS, type GemSetSummary } from '~/data/gem-sets-index'
 import { CHINESE_EXCLUSIVES, type ChineseExclusiveCard } from '~/data/chinese-exclusives'
+import { SWSH_SETS } from '~/data/swsh-blog/sets-index'
 import { BlogPostLayout } from '~/components/blog/BlogPostLayout'
 import { ChineseExclusiveBadge } from '~/components/blog/ChineseExclusive'
 import { getBlogPostStatus } from '~/server/blog-status'
@@ -89,12 +90,24 @@ const originsPost = (slug: string) => BLOG_POSTS.find((p) => p.path === ORIGINS_
 
 const cardId = (c: ChineseExclusiveCard) => c.number.split('/')[0]
 
+// The Sword & Shield era sets have their own card lists. Their counts come
+// from the set summaries (swsh-blog/sets-index.ts, kept in step with the set
+// files by its test); the cards themselves are on each set's card list.
+const SWSH_WITH = [...SWSH_SETS].filter((s) => s.exclusiveCount > 0).sort((a, b) => b.released.localeCompare(a.released) || a.code.localeCompare(b.code))
+const SWSH_TOTAL = SWSH_WITH.reduce((n, s) => n + s.exclusiveCount, 0)
+
 const FAQ: { q: string; a: string }[] = [
   {
     q: 'How many Chinese Exclusive Pokémon cards are there?',
-    a: `${num(TOTAL)} across the ${plural(ALL_SETS.length, 'Simplified Chinese set')} we have card lists for, spread over ${plural(GROUPS.length, 'set')}. ${
-      SETS_WITHOUT.length > 0 ? `${plural(SETS_WITHOUT.length, 'set')} on our lists ${SETS_WITHOUT.length === 1 ? 'has' : 'have'} none: ${joinList(SETS_WITHOUT.map((s) => s.name))}.` : ''
-    }`.trim(),
+    a: [
+      `${num(TOTAL)} across the ${plural(ALL_SETS.length, 'current Simplified Chinese set')} we have card lists for, spread over ${plural(GROUPS.length, 'set')}.`,
+      SETS_WITHOUT.length > 0
+        ? `${plural(SETS_WITHOUT.length, 'set')} on our lists ${SETS_WITHOUT.length === 1 ? 'has' : 'have'} none: ${joinList(SETS_WITHOUT.map((s) => s.name))}.`
+        : '',
+      SWSH_TOTAL > 0 ? `The older Sword & Shield sets add ${num(SWSH_TOTAL)} more.` : '',
+    ]
+      .filter(Boolean)
+      .join(' '),
   },
   {
     q: 'What does Chinese Exclusive mean?',
@@ -106,13 +119,27 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Are Chinese Exclusive cards printed in English?',
-    a: `${num(NO_ENGLISH)} of the ${num(TOTAL)} have no English version, according to our card origins posts. The other ${num(TOTAL - NO_ENGLISH)} are the Collect 151 Special Art Rares (Alakazam ex, Zapdos ex and Mew ex), whose art was first printed in Japan and is also in English.`,
+    a: `${num(NO_ENGLISH)} of the ${num(TOTAL)} have no English version: our card origins posts match every card in each set and find none for them. The other ${num(TOTAL - NO_ENGLISH)} are the Collect 151 Special Art Rares (Alakazam ex, Zapdos ex and Mew ex), whose art was first printed in Japan and is also in English.`,
   },
   {
     q: 'Does every Simplified Chinese set have a Chinese Exclusive?',
     a: SETS_WITHOUT.length
       ? `No. ${joinList(SETS_WITHOUT.map((s) => s.name))} ${SETS_WITHOUT.length === 1 ? 'has' : 'have'} none on our card lists.`
       : 'Every set on our card lists has at least one.',
+  },
+  ...(SWSH_TOTAL > 0
+    ? [
+        {
+          q: 'Do the Chinese Sword & Shield sets have Chinese Exclusives?',
+          a: `Yes. Our Sword & Shield card lists mark ${num(SWSH_TOTAL)} in ${plural(SWSH_WITH.length, 'set')}: ${joinList(
+            SWSH_WITH.map((s) => `${s.name} (${num(s.exclusiveCount)})`),
+          )}.`,
+        },
+      ]
+    : []),
+  {
+    q: 'Is there a Chinese Exclusive in the new Mega Evolution set?',
+    a: 'Yes. Pokémon China revealed Mega Mawile ex 237/189, a Special Art Rare by UKUMO uiti, as a brand-new illustration for CM1C, out January 15, 2027. It is not counted on this page yet, since the full CM1C card list is not out.',
   },
   {
     q: 'How do I find a Chinese Exclusive on a card list?',
@@ -218,7 +245,7 @@ function ChineseExclusivesPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede={`There are ${num(TOTAL)} Chinese Exclusive cards across the ${plural(ALL_SETS.length, 'Simplified Chinese Pokémon set')} we have card lists for. From Misty's Psyduck to Applin, every one is below, set by set and newest first, with its card number, rarity and a link to the card.`}
+        lede={`Captain Pikachu, Umbreon, Gengar, Misty's Psyduck, Applin and a gold Gholdengo ex: these are cards you will only find in Simplified Chinese. Our card lists for the current sets mark ${num(TOTAL)} Chinese Exclusives across ${plural(GROUPS.length, 'set')}, and every one is below, newest first, with its number, rarity and a link to the card.`}
         cta={{
           heading: 'Explore the Chinese sets',
           body: `Every set list marks its Chinese Exclusives. Browse all ${num(ALL_SETS.length)} card lists.`,
@@ -294,6 +321,14 @@ function ChineseExclusivesPost() {
                 </a>
               </li>
             ))}
+            {SWSH_TOTAL > 0 && (
+              <li>
+                <a href="#sword-shield">Sword &amp; Shield era ({num(SWSH_TOTAL)})</a>
+              </li>
+            )}
+            <li>
+              <a href="#coming-next">Coming next: Mega Mawile ex</a>
+            </li>
             <li>
               <a href="#faq">FAQ</a>
             </li>
@@ -325,6 +360,45 @@ function ChineseExclusivesPost() {
             </React.Fragment>
           )
         })}
+
+        {SWSH_TOTAL > 0 && (
+          <>
+            <h2 id="sword-shield">Sword &amp; Shield era</h2>
+            <p>
+              The older Simplified Chinese Sword &amp; Shield sets have Chinese Exclusives too. Our card lists for that era mark{' '}
+              {plural(SWSH_TOTAL, 'card')} across {plural(SWSH_WITH.length, 'set')}, including Charmander, Charizard, Radiant Eevee,
+              Radiant Venusaur, Radiant Blastoise, Zapdos and Articuno. They are not counted in the totals above. Each set&rsquo;s card
+              list marks them:
+            </p>
+            <ul>
+              {SWSH_WITH.map((s) => (
+                <li key={s.key}>
+                  <strong>
+                    <Link to={s.cardListPath as never}>{s.name}</Link> ({s.code}):
+                  </strong>{' '}
+                  {plural(s.exclusiveCount, 'Chinese Exclusive')}
+                </li>
+              ))}
+            </ul>
+            <p>
+              Every Sword &amp; Shield set, with dates and codes, is in our{' '}
+              <Link to="/blog/chinese-pokemon-sword-shield-sets-in-order">Sword &amp; Shield sets in order</Link>.
+            </p>
+          </>
+        )}
+
+        <h2 id="coming-next">Coming next: Mega Mawile ex (CM1C)</h2>
+        <p>
+          The Simplified Chinese Mega Evolution set, CM1C, lands on January 15, 2027 with its own Chinese Exclusive: Mega Mawile ex
+          237/189, a Special Art Rare by UKUMO uiti that Pokémon China revealed as a brand-new illustration. Japan&rsquo;s official
+          card database lists only a Double Rare and a Super Rare of Mega Mawile ex, both by aky CG Works. It is not counted here
+          until the full CM1C card list is out. See it in our{' '}
+          <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">CM1C release news</Link>.
+        </p>
+        <p>
+          Where every other Chinese card comes from in English is in{' '}
+          <Link to="/blog/chinese-pokemon-set-english-equivalents">Chinese sets and their English equivalents</Link>.
+        </p>
 
         <h2 id="faq">FAQ</h2>
         <div className="faq">

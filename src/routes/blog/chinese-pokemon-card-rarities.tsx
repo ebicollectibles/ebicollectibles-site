@@ -139,6 +139,7 @@ const TOC = [
   { id: 'bwr', label: 'Black White Rare (BWR)' },
   { id: 'shiny', label: 'Shiny (S) and Shiny Super Rare (SSR)' },
   { id: '30th', label: 'Pikachu Rare, Futuristic Rare and the classics' },
+  { id: 'mur', label: 'Coming next: Mega Ultra Rare (MUR)' },
   { id: 'gem', label: 'Gem Pack rarity marks' },
   { id: 'patterns', label: 'Poké Ball and Master Ball pattern holos' },
   { id: 'counts', label: 'Cards at each rarity, set by set' },
@@ -181,6 +182,10 @@ const FAQ = [
   {
     q: 'What is the difference between SR and SAR?',
     a: 'A Super Rare (SR) is a full art of a Pokémon ex or Trainer. A Special Art Rare (SAR) is a full illustration of a Pokémon ex or Trainer, numbered after the Super Rares. Many Pokémon ex come at both.',
+  },
+  {
+    q: 'What is MUR on a Chinese Pokémon card?',
+    a: 'MUR is Mega Ultra Rare, the top rarity of the Simplified Chinese Mega Evolution set CM1C, out January 15, 2027. Pokémon China lists 3 in the set. The one shown so far is a gold Mega Dragonite ex numbered 251/189.',
   },
   {
     q: 'What do the stars on Gem Pack cards mean?',
@@ -257,7 +262,7 @@ function ChineseCardRaritiesPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Simplified Chinese Pokémon cards print their rarity as a letter code after the card number, the same codes Japanese cards use: C, U, R and RR in the main set, then AR, SR, SAR and UR as secret rares, from most common to rarest. A few sets add ACE, BWR or Shiny, and Gem Packs use symbols: ●, ◆ and one to three stars."
+        lede="From a Common Kirlia to the all-black Zekrom ex Black White Rare, every Simplified Chinese Pokémon card prints its rarity as a code after the card number, the same codes Japanese cards use. C, U, R and RR fill the main set; AR, SR, SAR and UR are the secret rares, from most common to rarest. A few sets add ACE, BWR, Shiny or Pikachu Rare, and Gem Packs use symbols: ●, ◆ and one to three stars."
         cta={{
           heading: 'Explore the Chinese sets',
           body: 'Every card list shows each card with its number and rarity.',
@@ -288,8 +293,8 @@ function ChineseCardRaritiesPost() {
           </li>
         </ul>
         <p>
-          In this article we show what each mark looks like, give example cards for every rarity and count the cards at each rarity in
-          every set we have a card list for. For how to read the rest of a card, see{' '}
+          Below: what each mark looks like on a real card, example cards at every rarity, the official odds, and a count of the cards
+          at each rarity in every set we have a card list for. For the rest of the card, from HP to set code, see{' '}
           <Link to="/blog/how-to-read-chinese-pokemon-cards">how to read a Chinese Pokémon card</Link>.
         </p>
 
@@ -501,6 +506,10 @@ function ChineseCardRaritiesPost() {
           Pikachu face and a count out of 30 in place of a letter: 017/103 is 01/30. The{' '}
           {plural(cardsAt(thirtieth, 'FUR'), 'Futuristic Rare')}, marked FUR, are Mewtwo ex and Mew ex by YOSHIROTTEN, numbered 134 and 135, after the Special Art Rares.
         </p>
+        <p>
+          All 30 Pikachu, with their artists, are in our{' '}
+          <Link to="/blog/30th-celebration-pikachu-cards-artists">30th Celebration Pikachu cards guide</Link>.
+        </p>
         <Examples group="PIKACHU" />
         <Examples group="FUR" cols={2} />
         <p>
@@ -508,6 +517,17 @@ function ChineseCardRaritiesPost() {
           list gives these, the basic Energy and the promos no rarity, which is why{' '}
           {plural(thirtieth.counts.find(([r]) => r === null)?.[1] ?? 0, 'card')} in the set have none here. Our{' '}
           <Link to="/blog/30th-celebration-set-guide">30th Celebration set guide</Link> covers all of them.
+        </p>
+
+        <h2 id="mur">Coming next: Mega Ultra Rare (MUR)</h2>
+        <p>
+          The Simplified Chinese Mega Evolution set, CM1C, arrives on January 15, 2027 and brings a new top rarity: Mega Ultra Rare,
+          marked MUR. Pokémon China&rsquo;s announcement lists 3 of them at the very end of the numbering. The one shown so
+          far is Mega Dragonite ex 251/189, printed all in gold. Its odds charts put the Mega Ultra Rares in the top band with the Pokémon and Supporter Super Rares and
+          the Special Art Rares: 0.73% of slim-pack cards and 1.00% of jumbo-pack cards, the same shares as the Scarlet &amp; Violet
+          sets. CM1C is not on the counts below until its full card list is out. Our{' '}
+          <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">CM1C release news</Link> has every card revealed so far, including
+          the Chinese Exclusive Mega Mawile ex Special Art Rare.
         </p>
 
         <h2 id="gem">Gem Pack rarity marks</h2>
@@ -592,9 +612,9 @@ function ChineseCardRaritiesPost() {
                   </th>
                   <td>{s.code}</td>
                   {TABLE_COLS.map((c) => (
-                    <td key={c}>{cardsAt(s, c) || '–'}</td>
+                    <td key={c}>{cardsAt(s, c)}</td>
                   ))}
-                  <td>{others(s).join(', ') || '–'}</td>
+                  <td>{others(s).join(', ') || 'None'}</td>
                   <td>{num(s.cardCount)}</td>
                 </tr>
               ))}
@@ -606,6 +626,8 @@ function ChineseCardRaritiesPost() {
           How often each rarity turns up depends on the pack. Our{' '}
           <Link to="/blog/chinese-pokemon-slim-vs-jumbo">slim vs jumbo guide</Link> compares the two pack sizes, each set guide gives
           that set&rsquo;s odds, and <Link to="/blog/chinese-pokemon-sets-in-order">every Chinese set in order</Link> lists them all.
+          Most of the cards that exist only in Simplified Chinese are Special Art Rares and Gem Pack Triple Rares: see{' '}
+          <Link to="/blog/chinese-exclusive-pokemon-cards">every Chinese Exclusive card</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>

@@ -30,6 +30,7 @@ const TOC = [
   { id: "pack", label: "The Terastal Gathering pack" },
   { id: "badges", label: "The 81 badges" },
   { id: "odds", label: "Hidden badge odds" },
+  { id: "complete", label: "How many sets to finish the badges" },
   { id: "released-with", label: "What else came out the same day" },
   { id: "faq", label: "FAQ" },
 ]
@@ -291,8 +292,51 @@ function PostBadge() {
           Worked out from the printed 1% hidden rate, read as the chance of any hidden badge. It describes the whole print run, so a case of sets can have more or fewer hidden badges.
         </p>
 
+        <h2 id="complete">How many sets to finish the badges</h2>
+        <p>
+          With 72 regular designs printed in equal numbers and no way to pick your Pokémon, finishing the regular badges takes about
+          354 sets on average, worked out from the printed rate. The first badges come quickly and the last few take the longest. A
+          hidden badge turns up about once in every 100 sets, and all 9 hidden badges would take thousands, so trade or buy singles for
+          those.
+        </p>
+        <div className="table-scroll" role="group" aria-labelledby="tbl-sets" tabIndex={0}>
+          <table className="data-table">
+            <caption id="tbl-sets" className="sr-only">
+              Chance of at least one hidden badge by number of Eevee and Friends Badge Sets opened
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Sets opened</th>
+                <th scope="col">At least one hidden badge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>1%</td>
+              </tr>
+              <tr>
+                <th scope="row">10</th>
+                <td>about 10%</td>
+              </tr>
+              <tr>
+                <th scope="row">50</th>
+                <td>about 39%</td>
+              </tr>
+              <tr>
+                <th scope="row">100</th>
+                <td>about 63%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="table-note">
+          Chance of at least one = 1 − 0.99 to the power of the sets opened. The 354 sets for all 72 regular designs is 72 × (1 + 1/2 +
+          … + 1/72) ÷ 99%. Both use the printed 1% rate and assume each design is printed equally, as Pokémon China says.
+        </p>
+
         <h2 id="released-with">What else came out the same day</h2>
-        <p>Pokémon China announced this badge set on May 25, 2026, alongside three other Eevee products with Terastal Gathering packs. All released on June 12, 2026:</p>
+        <p>Pokémon China announced this badge set on May 25, 2026, together with the other Eevee products below, all with Terastal Gathering packs and all released on June 12, 2026:</p>
         <ul>
           <li>
             <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon. See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
@@ -304,6 +348,9 @@ function PostBadge() {
             <strong>Eevee and Friends Quicksand Card Display Pendant Gift Box.</strong> 2 packs, a holo card and one of 18 glitter sand pendants. See our <Link to="/blog/eevee-quicksand-pendant-gift-box-release-news">Eevee and Friends Quicksand Card Display Pendant Gift Box post</Link>.
           </li>
           <li>
+            <strong>Eevee and Friends Set Gift Box.</strong> 8 Terastal Gathering packs, a binder and 64 sleeves, in nine versions. See our <Link to="/blog/eevee-set-gift-box-release-news">Eevee and Friends Set Gift Box post</Link>.
+          </li>
+          <li>
             <strong>Eevee and Friends Exclusive Gift Box.</strong> 15 Terastal Gathering packs, Espeon ex and Umbreon ex promos and play
             accessories. See our <Link to="/blog/eevee-gift-box-release-news">Eevee and Friends gift box post</Link>.
           </li>
@@ -313,8 +360,14 @@ function PostBadge() {
           </li>
         </ul>
         <p>
-          The Eevee family also has its own figure line, covered in our{' '}
-          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link>.
+          The Eevee family also has its own figure line: see our{' '}
+          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link> or{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-eevee-friends-dream-painting-figures-blind-box' }}>
+            shop the figure blind box
+          </Link>
+          . Espeon ex and Umbreon ex came back as promos in the{' '}
+          <Link to="/blog/day-night-gift-box-release-news">Day &amp; Night gift box</Link>, and Sylveon ex has its own keychain
+          display set in our <Link to="/blog/greninja-sylveon-display-set-release-news">Greninja ex and Sylveon ex post</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>
@@ -332,7 +385,7 @@ function PostBadge() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          The big collecting job of the four: 72 regular badges and 9 hidden, with no way to pick your Pokémon. One set is cheap fun with a pack; a full run of 81 takes a lot of sets.
+          The big collecting job of the four: 72 regular badges and 9 hidden, with no way to pick your Pokémon. One set is a pack and a surprise badge; a full run of the 72 regular badges takes about 354 sets on average.
         </p>
       </BlogPostLayout>
     </>

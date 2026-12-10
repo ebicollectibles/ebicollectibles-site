@@ -36,17 +36,16 @@ interface PikachuCard {
   retreat: number
   moves: Move[]
   /** Checked facts about the artist, stated plainly with no source named (see CLAUDE.md) */
-  bio: ReactNode
+  bio?: ReactNode
 }
 
 // The 30 Pikachu in the English 30th Celebration set (30C), 023/128 to 052/128.
 // Each card also carries a Pikachu badge from 01/30 to 30/30. Illustrator, HP,
-// Abilities and attacks are from TCGdex's English card data
-// (api.tcgdex.net/v2/en/cards/30th-023 and so on). Card counts are from TCGdex's
-// illustrator data, checked November 24, 2026: physical TCG cards only (sets in
-// the "Pokémon TCG Pocket" series left out), promos and reprints included.
-// "Earliest expansion" is the oldest set among those credits by TCGdex's
-// release date, leaving out promo sets, McDonald's Collections and trainer kits.
+// Abilities and attacks are the English card text. Illustrator, HP, Retreat Cost
+// and the moves on each card were checked 2026-12-10 against Japan's official
+// card database (pokemon-card.com, M6a 017 to 046, card IDs 50629 to 50658).
+// Bios keep only what official Pokémon pages say; career card counts from fan
+// databases were removed (quality guardrail: no facts seen only on fan sites).
 // Do not add descriptions of the artwork here unless an official source gives them.
 const PIKACHU: PikachuCard[] = [
   {
@@ -55,12 +54,7 @@ const PIKACHU: PikachuCard[] = [
     hp: 70,
     retreat: 1,
     moves: [{ name: 'Thunder Shock', damage: '20', text: "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed." }],
-    bio: (
-      <>
-        Pokémon's "Creators of Pikachu" profile calls Sugimori one of the founding members of GAME FREAK, in charge of the
-        official character design for Pokémon Red and Pokémon Green. He has drawn 1,119 English cards, going back to Base Set (1999). One of them is the Jungle Pikachu, 60/64, from 1999.
-      </>
-    ),
+    bio: <>Pokémon's "Creators of Pikachu" profile calls Sugimori one of the founding members of GAME FREAK, in charge of the official character design for Pokémon Red and Pokémon Green.</>,
   },
   {
     no: 24,
@@ -68,11 +62,6 @@ const PIKACHU: PikachuCard[] = [
     hp: 70,
     retreat: 1,
     moves: [{ name: 'Volt Tackle', damage: '80', text: 'This Pokémon also does 30 damage to itself.' }],
-    bio: (
-      <>
-        danciao has drawn 17 English cards, going back to Twilight Masquerade (2024). This is the only Pikachu among them.
-      </>
-    ),
   },
   {
     no: 25,
@@ -86,7 +75,6 @@ const PIKACHU: PikachuCard[] = [
         text: "This attack also does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
       },
     ],
-    bio: <>satoma has drawn 31 English cards, going back to Obsidian Flames (2023). This is the only Pikachu among them.</>,
   },
   {
     no: 26,
@@ -94,12 +82,6 @@ const PIKACHU: PikachuCard[] = [
     hp: 70,
     retreat: 2,
     moves: [{ name: 'Peer At', text: 'Your opponent reveals their hand.' }],
-    bio: (
-      <>
-        Takeshi Nakamura has drawn 30 English cards, going back to Obsidian Flames (2023). This is the only Pikachu among
-        them.
-      </>
-    ),
   },
   {
     no: 27,
@@ -107,11 +89,7 @@ const PIKACHU: PikachuCard[] = [
     hp: 80,
     retreat: 3,
     moves: [{ name: 'Nap', text: 'Heal 30 damage from this Pokémon.' }],
-    bio: (
-      <>
-        Asako Ito crochets Pokémon in the amigurumi style for her card art. She has drawn 37 English cards, going back to Poliwag in Sun &amp; Moon (2017). This is the only Pikachu among them.
-      </>
-    ),
+    bio: <>Asako Ito crochets Pokémon in the amigurumi style for her card art.</>,
   },
   {
     no: 28,
@@ -126,7 +104,6 @@ const PIKACHU: PikachuCard[] = [
       },
       { name: 'Pika Ball', damage: '20' },
     ],
-    bio: <>sowsow has drawn 112 English cards, going back to Forbidden Light (2018). This is the only Pikachu among them.</>,
   },
   {
     no: 29,
@@ -139,15 +116,7 @@ const PIKACHU: PikachuCard[] = [
         text: 'Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.',
       },
     ],
-    bio: (
-      <>
-        At GAME FREAK, Turner designed Pokémon including Vanillite, Golett, Vullaby and Phantump, and was art director on Pokémon
-        Sword and Shield. He left in 2022 and co-founded All Possible Futures, the studio behind The Plucky Squire. In August 2026
-        he announced a new role as Creative Director of Pokémon Art and Design at The Pokémon Company International. He has drawn 6
-        English cards, the earliest Pansear in Next Destinies (2012). One of the
-        others is also a Pikachu: the Pikachu ex Special Illustration Rare in Ascended Heroes (277, 2026).
-      </>
-    ),
+    bio: <>Turner designed Pokémon at GAME FREAK and was art director on Pokémon Sword and Shield. In August 2026 he announced a new role as Creative Director of Pokémon Art and Design at The Pokémon Company International.</>,
   },
   {
     no: 30,
@@ -155,12 +124,6 @@ const PIKACHU: PikachuCard[] = [
     hp: 60,
     retreat: 1,
     moves: [{ name: 'Mach Bolt', damage: '30' }],
-    bio: (
-      <>
-        DOM has drawn 50 English cards, going back to Brilliant Stars (2022). They include two earlier Pikachu promos, SVP
-        225 and MEP 093.
-      </>
-    ),
   },
   {
     no: 31,
@@ -168,13 +131,7 @@ const PIKACHU: PikachuCard[] = [
     hp: 50,
     retreat: 0,
     moves: [{ name: 'Gnaw', damage: '10' }],
-    bio: (
-      <>
-        Pokémon.com's roundup of Sword &amp; Shield artist debuts says Furusawa first appeared with a Lapras in Chilling Reign. It
-        singles out his Lost Origin Trainer Gallery card, TG05, "featuring a Pikachu napping with its Trainer beneath a tree." He
-        has drawn 55 English cards in all.
-      </>
-    ),
+    bio: <>Pokémon.com's roundup of Sword &amp; Shield artist debuts says Furusawa first appeared with a Lapras in Chilling Reign. It singles out his Lost Origin Trainer Gallery card, TG05, "featuring a Pikachu napping with its Trainer beneath a tree."</>,
   },
   {
     no: 32,
@@ -182,13 +139,7 @@ const PIKACHU: PikachuCard[] = [
     hp: 50,
     retreat: 1,
     moves: [{ name: 'Scurry About', text: 'Switch this Pokémon with 1 of your Benched Pokémon.' }],
-    bio: (
-      <>
-        In a conversation published for the Pokémon TCG Illustration Contest 2022, where he was a judge, Komiya said he started
-        working on the Pokémon TCG in 1996, at the age of 25. The same page says he has also worked on Pokémon Center merchandise.
-        He has drawn 254 English cards, going back to Neo Genesis (2000). This is the only Pikachu among them.
-      </>
-    ),
+    bio: <>In a conversation published for the Pokémon TCG Illustration Contest 2022, where he was a judge, Komiya said he started working on the Pokémon TCG in 1996, at the age of 25. The same page says he has also worked on Pokémon Center merchandise.</>,
   },
   {
     no: 33,
@@ -203,14 +154,7 @@ const PIKACHU: PikachuCard[] = [
       },
       { name: 'Tiny Charge', damage: '10' },
     ],
-    bio: (
-      <>
-        Pokémon.com says Narumi Sato took second place in the 2019 Pokémon Card Game Illustration Grand Prix, run by Creatures
-        Inc., with "an Eevee squeezing beneath a fence", and that her debut card came out in Shining Fates. It says she focuses on
-        Pokémon "as they go about their daily lives". She has drawn 52 English cards, including a Pikachu in Pokémon GO
-        (028, 2022).
-      </>
-    ),
+    bio: <>Pokémon.com says Narumi Sato took second place in the 2019 Pokémon Card Game Illustration Grand Prix, run by Creatures Inc., with "an Eevee squeezing beneath a fence", and that her debut card came out in Shining Fates. It says she focuses on Pokémon "as they go about their daily lives".</>,
   },
   {
     no: 34,
@@ -224,13 +168,7 @@ const PIKACHU: PikachuCard[] = [
         text: 'This attack does 40 damage for each of your Pikachu and Pikachu ex in play.',
       },
     ],
-    bio: (
-      <>
-        Pokémon.com's 2023 artist debuts article says USGMEN was already known on social media before joining the TCG, with "a
-        pair of dots for eyes and a straight line forming the face" as their biggest motif. Their first card was the Mew ex Special
-        Illustration Rare in Paldean Fates (232). USGMEN has drawn 6 English cards. This is the only Pikachu among them.
-      </>
-    ),
+    bio: <>Pokémon.com's 2023 artist debuts article says USGMEN was already known on social media before joining the TCG, with "a pair of dots for eyes and a straight line forming the face" as their biggest motif. Their first card was the Mew ex Special Illustration Rare in Paldean Fates (232).</>,
   },
   {
     no: 35,
@@ -238,11 +176,6 @@ const PIKACHU: PikachuCard[] = [
     hp: 60,
     retreat: 1,
     moves: [{ name: 'Rollout', damage: '30' }],
-    bio: (
-      <>
-        Susumu Maeya has drawn 19 English cards, going back to Temporal Forces (2024). This is the only Pikachu among them.
-      </>
-    ),
   },
   {
     no: 36,
@@ -250,14 +183,7 @@ const PIKACHU: PikachuCard[] = [
     hp: 70,
     retreat: 2,
     moves: [{ name: 'Slight Intrusion', damage: '40', text: 'This Pokémon also does 10 damage to itself.' }],
-    bio: (
-      <>
-        Pokémon.com says OKACHEKE's first cards came out in Chilling Reign, and he was one of the TCG artists invited to the 2025
-        Pokémon World Championships. Pokémon's set announcement revealed this Pikachu together with the ones by Yuu Nishida and
-        Atsuko Nishida. He has
-        drawn 72 English cards, including Pikachu in Paldea Evolved (062) and Paldean Fates (018).
-      </>
-    ),
+    bio: <>Pokémon.com says OKACHEKE's first cards came out in Chilling Reign, and he was one of the TCG artists invited to the 2025 Pokémon World Championships. Pokémon's set announcement revealed this Pikachu together with the ones by Yuu Nishida and Atsuko Nishida.</>,
   },
   {
     no: 37,
@@ -271,13 +197,7 @@ const PIKACHU: PikachuCard[] = [
       },
       { name: 'Pika Punch', damage: '30' },
     ],
-    bio: (
-      <>
-        Yuu Nishida won the grand prize in the 2019 Pokémon Card Game Illustration Grand Prix with a Gardevoir. This Pikachu was
-        one of the three shown in Pokémon's set announcement, with the ones by OKACHEKE and Atsuko Nishida. She has drawn 77 English cards, going back to Shining Fates (2021), including a Pikachu in Paldean Fates
-        (131).
-      </>
-    ),
+    bio: <>Yuu Nishida won the grand prize in the 2019 Pokémon Card Game Illustration Grand Prix with a Gardevoir. This Pikachu was one of the three shown in Pokémon's set announcement, with the ones by OKACHEKE and Atsuko Nishida.</>,
   },
   {
     no: 38,
@@ -290,13 +210,7 @@ const PIKACHU: PikachuCard[] = [
         text: "This attack does 20 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
       },
     ],
-    bio: (
-      <>
-        Pokémon.com's 2023 artist debuts article says Tetsu Kayama debuted in Obsidian Flames with Lunatone and Solrock, and
-        describes a "pointillism-like dotted style" across Kayama's cards. Tetsu Kayama has drawn 29 English cards. This is the only Pikachu among
-        them.
-      </>
-    ),
+    bio: <>Pokémon.com's 2023 artist debuts article says Tetsu Kayama debuted in Obsidian Flames with Lunatone and Solrock, and describes a "pointillism-like dotted style" across Kayama's cards.</>,
   },
   {
     no: 39,
@@ -310,11 +224,7 @@ const PIKACHU: PikachuCard[] = [
         text: 'Flip a coin until you get tails. This attack does 20 damage for each heads.',
       },
     ],
-    bio: (
-      <>
-        Pokémon.com says Teeziro debuted in Chilling Reign and drew two Trainer Gallery cards in Silver Tempest. Teeziro has drawn 95 English cards. This is the only Pikachu among them.
-      </>
-    ),
+    bio: <>Pokémon.com says Teeziro debuted in Chilling Reign and drew two Trainer Gallery cards in Silver Tempest.</>,
   },
   {
     no: 40,
@@ -328,12 +238,7 @@ const PIKACHU: PikachuCard[] = [
         text: "The Defending Pokémon's Weakness is now Lightning until the end of your next turn. (Apply Weakness as ×2.)",
       },
     ],
-    bio: (
-      <>
-        Shinji Kanda's debut card came out in Brilliant Stars. Pokémon.com calls each of his pieces "a brilliant cacophony of
-        colors, lines, and texture" and singles out the Giratina and Ariados from Lost Origin. Kanda has drawn 32 English cards. This is the only Pikachu among them.
-      </>
-    ),
+    bio: <>Shinji Kanda's debut card came out in Brilliant Stars. Pokémon.com calls each of his pieces "a brilliant cacophony of colors, lines, and texture" and singles out the Giratina and Ariados from Lost Origin.</>,
   },
   {
     no: 41,
@@ -344,12 +249,6 @@ const PIKACHU: PikachuCard[] = [
       { name: 'Hang Down', damage: '10' },
       { name: 'Zap Kick', damage: '40' },
     ],
-    bio: (
-      <>
-        Rianti Hidayat has drawn 12 English cards, going back to Brilliant Stars (2022). This is the only Pikachu among
-        them.
-      </>
-    ),
   },
   {
     no: 42,
@@ -363,12 +262,6 @@ const PIKACHU: PikachuCard[] = [
       },
       { name: 'Pika Bolt', damage: '50' },
     ],
-    bio: (
-      <>
-        Akira Komayama has drawn 259 English cards, going back to Call of Legends (2011). They include a Pikachu in Next
-        Destinies (39, 2012) and the promo SM206.
-      </>
-    ),
   },
   {
     no: 43,
@@ -376,7 +269,6 @@ const PIKACHU: PikachuCard[] = [
     hp: 70,
     retreat: 2,
     moves: [{ name: 'Tropical Vibes', text: 'This Pokémon is now Asleep. Draw cards until you have 6 cards in your hand.' }],
-    bio: <>OOYAMA has drawn 27 English cards, going back to BREAKpoint (2016). This is the only Pikachu among them.</>,
   },
   {
     no: 44,
@@ -390,7 +282,6 @@ const PIKACHU: PikachuCard[] = [
         text: "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon.",
       },
     ],
-    bio: <>akagi has drawn 33 English cards, going back to Paldean Fates (2024). This is the only Pikachu among them.</>,
   },
   {
     no: 45,
@@ -401,12 +292,6 @@ const PIKACHU: PikachuCard[] = [
       { name: 'Nighttime Stroll', text: 'Draw a card.' },
       { name: 'Static Shock', damage: '20' },
     ],
-    bio: (
-      <>
-        Naoyo Kimura has drawn 268 English cards, going back to Neo Genesis (2000). They include Pikachu in Neo Genesis
-        (70, 2000), Cosmic Eclipse (66, 2019) and 151 (025, 2023).
-      </>
-    ),
   },
   {
     no: 46,
@@ -417,7 +302,6 @@ const PIKACHU: PikachuCard[] = [
       { name: 'Get Some Air', text: 'This Pokémon recovers from all Special Conditions.' },
       { name: 'Smash Kick', damage: '20' },
     ],
-    bio: <>svlt has drawn 11 English cards, going back to Stellar Crown (2024). This is the only Pikachu among them.</>,
   },
   {
     no: 47,
@@ -425,15 +309,7 @@ const PIKACHU: PikachuCard[] = [
     hp: 70,
     retreat: 1,
     moves: [{ name: 'Play Rough', damage: '10+', text: 'Flip a coin. If heads, this attack does 20 more damage.' }],
-    bio: (
-      <>
-        Nishida was a character designer for Pokémon Red and Pokémon Green. In Pokémon's "Creators of Pikachu" profile she says, "I
-        designed Pikachu and Raichu," and Sugimori says she also designed Bulbasaur, Charmander and Squirtle. This Pikachu was one
-        of the three shown in Pokémon's set announcement. She has drawn
-        419 English cards, going back to Team Rocket (2000),
-        including Pikachu in Expedition (124, 2002) and Generations (26, 2016).
-      </>
-    ),
+    bio: <>Nishida was a character designer for Pokémon Red and Pokémon Green. In Pokémon's "Creators of Pikachu" profile she says, "I designed Pikachu and Raichu," and Sugimori says she also designed Bulbasaur, Charmander and Squirtle. This Pikachu was one of the three shown in Pokémon's set announcement.</>,
   },
   {
     no: 48,
@@ -441,14 +317,7 @@ const PIKACHU: PikachuCard[] = [
     hp: 70,
     retreat: 1,
     moves: [{ name: 'Store Up', text: 'Put up to 2 Basic Energy cards from your discard pile into your hand.' }],
-    bio: (
-      <>
-        Pokémon.com says KIYOTAKA OSHIYAMA debuted in Battle Styles and calls his style "quirky and bold, filled with vibrant
-        color". He is also an anime director: he directed the 2024 film Look Back at Studio Durian, the animation studio he
-        co-founded. He has drawn 31 English cards, going back to Rapid Strike Urshifu VMAX in Battle Styles (2021). This is
-        the only Pikachu among them.
-      </>
-    ),
+    bio: <>Pokémon.com says KIYOTAKA OSHIYAMA debuted in Battle Styles and calls his style "quirky and bold, filled with vibrant color". He is also an anime director: he directed the 2024 film Look Back at Studio Durian, the animation studio he co-founded.</>,
   },
   {
     no: 49,
@@ -462,7 +331,6 @@ const PIKACHU: PikachuCard[] = [
         text: "If your opponent's Active Pokémon is a Pokémon ex, this attack does 80 more damage.",
       },
     ],
-    bio: <>Nurikabe has drawn 25 English cards, going back to Brilliant Stars (2022). This is the only Pikachu among them.</>,
   },
   {
     no: 50,
@@ -470,12 +338,7 @@ const PIKACHU: PikachuCard[] = [
     hp: 80,
     retreat: 3,
     moves: [{ name: 'Satisfied Spark', damage: '100' }],
-    bio: (
-      <>
-        Shimaris Yukichi was one of the TCG artists invited to the 2025 Pokémon World Championships. Shimaris
-        Yukichi has drawn 26 English cards, going back to Temporal Forces (2024). This is the only Pikachu among them.
-      </>
-    ),
+    bio: <>Shimaris Yukichi was one of the TCG artists invited to the 2025 Pokémon World Championships.</>,
   },
   {
     no: 51,
@@ -488,12 +351,6 @@ const PIKACHU: PikachuCard[] = [
         text: "Discard all Lightning Energy from this Pokémon, and this attack does 90 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
       },
     ],
-    bio: (
-      <>
-        nagimiso has drawn 166 English cards, going back to Double Crisis (2015), including a Pikachu in Unbroken Bonds (54,
-        2019).
-      </>
-    ),
   },
   {
     no: 52,
@@ -507,13 +364,7 @@ const PIKACHU: PikachuCard[] = [
         text: 'This attack does 10 more damage for each damage counter on this Pokémon.',
       },
     ],
-    bio: (
-      <>
-        Kazuki Minami won the grand prize in the Pokémon TCG Illustration Contest 2024 with a Pikachu, which Pokémon describes as
-        "unwinding with a yawn and stretch on a bright sunny day." The winning art was released as a promo card, Pikachu SVP 214. Minami has drawn 4 English
-        cards in all.
-      </>
-    ),
+    bio: <>Kazuki Minami won the grand prize in the Pokémon TCG Illustration Contest 2024 with a Pikachu, which Pokémon describes as "unwinding with a yawn and stretch on a bright sunny day." The winning art was released as a promo card, Pikachu SVP 214.</>,
   },
 ]
 
@@ -618,24 +469,24 @@ const OTHER_PIKACHU: {
 // How the 30 Pikachu are numbered in each language. Checked against the
 // official card databases where one exists, and printed card scans otherwise.
 const LANGUAGES: { lang: ReactNode; name: ReactNode; code: string; nos: string }[] = [
-  { lang: 'English', name: '30th Celebration', code: '30C', nos: '023–052/128' },
-  { lang: 'French, German, Italian, Spanish, Portuguese', name: 'Translated in each language', code: '30C', nos: '023–052/128' },
+  { lang: 'English', name: '30th Celebration', code: '30C', nos: '023 to 052/128' },
+  { lang: 'French, German, Italian, Spanish, Portuguese', name: 'Translated in each language', code: '30C', nos: '023 to 052/128' },
   {
     lang: 'Japanese',
     name: <span lang="ja">拡張パック「30th CELEBRATION」</span>,
     code: 'M6a',
-    nos: '017–046/103',
+    nos: '017 to 046/103',
   },
-  { lang: 'Korean', name: <span lang="ko">MEGA 확장팩 「30th CELEBRATION」</span>, code: 'M6a', nos: '017–046/103' },
+  { lang: 'Korean', name: <span lang="ko">MEGA 확장팩 「30th CELEBRATION」</span>, code: 'M6a', nos: '017 to 046/103' },
   {
     lang: 'Traditional Chinese (Taiwan and Hong Kong)',
     name: <span lang="zh-Hant">擴充包「30th CELEBRATION」</span>,
     code: 'M6a',
-    nos: '017–046/103',
+    nos: '017 to 046/103',
   },
-  { lang: 'Simplified Chinese (mainland China)', name: <Zh>30周年庆典</Zh>, code: '30thC', nos: '017–046/103' },
-  { lang: 'Thai', name: <span lang="th">การ์ดชุดเสริม "30th CELEBRATION"</span>, code: 'MA6', nos: '023–052/130' },
-  { lang: 'Indonesian', name: <span lang="id">Booster Pack "30th CELEBRATION"</span>, code: 'MA6', nos: '023–052/130' },
+  { lang: 'Simplified Chinese (mainland China)', name: <Zh>30周年庆典</Zh>, code: '30thC', nos: '017 to 046/103' },
+  { lang: 'Thai', name: <span lang="th">การ์ดชุดเสริม "30th CELEBRATION"</span>, code: 'MA6', nos: '023 to 052/130' },
+  { lang: 'Indonesian', name: <span lang="id">Booster Pack "30th CELEBRATION"</span>, code: 'MA6', nos: '023 to 052/130' },
 ]
 
 // The Ken Sugimori Pikachu (01/30) in five of those languages.
@@ -675,7 +526,7 @@ const FAQ = [
   },
   {
     q: 'Which Pikachu is 01/30?',
-    a: "Ken Sugimori's, numbered 023/128 in English and 017/103 in Japanese and Chinese. It has 70 HP and the attack Thunder Shock. Sugimori also drew the Jungle Pikachu, 60/64, from 1999.",
+    a: "Ken Sugimori's, numbered 023/128 in English and 017/103 in Japanese and Chinese. It has 70 HP and the attack Thunder Shock.",
   },
   {
     q: 'Which of the 30 Pikachu is the rarest?',
@@ -812,8 +663,7 @@ function PikachuArtistsPost() {
         <p>
           The 30 artists span the whole history of Pokémon. Ken Sugimori and Atsuko Nishida were character designers on Pokémon Red
           and Pokémon Green, and Nishida designed Pikachu itself. Tomokazu Komiya has drawn for the Pokémon TCG since 1996, James Turner designed Pokémon at
-          GAME FREAK, and Yuu Nishida and Kazuki Minami both won Pokémon's own illustration contests. For 18 of the 30 artists, this is
-          their only English Pikachu card.
+          GAME FREAK, and Yuu Nishida and Kazuki Minami both won Pokémon's own illustration contests.
         </p>
 
         <nav className="toc" aria-label="In this article">
@@ -836,9 +686,7 @@ function PikachuArtistsPost() {
         </p>
         <p>
           All 30 are Basic Lightning Pokémon with Fighting weakness, but no two play the same: HP runs from 50 to 80, and each card
-          has its own attacks. Card text and HP below are from the English cards. Artist card counts were checked on
-          November 24, 2026. They count Pokémon TCG cards only, not Pokémon TCG Pocket, and include promos and reprints.
-          The set named after "going back to" is the earliest expansion among those cards, not counting promos.
+          has its own attacks. Card text below is from the English cards.
         </p>
 
         <h2 id="checklist">Checklist: all 30 at a glance</h2>
@@ -916,10 +764,6 @@ function PikachuArtistsPost() {
             2024 with a Pikachu.
           </li>
           <li>
-            <strong>For most of them, their only English Pikachu.</strong> For 18 of the 30 artists, there is no other English
-            Pikachu card, among them sowsow with 112 English cards and Tomokazu Komiya with 254.
-          </li>
-          <li>
             <strong>Two have an Ability.</strong> 06/30 by sowsow has Lonely Gaze and 11/30 by Narumi Sato has Keep Hidden. Five cards
             have two attacks: 15/30, 19/30, 20/30, 23/30 and 24/30.
           </li>
@@ -972,7 +816,7 @@ function PikachuArtistsPost() {
                     </p>
                   </div>
                   <div className="artist-bio">
-                    <p>{c.bio}</p>
+                    {c.bio && <p>{c.bio}</p>}
                     {FIGURES.has(c.no - 22) && <p className="artist-figure">Also a Dream Painting figure, {of30(c.no)}/30</p>}
                   </div>
                 </li>
