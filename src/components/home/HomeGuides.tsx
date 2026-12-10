@@ -76,7 +76,7 @@ export function HomeGuides({ live }: { live: Record<string, string> }) {
             ))}
           </ul>
           {evergreen.length > 0 && (
-            <aside className="hp2-starter" aria-label="Start here">
+            <section className="hp2-starter" aria-label="Start here">
               <div className="hp2-eyebrow hp2-eyebrow--on-dark">New to Chinese Pokémon? Start here</div>
               <ul>
                 {evergreen.map((g) => (
@@ -88,7 +88,7 @@ export function HomeGuides({ live }: { live: Record<string, string> }) {
                   <Link to="/sets/chinese">Every Simplified Chinese card list, with rarities</Link>
                 </li>
               </ul>
-            </aside>
+            </section>
           )}
         </div>
       </div>

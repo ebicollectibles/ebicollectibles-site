@@ -275,7 +275,7 @@ export const TRACKER_CSS = `
 .pt-item-rank { position: absolute; top: 8px; left: 8px; z-index: 1; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1; padding: 4px 6px; border-radius: 3px; background: #131b28; color: #fff; }
 .pt-group { margin-bottom: 30px; }
 .pt-group-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid #131b28; margin-bottom: 14px; }
-.pt-group-head h3 { font-size: 19px; letter-spacing: -0.01em; font-weight: 700; margin: 0; }
+.pt-group-head h2 { font-size: 19px; letter-spacing: -0.01em; font-weight: 700; margin: 0; }
 .pt-group-head span { font-size: 12.5px; color: #3d4756; white-space: nowrap; }
 .pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 14px; }
 .pt-item { display: flex; flex-direction: column; border: 1px solid #e3e6ea; border-radius: 2px; background: #fff; color: #131b28; text-decoration: none; overflow: hidden; transition: border-color .12s, transform .12s, box-shadow .12s; }
@@ -358,7 +358,7 @@ export const TRACKER_CSS = `
   .pt-set { width: 150px; }
   .pt-grid--shelf > * { width: 158px; }
   .pt-more-row { grid-template-columns: 1fr 1fr; }
-  .pt-group-head h3 { font-size: 17px; }
+  .pt-group-head h2 { font-size: 17px; }
   .pt-crumbs-nav .pt-btn { padding: 0 11px; }
 }
 `
@@ -391,7 +391,7 @@ export function SellerFlag({ country, size = 18, code: showCode = true }: { coun
   if (!country || !/^[A-Za-z]{2}$/.test(country)) return <span>—</span>
   const code = shownCountry(country) as string
   return (
-    <span className="pt-flag" title={`Seller in ${countryName(code)}`} aria-label={`Seller in ${countryName(code)}`}>
+    <span className="pt-flag" title={`Seller in ${countryName(code)}`} role="img" aria-label={`Seller in ${countryName(code)}`}>
       <img
         src={`https://flagcdn.com/w40/${code.toLowerCase()}.png`}
         alt=""

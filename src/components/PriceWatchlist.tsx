@@ -648,7 +648,7 @@ export function TrackerHome({
       <div className="pt-market">
         <section className="pt-board">
           <div className="pt-group-head">
-            <h3>Latest on eBay</h3>
+            <h2>Latest on eBay</h2>
             {kindCount('moves') > 0 && (
             <div className="pt-seg" role="group" aria-label="Filter activity">
               <button aria-pressed={feedKind === 'all'} onClick={() => setFeedKind('all')}>
@@ -723,9 +723,9 @@ export function TrackerHome({
           )}
         </section>
 
-        <aside className="pt-side">
+        <section className="pt-side" aria-label="Biggest chases and deals">
           <div className="pt-group-head">
-            <h3>Biggest chases</h3>
+            <h2>Biggest chases</h2>
             <span>Market price</span>
           </div>
           <ol className="pt-rank-list">
@@ -754,7 +754,7 @@ export function TrackerHome({
           {deals.length > 0 && (
             <>
               <div className="pt-group-head">
-                <h3>Under market right now</h3>
+                <h2>Under market right now</h2>
                 <span>Asking price</span>
               </div>
               <ol className="pt-rank-list">
@@ -783,7 +783,7 @@ export function TrackerHome({
           {movers.length > 0 && (
             <>
               <div className="pt-group-head">
-                <h3>Moved since last check</h3>
+                <h2>Moved since last check</h2>
                 <span>Market price</span>
               </div>
               <ol className="pt-rank-list">
@@ -810,7 +810,7 @@ export function TrackerHome({
               </ol>
             </>
           )}
-        </aside>
+        </section>
       </div>
 
       <div className="pt-steps">
@@ -829,7 +829,7 @@ export function TrackerHome({
       </div>
 
       <div className="pt-group-head" id="pt-all">
-        <h3>{set !== 'all' ? set : words.length > 0 ? 'Search results' : 'All tracked cards'}</h3>
+        <h2>{set !== 'all' ? set : words.length > 0 ? 'Search results' : 'All tracked cards'}</h2>
         <div className="pt-group-tools">
           <span>{sorted.length === 1 ? '1 card' : `${sorted.length} cards`}</span>
           {(set !== 'all' || words.length > 0) && (
@@ -888,7 +888,7 @@ function MoreCards({
   return (
     <section className="pt-group" style={{ marginTop: 6 }}>
       <div className="pt-group-head">
-        <h3>{title}</h3>
+        <h2>{title}</h2>
       </div>
       <div className="pt-more-row">
         {items.map((i) => {
