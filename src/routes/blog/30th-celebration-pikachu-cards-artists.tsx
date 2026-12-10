@@ -522,7 +522,7 @@ const FAQ = [
   },
   {
     q: 'Who drew the 30 Pikachu cards?',
-    a: '30 different illustrators, one per card. They include Ken Sugimori, a founding member of GAME FREAK; Atsuko Nishida, who designed Pikachu for Pokémon Red and Pokémon Green; Tomokazu Komiya, who has drawn for the Pokémon TCG since 1996; James Turner, now Creative Director of Pokémon Art and Design at The Pokémon Company International; and Yuu Nishida and Kazuki Minami, who both won Pokémon illustration contests.',
+    a: '30 different illustrators, one per card. They include Ken Sugimori, a founding member of GAME FREAK; Atsuko Nishida, who designed Pikachu for Pokémon Red and Pokémon Green; Tomokazu Komiya, who has drawn for the Pokémon TCG since 1996; James Turner, who designed Pokémon at GAME FREAK and announced in August 2026 that he had joined The Pokémon Company International as Creative Director of Pokémon Art and Design; and Yuu Nishida and Kazuki Minami, who both won Pokémon illustration contests.',
   },
   {
     q: 'Which Pikachu is 01/30?',

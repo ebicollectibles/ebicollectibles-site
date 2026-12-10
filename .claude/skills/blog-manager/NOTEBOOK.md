@@ -717,3 +717,6 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   the title (not an even dark wash). Others fine. Not rebuilt.
 - Verdicts: how-to-read, rarities, slim-vs-jumbo, equivalents ready; Exclusives ready (banner rebuild recommended); SwSh hub hold
   with the SwSh drafts. Gap left: equivalents has no Japanese set column for CSV sets and no SwSh mapping.
+- 2026-12-10 30th Celebration Pikachu artists: James Turner's TPCi role (Creative Director of Pokémon Art and Design) has no
+  official Pokémon release; only his own X post (Aug 24, 2026) plus press. FAQ reworded to "announced in August 2026 that he had
+  joined ..."; bio already attributed. Re-check press.pokemon.com later; if an official release appears, it can be stated plainly.
