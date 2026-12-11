@@ -18,6 +18,7 @@ import {
   users,
 } from '~/lib/db/schema'
 import { computeOrderTotals, findUnorderableLine, isHiOrAk } from '~/lib/order-math'
+import { FLAT_SHIPPING_RATE, flatShippingRateFor } from '~/lib/products'
 import { US_STATE_CODES } from '~/lib/us-states'
 import { BLOCK_HI_AK_CHECKOUT } from '~/lib/feature-flags'
 import { chargeSquarePayment, createSquareOrder, getSquareCatalogPrices, getSquareInventoryCounts, recordSquareInventorySale } from './square'
@@ -274,7 +275,11 @@ export const placeOrder = createServerFn({ method: 'POST' })
     // explicitly-consented combine target also means free shipping on this
     // order. autoCombineLinkId alone never waives shipping — see its own
     // comment for why that's deliberate.
-    const effectiveShippingOverride = shippingCostOverride ?? (mismatchedTypeWaiverAnchorId ? 0 : undefined)
+    // A Starbucks-promo-only cart pays the envelope rate instead of the flat
+    // rate (see flatShippingRateFor); any waiver above still wins.
+    const lowFlatRate = flatShippingRateFor(data.lines.map((l) => l.productId))
+    const effectiveShippingOverride =
+      shippingCostOverride ?? (mismatchedTypeWaiverAnchorId ? 0 : undefined) ?? (lowFlatRate !== FLAT_SHIPPING_RATE ? lowFlatRate : undefined)
 
     // Defense-in-depth beyond the disabled add-to-cart button — a coming-soon
     // or unpublished product is listed (or was, before being hidden) but

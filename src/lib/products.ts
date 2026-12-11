@@ -136,6 +136,20 @@ export function inSubcategories(p: Pick<Product, 'subcategory' | 'name'>, subs: 
 
 export const FLAT_SHIPPING_RATE = 10
 
+// Starbucks China lenticular promos ship in an envelope: a cart holding only
+// these (any options, any quantity, the 5-pack set included) pays this flat
+// rate instead. Anything else in the cart and the normal flat rate applies.
+export const STARBUCKS_PROMO_SHIPPING_RATE = 1.99
+const STARBUCKS_PROMO_ID_PREFIX = 'pokemon-chinese-starbucks-lenticular-cards'
+
+export function isStarbucksPromo(productId: string): boolean {
+  return productId.startsWith(STARBUCKS_PROMO_ID_PREFIX)
+}
+
+export function flatShippingRateFor(productIds: string[]): number {
+  return productIds.length > 0 && productIds.every(isStarbucksPromo) ? STARBUCKS_PROMO_SHIPPING_RATE : FLAT_SHIPPING_RATE
+}
+
 export function formatMoney(n: number): string {
   return '$' + n.toFixed(2)
 }

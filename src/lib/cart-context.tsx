@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { trackEvent } from './analytics'
 import { placeOrder as placeOrderFn } from '~/server/orders'
-import { FLAT_SHIPPING_RATE, formatMoney, type Product } from './products'
+import { flatShippingRateFor, formatMoney, type Product } from './products'
 import { computeFreeGifts, FREE_GIFT_PROMOS } from './promotions'
 
 export interface CartLine {
@@ -206,7 +206,7 @@ export function CartProvider({ children, products }: { children: React.ReactNode
       .filter((l): l is CartLine => l !== null)
     const cartCount = lines.reduce((t, l) => t + l.qty, 0)
     const subtotal = lines.reduce((t, l) => t + l.lineTotal, 0)
-    const shippingCost = subtotal === 0 ? 0 : FLAT_SHIPPING_RATE
+    const shippingCost = subtotal === 0 ? 0 : flatShippingRateFor(lines.map((l) => l.id))
 
     const plain = lines.map((l) => ({ productId: l.id, qty: l.qty }))
     const giftStock: Record<string, number> = {}

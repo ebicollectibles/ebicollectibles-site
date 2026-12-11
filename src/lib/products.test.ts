@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatMoney, isValidGtin13, rankProducts, type Product } from './products'
+import { flatShippingRateFor as _flatShip, formatMoney, isValidGtin13, rankProducts, type Product } from './products'
 
 function product(overrides: Partial<Product> & { id: string }): Product {
   return {
@@ -73,5 +73,17 @@ describe('isValidGtin13', () => {
 
   it('rejects non-numeric input', () => {
     expect(isValidGtin13('400638133393a')).toBe(false)
+  })
+})
+
+describe('flatShippingRateFor', () => {
+  it('charges $1.99 when the cart is only Starbucks promos, any options', () => {
+    expect(_flatShip(['pokemon-chinese-starbucks-lenticular-cards-sealed-delivery-set'])).toBe(1.99)
+    expect(_flatShip(['pokemon-chinese-starbucks-lenticular-cards-sealed-in-store-pack', 'pokemon-chinese-starbucks-lenticular-cards-charmander'])).toBe(1.99)
+  })
+  it('charges the normal flat rate when anything else is in the cart', () => {
+    expect(_flatShip(['pokemon-chinese-starbucks-lenticular-cards-eevee', 'pokemon-chinese-gem-volume-7-booster-box'])).toBe(10)
+    expect(_flatShip(['pokemon-chinese-gem-volume-7-booster-box'])).toBe(10)
+    expect(_flatShip([])).toBe(10)
   })
 })
