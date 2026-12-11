@@ -346,6 +346,7 @@ function ProductDetailPage() {
   // notSellable wins over soldOut but not comingSoon — see the comment in
   // AddToCartControl.tsx.
   const comingSoon = product.comingSoon === true
+  const unavailable = !notSellable && product.unavailable === true
   // <= 0, not === 0 — see AddToCartControl.tsx's identical fix for why.
   const soldOut = !notSellable && product.stock <= 0
   const onSale = product.compareAtPrice != null && product.compareAtPrice > product.price
@@ -362,9 +363,9 @@ function ProductDetailPage() {
   // same as it does for its own dropdown option label.
   const hubPriceRange = notSellable ? getHubPriceRange(variants) : null
   const hubSale = notSellable && !comingSoon && !product.hidePrice ? getHubSale(variants) : { onSale: false, wasPrice: null }
-  const badge = comingSoon ? (product.preorder ? 'Pre-order' : 'Coming soon') : product.preorder ? 'Pre-order' : soldOut ? 'Sold out' : onSale || hubSale.onSale ? 'Sale' : null
+  const badge = unavailable ? 'Unavailable' : comingSoon ? (product.preorder ? 'Pre-order' : 'Coming soon') : product.preorder ? 'Pre-order' : soldOut ? 'Sold out' : onSale || hubSale.onSale ? 'Sale' : null
   const badgeBg = product.preorder && (comingSoon || !soldOut) ? '#3f7a63' : comingSoon || soldOut ? '#5a6875' : '#a85b2c'
-  const stockLabel = comingSoon ? (product.preorder ? 'Pre-orders open soon' : 'Coming soon') : soldOut ? 'Out of stock' : product.preorder ? 'Ships after release' : `${product.stock} in stock`
+  const stockLabel = unavailable ? 'Unavailable' : comingSoon ? (product.preorder ? 'Pre-orders open soon' : 'Coming soon') : soldOut ? 'Out of stock' : product.preorder ? 'Ships after release' : `${product.stock} in stock`
   const stockColor = comingSoon || soldOut ? '#5a6875' : '#3f7a63'
 
   return (
@@ -527,9 +528,9 @@ function ProductDetailPage() {
                 {selectedVariant.compareAtPrice != null && selectedVariant.compareAtPrice > selectedVariant.price && (
                   <span style={{ fontSize: 18, color: '#5a6875', textDecoration: 'line-through' }}>{formatMoney(selectedVariant.compareAtPrice)}</span>
                 )}
-                <span style={{ fontSize: 26, fontWeight: 700, color: '#131b28' }}>{formatMoney(selectedVariant.price)}</span>
-                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: selectedVariant.stock <= 0 ? '#5a6875' : '#3f7a63' }}>
-                  {selectedVariant.stock <= 0 ? 'Out of stock' : `${selectedVariant.stock} in stock`}
+                {!selectedVariant.unavailable && <span style={{ fontSize: 26, fontWeight: 700, color: '#131b28' }}>{formatMoney(selectedVariant.price)}</span>}
+                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: selectedVariant.unavailable || selectedVariant.stock <= 0 ? '#5a6875' : '#3f7a63' }}>
+                  {selectedVariant.unavailable ? 'Unavailable' : selectedVariant.stock <= 0 ? 'Out of stock' : `${selectedVariant.stock} in stock`}
                 </span>
               </div>
             ) : (
@@ -561,7 +562,7 @@ function ProductDetailPage() {
             </div>
           ) : (
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 18, flexWrap: 'wrap' }}>
-              {comingSoon && !priceKnown ? (
+              {unavailable ? null : comingSoon && !priceKnown ? (
                 <span style={{ fontSize: 18, fontWeight: 500, color: '#5a6875' }}>Price to be announced</span>
               ) : (
                 <>
@@ -669,7 +670,7 @@ function ProductDetailPage() {
               {selectedVariant && (
                 <>
                   <AddToCartControl product={selectedVariant} padding={14} fontSize={13.5} qtyBtnWidth={48} maxWidth={320} marginTop={26} />
-                  {(selectedVariant.comingSoon || selectedVariant.stock <= 0) && (
+                  {!selectedVariant.unavailable && (selectedVariant.comingSoon || selectedVariant.stock <= 0) && (
                     <NotifyMeButton productId={selectedVariant.id} padding={14} fontSize={13.5} maxWidth={320} marginTop={12} />
                   )}
                 </>
@@ -731,7 +732,7 @@ function ProductDetailPage() {
           ) : (
             <>
               <AddToCartControl product={product} padding={14} fontSize={13.5} qtyBtnWidth={48} maxWidth={320} marginTop={26} />
-              {(comingSoon || soldOut) && <NotifyMeButton productId={product.id} padding={14} fontSize={13.5} maxWidth={320} marginTop={12} />}
+              {!unavailable && (comingSoon || soldOut) && <NotifyMeButton productId={product.id} padding={14} fontSize={13.5} maxWidth={320} marginTop={12} />}
             </>
           )}
           <BlogGuideLinks guides={blogGuides} />
@@ -767,7 +768,7 @@ function ProductDetailPage() {
   )
 }
 
-type VariantOption = { id: string; name: string; variantLabel?: string | null; price: number; hidePrice?: boolean | null; comingSoon?: boolean | null; stock: number }
+type VariantOption = { id: string; name: string; variantLabel?: string | null; price: number; hidePrice?: boolean | null; comingSoon?: boolean | null; unavailable?: boolean | null; stock: number }
 
 // Options dropdown. A native <select> can't line up names and prices, so
 // this is a button that opens a list: name on the left, price on the right,
@@ -798,8 +799,8 @@ function VariantDropdown({ variants, currentId, onPick }: { variants: VariantOpt
     }
   }, [open])
 
-  const priceText = (v: VariantOption) => (v.price > 0 && !v.hidePrice ? formatMoney(v.price) : 'Price TBD')
-  const statusText = (v: VariantOption) => (v.comingSoon ? 'Coming soon' : v.stock <= 0 ? 'Out of stock' : null)
+  const priceText = (v: VariantOption) => (v.unavailable ? '' : v.price > 0 && !v.hidePrice ? formatMoney(v.price) : 'Price TBD')
+  const statusText = (v: VariantOption) => (v.unavailable ? 'Unavailable' : v.comingSoon ? 'Coming soon' : v.stock <= 0 ? 'Out of stock' : null)
   const row: React.CSSProperties = { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, width: '100%', textAlign: 'left', font: 'inherit', fontSize: 14, color: '#131b28' }
   const priceStyle = (v: VariantOption): React.CSSProperties => ({ flex: '0 0 auto', fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: v.price > 0 && !v.hidePrice ? '#131b28' : '#5a6875' })
   const statusStyle: React.CSSProperties = { display: 'block', fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: '#5a6875', marginTop: 2 }

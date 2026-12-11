@@ -72,6 +72,8 @@ export interface Product {
   // of the other stock-related flags on this type.
   restockNote?: string
   comingSoon?: boolean
+  // Never sold on its own; shows "Unavailable". See lib/db/schema.ts.
+  unavailable?: boolean
   // Forces "Price to be announced" on a coming-soon item even if a real
   // price is set or synced live from a linked Square catalog item.
   hidePrice?: boolean

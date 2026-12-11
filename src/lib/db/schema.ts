@@ -131,6 +131,10 @@ export const products = pgTable('products', {
   // purchasable now, for future shipment) and from `published` (which hides
   // it from the shop entirely).
   comingSoon: boolean('coming_soon').notNull().default(false),
+  // Listed so shoppers can see it exists, but never sold on its own (e.g. a
+  // card only found inside a blind pack). Shows "Unavailable" instead of
+  // "Out of stock" or "Coming soon", with no price and no notify button.
+  unavailable: boolean('unavailable').notNull().default(false),
   // Forces "Price to be announced" on a coming-soon item regardless of
   // what `price` actually holds — including a real price that
   // overlaySquareData filled in from a linked Square catalog item, which

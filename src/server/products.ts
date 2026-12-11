@@ -52,6 +52,7 @@ function toProduct(row: typeof productsTable.$inferSelect): Product {
     shipsWithDelay: row.shipsWithDelay,
     restockNote: row.restockNote ?? undefined,
     comingSoon: row.comingSoon,
+    unavailable: row.unavailable,
     hidePrice: row.hidePrice,
     notSellable: row.notSellable,
     placeholder: row.placeholder ?? undefined,

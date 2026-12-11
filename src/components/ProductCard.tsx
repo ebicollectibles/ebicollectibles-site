@@ -50,7 +50,7 @@ export function ProductCard({
   const hubVariants = notSellable ? getHubVariants(product, allProducts) : []
   const hubPriceRange = notSellable ? getHubPriceRange(hubVariants) : null
   const hubSale = notSellable && !comingSoon && !product.hidePrice ? getHubSale(hubVariants) : { onSale: false, wasPrice: null }
-  const badge = comingSoon ? (product.preorder ? 'Pre-order' : 'Coming soon') : product.preorder ? 'Pre-order' : soldOut ? 'Sold out' : onSale || hubSale.onSale ? 'Sale' : null
+  const badge = product.unavailable && !notSellable ? 'Unavailable' : comingSoon ? (product.preorder ? 'Pre-order' : 'Coming soon') : product.preorder ? 'Pre-order' : soldOut ? 'Sold out' : onSale || hubSale.onSale ? 'Sale' : null
   const badgeBg = product.preorder && !soldOut ? '#3f7a63' : comingSoon || soldOut ? '#5a6875' : '#a85b2c'
 
   const compact = variant === 'compact'
