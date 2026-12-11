@@ -186,7 +186,7 @@ function StarbucksLenticularCardsPost() {
         updated={UPDATED}
         wide
         post={post}
-        lede="Pokémon and Starbucks China are giving away 11 Pokémon lenticular cards, including Pikachu, Gengar, Mew, Eevee and Psyduck, with designated drinks in mainland China from December 1 to 30, 2026. The cards are not being released anywhere else, and they are coming to EBI Collectibles."
+        lede="Pokémon and Starbucks China are giving away 11 Pokémon lenticular cards, including Pikachu, Gengar, Mew, Eevee and Psyduck, with designated combos in mainland China from December 1, while 110,000 blind boxes last. The cards are not being released anywhere else, and they are coming to EBI Collectibles."
         cta={{
           heading: 'Get the Starbucks China Pokémon cards',
           body: 'We sell the Starbucks China lenticular cards, the China-only giveaway you cannot get from any Starbucks outside mainland China.',
