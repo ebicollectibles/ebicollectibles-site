@@ -645,44 +645,60 @@ function ProductDetailPage() {
           })()}
 
           {(notSellable ? variants.length >= 1 : variants.length > 1) && (
-            <div style={{ marginTop: 22, maxWidth: 320 }}>
-              <label htmlFor="product-variant-select" style={monoLabel}>
+            <div style={{ marginTop: 22, maxWidth: 380 }}>
+              <div id="product-variant-label" style={monoLabel}>
                 Options
-              </label>
-              <select
-                id="product-variant-select"
-                value={notSellable ? selectedVariantId : product.id}
-                onChange={(e) => {
-                  if (notSellable) {
-                    selectVariant(e.target.value)
-                  } else {
-                    navigate({ to: '/products/$id', params: { id: e.target.value } })
-                  }
-                }}
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  marginTop: 10,
-                  padding: '11px 13px',
-                  fontSize: 14,
-                  border: '1px solid #cfd4da',
-                  borderRadius: 2,
-                  background: '#ffffff',
-                  color: '#131b28',
-                }}
+              </div>
+              {/* One row per option: name on the left, price on the right, so
+                  long lists stay readable (a native select can't align them). */}
+              <ul
+                aria-labelledby="product-variant-label"
+                style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, border: '1px solid #858e9a', borderRadius: 2, background: '#ffffff' }}
               >
-                {notSellable && (
-                  <option value="" disabled>
-                    Style: Select
-                  </option>
-                )}
-                {variants.map((v) => (
-                  <option key={v.id} value={v.id}>
-                    {v.variantLabel || v.name} — {v.price > 0 && !v.hidePrice ? formatMoney(v.price) : 'Price TBD'}
-                    {v.stock <= 0 ? ' — Out of stock' : ''}
-                  </option>
-                ))}
-              </select>
+                {variants.map((v, i) => {
+                  const current = notSellable ? v.id === selectedVariantId : v.id === product.id
+                  const priced = v.price > 0 && !v.hidePrice
+                  const status = v.comingSoon ? 'Coming soon' : v.stock <= 0 ? 'Out of stock' : null
+                  return (
+                    <li key={v.id} style={{ borderTop: i === 0 ? 0 : '1px solid #e3e6ea' }}>
+                      <button
+                        type="button"
+                        aria-current={current ? 'true' : undefined}
+                        onClick={() => {
+                          if (notSellable) selectVariant(v.id)
+                          else if (v.id !== product.id) navigate({ to: '/products/$id', params: { id: v.id } })
+                        }}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'baseline',
+                          justifyContent: 'space-between',
+                          gap: 12,
+                          width: '100%',
+                          padding: '10px 13px',
+                          border: 0,
+                          borderLeft: current ? '3px solid #131b28' : '3px solid transparent',
+                          background: current ? '#f6f7f8' : 'transparent',
+                          color: '#131b28',
+                          font: 'inherit',
+                          fontSize: 14,
+                          textAlign: 'left',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <span style={{ minWidth: 0, fontWeight: current ? 700 : 500 }}>
+                          {v.variantLabel || v.name}
+                          {status && (
+                            <span style={{ display: 'block', fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: '#5a6875', marginTop: 2 }}>{status}</span>
+                          )}
+                        </span>
+                        <span style={{ flex: '0 0 auto', fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: priced ? '#131b28' : '#5a6875' }}>
+                          {priced ? formatMoney(v.price) : 'Price TBD'}
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
             </div>
           )}
 
