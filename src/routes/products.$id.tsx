@@ -649,56 +649,14 @@ function ProductDetailPage() {
               <div id="product-variant-label" style={monoLabel}>
                 Options
               </div>
-              {/* One row per option: name on the left, price on the right, so
-                  long lists stay readable (a native select can't align them). */}
-              <ul
-                aria-labelledby="product-variant-label"
-                style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, border: '1px solid #858e9a', borderRadius: 2, background: '#ffffff' }}
-              >
-                {variants.map((v, i) => {
-                  const current = notSellable ? v.id === selectedVariantId : v.id === product.id
-                  const priced = v.price > 0 && !v.hidePrice
-                  const status = v.comingSoon ? 'Coming soon' : v.stock <= 0 ? 'Out of stock' : null
-                  return (
-                    <li key={v.id} style={{ borderTop: i === 0 ? 0 : '1px solid #e3e6ea' }}>
-                      <button
-                        type="button"
-                        aria-current={current ? 'true' : undefined}
-                        onClick={() => {
-                          if (notSellable) selectVariant(v.id)
-                          else if (v.id !== product.id) navigate({ to: '/products/$id', params: { id: v.id } })
-                        }}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'baseline',
-                          justifyContent: 'space-between',
-                          gap: 12,
-                          width: '100%',
-                          padding: '10px 13px',
-                          border: 0,
-                          borderLeft: current ? '3px solid #131b28' : '3px solid transparent',
-                          background: current ? '#f6f7f8' : 'transparent',
-                          color: '#131b28',
-                          font: 'inherit',
-                          fontSize: 14,
-                          textAlign: 'left',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        <span style={{ minWidth: 0, fontWeight: current ? 700 : 500 }}>
-                          {v.variantLabel || v.name}
-                          {status && (
-                            <span style={{ display: 'block', fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: '#5a6875', marginTop: 2 }}>{status}</span>
-                          )}
-                        </span>
-                        <span style={{ flex: '0 0 auto', fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: priced ? '#131b28' : '#5a6875' }}>
-                          {priced ? formatMoney(v.price) : 'Price TBD'}
-                        </span>
-                      </button>
-                    </li>
-                  )
-                })}
-              </ul>
+              <VariantDropdown
+                variants={variants}
+                currentId={notSellable ? selectedVariantId : product.id}
+                onPick={(id) => {
+                  if (notSellable) selectVariant(id)
+                  else if (id !== product.id) navigate({ to: '/products/$id', params: { id } })
+                }}
+              />
             </div>
           )}
 
@@ -806,5 +764,99 @@ function ProductDetailPage() {
         </div>
       )}
     </section>
+  )
+}
+
+type VariantOption = { id: string; name: string; variantLabel?: string | null; price: number; hidePrice?: boolean | null; comingSoon?: boolean | null; stock: number }
+
+// Options dropdown. A native <select> can't line up names and prices, so
+// this is a button that opens a list: name on the left, price on the right,
+// stock status under the name. Closes on pick, Escape or a click outside.
+function VariantDropdown({ variants, currentId, onPick }: { variants: VariantOption[]; currentId: string; onPick: (id: string) => void }) {
+  const [open, setOpen] = React.useState(false)
+  const wrapRef = React.useRef<HTMLDivElement>(null)
+  const btnRef = React.useRef<HTMLButtonElement>(null)
+  const listId = React.useId()
+  const current = variants.find((v) => v.id === currentId)
+
+  React.useEffect(() => {
+    if (!open) return
+    const onDown = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        btnRef.current?.focus()
+      }
+    }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const priceText = (v: VariantOption) => (v.price > 0 && !v.hidePrice ? formatMoney(v.price) : 'Price TBD')
+  const statusText = (v: VariantOption) => (v.comingSoon ? 'Coming soon' : v.stock <= 0 ? 'Out of stock' : null)
+  const row: React.CSSProperties = { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, width: '100%', textAlign: 'left', font: 'inherit', fontSize: 14, color: '#131b28' }
+  const priceStyle = (v: VariantOption): React.CSSProperties => ({ flex: '0 0 auto', fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: v.price > 0 && !v.hidePrice ? '#131b28' : '#5a6875' })
+  const statusStyle: React.CSSProperties = { display: 'block', fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: '#5a6875', marginTop: 2 }
+
+  return (
+    <div ref={wrapRef} style={{ position: 'relative', marginTop: 10 }}>
+      <button
+        ref={btnRef}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-labelledby="product-variant-label product-variant-current"
+        onClick={() => setOpen((o) => !o)}
+        className="ebi-field"
+        style={{ ...row, alignItems: 'center', padding: '11px 13px', border: '1px solid #858e9a', borderRadius: 2, background: '#ffffff', cursor: 'pointer' }}
+      >
+        <span id="product-variant-current" style={{ minWidth: 0, fontWeight: 600 }}>
+          {current ? current.variantLabel || current.name : 'Select an option'}
+        </span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '0 0 auto' }}>
+          {current && <span style={priceStyle(current)}>{priceText(current)}</span>}
+          <span aria-hidden="true" style={{ fontSize: 11, transform: open ? 'rotate(180deg)' : undefined }}>▼</span>
+        </span>
+      </button>
+      {open && (
+        <ul
+          id={listId}
+          role="listbox"
+          aria-labelledby="product-variant-label"
+          style={{ position: 'absolute', zIndex: 20, left: 0, right: 0, top: 'calc(100% + 4px)', listStyle: 'none', margin: 0, padding: 0, maxHeight: 380, overflowY: 'auto', border: '1px solid #858e9a', borderRadius: 2, background: '#ffffff', boxShadow: '0 10px 24px rgba(19,27,40,0.14)' }}
+        >
+          {variants.map((v, i) => {
+            const selected = v.id === currentId
+            const status = statusText(v)
+            return (
+              <li key={v.id} role="option" aria-selected={selected} style={{ borderTop: i === 0 ? 0 : '1px solid #e3e6ea' }}>
+                <button
+                  type="button"
+                  autoFocus={selected}
+                  onClick={() => {
+                    setOpen(false)
+                    onPick(v.id)
+                  }}
+                  style={{ ...row, padding: '10px 13px', border: 0, borderLeft: selected ? '3px solid #131b28' : '3px solid transparent', background: selected ? '#f6f7f8' : 'transparent', cursor: 'pointer' }}
+                >
+                  <span style={{ minWidth: 0, fontWeight: selected ? 700 : 500 }}>
+                    {v.variantLabel || v.name}
+                    {status && <span style={statusStyle}>{status}</span>}
+                  </span>
+                  <span style={priceStyle(v)}>{priceText(v)}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </div>
   )
 }
