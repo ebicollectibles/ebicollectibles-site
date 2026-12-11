@@ -244,7 +244,7 @@ function CartPage() {
               <div style={{ fontSize: 11.5, color: '#5a6875', marginTop: 8 }}>Shipping and tax are calculated at checkout.</div>
               {!cartEmpty && shippingCost === STARBUCKS_PROMO_SHIPPING_RATE && (
                 <div style={{ fontSize: 12.5, color: '#a85b2c', marginTop: 8, lineHeight: 1.5 }}>
-                  Starbucks singles and packs ship for {formatMoney(STARBUCKS_PROMO_SHIPPING_RATE)} in a plain envelope without tracking, when they are the only items in your cart.
+                  Starbucks singles and packs ship for {formatMoney(STARBUCKS_PROMO_SHIPPING_RATE)} when they are the only items in your cart, and may ship in a plain envelope without tracking.
                 </div>
               )}
               <ContestCartNote />

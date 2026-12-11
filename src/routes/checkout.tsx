@@ -1211,7 +1211,7 @@ function CheckoutPage() {
             </div>
             {!shipChoicePending && !cart.cartEmpty && shippingCost === STARBUCKS_PROMO_SHIPPING_RATE && (
               <div style={{ fontSize: 11.5, color: '#a85b2c', marginTop: -4 }}>
-                Ships in a plain envelope without tracking.
+                May ship in a plain envelope without tracking.
               </div>
             )}
             {pendingOrderWaivesShipping && !hiAkShippingCost && (
