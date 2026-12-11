@@ -21,7 +21,7 @@ import {
   MIXED_PREORDER_ERROR,
 } from '~/lib/order-math'
 import { BLOCK_HI_AK_CHECKOUT } from '~/lib/feature-flags'
-import { formatMoney } from '~/lib/products'
+import { STARBUCKS_PROMO_SHIPPING_RATE, formatMoney } from '~/lib/products'
 import { US_STATES } from '~/lib/us-states'
 import { useAuth } from '@clerk/tanstack-react-start'
 import { useSignIn } from '@clerk/tanstack-react-start/legacy'
@@ -1209,6 +1209,11 @@ function CheckoutPage() {
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{shippingLabel}</span>
               )}
             </div>
+            {!shipChoicePending && !cart.cartEmpty && shippingCost === STARBUCKS_PROMO_SHIPPING_RATE && (
+              <div style={{ fontSize: 11.5, color: '#a85b2c', marginTop: -4 }}>
+                Ships in a plain envelope without tracking.
+              </div>
+            )}
             {pendingOrderWaivesShipping && !hiAkShippingCost && (
               <div style={{ fontSize: 11.5, color: '#3f7a63', marginTop: -4 }}>
                 Free — you have an order that hasn't shipped yet, so this one ships together with it.

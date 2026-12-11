@@ -13,7 +13,7 @@ import {
   hasMixedDelayedShipment,
   hasMixedPreorderCart,
 } from '~/lib/order-math'
-import { formatMoney } from '~/lib/products'
+import { STARBUCKS_PROMO_SHIPPING_RATE, formatMoney } from '~/lib/products'
 import { thumbSrcSet } from '~/components/ResponsiveImage'
 import { FreeGiftRows } from '~/components/FreeGiftRows'
 import { ContestCartNote } from '~/components/ContestCartNote'
@@ -242,6 +242,11 @@ function CartPage() {
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 20, fontWeight: 500 }}>{formatMoney(subtotal)}</span>
               </div>
               <div style={{ fontSize: 11.5, color: '#5a6875', marginTop: 8 }}>Shipping and tax are calculated at checkout.</div>
+              {!cartEmpty && shippingCost === STARBUCKS_PROMO_SHIPPING_RATE && (
+                <div style={{ fontSize: 12.5, color: '#a85b2c', marginTop: 8, lineHeight: 1.5 }}>
+                  Starbucks promos ship for {formatMoney(STARBUCKS_PROMO_SHIPPING_RATE)} in a plain envelope without tracking.
+                </div>
+              )}
               <ContestCartNote />
               <HolidayShippingNote />
               {!mixedPreorder && !cartHasPreorder && delayedShipment && (
