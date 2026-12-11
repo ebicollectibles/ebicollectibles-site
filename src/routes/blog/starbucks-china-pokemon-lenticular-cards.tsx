@@ -10,12 +10,15 @@ import { SITE_URL } from '~/lib/gem-sets/constants'
 
 const post = BLOG_POSTS.find((p) => p.slug === 'starbucks-china-pokemon-lenticular-cards')!
 
+// Content last updated (end date corrected from Starbucks China's campaign page).
+const UPDATED = '2026-12-11T12:00:00.000Z'
+
 const GLANCE = [
   { num: '11', label: 'Card designs in all' },
   { num: '2', label: 'Sets: 6 in store, 5 by delivery' },
   { num: '0', label: 'Rare or secret versions' },
   { num: '68 × 95', label: 'Millimetres, bigger than a TCG card' },
-  { num: 'China', label: 'Only, December 2026' },
+  { num: '110,000', label: 'Blind boxes, China only' },
 ]
 
 // The 11 designs. Each card prints the Pokémon's English name and a short Chinese
@@ -72,7 +75,7 @@ function Pair({ items }: { items: { file: string; w: number; h: number; alt: str
 const FAQ = [
   {
     q: 'What are the Starbucks China Pokémon lenticular cards?',
-    a: 'Eleven Pokémon lenticular cards (光栅卡) made for the Starbucks China and Pokémon collaboration in December 2026. Each shows one Pokémon with a Chinese slogan. Starbucks China is giving them out with drinks, in mainland China only, until December 30, 2026.',
+    a: 'Eleven Pokémon lenticular cards (光栅卡) made for the Starbucks China and Pokémon collaboration in December 2026. Each shows one Pokémon with a Chinese slogan. Starbucks China gives them out with designated combos in mainland China only, from December 1, 2026, while supplies last.',
   },
   {
     q: 'Which Pokémon are on the Starbucks China cards?',
@@ -100,7 +103,11 @@ const FAQ = [
   },
   {
     q: 'How long will the cards be available?',
-    a: 'Starbucks China gives them out until December 30, 2026, while stores have stock. After that, the only supply is what collectors already picked up.',
+    a: 'There is no set end date. Starbucks China’s own campaign page says the giveaway started on December 1 and runs while stock lasts: 60,000 in-store blind boxes and 50,000 delivery blind boxes, 110,000 in all. Once those are gone, the only supply is what collectors already picked up.',
+  },
+  {
+    q: 'How many Starbucks Pokémon lenticular cards were made?',
+    a: 'Starbucks China lists 110,000 blind boxes: 60,000 in-store boxes, each holding one of the 6 in-store designs at random, and 50,000 delivery boxes, each holding one of the 5 delivery designs at random. That is the whole run for all of mainland China.',
   },
   {
     q: 'Is this the same as the Starbucks Japan Pokémon collaboration?',
@@ -132,7 +139,7 @@ export const Route = createFileRoute('/blog/starbucks-china-pokemon-lenticular-c
       { name: 'twitter:image', content: blogShareImage(post) },
       { name: 'twitter:image:alt', content: post.heroAlt },
       { property: 'article:published_time', content: post.date },
-      ...(loaderData?.liveAt ? [{ property: 'article:modified_time', content: loaderData.liveAt.slice(0, 10) }] : []),
+      { property: 'article:modified_time', content: UPDATED.slice(0, 10) },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${BLOG_SITE_URL}${post.path}` },
       { name: 'twitter:card', content: 'summary_large_image' },
@@ -153,7 +160,7 @@ function StarbucksLenticularCardsPost() {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: status.liveAt?.slice(0, 10) ?? post.date,
+    dateModified: UPDATED.slice(0, 10),
     image: [post.heroImage],
     url: `${BLOG_SITE_URL}${post.path}`,
     mainEntityOfPage: `${BLOG_SITE_URL}${post.path}`,
@@ -176,7 +183,7 @@ function StarbucksLenticularCardsPost() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }} />
       <BlogPostLayout
-        updated={status.liveAt}
+        updated={UPDATED}
         wide
         post={post}
         lede="Pokémon and Starbucks China are giving away 11 Pokémon lenticular cards, including Pikachu, Gengar, Mew, Eevee and Psyduck, with designated drinks in mainland China from December 1 to 30, 2026. The cards are not being released anywhere else, and they are coming to EBI Collectibles."
@@ -192,7 +199,7 @@ function StarbucksLenticularCardsPost() {
         <p>
           <strong>CHINA, December 3, 2026:</strong> Starbucks China and Pokémon (<Zh>星巴克 x 宝可梦</Zh>) launched their
           collaboration across mainland China on December 1, and its headline piece is free: a set of 11 Pokémon lenticular promo cards
-          (<Zh>宝可梦光栅卡</Zh>), each showing one Pokémon and a Chinese slogan, given with designated drinks until December 30. The
+          (<Zh>宝可梦光栅卡</Zh>), each showing one Pokémon and a Chinese slogan, given with designated combos from December 1 while supplies last. Starbucks China made 110,000 blind boxes in all: 60,000 for stores and 50,000 for delivery. The
           collaboration also brings Pokémon drinkware, apparel and other merchandise to Starbucks China.
         </p>
         <p>
@@ -321,7 +328,7 @@ function StarbucksLenticularCardsPost() {
 
         <h2 id="outside-china">Available outside China</h2>
         <p>
-          With the giveaway limited to mainland China and running only until December 30, 2026, the cards reach other countries through
+          With the giveaway limited to mainland China and only 110,000 blind boxes made, the cards reach other countries through
           resale. EBI Collectibles carries every format: sealed in-store packs (one of six at random), each of the 11 single cards, and
           the sealed delivery set of five. All are on our{' '}
           <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-lenticular-cards' }}>Starbucks China lenticular cards page</Link>.

@@ -883,3 +883,10 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   pill NEW RELEASE, label MAINLAND CHINA, meta MAKER / SERIES / MEGA FIGURES. Scripts and sources in scratchpad megamc/.
 - Route registered by hand in src/routeTree.gen.ts. tsc and vitest pass.
 - Owner decisions: label MAINLAND CHINA vs SIMPLIFIED CHINESE; stock any Mega Moncolle; turn live.
+
+## Starbucks lenticular end-date correction (2026-12-11, live post, owner-requested)
+- Owner sent Starbucks China's own campaign page (WeChat mini program): 购买指定套餐 得光栅卡盲盒(11款)，门店款60,000份，专星送外卖款50,000份，
+  售完即止；活动时间12月1日起上线. So: no end date, while supplies last; 110,000 blind boxes (60,000 in-store, 6 random; 50,000 delivery, 5 random).
+- The post said "until December 30" (and Google showed it). Fixed everywhere (dateline, FAQ, availability section, at-a-glance, excerpt);
+  new FAQ "How many were made?"; dateModified/Updated now 2026-12-11 so Google re-reads it. Owner to request reindexing in Search Console.
+- The earlier PokéNews Discord post may also say Dec 30: not edited (only on the owner's say-so).
