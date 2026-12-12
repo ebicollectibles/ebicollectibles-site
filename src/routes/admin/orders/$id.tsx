@@ -17,7 +17,7 @@ import {
 } from '~/server/admin'
 import { adminIssueStoreCreditByEmail, adminSendStoreCreditEmailTest } from '~/server/store-credit'
 import { formatMoney } from '~/lib/products'
-import { CARRIERS, carrierTrackingUrl } from '~/lib/carriers'
+import { CARRIERS, CARRIER_LABELS, UNTRACKED_LETTER, carrierTrackingUrl, shipmentTrackingError } from '~/lib/carriers'
 import { remainingQtyByItem } from '~/lib/shipments'
 import { STORE_CREDIT_REASONS } from '~/lib/store-credit'
 import { centsToDollarString, commissionAfterRefunds, computeRefundable, customerRefundReason, isCancellationRefund, parseRefundAmount, REFUND_REASON_MAX_LENGTH, validatePartialRefund } from '~/lib/refunds'
@@ -1263,21 +1263,23 @@ function AdminOrderDetail() {
                 onChange={(e) => setCarrierInput(e.target.value)}
                 style={{ border: '1px solid #cfd4da', borderRadius: 2, padding: '5px 6px', fontSize: 12 }}
               >
-                <option value="">Carrier (optional)</option>
+                <option value="">Shipping method…</option>
                 {CARRIERS.map((c) => (
                   <option key={c} value={c}>
-                    {c}
+                    {CARRIER_LABELS[c]}
                   </option>
                 ))}
               </select>
               <input
                 value={trackingInput}
                 onChange={(e) => setTrackingInput(e.target.value)}
-                placeholder="Tracking number (blank = untracked envelope)"
+                placeholder={carrierInput === UNTRACKED_LETTER ? 'No tracking for letter mail' : 'Tracking number'}
+                disabled={carrierInput === UNTRACKED_LETTER}
                 style={{ flex: 1, minWidth: 160, border: '1px solid #cfd4da', borderRadius: 2, padding: '5px 8px', fontSize: 12 }}
               />
               <button
-                disabled={updating || totalToShip === 0}
+                disabled={updating || totalToShip === 0 || !!shipmentTrackingError(carrierInput, trackingInput)}
+                title={shipmentTrackingError(carrierInput, trackingInput) ?? undefined}
                 onClick={confirmShipment}
                 style={{
                   background: '#131b28',
@@ -1287,8 +1289,8 @@ function AdminOrderDetail() {
                   padding: '6px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  cursor: updating || totalToShip === 0 ? 'default' : 'pointer',
-                  opacity: updating || totalToShip === 0 ? 0.5 : 1,
+                  cursor: updating || totalToShip === 0 || shipmentTrackingError(carrierInput, trackingInput) ? 'default' : 'pointer',
+                  opacity: updating || totalToShip === 0 || shipmentTrackingError(carrierInput, trackingInput) ? 0.5 : 1,
                 }}
               >
                 Confirm shipment
@@ -1301,6 +1303,9 @@ function AdminOrderDetail() {
                 Cancel
               </button>
             </div>
+            {shipmentTrackingError(carrierInput, trackingInput) && (
+              <div style={{ fontSize: 11.5, color: '#a85b2c', marginTop: 6 }}>{shipmentTrackingError(carrierInput, trackingInput)}</div>
+            )}
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
               <input
                 value={testEmail}

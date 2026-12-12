@@ -8,7 +8,7 @@ import {
   adminSendMarketplaceShipmentTest,
   adminSyncMarketplaceOrders,
 } from '~/server/admin'
-import { CARRIERS, carrierTrackingUrl } from '~/lib/carriers'
+import { CARRIERS, CARRIER_LABELS, UNTRACKED_LETTER, carrierTrackingUrl, shipmentTrackingError } from '~/lib/carriers'
 import { remainingQtyByItem } from '~/lib/shipments'
 
 export const Route = createFileRoute('/admin/marketplace-orders')({
@@ -444,21 +444,23 @@ function MarketplaceOrdersPage() {
                               onChange={(e) => setCarrierInput(e.target.value)}
                               style={{ border: '1px solid #cfd4da', borderRadius: 2, padding: '5px 6px', fontSize: 12 }}
                             >
-                              <option value="">Carrier (optional)</option>
+                              <option value="">Shipping method…</option>
                               {CARRIERS.map((c) => (
                                 <option key={c} value={c}>
-                                  {c}
+                                  {CARRIER_LABELS[c]}
                                 </option>
                               ))}
                             </select>
                             <input
                               value={trackingInput}
                               onChange={(e) => setTrackingInput(e.target.value)}
-                              placeholder="Tracking number (optional)"
+                              placeholder={carrierInput === UNTRACKED_LETTER ? 'No tracking for letter mail' : 'Tracking number'}
+                disabled={carrierInput === UNTRACKED_LETTER}
                               style={{ flex: 1, minWidth: 160, border: '1px solid #cfd4da', borderRadius: 2, padding: '5px 8px', fontSize: 12 }}
                             />
                             <button
-                              disabled={sendingId === order.id || totalToShip === 0}
+                              disabled={sendingId === order.id || totalToShip === 0 || !!shipmentTrackingError(carrierInput, trackingInput)}
+                              title={shipmentTrackingError(carrierInput, trackingInput) ?? undefined}
                               onClick={() => confirmShipment(order)}
                               style={{
                                 background: '#131b28',
@@ -468,8 +470,8 @@ function MarketplaceOrdersPage() {
                                 padding: '6px 12px',
                                 fontSize: 11,
                                 fontWeight: 600,
-                                cursor: sendingId === order.id || totalToShip === 0 ? 'default' : 'pointer',
-                                opacity: sendingId === order.id || totalToShip === 0 ? 0.5 : 1,
+                                cursor: sendingId === order.id || totalToShip === 0 || shipmentTrackingError(carrierInput, trackingInput) ? 'default' : 'pointer',
+                                opacity: sendingId === order.id || totalToShip === 0 || shipmentTrackingError(carrierInput, trackingInput) ? 0.5 : 1,
                               }}
                             >
                               {sendingId === order.id ? 'Sending…' : 'Confirm shipment & email'}
@@ -498,6 +500,9 @@ function MarketplaceOrdersPage() {
                               Cancel
                             </button>
                           </div>
+                          {shipmentTrackingError(carrierInput, trackingInput) && (
+                            <div style={{ fontSize: 11.5, color: '#a85b2c', marginTop: 6 }}>{shipmentTrackingError(carrierInput, trackingInput)}</div>
+                          )}
                           {rowError[order.id] && <div style={{ color: '#a85b2c', fontSize: 11, marginTop: 6 }}>{rowError[order.id]}</div>}
                           {testMessage[order.id] && (
                             <div style={{ color: testMessage[order.id].startsWith('Sent') ? '#3f7a63' : '#a85b2c', fontSize: 11, marginTop: 6 }}>

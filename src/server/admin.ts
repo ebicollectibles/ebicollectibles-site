@@ -32,7 +32,7 @@ import {
   subscribers,
   users,
 } from '~/lib/db/schema'
-import { CARRIERS } from '~/lib/carriers'
+import { CARRIERS, UNTRACKED_LETTER, shipmentTrackingError } from '~/lib/carriers'
 import { PRODUCT_CATEGORIES, SUBCATEGORIES_BY_CATEGORY, ALL_SUBCATEGORIES, isValidGtin13, GOOGLE_CONDITIONS } from '~/lib/products'
 import { buildShipmentsByOrder, computeFulfillmentStatus, groupBy, remainingQtyByItem } from '~/lib/shipments'
 import { computeRefundable, customerRefundReason, isCancellationRefund, REFUND_REASON_MAX_LENGTH, validatePartialRefund } from '~/lib/refunds'
@@ -1065,7 +1065,9 @@ export const adminCreateShipment = createServerFn({ method: 'POST' })
     await assertAdmin()
     const db = getDb()
     const carrier = data.carrier || null
-    const trackingNumber = data.trackingNumber || null
+    const trackingError = shipmentTrackingError(carrier, data.trackingNumber)
+    if (trackingError) throw new Error(trackingError)
+    const trackingNumber = carrier === UNTRACKED_LETTER ? null : data.trackingNumber?.trim() || null
 
     const newStatus = await shipOneOrder(db, data.orderId, carrier, trackingNumber, data.items)
 
@@ -1157,7 +1159,9 @@ export const adminSendShipmentTest = createServerFn({ method: 'POST' })
     await assertAdmin()
     const db = getDb()
     const carrier = data.carrier || null
-    const trackingNumber = data.trackingNumber?.trim() || null
+    const trackingError = shipmentTrackingError(carrier, data.trackingNumber)
+    if (trackingError) throw new Error(trackingError)
+    const trackingNumber = carrier === UNTRACKED_LETTER ? null : data.trackingNumber?.trim() || null
 
     await sendTestShipmentEmailForOrder(db, data.orderId, data.testEmail, carrier, trackingNumber, data.items)
 
@@ -1801,6 +1805,8 @@ export const adminCreateMarketplaceShipment = createServerFn({ method: 'POST' })
   )
   .handler(async ({ data }) => {
     await assertAdmin()
+    const shipTrackingError = shipmentTrackingError(data.carrier, data.trackingNumber)
+    if (shipTrackingError) throw new Error(shipTrackingError)
     const db = getDb()
 
     const [order] = await db.select().from(marketplaceOrders).where(eq(marketplaceOrders.id, data.id)).limit(1)
@@ -1824,7 +1830,9 @@ export const adminCreateMarketplaceShipment = createServerFn({ method: 'POST' })
     }
 
     const carrier = data.carrier || null
-    const trackingNumber = data.trackingNumber || null
+    const trackingError = shipmentTrackingError(carrier, data.trackingNumber)
+    if (trackingError) throw new Error(trackingError)
+    const trackingNumber = carrier === UNTRACKED_LETTER ? null : data.trackingNumber?.trim() || null
 
     const [shipment] = await db.insert(marketplaceShipments).values({ marketplaceOrderId: data.id, carrier, trackingNumber }).returning()
     await db
@@ -1901,6 +1909,8 @@ export const adminSendMarketplaceShipmentTest = createServerFn({ method: 'POST' 
   )
   .handler(async ({ data }) => {
     await assertAdmin()
+    const shipTrackingError = shipmentTrackingError(data.carrier, data.trackingNumber)
+    if (shipTrackingError) throw new Error(shipTrackingError)
     const db = getDb()
 
     const [order] = await db.select().from(marketplaceOrders).where(eq(marketplaceOrders.id, data.id)).limit(1)
@@ -1929,7 +1939,7 @@ export const adminSendMarketplaceShipmentTest = createServerFn({ method: 'POST' 
       state: order.state,
       zip: order.zip,
       carrier: data.carrier || null,
-      trackingNumber: data.trackingNumber?.trim() || null,
+      trackingNumber: data.carrier === UNTRACKED_LETTER ? null : data.trackingNumber?.trim() || null,
       isFinalShipment,
       items: data.items.map((line) => {
         const item = itemById.get(line.marketplaceOrderItemId)
