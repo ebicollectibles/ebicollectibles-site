@@ -59,7 +59,7 @@ interface Item {
 const KANTO = ['Bulbasaur', 'Charmander', 'Squirtle']
 
 const ITEMS: Item[] = [
-  // Starbucks China product poster "740ml醇钛吸管杯配洞洞造型底垫" (© 2026 Starbucks Coffee Company).
+  // Starbucks China product poster "740ml醇钛吸管杯配洞洞造型底垫" (© 2026 Starbucks Coffee Company). Image: un-watermarked 1080x1350 copy of the poster, cropped below the taglines.
   {
     id: 'titanium-straw-cup',
     category: 'Drinkware',
@@ -73,8 +73,15 @@ const ITEMS: Item[] = [
     comesWith: 'the yellow base',
     release: 'December 1',
     desc: 'The largest piece (740ml醇钛吸管杯配洞洞造型底垫) has a champagne gold pure titanium body with a fine crystal texture, Pikachu and Eevee on the front and a yellow handle. Its lid works both ways, for sipping or with the straw, and it sits in a yellow base fitted with metal Bulbasaur, Charmander and Squirtle pins and a Poké Ball.',
+    image: {
+      file: 'merch-titanium-straw-cup-740ml-v1',
+      w: 1080,
+      h: 970,
+      alt: 'Starbucks China Pokémon 740 ml champagne gold titanium straw cup with Pikachu and Eevee, a yellow handle and a yellow base with metal Bulbasaur, Charmander and Squirtle pins',
+      caption: 'The 740 ml titanium straw cup in its yellow base. Image: Starbucks China.',
+    },
   },
-  // Starbucks China product poster "335ml小巧醇钛杯配钛金属挂饰".
+  // Starbucks China product poster "335ml小巧醇钛杯配钛金属挂饰". Image: un-watermarked 1080x1350 copy, cropped below the taglines.
   {
     id: 'titanium-cup',
     category: 'Drinkware',
@@ -88,6 +95,13 @@ const ITEMS: Item[] = [
     comesWith: 'the titanium Pikachu charm',
     release: 'December 1',
     desc: 'A compact titanium cup (335ml小巧醇钛杯配钛金属挂饰) with gold flecks through its all-titanium body and Pikachu in different poses all over it. It comes with a titanium Pikachu charm that works as a bag charm or a bracelet.',
+    image: {
+      file: 'merch-titanium-cup-335ml-v1',
+      w: 1080,
+      h: 972,
+      alt: 'Starbucks China Pokémon 335 ml gold-flecked titanium cup covered in small Pikachu, with its gold titanium Pikachu charm',
+      caption: 'The 335 ml titanium cup and its Pikachu charm. Image: Starbucks China.',
+    },
   },
   // Starbucks China product poster "400ml皮卡丘造型马克杯配磁吸发光装饰杯盖".
   {
@@ -125,7 +139,7 @@ const ITEMS: Item[] = [
       caption: 'The 370 ml milk-bottle tumbler and its star charm. Image: Starbucks China.',
     },
   },
-  // Starbucks China product poster "300ml芝星萌友小巧不锈钢保温杯".
+  // Starbucks China product poster "300ml芝星萌友小巧不锈钢保温杯". Image: un-watermarked 1080x1350 copy of the poster.
   {
     id: 'mini-tumbler',
     category: 'Drinkware',
@@ -138,6 +152,13 @@ const ITEMS: Item[] = [
     features: ['Lightning-tail topper that swings side to side', 'Cheese yellow body', '316 stainless steel liner'],
     release: 'December 1',
     desc: 'The smallest piece (300ml芝星萌友小巧不锈钢保温杯), a new compact shape in cheese yellow stainless steel with Pikachu on the body, a lightning-tail topper on the lid that swings from side to side, and a carry loop. It has a 316 stainless steel liner for hot drinks on the go.',
+    image: {
+      file: 'merch-pikachu-mini-tumbler-300ml-v1',
+      w: 1080,
+      h: 1350,
+      alt: 'Starbucks China Pokémon 300 ml cheese yellow mini tumbler with Pikachu on the body, a lightning-tail topper on the lid and a carry loop',
+      caption: 'The 300 ml mini tumbler with its lightning-tail topper. Image: Starbucks China.',
+    },
   },
   // Starbucks China product poster "405ml芝星萌友马克杯配杯垫" (owner's copy, shown).
   {
@@ -160,7 +181,7 @@ const ITEMS: Item[] = [
       caption: 'The 405 ml mug on its Poké Ball coaster, with the hidden Pikachu in the close-up. Image: Starbucks China.',
     },
   },
-  // Starbucks China product poster "470ml不锈钢保温杯配迷你杯型挂件".
+  // Starbucks China product poster "470ml不锈钢保温杯配迷你杯型挂件". Image: un-watermarked 1080x1350 copy of the poster.
   {
     id: 'twin-bottle',
     category: 'Drinkware',
@@ -174,8 +195,15 @@ const ITEMS: Item[] = [
     comesWith: 'the mini bottle and the rope strap',
     release: 'December 1',
     desc: 'A white stainless steel bottle (470ml不锈钢保温杯配迷你杯型挂件) in a new rounded milk-bottle shape, with Squirtle, Charmander and Bulbasaur over a star in 3D gold outline. A matching mini bottle clips on as a charm and seals to hold small things; both have 316 stainless steel liners. The soft rope strap carries the bottle or a phone and has detachable metal Charmander, Bulbasaur and Squirtle tags.',
+    image: {
+      file: 'merch-kanto-bottle-470ml-v1',
+      w: 1080,
+      h: 1350,
+      alt: 'Starbucks China Pokémon 470 ml white stainless steel bottle with Squirtle, Charmander and Bulbasaur, its matching mini bottle and the rope strap with metal Kanto starter tags',
+      caption: 'The 470 ml bottle, its mini bottle and the rope strap. Image: Starbucks China.',
+    },
   },
-  // Starbucks China product poster "620ml不锈钢吸管杯配多面毛绒小包".
+  // Starbucks China product poster "620ml不锈钢吸管杯配多面毛绒小包". Image: un-watermarked 1080x1350 copy of the poster.
   {
     id: 'straw-cup-pouch',
     category: 'Drinkware',
@@ -189,6 +217,13 @@ const ITEMS: Item[] = [
     comesWith: 'the plush pouch',
     release: 'December 1',
     desc: 'A three-colour stainless steel straw cup (620ml不锈钢吸管杯配多面毛绒小包) with Charmander, Squirtle and Bulbasaur in gold outline and a Poké Ball straw cap tied to the lid so it does not get lost. The plush pouch flips between three faces, Charmander, Squirtle and Bulbasaur, and has an inner divider and a strap for carrying.',
+    image: {
+      file: 'merch-kanto-straw-cup-pouch-620ml-v1',
+      w: 1080,
+      h: 1350,
+      alt: 'Starbucks China Pokémon 620 ml three-colour stainless steel straw cup with Charmander, Squirtle and Bulbasaur and a Poké Ball straw cap, in front of the plush pouch showing Charmander',
+      caption: 'The 620 ml straw cup and its plush pouch. Image: Starbucks China.',
+    },
   },
   // Starbucks China product poster "510ml芝星萌友不锈钢桌面杯配发光镜挂饰".
   {

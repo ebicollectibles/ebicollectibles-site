@@ -940,3 +940,20 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - Competitors (essential-japan x3, toy-people, juksy, buyma, 163): list the 9 wave-1 pieces with prices; none has the Cup Buddies, a
   table, the hidden-Pikachu detail or a FAQ. No new official wave, date or category found.
 - tsc, vitest (276) and vite build pass. Not committed.
+
+## Draft: starbucks-china-pokemon-collaboration-merch, hoodies/spoon/photo hunt (2026-12-12, owner: "Hoodies ... same with spoon, get their official images")
+- Added 5 drinkware photos (ITEMS image fields): 740 ml, 335 ml, 300 ml, 470 ml, 620 ml, as merch-*-v1.webp. Source: un-watermarked 1080x1350
+  copies of Starbucks China's own posters (Starbucks | Pokémon lockup, © 2026 Starbucks Coffee Company line), embedded full size in a
+  Singapore deals site's article (moneydigest.sg/wp-content/uploads/2026/11/<FB-style id>_n.jpg). 740 and 335 cropped below the taglines
+  so the "全球首次宝可梦联名钛杯" line is not shown. Slightly soft (social-media copies); swap for originals if Starbucks China's arrive.
+- Still no photo: 400 ml light-up mug (only copies: a 1272px square crop with an erased mark, and rednote/ESSENTIAL JAPAN-watermarked ones,
+  not used) and 510 ml desk tumbler (none found).
+- Hoodies: NO official image or official text found. The only clean photo (yellow and black zip hoodies on models, 1080x770, same site, file
+  04-pikachu-hoodies-1.jpg) has no logo/© line, is cropped at the top, and that site's sister file 02-pikachu-mug.jpg shows an erased
+  watermark, so not used. Names 芝士黄拉链卫衣 / 炫酷黑拉链卫衣 and sizes M/L are media-only; hoodie entry left as it was.
+- Spoons: no official source. Media say from Dec 18, 3 designs (Snorlax, Psyduck, Slowpoke), with designated food/drink combos; the poster copy
+  sits on 163.com's image host, which refuses outside requests (hotlink block; not worked around). No ITEMS entry added.
+- Starbucks China Weibo posts can be read via sina.cn mirrors (sina.cn/weibo|news/detail/<mid>.html; uid 001TRdyF images on wx*.sinaimg.cn):
+  found Nov 30 (delivery lenticular cards) and Dec 3 (gift packs). No hoodie or spoon post found by search. toy-people blocks fetches (Cloudflare
+  challenge), not bypassed; supreme007 text readable, its images are 163.com hotlinks.
+- tsc, vitest (276) and vite build pass. Not committed.
