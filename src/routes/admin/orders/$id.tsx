@@ -1273,7 +1273,7 @@ function AdminOrderDetail() {
               <input
                 value={trackingInput}
                 onChange={(e) => setTrackingInput(e.target.value)}
-                placeholder="Tracking number (optional)"
+                placeholder="Tracking number (blank = untracked envelope)"
                 style={{ flex: 1, minWidth: 160, border: '1px solid #cfd4da', borderRadius: 2, padding: '5px 8px', fontSize: 12 }}
               />
               <button

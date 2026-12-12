@@ -1063,6 +1063,18 @@ export async function sendNotifyMeAlertEmail(data: NotifyMeAlertData): Promise<E
 // carrier), with a small "Track package" button under it. Used instead of a
 // full-width button, which repeated what the tracking number already says.
 function shipmentCardHtml(carrier: string | null, trackingNumber: string | null, trackingUrl: string | null, orderUrl: string | null): string {
+  // No tracking number: an untracked letter (e.g. a single card in a plain
+  // envelope). Say that plainly instead of an empty "Tracking" box.
+  if (!trackingNumber) {
+    const via = carrier && carrier !== 'Other' ? `${escapeHtml(carrier)} letter mail` : 'letter mail'
+    const orderButton = orderUrl
+      ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:16px;"><tr><td bgcolor="${INK}" style="background:${INK};border-radius:3px;"><a href="${orderUrl}" style="display:inline-block;padding:10px 18px;white-space:nowrap;${BODY_FONT}font-size:13px;font-weight:700;color:#ffffff;text-decoration:none;">View order details &rarr;</a></td></tr></table>`
+      : ''
+    return section(
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${BORDER};border-radius:6px;"><tr><td style="padding:18px 20px;">${monoLabel('Mailed by letter')}<p style="${BODY_FONT}font-size:14px;line-height:1.6;color:${INK};margin:8px 0 0;">Your order was mailed in a plain envelope by ${via}. Letter mail has no tracking number.</p>${orderButton}</td></tr></table>`,
+      24,
+    )
+  }
   // "Track package" opens the carrier's own tracking page; the site's order
   // page is the quieter link under it (or the button, if there's no carrier link).
   const buttonUrl = trackingUrl ?? orderUrl
@@ -1152,7 +1164,7 @@ export async function sendShipmentEmail(order: ShipmentEmailData): Promise<Email
   const text = [
     heading,
     `${intro} Includes: ${itemsLine}.`,
-    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : null,
+    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : `Mailed in a plain envelope by ${order.carrier && order.carrier !== 'Other' ? `${order.carrier} ` : ''}letter mail. Letter mail has no tracking number.`,
     trackingUrl ?? null,
     '',
     address ? `Ship to:\n${address.replace(/<br>/g, '\n')}` : null,
@@ -1261,7 +1273,7 @@ export async function sendMarketplaceShipmentEmail(order: MarketplaceShipmentEma
   const text = [
     heading,
     `Includes: ${itemsLine}.`,
-    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : null,
+    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : `Mailed in a plain envelope by ${order.carrier && order.carrier !== 'Other' ? `${order.carrier} ` : ''}letter mail. Letter mail has no tracking number.`,
     trackingUrl ?? null,
     '',
     address ? `Ship to:\n${address.replace(/<br>/g, '\n')}` : null,
