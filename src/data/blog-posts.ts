@@ -681,7 +681,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'Pokémon and Starbucks China bring cups, tumblers and mugs with Pikachu, Snorlax, Eevee, Psyduck, Slowpoke and the Kanto starters to mainland China, plus plush card holders and magnets.',
     seoTitle: 'Starbucks China Pokémon Collab: Cups, Tumblers, Mugs and Merch',
     seoDescription:
-      'The full Starbucks China Pokémon range: Pikachu light-up mug, titanium tumblers, Snorlax and Psyduck cups, card holders and more, with sizes.',
+      'All 13 Starbucks China Pokémon cups, tumblers and mugs, 300 to 740 ml: Pikachu light-up mug, titanium cups, Snorlax and Psyduck cups, plus card holders.',
     tag: 'News',
     date: '2026-12-11',
     heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-collaboration-merch-hero-v1.webp`,

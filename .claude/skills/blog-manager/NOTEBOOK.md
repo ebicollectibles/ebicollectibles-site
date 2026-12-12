@@ -921,3 +921,22 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   May 15 to Jul 14, one per person). Official Pokédex 0327: 每一只身上的斑点花纹都不同, 1.1 m, 5.0 kg, 斑点熊猫宝可梦.
 - Next: owner sends the official source (Pokémon Center mini program / Weibo / Tmall listing, or the poster file itself) and the post can
   be written (slug spinda-mass-outbreak-blind-box-release-news). Research files in scratchpad spinda/post/dl.
+
+## Draft upgrade: starbucks-china-pokemon-collaboration-merch (2026-12-12, owner: "shore up the starbucks pokemon cups one, keep it expandable for other starbucks stuff that's part of that collab")
+- Still DRAFT. Route rebuilt data-driven: one typed `ITEMS` array (id, category Drinkware/Accessories/Apparel/Cards/Food and drinks/Other,
+  optional group, zh, en, ml/size, material, pokemon, features, comesWith, designs, release, summary, desc, image, link; source in a
+  code comment). Sections, the lineup table (now all categories, grouped), photos, at-a-glance numbers, dateline counts, the buying
+  checklist and the count/size/titanium/Pokémon FAQs all compute from it. **To add a product: one ITEMS entry.** Empty categories/groups
+  do not render. Cup Buddies share one image (rendered once after the last item using it).
+- Re-read every poster (wave-1 posters via the watermarked copies, reading only; owner's 405/370 originals). Added: 740 ml yellow handle and
+  crystal texture; 316 liners on the 300/370/470 (both bottles)/510 (not stated for 620, so not claimed); 300 ml new compact shape;
+  510 ml mirror clips on a bag, "holiday red cup" charm; 405 ml coaster stops sliding; 470 ml new milk-bottle shape. Removed: "ceramic"
+  (no poster says it), 335 ml "star handle" (poster names no shape), delivery bags line (no official source), art detail.
+  New FAQ: hidden Pikachu mug. SEO description now "All 13 ... 300 to 740 ml". Dateline Dec 12.
+- Photos: the 7 missing drinkware photos still missing. Official channels: starbucks.com.cn (no collab content, dynamic), Weibo API
+  probe refused by the permission classifier (not retried by other means), WeChat/Sogou empty, Tmall/Xiaohongshu login walls (not tried
+  around), pokemon.cn nothing. Only copies found are essential-japan's, watermarked "ESSENTIAL JAPAN": not used.
+- Owner's shelf photo (81d1fa8a = earlier 4ced8750): no official source found, so kept out, and the stainless Pikachu cup stays out.
+- Competitors (essential-japan x3, toy-people, juksy, buyma, 163): list the 9 wave-1 pieces with prices; none has the Cup Buddies, a
+  table, the hidden-Pikachu detail or a FAQ. No new official wave, date or category found.
+- tsc, vitest (276) and vite build pass. Not committed.
