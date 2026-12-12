@@ -11,7 +11,7 @@ export const CARRIER_LABELS: Record<Carrier, string> = {
   FedEx: 'FedEx',
   DHL: 'DHL',
   Other: 'Other',
-  [UNTRACKED_LETTER]: 'USPS letter (no tracking)',
+  [UNTRACKED_LETTER]: 'USPS First-Class Mail envelope (no tracking)',
 }
 
 const CARRIER_TRACKING_URL: Partial<Record<Carrier, (trackingNumber: string) => string>> = {
@@ -29,10 +29,10 @@ export function carrierTrackingUrl(carrier: string | null | undefined, trackingN
 // What's wrong with a shipment's carrier + tracking pair, or null if it's
 // fine. Used by the admin ship forms (to disable the button) and the server
 // (to refuse it), so a shipment can't go out with a blank tracking number
-// unless "USPS letter (no tracking)" was chosen on purpose.
+// unless "USPS First-Class Mail envelope (no tracking)" was chosen on purpose.
 export function shipmentTrackingError(carrier: string | null | undefined, trackingNumber: string | null | undefined): string | null {
   if (!carrier) return 'Choose a shipping method.'
   if (carrier === UNTRACKED_LETTER) return null
-  if (!trackingNumber || !trackingNumber.trim()) return 'Enter a tracking number, or choose USPS letter (no tracking).'
+  if (!trackingNumber || !trackingNumber.trim()) return 'Enter a tracking number, or choose USPS First-Class Mail envelope (no tracking).'
   return null
 }

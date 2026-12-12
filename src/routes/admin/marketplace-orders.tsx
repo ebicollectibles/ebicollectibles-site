@@ -454,7 +454,7 @@ function MarketplaceOrdersPage() {
                             <input
                               value={trackingInput}
                               onChange={(e) => setTrackingInput(e.target.value)}
-                              placeholder={carrierInput === UNTRACKED_LETTER ? 'No tracking for letter mail' : 'Tracking number'}
+                              placeholder={carrierInput === UNTRACKED_LETTER ? 'No tracking for a First-Class Mail envelope' : 'Tracking number'}
                 disabled={carrierInput === UNTRACKED_LETTER}
                               style={{ flex: 1, minWidth: 160, border: '1px solid #cfd4da', borderRadius: 2, padding: '5px 8px', fontSize: 12 }}
                             />

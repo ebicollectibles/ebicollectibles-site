@@ -1062,12 +1062,12 @@ export async function sendNotifyMeAlertEmail(data: NotifyMeAlertData): Promise<E
 // One tidy card for a shipment: carrier and tracking number (linked to the
 // carrier), with a small "Track package" button under it. Used instead of a
 // full-width button, which repeated what the tracking number already says.
-// "USPS letter mail" for the USPS / USPS Letter choices, plain "letter mail"
+// "USPS First-Class Mail" for the USPS / USPS Letter choices, plain "mail"
 // otherwise. Only used for shipments with no tracking number.
 function letterMailVia(carrier: string | null): string {
-  if (carrier === 'USPS' || carrier === 'USPS Letter') return 'USPS letter mail'
-  if (carrier && carrier !== 'Other') return `${escapeHtml(carrier)} letter mail`
-  return 'letter mail'
+  if (carrier === 'USPS' || carrier === 'USPS Letter') return 'USPS First-Class Mail'
+  if (carrier && carrier !== 'Other') return `${escapeHtml(carrier)} mail`
+  return 'mail'
 }
 
 function shipmentCardHtml(carrier: string | null, trackingNumber: string | null, trackingUrl: string | null, orderUrl: string | null): string {
@@ -1079,7 +1079,7 @@ function shipmentCardHtml(carrier: string | null, trackingNumber: string | null,
       ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:16px;"><tr><td bgcolor="${INK}" style="background:${INK};border-radius:3px;"><a href="${orderUrl}" style="display:inline-block;padding:10px 18px;white-space:nowrap;${BODY_FONT}font-size:13px;font-weight:700;color:#ffffff;text-decoration:none;">View order details &rarr;</a></td></tr></table>`
       : ''
     return section(
-      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${BORDER};border-radius:6px;"><tr><td style="padding:18px 20px;">${monoLabel('Mailed by letter')}<p style="${BODY_FONT}font-size:14px;line-height:1.6;color:${INK};margin:8px 0 0;">Your order is on its way in an envelope by ${via}. Letter mail doesn't come with tracking, so you won't see updates along the way.</p><p style="${BODY_FONT}font-size:14px;line-height:1.6;color:${INK};margin:10px 0 0;">If it hasn't arrived after 10 business days, check in with us at <a href="mailto:eastblueinternational@gmail.com" style="color:${INK};">eastblueinternational@gmail.com</a> and we're happy to help.</p>${orderButton}</td></tr></table>`,
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${BORDER};border-radius:6px;"><tr><td style="padding:18px 20px;">${monoLabel('Mailed in an envelope')}<p style="${BODY_FONT}font-size:14px;line-height:1.6;color:${INK};margin:8px 0 0;">Your order is on its way in an envelope by ${via}, which doesn't come with tracking, so you won't see updates along the way.</p><p style="${BODY_FONT}font-size:14px;line-height:1.6;color:${INK};margin:10px 0 0;">If it hasn't arrived after 10 business days, check in with us at <a href="mailto:eastblueinternational@gmail.com" style="color:${INK};">eastblueinternational@gmail.com</a> and we're happy to help.</p>${orderButton}</td></tr></table>`,
       24,
     )
   }
@@ -1172,7 +1172,7 @@ export async function sendShipmentEmail(order: ShipmentEmailData): Promise<Email
   const text = [
     heading,
     `${intro} Includes: ${itemsLine}.`,
-    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : `Your order is on its way in an envelope by ${letterMailVia(order.carrier)}. Letter mail doesn't come with tracking, so you won't see updates along the way. If it hasn't arrived after 10 business days, check in with us at eastblueinternational@gmail.com and we're happy to help.`,
+    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : `Your order is on its way in an envelope by ${letterMailVia(order.carrier)}, which doesn't come with tracking, so you won't see updates along the way. If it hasn't arrived after 10 business days, check in with us at eastblueinternational@gmail.com and we're happy to help.`,
     trackingUrl ?? null,
     '',
     address ? `Ship to:\n${address.replace(/<br>/g, '\n')}` : null,
@@ -1281,7 +1281,7 @@ export async function sendMarketplaceShipmentEmail(order: MarketplaceShipmentEma
   const text = [
     heading,
     `Includes: ${itemsLine}.`,
-    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : `Your order is on its way in an envelope by ${letterMailVia(order.carrier)}. Letter mail doesn't come with tracking, so you won't see updates along the way. If it hasn't arrived after 10 business days, check in with us at eastblueinternational@gmail.com and we're happy to help.`,
+    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : `Your order is on its way in an envelope by ${letterMailVia(order.carrier)}, which doesn't come with tracking, so you won't see updates along the way. If it hasn't arrived after 10 business days, check in with us at eastblueinternational@gmail.com and we're happy to help.`,
     trackingUrl ?? null,
     '',
     address ? `Ship to:\n${address.replace(/<br>/g, '\n')}` : null,

@@ -167,7 +167,7 @@ export function OrderDetail({ order, view, banner }: { order: OrderDetailView | 
                 <div key={s.id}>
                   <div style={{ fontSize: 13.5, color: '#131b28' }}>
                     <span style={{ fontWeight: 700 }}>{s.carrier === 'USPS Letter' ? 'USPS' : s.carrier || 'Package'}</span>
-                    {!s.trackingNumber && ' — letter mail, no tracking'}
+                    {!s.trackingNumber && (s.carrier === 'USPS Letter' || s.carrier === 'USPS' ? ' First-Class Mail, no tracking' : ' — no tracking')}
                     {s.trackingNumber &&
                       (url ? (
                         <>
