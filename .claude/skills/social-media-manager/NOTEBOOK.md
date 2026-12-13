@@ -128,6 +128,13 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-13 · Owner: "Gholdengo ex is all bro, Maushold should be that
+  chase." Gholdengo is everywhere, so it doesn't feel rare to collectors even
+  though it's a Chinese-only Ultra Rare. Pick the card collectors actually
+  chase, not the highest rarity on paper; ask the owner when unsure. Swapped
+  12/14 09:00 (IG + YT) to the Maushold ex Special Art Rare (Reward Round
+  158/129).
+
 - 2026-12-13 · Owner: no footage for now, do what you can; asked about AI
   hands (I can't generate video; would need AI labels and breaks the no-AI
   rule, owner did not lift it). Built revealDeck() in render-hype.js, the
