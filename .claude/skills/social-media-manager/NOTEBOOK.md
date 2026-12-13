@@ -60,6 +60,7 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 12/13 | Chinese Exclusive Q&A series, same layout, new card each post (Umbreon, Gengar, Arcanine ex) vs Sylveon 92 | IG views and skip at 24h; does a repeated template hold up when the card is new? | 12/14 review | |
 | 12/12 | Q&A on a FRESH topic with a big hook frame first (no chat bubble on frame 1): Gold Pikachu 03:00 PT, Starbucks cards 09:00 PT, IG + YT | IG views and skip rate at 24h vs 6 to 7 for the repeat-topic Q&As and 28 to 141 for slideshows | 12/13 review | |
 | 12/10 | Q&A back-and-forth Reel (slower, word-timed, original lofi) vs slideshow Reels (slim or jumbo 136, best 141) | IG Reel views at 24h: slim Q&A 12/10 09:00, Gem myths Q&A 12/10 18:00, Sylveon exclusive Q&A 12/11 03:00 | 12/11 and 12/12 reviews | 12/11 review: FLOP so far. Slim Q&A IG 7 views (86% skip), Gem myths Q&A IG 6 views (83% skip) vs 28 to 141 for the slideshow Reels (70 to 73% skip). Sylveon Q&A and all 3 Q&A Shorts not synced yet. Both flops reused topics and art posted 5 to 9 days earlier, so format vs repeat is not separated yet. |
 | 12/5 | Edu odds Reel (Psyduck ladder 12/4 18:00, slim or jumbo, POV) vs hype Reel (Black Bolt 117) | IG Reel views at 24h | 12/6 review | Mixed: slim or jumbo 135 and POV 86 beat Black Bolt 118 and 45, but Psyduck odds got 28. A clear question hook ("Slim or jumbo?", "POV") wins either way. |
@@ -89,6 +90,19 @@ tournament-legal, Simplified vs Traditional and guaranteed-hits posts);
 guides); Chinese Exclusive of the day with a question hook.
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-12 · Daily review. The fresh-topic Q&A WORKS: Sylveon Chinese
+  Exclusive Q&A Reel got 92 IG views, reach 84, 58% skip (the lowest skip
+  rate we've had; slideshow winners were 70 to 73%). Same format on reused
+  topics: slim 12 views (92% skip), Gem myths 9 (78%). So the topic being
+  new to our feed matters more than the format. Doubling down with a
+  "Chinese Exclusive" series in the exact Sylveon layout (exclDeck() in
+  render-hype.js): Umbreon (Gem Vol. 2) 12/12 18:00, Gengar (Gem Vol. 3)
+  12/13 03:00, Arcanine ex (Fearless Terastal 155/130) 12/13 09:00, IG + YT.
+  Skip the Collect 151 SARs (Alakazam ex, Zapdos ex, Mew ex): their art is
+  also in English. Card art from the R2 CDN is only 300x419; it still worked
+  for Sylveon. YouTube numbers in Metricool look broken (most Shorts show 1
+  to 3 views over the window), so judge on IG until that is checked.
 
 - 2026-12-11 · Daily review. The first two Q&A Reels got 6 and 7 IG views with
   83 to 86% skip, the worst Reels yet. Both repeated a topic and art we had
