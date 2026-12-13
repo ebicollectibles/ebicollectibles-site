@@ -1007,3 +1007,7 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   trivia in posts (rollout/wave chronology, notice dates, restock/pre-order mechanics, order-cancellation rules, store-by-store
   channel detail, box dimensions, JAN codes). One simple release line; spend the words on the Pokémon, the designs, the chase and
   what makes it collectible. Applied to the Dec 11 roundup (rollout history, restock FAQ and store mechanics cut).
+- 2026-12-13 owner: write merch news with "Adley Kinsman's method mixed with reporting" (playbook in the social-media-manager
+  NOTEBOOK.md; never name her). Blog version: hook = curiosity gap + emotion (pair two things that don't go together); every
+  paragraph earns the next (cut where a fan would stop); best payoff late, tease it early; give readers something to comment on
+  or send a friend; entertain first, shop CTA last and short; reporting spine stays (official facts, no hype). First used: Spinda.
