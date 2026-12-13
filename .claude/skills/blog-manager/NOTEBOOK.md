@@ -1029,3 +1029,20 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - tsc, vitest (276), vite build pass. Not committed by this session (an earlier commit 8f5cc072 already holds the new images).
 
 - 2026-12-13 Owner rule: do not describe products from looking at photos (poses, faces, colours of accessories, counts, positions, relative sizes). Machine vision gets it wrong. Captions and alt text stay neutral ("A Spinda plush, cropped from Pokémon China's official photo"); state only what official text says. Applied to the Spinda Mass Outbreak draft.
+
+## Draft: pokemon-30th-anniversary-fridge-magnets-china (2026-12-13, coordinator request; draft only, not committed)
+- DRAFT (no blog_post_status row), tag 'New release', date 2026-12-13. Release-news structure (Spinda/Pikachu keychain): key facts, TOC,
+  batch table, Pikachu Collection, official photo gallery, Ghost online-only section, sticker series + table, where to buy, Black and White
+  puzzle magnets (pokemon.cn/tcg/product/23021, a different random TCG product), FAQ 11, Our take, email CTA (source blog-<slug>).
+- Official source: Pokémon China Weibo via sina.cn mirrors (mids in the route's source comment). Name 宝可梦冰箱贴 30周年系列 (Aug 26, Dec 9
+  posts). Batches since Oct: Bug Oct 2, Psychic Oct 9, Ghost Oct 16 (online pre-order only, Tmall flagship, 6 per user, 1 per design, up
+  to 360 days to ship; notice Oct 14), Dark Oct 23, Normal Oct 30, Ice Nov 6, Dragon Nov 13, Fairy Nov 20, Mega Evolution & Primal
+  Reversion Nov 27, Gigantamax & Eternamax Dec 4 (all pre-order), Pikachu Collection Dec 11. Stickers: Jun 19 Rock/Fighting/Steel ("after
+  the fridge magnets"), Oct 9 Psychic/Bug/Poison, Nov 6 Ghost/Normal/Dark, Nov 27 Ice/Dragon/Fairy; 18 stickers per person per day.
+- NOT official (fan/reseller only, left out): May 22 launch with Rock/Fighting/Steel and 64/45/40 designs, Jun 26 Electric/Flying/Ground,
+  Aug 28 Water, Sep 4 Fire, whole-Pokédex (1025) target, "not blind box", metal material, all prices. sina.cn's account list only reaches
+  back to Sep 23; m.weibo.cn is behind the visitor wall (not bypassed). Charizard etc. not named: no official text names them.
+- Images: 9 official batch photos 800x800 native, 5 card panels (485 to 1010 wide, no prices). Banner hero-v1: three Pikachu magnets cut
+  from the 800px Dec 9 photo after a 4x anime-ESRGAN upscale (sources small: ~270 px wide per magnet). Scripts: scratchpad magnet/.
+- Spotted: the Dec 11 roundup draft says the Pikachu magnets "cap off" the whole series and counts "nine" designs from the image; neither
+  is official text (owner's no-describing-images rule). Not edited.

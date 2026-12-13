@@ -128,7 +128,7 @@ const CHANNELS = [
 const FAQ = [
   {
     q: 'What did Pokémon China release on December 11, 2026?',
-    a: 'Four lines: the Pokémon 30th fridge magnets Pikachu collection (nine Pikachu designs on the official card), new items for the Pokémon Center Christmas Preparation line (Pikachu in a sleigh pulled by Clodsire, and five small Christmas Pikachu figures), wave 2 of the Pokémon scene figure blind box, A Brand New Journey (Sinnoh, Unova and Kalos starter dioramas), and the Spinda Mass Outbreak series. They went on sale at 10:00 China time.',
+    a: 'Four lines: the Pokémon 30th fridge magnets Pikachu collection, new items for the Pokémon Center Christmas Preparation line (Pikachu in a sleigh pulled by Clodsire, and five small Christmas Pikachu figures), wave 2 of the Pokémon scene figure blind box, A Brand New Journey (Sinnoh, Unova and Kalos starter dioramas), and the Spinda Mass Outbreak series. They went on sale at 10:00 China time.',
   },
   {
     q: 'Which Pokémon pulls Pikachu’s sleigh?',
@@ -152,7 +152,7 @@ const FAQ = [
   },
   {
     q: 'How many Pikachu 30th fridge magnets are there?',
-    a: 'Pokémon China’s products card shows nine Pikachu designs, each a red “30” with a Poké Ball for the 0. It has not said whether that is the whole collection, how big they are or whether they are sold singly or blind.',
+    a: 'Pokémon China has not said how many designs the Pikachu collection has, how big they are or whether they are sold singly or blind.',
   },
   {
     q: 'Where are the December 11 products sold?',
@@ -360,21 +360,19 @@ function PokemonChinaDec11Post() {
         <p>
           The headline of the week. Pokémon China’s post opens with it: “30周年，皮卡丘集合大登场！”, the Pikachu collection
           arriving for the 30th anniversary. The product is the Pokémon 30th fridge magnet Pikachu collection (
-          <Zh>宝可梦30周年冰箱贴 皮卡丘集合</Zh>), under the Pokémon Center brand (<Zh>宝可梦中心</Zh>). Every design is the
-          anniversary “30”, a red 3 and a Poké Ball for the 0, with Pikachu climbing on it: two Pikachu cuddling, Pikachu winking,
-          Pikachu laughing, Pikachu stretched out along the top. The products card shows nine of them, and marks the panel with a
+          <Zh>宝可梦30周年冰箱贴 皮卡丘集合</Zh>), under the Pokémon Center brand (<Zh>宝可梦中心</Zh>). The products card marks the panel with a
           flagship store ribbon (<Zh>宝可梦官方旗舰店</Zh>).
         </p>
         <Photo
           name="magnets-panel"
-          alt="The Pokémon 30th fridge magnet Pikachu collection panel from Pokémon China's products card: nine Pikachu 30 magnet designs with the Pokémon Center logo"
+          alt="The Pokémon 30th fridge magnet Pikachu collection panel from Pokémon China's products card"
           w={490}
           h={470}
           max={440}
         />
         <p>
-          These cap off Pokémon China's whole 30th anniversary magnet series, and they are the ones most fans were waiting for:
-          nine takes on Pikachu, each built into a big red "30".
+          Pikachu joins a 30th anniversary magnet series that Pokémon China has been releasing type by type all year. Every batch so
+          far is in our <Link to="/blog/pokemon-30th-anniversary-fridge-magnets-china">Pokémon 30th fridge magnets guide</Link>.
         </p>
         <Photo
           name="pikachu-magnets"
@@ -576,7 +574,7 @@ function PokemonChinaDec11Post() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          The Pikachu magnets are the ones to watch: nine Pikachu, one big "30", and the natural finale to the series. Clodsire hauling Pikachu’s sleigh is the most charming
+          The Pikachu magnets are the ones to watch, since Pikachu now has a batch of its own in the 30th magnet series. Clodsire hauling Pikachu’s sleigh is the most charming
           plush of the season, and a Route 217 diorama is a lovely pickup for anyone who started in Sinnoh.
         </p>
       </BlogPostLayout>
