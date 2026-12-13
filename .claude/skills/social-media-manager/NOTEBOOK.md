@@ -91,6 +91,14 @@ guides); Chinese Exclusive of the day with a question hook.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-12 · Owner on the Umbreon Reel: "Phrasing can be more natural next
+  time" (the line "Its art is only printed in the Simplified Chinese
+  release"). Write on-screen text the way a collector talks: "Wait, can you
+  get this Gengar in English?" / "Nope. Only in Chinese." / "How come?" /
+  "This art was only ever printed on the Chinese card." No formal or
+  blog-definition wording on screen. exclDeck() now uses these lines; the
+  Gengar and Arcanine posts (IG + YT, 12/13) were re-cut and swapped in.
+
 - 2026-12-12 · Daily review. The fresh-topic Q&A WORKS: Sylveon Chinese
   Exclusive Q&A Reel got 92 IG views, reach 84, 58% skip (the lowest skip
   rate we've had; slideshow winners were 70 to 73%). Same format on reused
