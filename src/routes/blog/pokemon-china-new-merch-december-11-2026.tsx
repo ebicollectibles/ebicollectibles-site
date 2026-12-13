@@ -156,11 +156,7 @@ const FAQ = [
   },
   {
     q: 'Where are the December 11 products sold?',
-    a: 'At Pokémon’s official flagship store (宝可梦官方旗舰店), the official card dojos (宝可梦官方卡牌道馆) and the official pop-up stores (宝可梦官方快闪店&慢闪店) in China. Pokémon China says purchase limits, how items are sold and stock depend on each store, and that its card shows only some of the products.',
-  },
-  {
-    q: 'Will Pokémon China restock them?',
-    a: 'Pokémon China’s post says that if products sell out fast, more may be sold later or a pre-order may open. For the Christmas Preparation line it announced extra production on November 26, the day before the line opened in China.',
+    a: 'At Pokémon’s official flagship store (宝可梦官方旗舰店), the official card dojos (宝可梦官方卡牌道馆) and the official pop-up stores (宝可梦官方快闪店&慢闪店) in China.',
   },
   {
     q: 'Can I buy these products outside China?',
@@ -377,11 +373,8 @@ function PokemonChinaDec11Post() {
           max={440}
         />
         <p>
-          These close out a long run. Pokémon China has been releasing its 30th anniversary fridge magnets one type at a time
-          through the autumn: Bug-type designs on October 2, Psychic on October 9, Ghost on October 16, Dark on pre-order from
-          October 23, and a Mega Evolution and Primal Reversion wave on pre-order from November 27 to 29. Demand ran ahead of
-          supply: on October 14, Pokémon China moved the Ghost-type magnets to online pre-order only, saying production could not
-          keep up, and said it would consider more pre-orders for later waves.
+          These cap off Pokémon China's whole 30th anniversary magnet series, and they are the ones most fans were waiting for:
+          nine takes on Pikachu, each built into a big red "30".
         </p>
         <Photo
           name="pikachu-magnets"
@@ -401,9 +394,7 @@ function PokemonChinaDec11Post() {
         <p>
           Christmas Preparation (<Zh>圣诞准备</Zh>) is Pokémon Center’s holiday line for 2026, built on art of Pikachu helping get
           ready for Christmas. It is the same line Japan’s Pokémon Centers launched on October 24, 2026 as クリスマスじゅんびチュウ！,
-          and the China photos match the Japanese products. The line opened in China on November 27 with the Christmas tree
-          Pikachu plush, Pikachu mascot charms, a Tangrowth headband and sweater, a Stunfisk cardigan and a Pikachu hooded scarf.
-          Pokémon China announced extra production for the line on November 26, before it even launched.
+          and the China photos match the Japanese products.
         </p>
         <Photo
           name="christmas-panel"
@@ -529,10 +520,7 @@ function PokemonChinaDec11Post() {
 
         <h2 id="where-to-buy">Where they are sold</h2>
         <p>
-          Pokémon China’s post names three places to buy all four lines in China. Purchase limits, how items are sold and stock
-          depend on each store. If products sell out fast, Pokémon China says more may be sold later or a pre-order may open. It
-          also notes that unpaid or cancelled online orders go back into stock automatically, so a sold-out page can briefly show a
-          few units again.
+          All four lines are sold at Pokémon China's official stores:
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-channels" tabIndex={0}>
           <table className="data-table">
@@ -588,8 +576,7 @@ function PokemonChinaDec11Post() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          The Pikachu magnets are the ones to watch. After a whole autumn of type-by-type waves and a Ghost wave that went to
-          pre-order on demand, the Pikachu collection is the natural finale. Clodsire hauling Pikachu’s sleigh is the most charming
+          The Pikachu magnets are the ones to watch: nine Pikachu, one big "30", and the natural finale to the series. Clodsire hauling Pikachu’s sleigh is the most charming
           plush of the season, and a Route 217 diorama is a lovely pickup for anyone who started in Sinnoh.
         </p>
       </BlogPostLayout>

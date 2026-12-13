@@ -1003,3 +1003,7 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   magnet tucked behind. Magnet cut-out is from the 800px Weibo photo (about 270px wide, upscaled 3x): soft. Pill NEWS, label POKÉMON CHINA.
 - Links: Spinda draft (short section + bold link), pikachu-30th-plush-keychain, shanghai gold Pikachu, takara-tomy-china-30th (draft).
   CTA /new-and-upcoming + Chinese Pokémon Products. tsc, vitest (276), vite build pass (routeTree.gen.ts regenerated). Not rendered in dev.
+- 2026-12-13 owner feedback (tone): "some shit too technical, nobody cares, like rolled release dates". Rule: skip logistics and
+  trivia in posts (rollout/wave chronology, notice dates, restock/pre-order mechanics, order-cancellation rules, store-by-store
+  channel detail, box dimensions, JAN codes). One simple release line; spend the words on the Pokémon, the designs, the chase and
+  what makes it collectible. Applied to the Dec 11 roundup (rollout history, restock FAQ and store mechanics cut).
