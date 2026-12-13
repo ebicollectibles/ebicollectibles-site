@@ -89,6 +89,42 @@ tournament-legal, Simplified vs Traditional and guaranteed-hits posts);
 "This or that?" choice series ("Black Bolt or White Flare?", from the set
 guides); Chinese Exclusive of the day with a question hook.
 
+## Adley Kinsman playbook (research 2026-12-13, owner asked for a deep dive)
+
+Sources read: her Social Media Examiner interview (6-step formula), Jack Neel
+podcast transcript, Russell Brunson Show ep. 25 recap. Research only; never
+name her or these sources in posts.
+
+Her 6 steps: (1) hook that keeps 90% of viewers for 6 seconds (75% at 12s is a
+viral sign); (2) storyboard in reverse, "put it down, flip it and reverse it":
+start from the opening shot and ask "would you keep watching?" every 3s;
+(3) payoff in the last 3 to 10 seconds, not before; (4) design the comment
+section before the video (know what people should comment: agree, disagree,
+correct a detail, tag someone); (5) raise the stakes with location, props,
+wardrobe, casting; (6) split test variants before posting (now via IG Trial
+Reels, change only the hook).
+Hook "combo method": every hook needs a curiosity gap AND an emotion, usually by
+pairing two things that don't go together. "A confused brain will scroll. But
+a curious one will stick around." Max 2 or 3 elements on screen.
+Sharing: "Why would your mom share it?" Shares (private DMs) matter more than
+reposts. 60%+ of content should be top of funnel (entertain first, earn the
+right to sell). Build one simple, repeatable, scalable format (SRS).
+
+What it means for us (applied from 12/13):
+- Our Q&A gives the payoff in the first answer ("Probably not. Only in China")
+  at ~3s. Move the reveal to the end; each answer opens the next question.
+- Our first frames are text on a dark background with a small card: curiosity
+  but little emotion. Pair the card with something unexpected or high stakes
+  (real gold, a price, a hand holding it, "1 in 387 packs").
+- Comment prompts were generic ("comment yes or no"). Plan the target comment
+  per video (pick a side, name your favourite, correct us, tag the friend).
+- Use instagramData.type TRIAL_REEL to test 2 hooks of the same video on
+  non-followers before the main post.
+- Biggest gap: everything we post is a rendered slideshow. Her method leans on
+  real footage (hands, props, places). Ask the owner for short phone clips of
+  real cards and packs (no AI imagery, no stock).
+- Series candidate (SRS): "Ever seen this card?" (one card, curiosity, reveal).
+
 ## Lessons learned (newest first; read before building anything)
 
 - 2026-12-12 · Owner: the "Chinese" framing assumes viewers already know the
