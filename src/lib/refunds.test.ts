@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { commissionAfterRefunds, computeRefundable, customerRefundList, customerRefundReason, isCancellationRefund, parseRefundAmount, validatePartialRefund } from './refunds'
+import { commissionAfterRefunds, computeRefundable, customerRefundList, customerRefundReason, isCancellationRefund, isShippingRefund, parseRefundAmount, validatePartialRefund } from './refunds'
 
 describe('computeRefundable', () => {
   it('is the full card charge when nothing has been refunded', () => {
@@ -135,5 +135,16 @@ describe('commissionAfterRefunds', () => {
   })
   it('stays zero when there was no commission', () => {
     expect(commissionAfterRefunds(0, 100, 10)).toBe(0)
+  })
+})
+
+describe('isShippingRefund', () => {
+  it('matches a refund equal to the shipping charge', () => {
+    expect(isShippingRefund(10, 10)).toBe(true)
+    expect(isShippingRefund(1.99, 1.99)).toBe(true)
+  })
+  it('does not match other amounts or free shipping', () => {
+    expect(isShippingRefund(5, 10)).toBe(false)
+    expect(isShippingRefund(0, 0)).toBe(false)
   })
 })

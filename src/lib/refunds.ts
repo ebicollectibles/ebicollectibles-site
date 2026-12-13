@@ -64,6 +64,11 @@ export function validatePartialRefund(input: { amount: string; reason: string; r
   return { cents: parsed.cents, reason }
 }
 
+/** True when a refund is exactly the order's shipping charge, so the email can say the shipping was refunded. */
+export function isShippingRefund(refundAmount: number, shippingCost: number): boolean {
+  return shippingCost > 0 && toCents(refundAmount) === toCents(shippingCost)
+}
+
 export function centsToDollarString(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`
 }

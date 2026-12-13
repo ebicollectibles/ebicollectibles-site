@@ -607,6 +607,9 @@ export interface PartialRefundEmailData {
   email: string | null
   firstName: string | null
   amount: number
+  // True when the refund is exactly the order's shipping charge
+  // (isShippingRefund in lib/refunds.ts): the email then says so.
+  shippingRefund?: boolean
   // Already in its customer-facing form (customerRefundReason in
   // lib/refunds.ts). Null for a refund made in Square's dashboard with no
   // reason: the email then just leaves the reason out.
@@ -624,6 +627,9 @@ export async function sendPartialRefundEmail(data: PartialRefundEmailData): Prom
 
   const orderUrl = await orderViewUrl(data.orderId)
   const amount = formatMoney(data.amount)
+  const payTo = data.paymentMethodSummary ? 'card' : 'original payment method'
+  const what = data.shippingRefund ? `the ${amount} shipping on order #EBI-${data.orderNo}` : `part of order #EBI-${data.orderNo}`
+  const heading = data.shippingRefund ? "We've refunded your shipping" : `We've refunded ${amount}`
   const statementNote = 'It usually shows on your statement in 2–10 business days, depending on your bank.'
 
   const leadHtml = `
@@ -644,18 +650,18 @@ export async function sendPartialRefundEmail(data: PartialRefundEmailData): Prom
   `
 
   const html = emailShell({
-    badgeLabel: 'Partial refund',
+    badgeLabel: data.shippingRefund ? 'Shipping refund' : 'Partial refund',
     badgeColor: GREEN,
-    heading: `We've refunded ${amount}`,
-    intro: `${data.firstName ? `Hi ${escapeHtml(data.firstName)}, w` : 'W'}e've refunded part of order #EBI-${data.orderNo} to your ${data.paymentMethodSummary ? 'card' : 'original payment method'}.`,
+    heading,
+    intro: `${data.firstName ? `Hi ${escapeHtml(data.firstName)}, w` : 'W'}e've refunded ${what} to your ${payTo}.`,
     leadHtml,
     primaryButton: { label: 'View your order', url: orderUrl },
     bodyHtml,
   })
 
   const text = [
-    `We've refunded ${amount}`,
-    `${data.firstName ? `Hi ${data.firstName}, w` : 'W'}e've refunded part of order #EBI-${data.orderNo} to your ${data.paymentMethodSummary ? 'card' : 'original payment method'}.`,
+    heading,
+    `${data.firstName ? `Hi ${data.firstName}, w` : 'W'}e've refunded ${what} to your ${payTo}.`,
     '',
     data.reason ? `Reason: ${data.reason}` : null,
     data.paymentMethodSummary ? `Refunded to: ${data.paymentMethodSummary}` : null,
@@ -682,7 +688,7 @@ export async function sendPartialRefundEmail(data: PartialRefundEmailData): Prom
     body: JSON.stringify({
       from,
       to: data.email,
-      subject: `Partial refund — #EBI-${data.orderNo}`,
+      subject: data.shippingRefund ? `Shipping refunded: #EBI-${data.orderNo}` : `Partial refund — #EBI-${data.orderNo}`,
       html,
       text,
     }),
