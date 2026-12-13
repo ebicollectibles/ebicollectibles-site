@@ -26,18 +26,6 @@ const img = (name: string, v = 1) => `${SITE_URL}/assets/blog/spinda-mass-outbre
 //   charm point?, My Pokémon Party part); no matching Japanese series, so no Japanese specs are used.
 // Pose names below are descriptive: Pokémon Center China has not published names, sizes or a design count.
 
-// Every pose the official images show. Sizes are relative, since no official sizes have been published.
-const LINEUP = [
-  { pose: 'Big Spinda, arms out and smiling', type: 'Plush', size: 'Largest in the series', where: 'Products card and photo' },
-  { pose: 'Surprised Spinda with an open mouth', type: 'Plush', size: 'Medium', where: 'Products card and photo' },
-  { pose: 'Calm Spinda with a small smile', type: 'Plush', size: 'Medium', where: 'Products card and photo' },
-  { pose: 'Grinning Spinda showing its teeth', type: 'Plush', size: 'Medium', where: 'Photo' },
-  { pose: 'Standing Spinda on a ball chain (three spot patterns)', type: 'Plush charm', size: 'Small', where: 'Products card' },
-  { pose: 'Sitting Spinda on a ball chain', type: 'Plush charm', size: 'Small', where: 'Products card' },
-  { pose: 'Small Spinda with a hanging loop on its head', type: 'Small plush', size: 'Small', where: 'Photo, in many spot patterns' },
-  { pose: 'Green-spotted Spinda with a green bow', type: 'Small plush with a loop', size: 'Small', where: 'Photo' },
-]
-
 // Close-ups cropped at full size from Pokémon China's official photo. The green one is saved for its own section.
 const SPOTS = [
   { slug: 'spot-surprised', w: 260, name: 'The surprised one', look: 'Mouth open in a little “oh”, front and centre.' },
@@ -146,13 +134,6 @@ function SpindaMassOutbreakPost() {
       logo: { '@type': 'ImageObject', url: `${BLOG_SITE_URL}/assets/ebi-logo.jpg`, width: 240, height: 240 },
     },
   }
-  const lineupJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Pokémon Center China Spinda Mass Outbreak poses',
-    numberOfItems: LINEUP.length,
-    itemListElement: LINEUP.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: `${l.pose} (${l.type.toLowerCase()})` })),
-  }
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -163,7 +144,6 @@ function SpindaMassOutbreakPost() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(lineupJsonLd) }} />
       <BlogPostLayout
         updated={status.liveAt}
         wide
@@ -258,34 +238,8 @@ function SpindaMassOutbreakPost() {
           />
           <figcaption>The Spinda panel from Pokémon China’s official products card, with the series logo.</figcaption>
         </figure>
-        <div className="table-scroll" role="group" aria-labelledby="tbl-lineup" tabIndex={0}>
-          <table className="data-table">
-            <caption id="tbl-lineup" className="sr-only">
-              Every Spinda Mass Outbreak pose shown in Pokémon Center China's official images, with its type and size
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Pose</th>
-                <th scope="col">Type</th>
-                <th scope="col">Size</th>
-                <th scope="col">Shown in</th>
-              </tr>
-            </thead>
-            <tbody>
-              {LINEUP.map((l) => (
-                <tr key={l.pose}>
-                  <th scope="row">{l.pose}</th>
-                  <td>{l.type}</td>
-                  <td>{l.size}</td>
-                  <td>{l.where}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
         <p>
-          The pose names are ours. Pokémon Center China has not named the poses or published sizes, and Pokémon China says its post
-          shows only part of the range, so more Spinda may turn up in stores.
+          Pokémon China says its post shows only part of the range, so more Spinda may turn up in stores.
         </p>
 
         <h2 id="spot-them">Spot every Spinda in the photo</h2>
