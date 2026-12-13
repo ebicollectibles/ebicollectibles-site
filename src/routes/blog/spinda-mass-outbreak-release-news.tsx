@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import blogCssUrl from '~/styles/blog.css?url'
@@ -272,7 +273,8 @@ function SpindaMassOutbreakPost() {
           ))}
         </ul>
         <p>
-          Which one is yours? If you have a friend who loves Spinda, send them this post and see which one they pick.
+          Which one is yours? If you have a friend who loves Spinda, send them this post and see which one they pick. Want to hear
+          about the next release like this? <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
 
         <h2 id="blind-box">The fridge magnet blind box</h2>
@@ -353,6 +355,14 @@ function SpindaMassOutbreakPost() {
           Spinda was always going to suit a series like this, and Pokémon Center China clearly had fun with it. The spot patterns are what sell
           it, since no two look alike. The fridge magnet blind box is the clever piece, and the green Spinda in the official photo is the detail everyone will be talking about.
         </p>
+
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-spinda-mass-outbreak"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )
