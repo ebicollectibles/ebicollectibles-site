@@ -57,11 +57,11 @@ const FAQ = [
   },
   {
     q: 'How many Spinda are in the series?',
-    a: 'Pokémon Center China has not given a number, and Pokémon China says its post shows only part of the range. The official images show plush in more than one size, plush charms and a fridge magnet blind box.',
+    a: 'Pokémon Center China has not given a number or listed every product, and Pokémon China says its post shows only part of the range. The one product named in official text so far is a plush charm fridge magnet blind box.',
   },
   {
     q: 'Is Spinda Mass Outbreak a blind box?',
-    a: 'Part of it is. Pokémon Center China’s poster shows a plush charm fridge magnet blind box (毛绒挂件冰箱贴盲盒) with a magnet inside, so the Spinda sticks to a fridge or hangs as a charm.',
+    a: 'At least part of it is. Pokémon Center China’s poster names a plush charm fridge magnet blind box (毛绒挂件冰箱贴盲盒) with a magnet inside, so the Spinda sticks to a fridge or hangs as a charm.',
   },
   {
     q: 'How big are the Spinda plush?',
@@ -187,8 +187,8 @@ function SpindaMassOutbreakPost() {
               <dd>December 11, 2026</dd>
               <dt>Pokémon</dt>
               <dd>Spinda, each with its own spots</dd>
-              <dt>Shown</dt>
-              <dd>Plush, plush charms, a fridge magnet blind box</dd>
+              <dt>Named so far</dt>
+              <dd>A plush charm fridge magnet blind box</dd>
               <dt>Also seen</dt>
               <dd>A green-spotted Spinda in the official photo</dd>
               <dt>Sold at</dt>
@@ -221,13 +221,14 @@ function SpindaMassOutbreakPost() {
 
         <h2 id="lineup">What is in the series</h2>
         <p>
-          Pokémon China’s products card shows the core of the series: Spinda plush in more than one size and small plush charms.
-          Every one has its own spot pattern.
+          Pokémon China has not listed the products in the series or said how each one is sold. The one product named in official
+          text so far is the plush charm fridge magnet blind box, covered below. The products card shows the Spinda that are in the
+          series, each with its own spot pattern.
         </p>
         <figure className="news-photo" style={{ maxWidth: 480 }}>
           <img
             src={img('lineup', 2)}
-            alt="Pokémon Center China's Spinda Mass Outbreak products card showing Spinda plush and plush charms, with the series logo"
+            alt="Pokémon Center China's Spinda Mass Outbreak products card, with the series logo"
             loading="lazy"
             width={480}
             height={460}
