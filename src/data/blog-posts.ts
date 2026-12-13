@@ -1306,7 +1306,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     tag: 'New release',
     date: '2026-12-13',
     heroImage: `${SITE_URL}/assets/blog/spinda-mass-outbreak-release-hero-v3.webp`,
-    heroAlt: 'Spinda Mass Outbreak banner: Pokémon Center China’s large Spinda plush in front of two medium Spinda plush, each with different spots',
+    heroAlt: 'Spinda Mass Outbreak banner with Pokémon Center China’s Spinda plush',
     glow1: 'rgb(236 96 104 / .28)',
     glow2: 'rgb(150 200 110 / .16)',
   },

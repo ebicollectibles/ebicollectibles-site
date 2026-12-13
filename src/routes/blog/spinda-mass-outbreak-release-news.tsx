@@ -81,7 +81,7 @@ const FAQ = [
   },
   {
     q: 'Is the Spinda Mass Outbreak series official?',
-    a: 'Yes. Pokémon China announced it on its official Weibo, and the official images carry the Pokémon logo, the Pokémon Center logo and the Pokémon copyright line.',
+    a: 'Yes. Pokémon China announced it on its official Weibo, and it is sold at Pokémon’s official stores in China.',
   },
 ]
 
@@ -183,7 +183,7 @@ function SpindaMassOutbreakPost() {
               </dd>
               <dt>From</dt>
               <dd>Pokémon Center China</dd>
-              <dt>Out</dt>
+              <dt>Release date</dt>
               <dd>December 11, 2026</dd>
               <dt>Pokémon</dt>
               <dd>Spinda, each with its own spots</dd>
@@ -222,7 +222,7 @@ function SpindaMassOutbreakPost() {
         <h2 id="lineup">What is in the series</h2>
         <p>
           Pokémon China has not listed the products in the series or said how each one is sold. The one product named in official
-          text so far is the plush charm fridge magnet blind box, covered below. The products card shows the Spinda that are in the
+          text so far is the plush charm fridge magnet blind box, covered below. The products card shows some of the Spinda in the
           series, each with its own spot pattern.
         </p>
         <figure className="news-photo" style={{ maxWidth: 480 }}>
