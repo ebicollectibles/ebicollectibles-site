@@ -1027,3 +1027,5 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   share JPG): same card cut-outs as v1 (big 600, medium pair mirrored 335, ±8°), Lanczos + light unsharp mask; subtitle "Every Spinda
   has its own spot pattern, and one of them is green." Green Spinda not in the banner: only ~75x100 px and partly hidden in the photo.
 - tsc, vitest (276), vite build pass. Not committed by this session (an earlier commit 8f5cc072 already holds the new images).
+
+- 2026-12-13 Owner rule: do not describe products from looking at photos (poses, faces, colours of accessories, counts, positions, relative sizes). Machine vision gets it wrong. Captions and alt text stay neutral ("A Spinda plush, cropped from Pokémon China's official photo"); state only what official text says. Applied to the Spinda Mass Outbreak draft.
