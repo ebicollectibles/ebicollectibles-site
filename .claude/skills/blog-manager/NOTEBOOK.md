@@ -984,3 +984,22 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   (large plush ~285 px tall, upscaled about 2.2x), so slightly soft; swap for a sharper official source if one appears.
 - Links: pikachu-30th-plush-keychain, pokemon-30th-shanghai-gold-pikachu-cards-news, funism-ditto, ditto-squishy (draft).
 - tsc, vitest (276) and vite build pass (routeTree.gen.ts regenerated). Not committed.
+
+## Draft: pokemon-china-new-merch-december-11-2026 (2026-12-13, coordinator request; drafts only, not committed)
+- DRAFT (no blog_post_status row), tag 'News', date 2026-12-13. Title "Pokémon China’s December 11 Merch: Pikachu 30th Magnets, Christmas
+  Pikachu, a Starter Diorama Blind Box and Spinda"; SEO "Pokémon China Dec 11 Merch: Pikachu 30th Magnets & Christmas". News format
+  (dateline, glance row, key facts, TOC, lineup table + official card, a section per line, where sold, outside China, FAQ 11, our take).
+- Official sources: Pokémon China Weibo 速报 2026-12-09 (sina.cn/news/detail/5374244500016276.html; text + card + 4 photos); earlier 速报
+  9-29/10-07/10-14/10-21/11-25 and notices 10-14 (Ghost magnets online pre-order only) and 11-26 (Christmas Preparation extra production);
+  pokemon.co.jp/goods/2026/10/261016_to01.html (Japan クリスマスじゅんびチュウ！ Oct 24: plush = ピカチュウ ドオー, so Clodsire is official);
+  Pokémon Center Online 4521329454214 (sleigh plush 17.5x41x16 cm, 220 g, Pikachu removable), 4521329454290/-306 (ふわふわドール, 5 kinds,
+  random, BOX all 5, ~5 cm), 4521121700670/-694/-717 + BOX 9900000009229 (Journey with You! Anniversary waves; 崭新的启程 = 新たなる旅立ち,
+  Nov 16, 2026, 3 kinds random, 15+, Re-Ment logo on box image).
+- Left out: all prices; magnet size/material/single vs blind (not stated); China sizes (Japan sizes given as Japan's); China wave 1/3 of the
+  scene blind box (not in any China post); fan/retailer details (essential-japan, toy-people, resellers: research pointers only).
+- Images (public/assets/blog/pokemon-china-new-merch-december-11-2026-*-v1.webp): 3 card panels (~490x470, no prices), products card
+  720 wide, 4 Weibo photos 800x800 native, 3 diorama cut-outs (PCO 1500px, transparent). Banner -hero-v1 (+ -800, share JPG): jpban/banner.py,
+  cfg scratchpad dec11/cfg.json; sleigh plush (pokemon.co.jp 1500px) behind, Sinnoh diorama, Christmas Pikachu doll front, Pikachu 30th
+  magnet tucked behind. Magnet cut-out is from the 800px Weibo photo (about 270px wide, upscaled 3x): soft. Pill NEWS, label POKÉMON CHINA.
+- Links: Spinda draft (short section + bold link), pikachu-30th-plush-keychain, shanghai gold Pikachu, takara-tomy-china-30th (draft).
+  CTA /new-and-upcoming + Chinese Pokémon Products. tsc, vitest (276), vite build pass (routeTree.gen.ts regenerated). Not rendered in dev.
