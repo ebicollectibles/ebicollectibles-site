@@ -957,3 +957,16 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   found Nov 30 (delivery lenticular cards) and Dec 3 (gift packs). No hoodie or spoon post found by search. toy-people blocks fetches (Cloudflare
   challenge), not bypassed; supreme007 text readable, its images are 163.com hotlinks.
 - tsc, vitest (276) and vite build pass. Not committed.
+
+## Research only: Spinda Mass Outbreak blind box, second attempt (2026-12-13, NOT written: blind box itself still not officially confirmed)
+- Found Pokémon China's official Weibo post (Pokemon宝可梦, uid 6305628151, 2026-12-09 16:00, "宝可梦商品速报"): mirror
+  sina.cn/news/detail/5374244500016276.html; account list at www.sina.cn/media/6305628151 (latest post there Dec 10 18:00).
+  Text: 发售时间 2026年12月11日 10:00; "以不同花纹的晃晃斑为主题的晃晃斑大量出现系列将在本周与各位训练家见面". Sold at 宝可梦官方旗舰店,
+  宝可梦官方卡牌道馆, 宝可梦官方快闪店&慢闪店; "具体限购政策、售卖方式及库存情况请以各店铺实际情况为准"; sell-outs may get restock/pre-order.
+- Images (wx1.sinaimg.cn/large/006SJLVRgy1ijtldorudyj30m80m842y.jpg 800x800 = Spinda scene with 宝可梦中心 logo; 006SJLVRgy1ijusxnz3ebj30u01hlart.jpg
+  1080x1929 = 速报 card): series under the 宝可梦中心 brand shows one big plush, two medium plush, four ball-chain plush charms, plus small loop-top
+  Spinda and one green-spotted Spinda (green bow) in the scene. Saved in scratchpad spinda/post2/dl (w1-w6).
+- NOT in any official post: the words 盲盒 / 冰箱贴 / 磁铁, number of designs, green ratio, size, material, single vs set. Those still come only
+  from the owner's Reddit screenshot, so the blind box post was not written. Competitor search (EN/ZH): nobody covers it yet.
+- Next: an official image or listing naming 毛绒挂件冰箱贴盲盒 (Pokémon Center mini program, Tmall flagship, a later official Weibo post), or the
+  owner's OK to write a series post limited to the official facts above.
