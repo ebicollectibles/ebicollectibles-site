@@ -1046,3 +1046,5 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   from the 800px Dec 9 photo after a 4x anime-ESRGAN upscale (sources small: ~270 px wide per magnet). Scripts: scratchpad magnet/.
 - Spotted: the Dec 11 roundup draft says the Pikachu magnets "cap off" the whole series and counts "nine" designs from the image; neither
   is official text (owner's no-describing-images rule). Not edited.
+
+- 2026-12-13 Owner rule: don't bloat the repo. Research downloads (card images, posters, contact sheets, lists) stay in the scratchpad, never in the repo. Only images a post actually shows go in, as compressed WebP at display size. The 2026 dojo exclusive card set (36 images, 67 MB) is scratchpad only.
