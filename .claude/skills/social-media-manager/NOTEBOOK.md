@@ -60,6 +60,7 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 12/13 18:00 | Hook wording, same video: A "Most Pikachu fans have never seen this card." (main REEL) vs B "Pikachu in a captain's hat. You've never seen this one." (TRIAL_REEL, non-followers) | IG views and skip at 24h | 12/14 review | Also first "reveal" format: payoff held to the end, designed comment ("trade your best card? yes or no"). Eevee 12/14 03:00, Gholdengo 12/14 09:00 use it too. |
 | 12/13 | Chinese Exclusive Q&A series, same layout, new card each post (Umbreon, Gengar, Arcanine ex) vs Sylveon 92 | IG views and skip at 24h; does a repeated template hold up when the card is new? | 12/14 review | |
 | 12/12 | Q&A on a FRESH topic with a big hook frame first (no chat bubble on frame 1): Gold Pikachu 03:00 PT, Starbucks cards 09:00 PT, IG + YT | IG views and skip rate at 24h vs 6 to 7 for the repeat-topic Q&As and 28 to 141 for slideshows | 12/13 review | |
 | 12/10 | Q&A back-and-forth Reel (slower, word-timed, original lofi) vs slideshow Reels (slim or jumbo 136, best 141) | IG Reel views at 24h: slim Q&A 12/10 09:00, Gem myths Q&A 12/10 18:00, Sylveon exclusive Q&A 12/11 03:00 | 12/11 and 12/12 reviews | 12/11 review: FLOP so far. Slim Q&A IG 7 views (86% skip), Gem myths Q&A IG 6 views (83% skip) vs 28 to 141 for the slideshow Reels (70 to 73% skip). Sylveon Q&A and all 3 Q&A Shorts not synced yet. Both flops reused topics and art posted 5 to 9 days earlier, so format vs repeat is not separated yet. |
@@ -126,6 +127,17 @@ What it means for us (applied from 12/13):
 - Series candidate (SRS): "Ever seen this card?" (one card, curiosity, reveal).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-13 · Owner: no footage for now, do what you can; asked about AI
+  hands (I can't generate video; would need AI labels and breaks the no-AI
+  rule, owner did not lift it). Built revealDeck() in render-hype.js, the
+  short-form playbook applied to renders: big card + contrast hook frame
+  ("Most Pikachu fans have never seen this card."), Q "Is it rare?" A "Kind
+  of. But that's not why you've never seen it." Q "Then why?" A "It was
+  never printed in English." Q "So where did it come out?" A "Only in China.
+  Official Pokémon cards, in Chinese." Q "Would you trade your best card for
+  it?" A "Yes or no? Drop it in the comments." First TRIAL_REEL hook test
+  scheduled (Metricool sets shareTrialAutomatically false).
 
 - 2026-12-12 · Owner: the "Chinese" framing assumes viewers already know the
   Chinese card industry exists, and most don't. Write for someone who has
