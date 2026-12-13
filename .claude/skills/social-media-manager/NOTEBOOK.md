@@ -91,6 +91,17 @@ guides); Chinese Exclusive of the day with a question hook.
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-12 · Owner: the "Chinese" framing assumes viewers already know the
+  Chinese card industry exists, and most don't. Write for someone who has
+  never heard of Chinese Pokémon cards: open on the card and curiosity
+  ("Ever seen this Gengar card?" / "Probably not. It only came out in
+  China."), then answer the obvious next question ("Wait, Pokémon cards come
+  out in China?" / "Yep. Official ones, in Chinese, since 2022."), then why
+  ("This art was never printed in English."). Avoid insider terms on screen
+  and in hooks ("Chinese Exclusive", "Simplified Chinese release", set codes);
+  keep set names in the small print only. exclDeck() uses this; Gengar and
+  Arcanine (IG + YT, 12/13) were re-cut a second time and swapped in.
+
 - 2026-12-12 · Owner on the Umbreon Reel: "Phrasing can be more natural next
   time" (the line "Its art is only printed in the Simplified Chinese
   release"). Write on-screen text the way a collector talks: "Wait, can you
