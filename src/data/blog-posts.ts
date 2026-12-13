@@ -1297,16 +1297,16 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'spinda-mass-outbreak-release-news',
     path: '/blog/spinda-mass-outbreak-release-news',
-    title: 'Spinda Mass Outbreak: Pokémon Center China’s Spinda Plush Series and the Green Spinda, Out December 11, 2026',
+    title: 'Spinda Mass Outbreak: Every Pose in Pokémon Center China’s Spinda Plush Series, and the Green Spinda',
     excerpt:
-      'Spinda plush in different spot patterns, a green-spotted Spinda and a plush charm fridge magnet blind box: Pokémon Center China’s Spinda Mass Outbreak series came out on December 11, 2026.',
-    seoTitle: 'Spinda Mass Outbreak Plush & Green Spinda (Pokémon Center China)',
+      'Every Spinda has its own spot pattern, so Pokémon Center China made a whole crowd of them. Here is every pose in the official photos, plus the green-spotted Spinda hiding among them.',
+    seoTitle: 'Spinda Mass Outbreak Plush: Every Pose & the Green Spinda',
     seoDescription:
-      'Pokémon Center China’s Spinda Mass Outbreak series (Dec 11, 2026): Spinda plush, charms, the magnet blind box, the green Spinda and where it sells.',
+      'Pokémon Center China’s Spinda Mass Outbreak plush (Dec 11, 2026): every pose, the fridge magnet blind box, the green Spinda and how to get one.',
     tag: 'New release',
     date: '2026-12-13',
-    heroImage: `${SITE_URL}/assets/blog/spinda-mass-outbreak-release-hero-v1.webp`,
-    heroAlt: 'Spinda Mass Outbreak banner: a large Spinda plush from Pokémon Center China in front, with two medium Spinda plush in different spot patterns behind it',
+    heroImage: `${SITE_URL}/assets/blog/spinda-mass-outbreak-release-hero-v2.webp`,
+    heroAlt: 'Spinda Mass Outbreak banner: Pokémon Center China’s large Spinda plush in front of two medium Spinda plush, each with different spots',
     glow1: 'rgb(236 96 104 / .28)',
     glow2: 'rgb(150 200 110 / .16)',
   },
