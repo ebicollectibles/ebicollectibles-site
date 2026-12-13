@@ -41,7 +41,7 @@ const TOC = [
   { id: 'what-it-is', label: 'What is Spinda Mass Outbreak?' },
   { id: 'why-spinda', label: 'Why Spinda works so well' },
   { id: 'lineup', label: 'What is in the series' },
-  { id: 'spot-them', label: 'Spot every Spinda in the photo' },
+  { id: 'spot-them', label: 'The official photo' },
   { id: 'blind-box', label: 'The fridge magnet blind box' },
   { id: 'green-spinda', label: 'The green Spinda' },
   { id: 'where-to-buy', label: 'Where to buy it' },
@@ -63,7 +63,7 @@ const FAQ = [
     a: 'Part of it is. Pokémon Center China’s poster shows a plush charm fridge magnet blind box (毛绒挂件冰箱贴盲盒) with a magnet inside, so the Spinda sticks to a fridge or hangs as a charm.',
   },
   {
-    q: 'How big is the big Spinda plush?',
+    q: 'How big are the Spinda plush?',
     a: 'Pokémon Center China has not published sizes.',
   },
   {
@@ -76,7 +76,7 @@ const FAQ = [
   },
   {
     q: 'Why does every Spinda look different?',
-    a: 'It is what Spinda is known for. Pokémon China’s official Pokédex says every Spinda’s spot pattern is different (每一只身上的斑点花纹都不同), and the series gives each plush its own spots and its own face.',
+    a: 'It is what Spinda is known for. Pokémon China’s official Pokédex says every Spinda’s spot pattern is different (每一只身上的斑点花纹都不同), and the series gives each plush its own spots.',
   },
   {
     q: 'Is the Spinda Mass Outbreak series official?',
@@ -187,9 +187,9 @@ function SpindaMassOutbreakPost() {
               <dt>Pokémon</dt>
               <dd>Spinda, each with its own spots</dd>
               <dt>Shown</dt>
-              <dd>Plush in two sizes, plush charms, a fridge magnet blind box</dd>
-              <dt>Look for</dt>
-              <dd>The green-spotted Spinda</dd>
+              <dd>Plush, plush charms, a fridge magnet blind box</dd>
+              <dt>Also seen</dt>
+              <dd>A green-spotted Spinda in the official photo</dd>
               <dt>Sold at</dt>
               <dd>Pokémon’s official stores in China</dd>
             </dl>
@@ -215,9 +215,7 @@ function SpindaMassOutbreakPost() {
           attacks.
         </p>
         <p>
-          That makes Spinda a natural fit for collecting in bulk. From a distance a crowd of Spinda looks like the same plush over and
-          over, but up close you notice that the spots, the ear swirls and the mouths are slightly different on each one. Every plush in
-          the series also has Spinda’s dizzy swirl eyes.
+          That makes Spinda a natural fit for a series like this one, where each plush gets its own spot pattern.
         </p>
 
         <h2 id="lineup">What is in the series</h2>
@@ -239,7 +237,7 @@ function SpindaMassOutbreakPost() {
           Pokémon China says its post shows only part of the range, so more Spinda may turn up in stores.
         </p>
 
-        <h2 id="spot-them">Spot every Spinda in the photo</h2>
+        <h2 id="spot-them">The official photo</h2>
         <p>
           This is the photo Pokémon China used to announce the series, at full size. One of the Spinda in it is green,
           and it is easy to miss at a glance, so see if you can find it before you scroll down.
@@ -274,8 +272,7 @@ function SpindaMassOutbreakPost() {
           ))}
         </ul>
         <p>
-          Which one is yours? If you have a friend who always picks the odd one out, send them this photo and see which Spinda they
-          choose.
+          Which one is yours? If you have a friend who loves Spinda, send them this post and see which one they pick.
         </p>
 
         <h2 id="blind-box">The fridge magnet blind box</h2>
@@ -317,7 +314,7 @@ function SpindaMassOutbreakPost() {
         </p>
         <p>
           Outside China, the usual route is the official online flagship store through a shopping agent or parcel forwarder. Make sure
-          the listing is Pokémon’s own store, and look for the Pokémon and Pokémon Center logos on the tags and boxes. Pokémon Center
+          the listing is Pokémon’s own store. Pokémon Center
           Japan sells Spinda goods of its own, but it has not listed this series.
         </p>
 
@@ -329,8 +326,8 @@ function SpindaMassOutbreakPost() {
           July 14.
         </p>
         <p>
-          The card dojos are one of the places selling Spinda Mass Outbreak, which means a Spinda fan in Chengdu can now pick up a
-          Spinda plush at the dojo named after it.
+          The card dojos are one of the places selling Spinda Mass Outbreak, so a Spinda fan in Chengdu may find a Spinda plush at
+          the dojo named after it.
         </p>
         <p>
           For more Pokémon China plush this year, see the{' '}
@@ -354,7 +351,7 @@ function SpindaMassOutbreakPost() {
         <h2 id="our-take">Our take</h2>
         <p>
           Spinda was always going to suit a series like this, and Pokémon Center China clearly had fun with it. The spot patterns are what sell
-          it, since no two look alike. The fridge magnet blind box is the clever piece, and the green Spinda is the one we would be hunting for.
+          it, since no two look alike. The fridge magnet blind box is the clever piece, and the green Spinda in the official photo is the detail everyone will be talking about.
         </p>
       </BlogPostLayout>
     </>
