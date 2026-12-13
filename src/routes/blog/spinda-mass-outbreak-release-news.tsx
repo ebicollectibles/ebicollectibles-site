@@ -69,11 +69,11 @@ const FAQ = [
   },
   {
     q: 'How many Spinda are in the series?',
-    a: 'Pokémon Center China has not given a number. Its products card shows one big plush, two medium plush and four plush charms, and the official photo shows more poses, including a fourth medium face and the green one. We count 16 Spinda in that one photo.',
+    a: 'Pokémon Center China has not given a number. Its products card shows one big plush, two medium plush and four plush charms, and the official photo shows more poses, including a grinning medium Spinda and the green one. We count 16 Spinda in that one photo.',
   },
   {
     q: 'Is Spinda Mass Outbreak a blind box?',
-    a: 'Part of it is. Pokémon Center China’s poster shows a plush charm fridge magnet blind box (毛绒挂件冰箱贴盲盒) with a magnet inside, so the Spinda sticks to a fridge or hangs as a charm. The plush and the ball chain charms are shown as regular items.',
+    a: 'Part of it is. Pokémon Center China’s poster shows a plush charm fridge magnet blind box (毛绒挂件冰箱贴盲盒) with a magnet inside, so the Spinda sticks to a fridge or hangs as a charm.',
   },
   {
     q: 'How big is the big Spinda plush?',
@@ -89,7 +89,7 @@ const FAQ = [
   },
   {
     q: 'Why does every Spinda look different?',
-    a: 'Because that is Spinda. Pokémon China’s official Pokédex says every Spinda’s spot pattern is different (每一只身上的斑点花纹都不同), and the series gives each plush its own spots and its own face.',
+    a: 'It is what Spinda is known for. Pokémon China’s official Pokédex says every Spinda’s spot pattern is different (每一只身上的斑点花纹都不同), and the series gives each plush its own spots and its own face.',
   },
   {
     q: 'Is the Spinda Mass Outbreak series official?',
@@ -168,7 +168,7 @@ function SpindaMassOutbreakPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Spinda is the Pokémon whose spots are supposed to be one of a kind, so it takes some nerve to make a whole crowd of them. Pokémon Center China did it anyway. Its Spinda Mass Outbreak plush series came out on December 11, 2026, every Spinda in it wears its own spot pattern, and somewhere in the official photo there is a Spinda that is green."
+        lede="Spinda is the Pokémon whose spots are supposed to be one of a kind, and Pokémon Center China has made a whole crowd of them. Its Spinda Mass Outbreak plush series came out on December 11, 2026. Every Spinda in it has its own spot pattern, and one of the Spinda in the official photo is green."
         cta={{
           heading: 'Looking for Chinese Pokémon merch?',
           body: 'The Spinda Mass Outbreak series is not in our shop. See what is coming next, or browse the Chinese Pokémon products we stock.',
@@ -188,11 +188,11 @@ function SpindaMassOutbreakPost() {
 
         <aside className="fact-box" aria-label="Spinda Mass Outbreak key facts">
           <img
-            src={img('lineup', 2)}
-            alt="Pokémon Center China's Spinda Mass Outbreak products: a big Spinda plush, two medium Spinda plush and four Spinda plush charms on ball chains"
+            src={img('spot-surprised')}
+            alt="A surprised medium Spinda plush with an open mouth, from Pokémon China's official Spinda Mass Outbreak photo"
             loading="lazy"
-            width={480}
-            height={460}
+            width={260}
+            height={260}
           />
           <div>
             <p className="fact-box-title">Key facts</p>
@@ -236,17 +236,16 @@ function SpindaMassOutbreakPost() {
           attacks.
         </p>
         <p>
-          Put those together and you have a Pokémon that is made for collecting in bulk. A crowd of Spinda only looks like a crowd of
-          the same thing until you get close, and then every face is a little bit off in its own way: a spot that slides over one
-          eye, a swirl that sits higher on one ear, a mouth that cannot decide what it is doing. The plush lean into that with dizzy
-          swirl eyes on every single one.
+          That makes Spinda a natural fit for collecting in bulk. From a distance a crowd of Spinda looks like the same plush over and
+          over, but up close you notice that the spots, the ear swirls and the mouths are slightly different on each one. Every plush in
+          the series also has Spinda’s dizzy swirl eyes.
         </p>
 
         <h2 id="lineup">Every pose and size</h2>
         <p>
           Pokémon China’s products card shows the core of the series. There is one big Spinda with its arms out, two medium Spinda
           (one surprised, one calm) and four small plush charms on red ball chains. Three of the charms stand and one sits with its
-          legs out. The official photo adds a fourth medium face, a grinning one, plus a whole crowd of small Spinda with hanging loops
+          legs out. The official photo adds another medium Spinda, a grinning one, plus a whole crowd of small Spinda with hanging loops
           on their heads.
         </p>
         <figure className="news-photo" style={{ maxWidth: 480 }}>
@@ -292,7 +291,7 @@ function SpindaMassOutbreakPost() {
         <h2 id="spot-them">Spot every Spinda in the photo</h2>
         <p>
           This is the photo Pokémon China used to announce the series, at full size. We count 16 Spinda in it. One of them is green,
-          and it is easy to miss on the first look, so see if you can find it before you scroll down.
+          and it is easy to miss at a glance, so see if you can find it before you scroll down.
         </p>
         <figure className="news-photo" style={{ maxWidth: 800 }}>
           <img
@@ -346,11 +345,11 @@ function SpindaMassOutbreakPost() {
 
         <h2 id="green-spinda">The green Spinda</h2>
         <p>
-          Found it? It sits on the left of the photo, just behind a tree stump, between a red Spinda and one of the medium plush. It
-          has green swirls where the others have red, green swirls on its ears, a green body and a green bow tied at the neck. It also
-          has a hanging loop on its head, like the other small Spinda.
+          Found it? It is on the left of the photo, standing on a tree stump in front of one of the medium plush. Where the other
+          Spinda have red patches around their eyes and on their ears, this one has green, and its body and the bow at its neck are
+          green too. It has a hanging loop on its head, like the other small Spinda.
         </p>
-        <figure className="news-photo" style={{ maxWidth: 400 }}>
+        <figure className="news-photo" style={{ maxWidth: 260 }}>
           <img
             src={img('spot-green')}
             alt="Close-up of the green-spotted Spinda with a green bow from Pokémon China's official Spinda Mass Outbreak photo"
@@ -364,7 +363,7 @@ function SpindaMassOutbreakPost() {
           In the games, a shiny Spinda has green spots, so most fans will look at this one and think shiny. Pokémon Center China has not
           called it shiny or secret, has not said which item it belongs to, and has not published any odds. Until it does, the safe way
           to describe it is the green-spotted Spinda from the official photo. It is also the only Spinda in the photo wearing a bow,
-          and the one most people will be hunting for.
+          which makes it look like it knows it is special.
         </p>
 
         <h2 id="where-to-buy">Where to buy it</h2>
@@ -374,16 +373,16 @@ function SpindaMassOutbreakPost() {
           store has in stock is up to that store.
         </p>
         <p>
-          Outside China, the usual route is the official online flagship store through a shopping agent or parcel forwarder. Check that
-          the listing is Pokémon’s own store, since the official images show the Pokémon and Pokémon Center logos and that is the easiest
-          way to know you are getting the real thing. Pokémon Center Japan has Spinda goods of its own, but it does not carry this series.
+          Outside China, the usual route is the official online flagship store through a shopping agent or parcel forwarder. Make sure
+          the listing is Pokémon’s own store, and look for the Pokémon and Pokémon Center logos on the tags and boxes. Pokémon Center
+          Japan sells Spinda goods of its own, but it has not listed this series.
         </p>
 
         <h2 id="chengdu">Chengdu’s Spinda card dojo</h2>
         <p>
           Spinda already had a home in China before this series. Pokémon’s official card dojo in Chengdu’s Wuhou district carries
           Spinda’s name in Pokémon China’s store list, as <Zh>宝可梦官方卡牌道馆-成都 武侯（晃晃斑）</Zh>. When it opened its doors for
-          a trial run on May 15, 2026, it handed out a Spinda promo card for the occasion: 30,000 cards, one per person, from May 15 to
+          a trial run on May 15, 2026, its opening event came with a Spinda promo card: 30,000 cards, one per person, from May 15 to
           July 14.
         </p>
         <p>

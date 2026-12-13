@@ -1013,3 +1013,17 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   or send a friend; entertain first, shop CTA last and short; reporting spine stays (official facts, no hype). First used: Spinda.
 - 2026-12-13 owner style rule: ", no two the same," style comma-negative fragments read as AI. Avoid short negative asides between
   commas, "X, not Y" contrasts, three-beat lists with a twist, and dramatic fragments. Plain sentences a person would say.
+
+## Draft rewrite: spinda-mass-outbreak-release-news (2026-12-13, owner: "Spinda blog, big official images, all the poses etc, knock it out of the park, make it interesting")
+- Still DRAFT. Rewritten in the storytelling style (hook names Spinda and the green one, green reveal and Chengdu dojo late, "which
+  one is yours?" share prompt, CTA last) and the owner's tone notes (no logistics detail, no AI-style fragments or "X, not Y").
+  Sections: what it is, why Spinda works (official Pokédex lines), every pose and size (card panel + 8-row table), spot every Spinda
+  (800px scene photo + 8 close-ups), blind box, the green Spinda (reveal + crop), where to buy (incl. outside China), Chengdu dojo, FAQ 8.
+- Image hunt: the largest official images are still Pokémon China's Weibo Dec 9 post (scene 800x800 native, products card 1080x1929;
+  the sinaimg ids encode those sizes, /large/ gives no more). Later Weibo posts (to Dec 12) have no Spinda. Tmall/JD (login/risk wall,
+  not bypassed), pokemon.cn goods (nothing). Pokémon Center Online Japan: no matching series (Spinda items are Pokémon fit, What's your
+  charm point?, My Pokémon Party part), so no Japanese specs. No official pose names, sizes, design count or green odds anywhere.
+- New images: lineup-v2 (card panel 480x460 native), spot-*-v1 (9 native crops from the scene, 150 to 265 px). Banner hero-v2 (+ -800,
+  share JPG): same card cut-outs as v1 (big 600, medium pair mirrored 335, ±8°), Lanczos + light unsharp mask; subtitle "Every Spinda
+  has its own spot pattern, and one of them is green." Green Spinda not in the banner: only ~75x100 px and partly hidden in the photo.
+- tsc, vitest (276), vite build pass. Not committed by this session (an earlier commit 8f5cc072 already holds the new images).
