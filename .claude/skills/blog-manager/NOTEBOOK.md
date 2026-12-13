@@ -970,3 +970,17 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   from the owner's Reddit screenshot, so the blind box post was not written. Competitor search (EN/ZH): nobody covers it yet.
 - Next: an official image or listing naming 毛绒挂件冰箱贴盲盒 (Pokémon Center mini program, Tmall flagship, a later official Weibo post), or the
   owner's OK to write a series post limited to the official facts above.
+
+## Draft: spinda-mass-outbreak-release-news (2026-12-13, coordinator: "Go ahead and write the post", slug without -blind-box-)
+- DRAFT (no blog_post_status row). Ditto squishy format: key facts, lineup panel + table (what official images show), fridge magnet
+  blind box, "Is the green Spinda a shiny?", where sold (3 channels table), More Spinda (Chengdu Wuhou dojo, Spinda promo 30,000, one per
+  person, May 15 to Jul 14; no spend threshold), FAQ (8), Our take. CTA: /new-and-upcoming + Chinese Pokémon Products shop.
+- Official facts: Pokémon China Weibo Dec 9 post (release Dec 11 10:00, channels, limits/stock per store, possible restock/pre-order, "only
+  part of the range shown"); blind box text from Pokémon Center China's poster (owner-supplied photo, not shown): 毛绒挂件冰箱贴盲盒,
+  magnet inside, fridge or charm. Not stated: number of designs, odds, green = shiny/secret, size, material, single vs set.
+- Images: spinda-mass-outbreak-scene-v1 (Weibo 800x800 native), -lineup-v1 (Spinda panel cropped from the 1080x1929 products card, 446x424,
+  no prices on it). Banner -release-hero-v1 (+ -800, share JPG): jpban/banner.py, cfg spinda/post2/spinda.json; large plush front, the
+  two medium plush mirrored behind (±8°). Cut-outs from the products card (tools/cut2.py, Lab-chroma + grabCut): source is small
+  (large plush ~285 px tall, upscaled about 2.2x), so slightly soft; swap for a sharper official source if one appears.
+- Links: pikachu-30th-plush-keychain, pokemon-30th-shanghai-gold-pikachu-cards-news, funism-ditto, ditto-squishy (draft).
+- tsc, vitest (276) and vite build pass (routeTree.gen.ts regenerated). Not committed.
