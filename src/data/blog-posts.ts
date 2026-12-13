@@ -1305,7 +1305,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'Pokémon Center China’s Spinda Mass Outbreak plush (Dec 11, 2026): the official photos, the fridge magnet blind box, the green Spinda and how to get one.',
     tag: 'New release',
     date: '2026-12-13',
-    heroImage: `${SITE_URL}/assets/blog/spinda-mass-outbreak-release-hero-v2.webp`,
+    heroImage: `${SITE_URL}/assets/blog/spinda-mass-outbreak-release-hero-v3.webp`,
     heroAlt: 'Spinda Mass Outbreak banner: Pokémon Center China’s large Spinda plush in front of two medium Spinda plush, each with different spots',
     glow1: 'rgb(236 96 104 / .28)',
     glow2: 'rgb(150 200 110 / .16)',
