@@ -1011,3 +1011,5 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   NOTEBOOK.md; never name her). Blog version: hook = curiosity gap + emotion (pair two things that don't go together); every
   paragraph earns the next (cut where a fan would stop); best payoff late, tease it early; give readers something to comment on
   or send a friend; entertain first, shop CTA last and short; reporting spine stays (official facts, no hype). First used: Spinda.
+- 2026-12-13 owner style rule: ", no two the same," style comma-negative fragments read as AI. Avoid short negative asides between
+  commas, "X, not Y" contrasts, three-beat lists with a twist, and dramatic fragments. Plain sentences a person would say.
