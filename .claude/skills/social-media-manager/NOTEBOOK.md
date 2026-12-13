@@ -128,6 +128,19 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-13 · Daily review (IG Reels, views / skip):
+  Gold Pikachu hook-frame Q&A 114 / 66% (best this week), Sylveon Q&A 110 /
+  59%, Umbreon Q&A 33 / 64%, Starbucks cards 29 / 81%, Gem myths 9, slim 12.
+  Gengar and Arcanine (12/13) not synced yet; YT still unreliable.
+  Lessons the data supports: (1) a big, high-stakes hook frame works ("30
+  Pikachu cards. Made of real gold." = money + mascot); (2) Starbucks
+  merch cards flopped with 81% skip: non-TCG collectibles don't land with our
+  audience, keep to real Pokémon cards; (3) mascot and fan-favourite
+  Pokémon (Pikachu, Sylveon) beat less loved ones (Umbreon underperformed
+  despite the same layout), so lead with the most loved Pokémon.
+  All slots filled through 12/14 noon ET (Captain Pikachu A/B + YT tonight,
+  Eevee, Maushold). Experiment: hook A vs B trial reel (already set).
+
 - 2026-12-13 · Owner: "Gholdengo ex is all bro, Maushold should be that
   chase." Gholdengo is everywhere, so it doesn't feel rare to collectors even
   though it's a Chinese-only Ultra Rare. Pick the card collectors actually
