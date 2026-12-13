@@ -90,6 +90,37 @@ tournament-legal, Simplified vs Traditional and guaranteed-hits posts);
 "This or that?" choice series ("Black Bolt or White Flare?", from the set
 guides); Chinese Exclusive of the day with a question hook.
 
+## Weekly research 2026-12-13
+
+What's working (research only, never named in posts): short clips of one big
+moment travel further than long streams; price-reveal and reaction clips keep
+resurfacing; restock and release-date posts pull big audiences. Hot English
+chase this season: Mega Dragonite ex, Mega Gengar ex, Mega Charizard X ex,
+Pikachu ex.
+Biggest upcoming moment for us: Chinese Ascended Heroes (CM1C) on Jan 15,
+2027, the first Simplified Chinese Mega Evolution set, with a Chinese-only
+Mega Mawile ex SAR. Our blog already has the release news post
+(/blog/chinese-ascended-heroes-cm1c-release-news). Lead with Mega Dragonite
+(the set's headline card), Mega Mawile as the "never in English" reveal.
+Our scoreboard this week: best = Gold Pikachu hook frame 114, Sylveon 110;
+worst = repeat topics (9, 12) and Starbucks merch cards (29).
+
+Retired (data says no): repeating a topic or art inside two weeks; non-TCG
+collectibles (Starbucks); generic "comment yes or no" prompts (replace with a
+pick-a-side or pick-a-number prompt); answers that give the payoff in the
+first 3 seconds.
+
+Pitched to the owner for next week (not rendered until approved):
+1. CM1C countdown: "Most collectors have never seen this Mega Mawile ex"
+   reveal, then Mega Dragonite ex and the Jan 15 date, 2 to 3 posts before
+   launch. Source: our CM1C release news post.
+2. "Pick one" Pikachu: 3 Pikachu cards from 30th Celebration side by side,
+   "Which one are you keeping? Comment 1, 2 or 3." Built for comments.
+   Source: our 30th Celebration Pikachu artists post.
+3. "Same card, two languages": the Chinese and English versions of one card
+   side by side, "Which would you put in your binder?" Pick a side, then the
+   differences. Source: our Chinese vs English post.
+
 ## Adley Kinsman playbook (research 2026-12-13, owner asked for a deep dive)
 
 Sources read: her Social Media Examiner interview (6-step formula), Jack Neel
