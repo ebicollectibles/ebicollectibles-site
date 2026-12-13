@@ -1297,12 +1297,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'spinda-mass-outbreak-release-news',
     path: '/blog/spinda-mass-outbreak-release-news',
-    title: 'Spinda Mass Outbreak: Every Pose in Pokémon Center China’s Spinda Plush Series, and the Green Spinda',
+    title: 'Spinda Mass Outbreak: Pokémon Center China’s Spinda Plush Series, and the Green Spinda',
     excerpt:
-      'Every Spinda has its own spot pattern, so Pokémon Center China made a whole crowd of them. Here is every pose in the official photos, plus the green-spotted Spinda hiding among them.',
-    seoTitle: 'Spinda Mass Outbreak Plush: Every Pose & the Green Spinda',
+      'Every Spinda has its own spot pattern, so Pokémon Center China made a whole crowd of them. Here is what the official photos show, plus the green-spotted Spinda hiding among them.',
+    seoTitle: 'Spinda Mass Outbreak Plush: Official Photos & the Green Spinda',
     seoDescription:
-      'Pokémon Center China’s Spinda Mass Outbreak plush (Dec 11, 2026): every pose, the fridge magnet blind box, the green Spinda and how to get one.',
+      'Pokémon Center China’s Spinda Mass Outbreak plush (Dec 11, 2026): the official photos, the fridge magnet blind box, the green Spinda and how to get one.',
     tag: 'New release',
     date: '2026-12-13',
     heroImage: `${SITE_URL}/assets/blog/spinda-mass-outbreak-release-hero-v2.webp`,

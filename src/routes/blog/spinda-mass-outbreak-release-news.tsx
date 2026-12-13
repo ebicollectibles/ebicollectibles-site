@@ -24,24 +24,23 @@ const img = (name: string, v = 1) => `${SITE_URL}/assets/blog/spinda-mass-outbre
 // - pokemon.cn/tcg/campaign/21816.html and the pokemon.cn shop list (Chengdu Wuhou card dojo named after Spinda, Spinda promo).
 // - Pokémon Center Online Japan (checked 2026-12-13): Spinda goods there are older lines (Pokémon fit plush, What's your
 //   charm point?, My Pokémon Party part); no matching Japanese series, so no Japanese specs are used.
-// Pose names below are descriptive: Pokémon Center China has not published names, sizes or a design count.
-
 // Close-ups cropped at full size from Pokémon China's official photo. The green one is saved for its own section.
+// No pose names or descriptions: the owner asked not to describe the plush from the photos, so captions stay neutral.
 const SPOTS = [
-  { slug: 'spot-surprised', w: 260, name: 'The surprised one', look: 'Mouth open in a little “oh”, front and centre.' },
-  { slug: 'spot-grin', w: 220, name: 'The grinner', look: 'The only one showing its teeth.' },
-  { slug: 'spot-head', w: 160, name: 'The stowaway', look: 'A tiny Spinda peeking over the big one’s head.' },
-  { slug: 'spot-birdhouse', w: 180, name: 'The birdhouse Spinda', look: 'Sitting in the doorway of a little wooden house.' },
-  { slug: 'spot-stump', w: 160, name: 'The lookout', look: 'Up on a stump, keeping watch over the rest.' },
-  { slug: 'spot-trio', w: 265, name: 'The front row', look: 'Three small Spinda packed shoulder to shoulder.' },
-  { slug: 'spot-pair', w: 170, name: 'The leaners', look: 'Two small Spinda, one tipping sideways.' },
-  { slug: 'spot-right', w: 150, name: 'The tongue', look: 'A small Spinda on the right with its tongue out.' },
+  { slug: 'spot-surprised', w: 260 },
+  { slug: 'spot-grin', w: 220 },
+  { slug: 'spot-head', w: 160 },
+  { slug: 'spot-birdhouse', w: 180 },
+  { slug: 'spot-stump', w: 160 },
+  { slug: 'spot-trio', w: 265 },
+  { slug: 'spot-pair', w: 170 },
+  { slug: 'spot-right', w: 150 },
 ]
 
 const TOC = [
   { id: 'what-it-is', label: 'What is Spinda Mass Outbreak?' },
   { id: 'why-spinda', label: 'Why Spinda works so well' },
-  { id: 'lineup', label: 'Every pose and size' },
+  { id: 'lineup', label: 'What is in the series' },
   { id: 'spot-them', label: 'Spot every Spinda in the photo' },
   { id: 'blind-box', label: 'The fridge magnet blind box' },
   { id: 'green-spinda', label: 'The green Spinda' },
@@ -57,7 +56,7 @@ const FAQ = [
   },
   {
     q: 'How many Spinda are in the series?',
-    a: 'Pokémon Center China has not given a number. Its products card shows one big plush, two medium plush and four plush charms, and the official photo shows more poses, including a grinning medium Spinda and the green one. We count 16 Spinda in that one photo.',
+    a: 'Pokémon Center China has not given a number, and Pokémon China says its post shows only part of the range. The official images show plush in more than one size, plush charms and a fridge magnet blind box.',
   },
   {
     q: 'Is Spinda Mass Outbreak a blind box?',
@@ -65,7 +64,7 @@ const FAQ = [
   },
   {
     q: 'How big is the big Spinda plush?',
-    a: 'Pokémon Center China has not published sizes. In the official photo the big one towers over the medium plush, which stand roughly up to its chest.',
+    a: 'Pokémon Center China has not published sizes.',
   },
   {
     q: 'Can I buy Spinda Mass Outbreak outside China?',
@@ -169,7 +168,7 @@ function SpindaMassOutbreakPost() {
         <aside className="fact-box" aria-label="Spinda Mass Outbreak key facts">
           <img
             src={img('spot-surprised')}
-            alt="A surprised medium Spinda plush with an open mouth, from Pokémon China's official Spinda Mass Outbreak photo"
+            alt="A Spinda plush, cropped from Pokémon China's official Spinda Mass Outbreak photo"
             loading="lazy"
             width={260}
             height={260}
@@ -221,17 +220,15 @@ function SpindaMassOutbreakPost() {
           the series also has Spinda’s dizzy swirl eyes.
         </p>
 
-        <h2 id="lineup">Every pose and size</h2>
+        <h2 id="lineup">What is in the series</h2>
         <p>
-          Pokémon China’s products card shows the core of the series. There is one big Spinda with its arms out, two medium Spinda
-          (one surprised, one calm) and four small plush charms on red ball chains. Three of the charms stand and one sits with its
-          legs out. The official photo adds another medium Spinda, a grinning one, plus a whole crowd of small Spinda with hanging loops
-          on their heads.
+          Pokémon China’s products card shows the core of the series: Spinda plush in more than one size and small plush charms.
+          Every one has its own spot pattern.
         </p>
         <figure className="news-photo" style={{ maxWidth: 480 }}>
           <img
             src={img('lineup', 2)}
-            alt="Pokémon Center China's Spinda Mass Outbreak products card: a big Spinda plush with its arms out, a surprised and a calm medium Spinda plush, and four small Spinda plush charms on red ball chains"
+            alt="Pokémon Center China's Spinda Mass Outbreak products card showing Spinda plush and plush charms, with the series logo"
             loading="lazy"
             width={480}
             height={460}
@@ -244,13 +241,13 @@ function SpindaMassOutbreakPost() {
 
         <h2 id="spot-them">Spot every Spinda in the photo</h2>
         <p>
-          This is the photo Pokémon China used to announce the series, at full size. We count 16 Spinda in it. One of them is green,
+          This is the photo Pokémon China used to announce the series, at full size. One of the Spinda in it is green,
           and it is easy to miss at a glance, so see if you can find it before you scroll down.
         </p>
         <figure className="news-photo" style={{ maxWidth: 800 }}>
           <img
             src={img('scene')}
-            alt="Pokémon Center China's official Spinda Mass Outbreak photo: a big Spinda plush in a forest scene, surrounded by medium and small Spinda plush in different spot patterns, with one green-spotted Spinda among them"
+            alt="Pokémon Center China's official Spinda Mass Outbreak photo: a crowd of Spinda plush with different spot patterns, one of them green"
             loading="lazy"
             width={800}
             height={800}
@@ -258,8 +255,7 @@ function SpindaMassOutbreakPost() {
           <figcaption>Pokémon China’s official photo for Spinda Mass Outbreak.</figcaption>
         </figure>
         <p>
-          Up close, the crowd turns into a cast of characters. These are crops from that same photo, so the spots are exactly as
-          Pokémon Center China made them.
+          Here are close-ups cropped from that same photo, so the spots are exactly as Pokémon Center China made them.
         </p>
         <ul className="card-grid cols-4">
           {SPOTS.map((s) => (
@@ -267,23 +263,19 @@ function SpindaMassOutbreakPost() {
               <figure>
                 <img
                   src={img(s.slug)}
-                  alt={`Close-up from Pokémon China's official Spinda Mass Outbreak photo: ${s.name.toLowerCase()}. ${s.look}`}
+                  alt="A Spinda plush, cropped from Pokémon China's official Spinda Mass Outbreak photo"
                   loading="lazy"
                   width={s.w}
                   height={s.w}
                   style={{ aspectRatio: '1 / 1' }}
                 />
-                <figcaption>
-                  <strong>{s.name}</strong>
-                  {s.look}
-                </figcaption>
               </figure>
             </li>
           ))}
         </ul>
         <p>
-          Which one is yours? Ours is the stowaway on top of the big Spinda’s head. If you have a friend who always picks the odd one
-          out, send them this photo and see which Spinda they choose.
+          Which one is yours? If you have a friend who always picks the odd one out, send them this photo and see which Spinda they
+          choose.
         </p>
 
         <h2 id="blind-box">The fridge magnet blind box</h2>
@@ -299,14 +291,12 @@ function SpindaMassOutbreakPost() {
 
         <h2 id="green-spinda">The green Spinda</h2>
         <p>
-          Found it? It is on the left of the photo, standing on a tree stump in front of one of the medium plush. Where the other
-          Spinda have red patches around their eyes and on their ears, this one has green, and its body and the bow at its neck are
-          green too. It has a hanging loop on its head, like the other small Spinda.
+          Found it? Where the other Spinda have red spots, this one has green.
         </p>
         <figure className="news-photo" style={{ maxWidth: 260 }}>
           <img
             src={img('spot-green')}
-            alt="Close-up of the green-spotted Spinda with a green bow from Pokémon China's official Spinda Mass Outbreak photo"
+            alt="The green-spotted Spinda, cropped from Pokémon China's official Spinda Mass Outbreak photo"
             loading="lazy"
             width={200}
             height={200}
@@ -316,8 +306,7 @@ function SpindaMassOutbreakPost() {
         <p>
           In the games, a shiny Spinda has green spots, so most fans will look at this one and think shiny. Pokémon Center China has not
           called it shiny or secret, has not said which item it belongs to, and has not published any odds. Until it does, the safe way
-          to describe it is the green-spotted Spinda from the official photo. It is also the only Spinda in the photo wearing a bow,
-          which makes it look like it knows it is special.
+          to describe it is the green-spotted Spinda from the official photo.
         </p>
 
         <h2 id="where-to-buy">Where to buy it</h2>
@@ -364,9 +353,8 @@ function SpindaMassOutbreakPost() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          Spinda was always going to suit a series like this, and Pokémon Center China clearly had fun with it. The faces are what sell
-          it: the surprised one, the grinner and the tiny one peeking over the big Spinda’s head all feel like they have their own
-          personality. The fridge magnet blind box is the clever piece, and the green Spinda is the one we would be hunting for.
+          Spinda was always going to suit a series like this, and Pokémon Center China clearly had fun with it. The spot patterns are what sell
+          it, since no two look alike. The fridge magnet blind box is the clever piece, and the green Spinda is the one we would be hunting for.
         </p>
       </BlogPostLayout>
     </>
