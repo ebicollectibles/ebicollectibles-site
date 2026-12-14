@@ -101,7 +101,7 @@ Biggest upcoming moment for us: Chinese Ascended Heroes (CM1C) on Jan 15,
 2027, the first Simplified Chinese Mega Evolution set, with a Chinese-only
 Mega Mawile ex SAR. Our blog already has the release news post
 (/blog/chinese-ascended-heroes-cm1c-release-news). Lead with Mega Dragonite
-(the set's headline card), Mega Mawile as the "never in English" reveal.
+(the set's headline card), Mega Mawile ex (Chinese Exclusive) as the reveal.
 Our scoreboard this week: best = Gold Pikachu hook frame 114, Sylveon 110;
 worst = repeat topics (9, 12) and Starbucks merch cards (29).
 
@@ -111,8 +111,7 @@ pick-a-side or pick-a-number prompt); answers that give the payoff in the
 first 3 seconds.
 
 Pitched to the owner for next week (not rendered until approved):
-1. CM1C countdown: "Most collectors have never seen this Mega Mawile ex"
-   reveal, then Mega Dragonite ex and the Jan 15 date, 2 to 3 posts before
+1. CM1C countdown: the Chinese Exclusive Mega Mawile ex as the reveal, then Mega Dragonite ex and the Jan 15 date, 2 to 3 posts before
    launch. Source: our CM1C release news post.
 2. "Pick one" Pikachu: 3 Pikachu cards from 30th Celebration side by side,
    "Which one are you keeping? Comment 1, 2 or 3." Built for comments.
@@ -158,6 +157,16 @@ What it means for us (applied from 12/13):
 - Series candidate (SRS): "Ever seen this card?" (one card, curiosity, reveal).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-13 · Owner: "Never printed in English is an awk neg way to say it, is
+  a chinese exclusive." Say it positively: "It's a Chinese Exclusive." with
+  "Only released in China." in small print for newcomers. Never frame a card
+  by what it lacks ("never printed in English", "can't get it in English").
+  This sits with the earlier rule (explain for newcomers): name it a Chinese
+  Exclusive, then explain once ("Wait, Pokémon cards come out in China?" /
+  "Yep. Official ones, in Chinese, since 2022."). revealDeck() updated;
+  Captain Pikachu (A, B trial, YT), Eevee and Maushold (IG + YT) re-cut and
+  swapped. CM1C pitch now reads "a Chinese Exclusive Mega Mawile ex".
 
 - 2026-12-13 · Daily review (IG Reels, views / skip):
   Gold Pikachu hook-frame Q&A 114 / 66% (best this week), Sylveon Q&A 110 /
