@@ -5,6 +5,7 @@ import { getDb } from '~/lib/db/client'
 import { orders, referralCodes } from '~/lib/db/schema'
 import { normalizeReferralCode } from '~/lib/order-math'
 import { assertAdmin } from './admin-auth'
+import { REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
 
 // Referral codes (see referralCodes in schema.ts): the owner makes one for a
 // customer, who passes it to a friend for a percentage off the friend's
@@ -15,6 +16,7 @@ import { assertAdmin } from './admin-auth'
 export type ReferralLookup = { ok: true; code: string; percentOff: number } | { ok: false; error: string }
 
 export async function lookupReferralCode(rawCode: string, email?: string | null): Promise<ReferralLookup> {
+  if (!REFERRAL_CODES_ENABLED) return { ok: false, error: "Referral codes aren't available right now." }
   const code = normalizeReferralCode(rawCode)
   if (!code) return { ok: false, error: 'Enter a code.' }
   const db = getDb()

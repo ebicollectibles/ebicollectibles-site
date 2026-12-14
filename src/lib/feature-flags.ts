@@ -1,3 +1,9 @@
+// Referral codes (5% off for a friend, /admin/referral-codes): built Dec 2026,
+// parked at the owner's request. false hides the code box on the cart and
+// checkout pages, ignores any code an old cart still holds, and hides the
+// admin nav link. Flip to true to turn it all back on; nothing else changes.
+export const REFERRAL_CODES_ENABLED = false
+
 // Temporary on/off switch for the whole Acrylic Cases category, at Leon's
 // request — flip back to true to bring it back. Kept here (not inline)
 // since it's referenced from nav (header + footer) as well as shop

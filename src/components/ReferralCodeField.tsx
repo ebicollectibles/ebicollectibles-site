@@ -2,12 +2,18 @@ import * as React from 'react'
 import { useCart } from '~/lib/cart-context'
 import { formatMoney } from '~/lib/products'
 import { checkReferralCode } from '~/server/referral-codes'
+import { REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
 
 // "Have a referral code?" box on the cart and checkout pages. Applying a code
 // stores it on the cart (cart-context), so it carries from the cart page to
 // checkout and into both Apple Pay buttons. The server checks it again when
 // the order is placed.
 export function ReferralCodeField({ email }: { email?: string }) {
+  if (!REFERRAL_CODES_ENABLED) return null
+  return <ReferralCodeFieldInner email={email} />
+}
+
+function ReferralCodeFieldInner({ email }: { email?: string }) {
   const cart = useCart()
   const [open, setOpen] = React.useState(false)
   const [input, setInput] = React.useState('')

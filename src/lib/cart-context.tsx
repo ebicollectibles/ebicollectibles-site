@@ -4,6 +4,7 @@ import { placeOrder as placeOrderFn } from '~/server/orders'
 import { flatShippingRateFor, formatMoney, type Product } from './products'
 import { computeFreeGifts, FREE_GIFT_PROMOS } from './promotions'
 import { referralDiscountFor } from './order-math'
+import { REFERRAL_CODES_ENABLED } from './feature-flags'
 
 export interface CartLine {
   id: string
@@ -222,7 +223,7 @@ export function CartProvider({ children, products }: { children: React.ReactNode
           creditApplied: opts.creditApplied ?? 0,
           preorderAcknowledged: opts.preorderAcknowledged ?? false,
           combineWithOrderId: opts.combineWithOrderId,
-          referralCode: referral?.code,
+          referralCode: REFERRAL_CODES_ENABLED ? referral?.code : undefined,
         },
       })
       setState((s) => ({ ...s, cart: {} }))
@@ -282,7 +283,7 @@ export function CartProvider({ children, products }: { children: React.ReactNode
       shippingLabel: subtotal === 0 ? '—' : formatMoney(shippingCost),
       referral,
       setReferral,
-      referralDiscount: referral ? referralDiscountFor(subtotal, referral.percentOff) : 0,
+      referralDiscount: REFERRAL_CODES_ENABLED && referral ? referralDiscountFor(subtotal, referral.percentOff) : 0,
       addToCart,
       bump,
       removeFromCart,

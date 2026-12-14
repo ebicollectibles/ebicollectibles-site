@@ -21,7 +21,7 @@ import { computeOrderTotals, findUnorderableLine, isHiOrAk, referralDiscountFor 
 import { lookupReferralCode } from './referral-codes'
 import { FLAT_SHIPPING_RATE, flatShippingRateFor } from '~/lib/products'
 import { US_STATE_CODES } from '~/lib/us-states'
-import { BLOCK_HI_AK_CHECKOUT } from '~/lib/feature-flags'
+import { BLOCK_HI_AK_CHECKOUT, REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
 import { chargeSquarePayment, createSquareOrder, getSquareCatalogPrices, getSquareInventoryCounts, recordSquareInventorySale } from './square'
 import { sendOrderConfirmationEmail } from './email'
 import { getCurrentUserId } from './customer-auth'
@@ -205,7 +205,7 @@ export const placeOrder = createServerFn({ method: 'POST' })
     const db = getDb()
 
     let referral: { code: string; percentOff: number } | null = null
-    if (data.referralCode && data.referralCode.trim()) {
+    if (REFERRAL_CODES_ENABLED && data.referralCode && data.referralCode.trim()) {
       const lookup = await lookupReferralCode(data.referralCode, data.contact.email)
       if (!lookup.ok) throw new Error(`${lookup.error} Remove the code or try another, then place your order again.`)
       referral = { code: lookup.code, percentOff: lookup.percentOff }
