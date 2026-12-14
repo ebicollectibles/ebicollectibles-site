@@ -158,6 +158,26 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-14 · Daily review (IG Reels views / reach / skip). Metricool
+  timestamps are UTC. Captain Pikachu reveal 105 / 37 / 24.7% (lowest skip
+  ever, views > reach means rewatches), Gengar 121 / 98 / 65%, Gold Pikachu
+  now 132, Sylveon 110, Umbreon 41, Starbucks 33, Arcanine 8 / 7 / 71% (flop).
+  Eevee and Maushold (12/14) not synced. The trial reel (hook B) doesn't show
+  in Reels analytics; check it in the IG app.
+  Lesson: the reveal format (contrast hook, payoff at the end, pick-a-side
+  comment) holds viewers far better than anything before; keep it as the
+  default. Arcanine flopped in the same layout as Gengar, so the Pokémon
+  matters: lead with the most loved ones (Pikachu, Gengar, Eeveelutions).
+  Owner asked to sell more Gem Pack Vol. 7 ($37.99, in stock, 18 packs).
+  Push: "Pulling the Psyduck from this pack is harder than you think" reveal
+  (12/14 18:00, IG + YT with product UTM link) and "Pick one" full art vote
+  (12/15 03:00, IG + YT). Fact check caught a wrong hook first ("the rarest
+  card isn't a full art": Misty's Psyduck IS one of the 28 Triple Rares, each
+  about 1 in 387 packs). Cubone reveal 12/15 09:00. A Bluesky Gem 7 post with
+  a product link was prepared but its approval was interrupted; not posted.
+  Experiment 12/15: comment-vote "Pick one" format vs reveal format (IG views,
+  comments).
+
 - 2026-12-13 · Owner: "Never printed in English is an awk neg way to say it, is
   a chinese exclusive." Say it positively: "It's a Chinese Exclusive." with
   "Only released in China." in small print for newcomers. Never frame a card
