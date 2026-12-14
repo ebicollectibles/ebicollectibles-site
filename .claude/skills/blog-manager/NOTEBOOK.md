@@ -1048,3 +1048,9 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   is official text (owner's no-describing-images rule). Not edited.
 
 - 2026-12-13 Owner rule: don't bloat the repo. Research downloads (card images, posters, contact sheets, lists) stay in the scratchpad, never in the repo. Only images a post actually shows go in, as compressed WebP at display size. The 2026 dojo exclusive card set (36 images, 67 MB) is scratchpad only.
+
+- PokéNews log, 2026-12-14 ~22:10 UTC: Spinda Mass Outbreak embed posted by the Dev session on the owner's say-so (not by this role).
+  Embed only, no message text: linked title, intro "went on sale in China on December 11", 3 bullets (different spots like the games;
+  photo includes a Spinda with green, shiny-style spots; blind box charms have a magnet inside), "Read more →", hero-v5 share image,
+  footer "EBI Collectibles · Pokémon China", colour 15491176. Discord message id 1582157628614647941.
+  Lesson from the earlier Starbucks post: never send message text above the card and never a raw URL (Discord adds a second preview).
