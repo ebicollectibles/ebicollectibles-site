@@ -290,6 +290,9 @@ interface OrderEmailData {
   state: string | null
   zip: string | null
   subtotal: number
+  // Referral code discount, taken off the subtotal (see orders.discountAmount).
+  discountAmount?: number
+  discountCode?: string | null
   shippingCost: number
   tax: number
   total: number
@@ -367,6 +370,9 @@ export async function sendOrderConfirmationEmail(order: OrderEmailData): Promise
     ${section(
       totalsHtml([
         { label: 'Subtotal', value: formatMoney(order.subtotal) },
+        order.discountAmount && order.discountAmount > 0
+          ? { label: order.discountCode ? `Referral code ${escapeHtml(order.discountCode)}` : 'Referral discount', value: `-${formatMoney(order.discountAmount)}` }
+          : null,
         { label: 'Shipping', value: formatMoney(order.shippingCost) },
         order.tax > 0 ? { label: 'Tax', value: formatMoney(order.tax) } : null,
         { label: 'Total', value: formatMoney(order.total), strong: true },
@@ -419,6 +425,9 @@ export async function sendOrderConfirmationEmail(order: OrderEmailData): Promise
     ...order.items.map((item) => `${item.qty}x ${item.productName} — ${item.unitPrice === 0 ? 'FREE' : formatMoney(item.unitPrice * item.qty)}`),
     '',
     `Subtotal: ${formatMoney(order.subtotal)}`,
+    order.discountAmount && order.discountAmount > 0
+      ? `${order.discountCode ? `Referral code ${order.discountCode}` : 'Referral discount'}: -${formatMoney(order.discountAmount)}`
+      : null,
     `Shipping: ${formatMoney(order.shippingCost)}`,
     order.tax > 0 ? `Tax: ${formatMoney(order.tax)}` : null,
     `Total: ${formatMoney(order.total)}`,
@@ -473,6 +482,8 @@ interface OrderCancellationEmailData {
   email: string | null
   firstName: string | null
   subtotal: number
+  discountAmount?: number
+  discountCode?: string | null
   shippingCost: number
   tax: number
   total: number
@@ -514,6 +525,9 @@ export async function sendOrderCancellationEmail(order: OrderCancellationEmailDa
     ${section(
       totalsHtml([
         { label: 'Subtotal', value: formatMoney(order.subtotal) },
+        order.discountAmount && order.discountAmount > 0
+          ? { label: order.discountCode ? `Referral code ${escapeHtml(order.discountCode)}` : 'Referral discount', value: `-${formatMoney(order.discountAmount)}` }
+          : null,
         { label: 'Shipping', value: formatMoney(order.shippingCost) },
         order.tax > 0 ? { label: 'Tax', value: formatMoney(order.tax) } : null,
         { label: 'Order total', value: formatMoney(order.total), strong: true },
@@ -560,6 +574,9 @@ export async function sendOrderCancellationEmail(order: OrderCancellationEmailDa
     ...order.items.map((item) => `${item.qty}x ${item.productName} — ${item.unitPrice === 0 ? 'FREE' : formatMoney(item.unitPrice * item.qty)}`),
     '',
     `Subtotal: ${formatMoney(order.subtotal)}`,
+    order.discountAmount && order.discountAmount > 0
+      ? `${order.discountCode ? `Referral code ${order.discountCode}` : 'Referral discount'}: -${formatMoney(order.discountAmount)}`
+      : null,
     `Shipping: ${formatMoney(order.shippingCost)}`,
     order.tax > 0 ? `Tax: ${formatMoney(order.tax)}` : null,
     `Order total: ${formatMoney(order.total)}`,

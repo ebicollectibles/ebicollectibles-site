@@ -17,7 +17,8 @@ import {
   storeCreditEvents,
   users,
 } from '~/lib/db/schema'
-import { computeOrderTotals, findUnorderableLine, isHiOrAk } from '~/lib/order-math'
+import { computeOrderTotals, findUnorderableLine, isHiOrAk, referralDiscountFor } from '~/lib/order-math'
+import { lookupReferralCode } from './referral-codes'
 import { FLAT_SHIPPING_RATE, flatShippingRateFor } from '~/lib/products'
 import { US_STATE_CODES } from '~/lib/us-states'
 import { BLOCK_HI_AK_CHECKOUT } from '~/lib/feature-flags'
@@ -75,6 +76,11 @@ const placeOrderSchema = z.object({
   // combineWithOrderId link itself — see resolveAutoCombineLink, which
   // sets that automatically regardless of this field.
   combineWithOrderId: z.string().optional(),
+  // Referral code typed on the cart or checkout page. Looked up again
+  // below (lookupReferralCode) and the discount worked out here; an
+  // invalid code stops the order with a message rather than charging the
+  // full price the shopper didn't expect.
+  referralCode: z.string().max(40).optional(),
 })
 
 // Waives the flat shipping rate when this signed-in account already has an
@@ -197,6 +203,13 @@ export const placeOrder = createServerFn({ method: 'POST' })
     const sessionUserId = await getCurrentUserId()
     const checkoutMode: 'guest' | 'account' = sessionUserId ? 'account' : 'guest'
     const db = getDb()
+
+    let referral: { code: string; percentOff: number } | null = null
+    if (data.referralCode && data.referralCode.trim()) {
+      const lookup = await lookupReferralCode(data.referralCode, data.contact.email)
+      if (!lookup.ok) throw new Error(`${lookup.error} Remove the code or try another, then place your order again.`)
+      referral = { code: lookup.code, percentOff: lookup.percentOff }
+    }
 
     const affiliateAttribution = await resolveAffiliateAttribution(getCookie(AFFILIATE_REF_COOKIE), data.contact.email)
     // Tracked link the shopper arrived through (lib/traffic-source.ts).
@@ -416,7 +429,9 @@ export const placeOrder = createServerFn({ method: 'POST' })
         }
       }
 
-      const { subtotal, shippingCost, tax, total } = computeOrderTotals(lineDetails, taxRate, effectiveShippingOverride)
+      const merchandiseSubtotal = lineDetails.reduce((t, l) => t + l.unitPrice * l.qty, 0)
+      const referralDiscount = referral ? referralDiscountFor(merchandiseSubtotal, referral.percentOff) : 0
+      const { subtotal, discountAmount, shippingCost, tax, total } = computeOrderTotals(lineDetails, taxRate, effectiveShippingOverride, 0, referralDiscount)
 
       // Store credit: clamp the requested amount to what's actually
       // possible (signed-in only, never more than this order costs), then
@@ -505,6 +520,7 @@ export const placeOrder = createServerFn({ method: 'POST' })
         shippingCost,
         tax,
         creditApplied,
+        discount: discountAmount > 0 && referral ? { name: `Referral code ${referral.code}`, amount: discountAmount } : undefined,
         recipient: {
           name: `${data.contact.firstName} ${data.contact.lastName}`,
           phone: data.contact.phone || null,
@@ -625,6 +641,8 @@ export const placeOrder = createServerFn({ method: 'POST' })
           tax,
           total,
           creditApplied,
+          discountCode: discountAmount > 0 && referral ? referral.code : null,
+          discountAmount,
           paymentStatus: charge.status,
           squarePaymentId: charge.squarePaymentId,
           squareOrderId,
@@ -679,6 +697,8 @@ export const placeOrder = createServerFn({ method: 'POST' })
         paymentStatus: charge.status,
         paymentMethodSummary: charge.paymentMethodSummary ?? null,
         subtotal,
+        discountAmount,
+        discountCode: discountAmount > 0 && referral ? referral.code : null,
         shippingCost,
         tax,
         lineDetails,
@@ -734,6 +754,8 @@ export const placeOrder = createServerFn({ method: 'POST' })
         state: data.contact.state || null,
         zip: data.contact.zip || null,
         subtotal: result.subtotal,
+        discountAmount: result.discountAmount,
+        discountCode: result.discountCode,
         shippingCost: result.shippingCost,
         tax: result.tax,
         total: result.total,

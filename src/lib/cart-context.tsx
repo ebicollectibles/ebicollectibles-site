@@ -3,6 +3,7 @@ import { trackEvent } from './analytics'
 import { placeOrder as placeOrderFn } from '~/server/orders'
 import { flatShippingRateFor, formatMoney, type Product } from './products'
 import { computeFreeGifts, FREE_GIFT_PROMOS } from './promotions'
+import { referralDiscountFor } from './order-math'
 
 export interface CartLine {
   id: string
@@ -58,6 +59,11 @@ interface CartContextValue {
   subtotal: number
   shippingCost: number
   shippingLabel: string
+  /** Referral code applied on the cart or checkout page (checked server-side again at placeOrder). */
+  referral: AppliedReferral | null
+  setReferral: (referral: AppliedReferral | null) => void
+  /** The referral code's discount on this cart's subtotal, 0 when none. */
+  referralDiscount: number
   addToCart: (product: Product) => void
   bump: (id: string, delta: number) => void
   removeFromCart: (id: string) => void
@@ -72,12 +78,42 @@ interface CartContextValue {
   }) => Promise<{ orderNo: number; total: number; creditApplied: number; amountDue: number; paymentStatus: string; giftNote?: string }>
 }
 
+export interface AppliedReferral {
+  code: string
+  percentOff: number
+}
+
 const CartContext = React.createContext<CartContextValue | null>(null)
 const CART_STORAGE_KEY = 'ebi-cart'
+const REFERRAL_STORAGE_KEY = 'ebi-referral'
 
 export function CartProvider({ children, products }: { children: React.ReactNode; products: Product[] }) {
   const [state, setState] = React.useState<CartState>({ cart: {} })
   const hydrated = React.useRef(false)
+  // Kept apart from the cart itself so the code survives going from the
+  // cart page to checkout (and a refresh), and is cleared once an order
+  // goes through.
+  const [referral, setReferralState] = React.useState<AppliedReferral | null>(null)
+  React.useEffect(() => {
+    try {
+      const raw = localStorage.getItem(REFERRAL_STORAGE_KEY)
+      if (raw) {
+        const parsed = JSON.parse(raw) as AppliedReferral
+        if (parsed && typeof parsed.code === 'string' && typeof parsed.percentOff === 'number') setReferralState(parsed)
+      }
+    } catch {
+      // Ignore malformed/inaccessible storage.
+    }
+  }, [])
+  const setReferral = React.useCallback((next: AppliedReferral | null) => {
+    setReferralState(next)
+    try {
+      if (next) localStorage.setItem(REFERRAL_STORAGE_KEY, JSON.stringify(next))
+      else localStorage.removeItem(REFERRAL_STORAGE_KEY)
+    } catch {
+      // Storage can be unavailable; the code still applies for this visit.
+    }
+  }, [])
 
   const productById = React.useMemo(() => {
     const map = new Map<string, Product>()
@@ -186,12 +222,14 @@ export function CartProvider({ children, products }: { children: React.ReactNode
           creditApplied: opts.creditApplied ?? 0,
           preorderAcknowledged: opts.preorderAcknowledged ?? false,
           combineWithOrderId: opts.combineWithOrderId,
+          referralCode: referral?.code,
         },
       })
       setState((s) => ({ ...s, cart: {} }))
+      setReferral(null)
       return result
     },
-    [state.cart],
+    [state.cart, referral, setReferral],
   )
 
   const value = React.useMemo<CartContextValue>(() => {
@@ -242,12 +280,15 @@ export function CartProvider({ children, products }: { children: React.ReactNode
       subtotal,
       shippingCost,
       shippingLabel: subtotal === 0 ? '—' : formatMoney(shippingCost),
+      referral,
+      setReferral,
+      referralDiscount: referral ? referralDiscountFor(subtotal, referral.percentOff) : 0,
       addToCart,
       bump,
       removeFromCart,
       placeOrder,
     }
-  }, [state, products, productById, addToCart, bump, removeFromCart, placeOrder])
+  }, [state, products, productById, addToCart, bump, removeFromCart, placeOrder, referral, setReferral])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

@@ -103,6 +103,8 @@ export const getOrderByLink = createServerFn({ method: 'GET' })
         shippingCost: order.shippingCost,
         tax: order.tax,
         creditApplied: order.creditApplied,
+        discountAmount: order.discountAmount,
+        discountCode: order.discountCode,
         total: order.total,
         totalRefunded: refunds.filter((r) => r.status === 'COMPLETED').reduce((t, r) => t + (r.amount ?? 0), 0),
         // Date, amount and reason only (customerRefundList), no Square ids.

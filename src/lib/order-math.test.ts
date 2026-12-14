@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  normalizeReferralCode,
+  referralDiscountFor,
   computeOrderTotals,
   findUnorderableLine,
   hasDelayedShipment,
@@ -71,6 +73,22 @@ describe('computeOrderTotals', () => {
     expect(result.total).toBe(50)
     expect(result.creditApplied).toBe(10)
     expect(result.amountDue).toBe(40)
+  })
+
+  it('takes a referral discount off the subtotal before tax, not off shipping', () => {
+    const result = computeOrderTotals([{ unitPrice: 100, qty: 1 }], 0.1, undefined, 0, 5)
+    expect(result.subtotal).toBe(100)
+    expect(result.discountAmount).toBe(5)
+    expect(result.shippingCost).toBe(10)
+    expect(result.tax).toBe(9.5)
+    expect(result.total).toBe(114.5)
+    expect(result.amountDue).toBe(114.5)
+  })
+
+  it('never discounts more than the subtotal', () => {
+    const result = computeOrderTotals([{ unitPrice: 4, qty: 1 }], 0, undefined, 0, 50)
+    expect(result.discountAmount).toBe(4)
+    expect(result.total).toBe(result.shippingCost)
   })
 
   it('clamps amountDue to zero when credit covers or exceeds the total', () => {
@@ -194,5 +212,24 @@ describe('isHiOrAk', () => {
     expect(isHiOrAk('')).toBe(false)
     expect(isHiOrAk(null)).toBe(false)
     expect(isHiOrAk(undefined)).toBe(false)
+  })
+})
+
+describe('referralDiscountFor', () => {
+  it('is 5% of the subtotal rounded to the cent', () => {
+    expect(referralDiscountFor(100, 5)).toBe(5)
+    expect(referralDiscountFor(19.99, 5)).toBe(1)
+    expect(referralDiscountFor(37.99, 5)).toBe(1.9)
+    expect(referralDiscountFor(26.97, 5)).toBe(1.35)
+  })
+  it('is 0 for an empty cart or no percent', () => {
+    expect(referralDiscountFor(0, 5)).toBe(0)
+    expect(referralDiscountFor(50, 0)).toBe(0)
+  })
+})
+
+describe('normalizeReferralCode', () => {
+  it('ignores case, spaces and dashes', () => {
+    expect(normalizeReferralCode(' ebi-jen 5 ')).toBe('EBIJEN5')
   })
 })

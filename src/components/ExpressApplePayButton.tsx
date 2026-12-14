@@ -109,7 +109,11 @@ export function ExpressApplePayButton({
         const payments = window.Square.payments(SQUARE_APP_ID, SQUARE_LOCATION_ID)
 
         const effectiveShippingCost = pendingOrderWaivesShipping || shipTogether ? 0 : cart.shippingCost
-        const initialTotal = cart.subtotal + effectiveShippingCost
+        // Referral code (cart-context): off the subtotal only, tax on what's
+        // left, same as computeOrderTotals in placeOrder.
+        const discount = cart.referralDiscount
+        const discountItems = discount > 0 ? [{ label: `Referral code ${cart.referral?.code ?? ''}`.trim(), amount: (-discount).toFixed(2) }] : []
+        const initialTotal = Math.round((cart.subtotal - discount + effectiveShippingCost) * 100) / 100
         const initialCreditApplied = Math.min(creditBalance, initialTotal)
         const initialAmountDue = Math.max(0, Math.round((initialTotal - initialCreditApplied) * 100) / 100)
         // Nothing left to charge via card before tax is even known — Apple
@@ -138,6 +142,7 @@ export function ExpressApplePayButton({
           // every update below rather than only touching the tax entry.
           lineItems: [
             { label: 'Subtotal', amount: cart.subtotal.toFixed(2) },
+            ...discountItems,
             { label: 'Shipping', amount: effectiveShippingCost.toFixed(2) },
             ...(initialCreditApplied > 0 ? [{ label: 'Store credit', amount: (-initialCreditApplied).toFixed(2) }] : []),
           ],
@@ -192,8 +197,8 @@ export function ExpressApplePayButton({
           const { rate } = await getSalesTaxRate({
             data: { state: contact.state ?? '', city: contact.city ?? '', zip: contact.postalCode ?? '', street: contact.addressLines?.[0] ?? '' },
           }).catch(() => ({ rate: 0 }))
-          const tax = Math.round(cart.subtotal * rate * 100) / 100
-          const total = cart.subtotal + effectiveShippingCost + tax
+          const tax = Math.round((cart.subtotal - discount) * rate * 100) / 100
+          const total = Math.round((cart.subtotal - discount + effectiveShippingCost + tax) * 100) / 100
           const creditApplied = Math.min(creditBalance, total)
           const amountDue = Math.max(0, Math.round((total - creditApplied) * 100) / 100)
           creditAppliedRef.current = creditApplied
@@ -201,6 +206,7 @@ export function ExpressApplePayButton({
             total: { amount: amountDue.toFixed(2), label: 'EBI Collectibles' },
             lineItems: [
               { label: 'Subtotal', amount: cart.subtotal.toFixed(2) },
+              ...discountItems,
               { label: 'Shipping', amount: effectiveShippingCost.toFixed(2) },
               ...(rate > 0 ? [{ label: 'Tax', amount: tax.toFixed(2) }] : []),
               ...(creditApplied > 0 ? [{ label: 'Store credit', amount: (-creditApplied).toFixed(2) }] : []),
@@ -223,7 +229,7 @@ export function ExpressApplePayButton({
       cancelled = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cart.cartEmpty, cart.subtotal, cart.shippingCost, creditBalance, pendingOrderWaivesShipping, shipTogether])
+  }, [cart.cartEmpty, cart.subtotal, cart.shippingCost, cart.referralDiscount, cart.referral?.code, creditBalance, pendingOrderWaivesShipping, shipTogether])
 
   const handleClick = async () => {
     if (blockedMessage) {

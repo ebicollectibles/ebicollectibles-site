@@ -47,6 +47,7 @@ import { Route as AdminMarketplaceOrdersRouteImport } from './routes/admin/marke
 import { Route as AdminNewAndUpcomingRouteImport } from './routes/admin/new-and-upcoming'
 import { Route as AdminNotifyMeRouteImport } from './routes/admin/notify-me'
 import { Route as AdminPriceTrackerRouteImport } from './routes/admin/price-tracker'
+import { Route as AdminReferralCodesRouteImport } from './routes/admin/referral-codes'
 import { Route as AdminSecurityRouteImport } from './routes/admin/security'
 import { Route as AdminShopOrderRouteImport } from './routes/admin/shop-order'
 import { Route as AdminSubscribersRouteImport } from './routes/admin/subscribers'
@@ -493,6 +494,11 @@ const AdminNotifyMeRoute = AdminNotifyMeRouteImport.update({
 const AdminPriceTrackerRoute = AdminPriceTrackerRouteImport.update({
   id: '/admin/price-tracker',
   path: '/admin/price-tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminReferralCodesRoute = AdminReferralCodesRouteImport.update({
+  id: '/admin/referral-codes',
+  path: '/admin/referral-codes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminSecurityRoute = AdminSecurityRouteImport.update({
@@ -2023,6 +2029,7 @@ export interface FileRoutesByFullPath {
   '/admin/new-and-upcoming': typeof AdminNewAndUpcomingRoute
   '/admin/notify-me': typeof AdminNotifyMeRoute
   '/admin/price-tracker': typeof AdminPriceTrackerRoute
+  '/admin/referral-codes': typeof AdminReferralCodesRoute
   '/admin/security': typeof AdminSecurityRoute
   '/admin/shop-order': typeof AdminShopOrderRoute
   '/admin/subscribers': typeof AdminSubscribersRoute
@@ -2320,6 +2327,7 @@ export interface FileRoutesByTo {
   '/admin/new-and-upcoming': typeof AdminNewAndUpcomingRoute
   '/admin/notify-me': typeof AdminNotifyMeRoute
   '/admin/price-tracker': typeof AdminPriceTrackerRoute
+  '/admin/referral-codes': typeof AdminReferralCodesRoute
   '/admin/security': typeof AdminSecurityRoute
   '/admin/shop-order': typeof AdminShopOrderRoute
   '/admin/subscribers': typeof AdminSubscribersRoute
@@ -2618,6 +2626,7 @@ export interface FileRoutesById {
   '/admin/new-and-upcoming': typeof AdminNewAndUpcomingRoute
   '/admin/notify-me': typeof AdminNotifyMeRoute
   '/admin/price-tracker': typeof AdminPriceTrackerRoute
+  '/admin/referral-codes': typeof AdminReferralCodesRoute
   '/admin/security': typeof AdminSecurityRoute
   '/admin/shop-order': typeof AdminShopOrderRoute
   '/admin/subscribers': typeof AdminSubscribersRoute
@@ -2917,6 +2926,7 @@ export interface FileRouteTypes {
     | '/admin/new-and-upcoming'
     | '/admin/notify-me'
     | '/admin/price-tracker'
+    | '/admin/referral-codes'
     | '/admin/security'
     | '/admin/shop-order'
     | '/admin/subscribers'
@@ -3214,6 +3224,7 @@ export interface FileRouteTypes {
     | '/admin/new-and-upcoming'
     | '/admin/notify-me'
     | '/admin/price-tracker'
+    | '/admin/referral-codes'
     | '/admin/security'
     | '/admin/shop-order'
     | '/admin/subscribers'
@@ -3511,6 +3522,7 @@ export interface FileRouteTypes {
     | '/admin/new-and-upcoming'
     | '/admin/notify-me'
     | '/admin/price-tracker'
+    | '/admin/referral-codes'
     | '/admin/security'
     | '/admin/shop-order'
     | '/admin/subscribers'
@@ -3809,6 +3821,7 @@ export interface RootRouteChildren {
   AdminNewAndUpcomingRoute: typeof AdminNewAndUpcomingRoute
   AdminNotifyMeRoute: typeof AdminNotifyMeRoute
   AdminPriceTrackerRoute: typeof AdminPriceTrackerRoute
+  AdminReferralCodesRoute: typeof AdminReferralCodesRoute
   AdminSecurityRoute: typeof AdminSecurityRoute
   AdminShopOrderRoute: typeof AdminShopOrderRoute
   AdminSubscribersRoute: typeof AdminSubscribersRoute
@@ -4336,6 +4349,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/price-tracker'
       fullPath: '/admin/price-tracker'
       preLoaderRoute: typeof AdminPriceTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/referral-codes': {
+      id: '/admin/referral-codes'
+      path: '/admin/referral-codes'
+      fullPath: '/admin/referral-codes'
+      preLoaderRoute: typeof AdminReferralCodesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/security': {
@@ -6177,6 +6197,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminNewAndUpcomingRoute: AdminNewAndUpcomingRoute,
   AdminNotifyMeRoute: AdminNotifyMeRoute,
   AdminPriceTrackerRoute: AdminPriceTrackerRoute,
+  AdminReferralCodesRoute: AdminReferralCodesRoute,
   AdminSecurityRoute: AdminSecurityRoute,
   AdminShopOrderRoute: AdminShopOrderRoute,
   AdminSubscribersRoute: AdminSubscribersRoute,

@@ -145,6 +145,11 @@ export async function createSquareOrder(opts: {
   // payment total does not match the order total" — every time, for every
   // customer who applies any store credit, not an occasional glitch.
   creditApplied?: number
+  // Referral code discount (orders.ts), already taken off the subtotal
+  // before tax. Sent as its own named order-level discount so the Square
+  // dashboard shows which code was used, and so Square's total matches the
+  // charge for the same reason as creditApplied above.
+  discount?: { name: string; amount: number }
   recipient: {
     name: string
     phone: string | null
@@ -188,16 +193,17 @@ export async function createSquareOrder(opts: {
           // (see the comment on creditApplied above) — an order-level,
           // fixed-amount discount so Square's own total comes out to
           // amountDue, matching what chargeSquarePayment actually charges.
-          ...(opts.creditApplied &&
-            opts.creditApplied > 0 && {
-              discounts: [
-                {
-                  name: 'Store credit',
-                  amount_money: { amount: Math.round(opts.creditApplied * 100), currency: 'USD' },
-                  scope: 'ORDER',
-                },
-              ],
-            }),
+          ...(() => {
+            const discounts = [
+              ...(opts.discount && opts.discount.amount > 0
+                ? [{ name: opts.discount.name, amount_money: { amount: Math.round(opts.discount.amount * 100), currency: 'USD' }, scope: 'ORDER' }]
+                : []),
+              ...(opts.creditApplied && opts.creditApplied > 0
+                ? [{ name: 'Store credit', amount_money: { amount: Math.round(opts.creditApplied * 100), currency: 'USD' }, scope: 'ORDER' }]
+                : []),
+            ]
+            return discounts.length > 0 ? { discounts } : {}
+          })(),
           fulfillments: [
             {
               uid: SHIPMENT_FULFILLMENT_UID,

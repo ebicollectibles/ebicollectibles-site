@@ -71,6 +71,9 @@ export function AdminNav() {
       <Link to="/admin/affiliates" style={navLinkStyle}>
         Affiliates
       </Link>
+      <Link to="/admin/referral-codes" style={navLinkStyle}>
+        Referral codes
+      </Link>
       <Link to="/admin/notify-me" style={navLinkStyle}>
         Notify me
       </Link>

@@ -1,0 +1,180 @@
+import * as React from 'react'
+import { createFileRoute, useRouter } from '@tanstack/react-router'
+import { AdminNav } from '~/components/AdminNav'
+import { requireAdmin } from '~/server/admin-auth'
+import { formatMoney } from '~/lib/products'
+import { normalizeReferralCode } from '~/lib/order-math'
+import { adminCreateReferralCode, adminListReferralCodes, adminSetReferralCodeActive } from '~/server/referral-codes'
+
+export const Route = createFileRoute('/admin/referral-codes')({
+  beforeLoad: () => requireAdmin(),
+  loader: () => adminListReferralCodes(),
+  component: AdminReferralCodesPage,
+})
+
+const th: React.CSSProperties = {
+  textAlign: 'left',
+  fontFamily: "'IBM Plex Mono', monospace",
+  fontSize: 10.5,
+  letterSpacing: '0.1em',
+  textTransform: 'uppercase',
+  color: '#131b28',
+  padding: '10px 12px',
+  borderBottom: '1px solid #131b28',
+}
+const td: React.CSSProperties = { padding: '10px 12px', borderBottom: '1px solid #e3e6ea', fontSize: 13, verticalAlign: 'top' }
+const label: React.CSSProperties = {
+  display: 'block',
+  fontFamily: "'IBM Plex Mono', monospace",
+  fontSize: 10.5,
+  letterSpacing: '0.08em',
+  textTransform: 'uppercase',
+  color: '#5a6875',
+  marginBottom: 6,
+}
+const input: React.CSSProperties = { width: '100%', padding: '9px 10px', fontSize: 13, border: '1px solid #cfd4da', borderRadius: 2, fontFamily: 'inherit' }
+
+// A suggested code from the customer's first name: EBI + name, e.g. EBIJENNA.
+function suggestCode(name: string) {
+  const first = normalizeReferralCode(name.trim().split(/\s+/)[0] ?? '').slice(0, 10)
+  return first ? `EBI${first}` : ''
+}
+
+function AdminReferralCodesPage() {
+  const router = useRouter()
+  const codes = Route.useLoaderData()
+  const [ownerName, setOwnerName] = React.useState('')
+  const [ownerEmail, setOwnerEmail] = React.useState('')
+  const [code, setCode] = React.useState('')
+  const [codeTouched, setCodeTouched] = React.useState(false)
+  const [note, setNote] = React.useState('')
+  const [saving, setSaving] = React.useState(false)
+  const [error, setError] = React.useState<string | null>(null)
+  const [created, setCreated] = React.useState<string | null>(null)
+
+  const shownCode = codeTouched ? code : suggestCode(ownerName)
+
+  const create = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setSaving(true)
+    setError(null)
+    setCreated(null)
+    try {
+      const result = await adminCreateReferralCode({ data: { code: shownCode, ownerName, ownerEmail: ownerEmail || undefined, note: note || undefined } })
+      setCreated(result.code)
+      setOwnerName('')
+      setOwnerEmail('')
+      setCode('')
+      setCodeTouched(false)
+      setNote('')
+      await router.invalidate()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not create the code.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const toggle = async (id: string, active: boolean) => {
+    await adminSetReferralCodeActive({ data: { id, active } })
+    await router.invalidate()
+  }
+
+  return (
+    <div style={{ maxWidth: 1000, margin: '0 auto', padding: '32px 28px 80px', fontFamily: 'Archivo, Helvetica, sans-serif' }}>
+      <AdminNav />
+      <h1 style={{ fontSize: 24, fontWeight: 700, margin: '24px 0 0' }}>Referral codes</h1>
+      <p style={{ fontSize: 13, color: '#5a6875', margin: '6px 0 0', lineHeight: 1.5 }}>
+        Make a code for a customer to pass to a friend. The friend enters it on the cart or checkout page (Apple Pay included) and gets 5% off their
+        subtotal, not shipping. The customer the code is for can't use it on their own orders when their email is filled in. Codes can be used any number of
+        times until you turn them off.
+      </p>
+
+      <form onSubmit={create} style={{ marginTop: 22, padding: 18, border: '1px solid #e3e6ea', borderRadius: 2, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}>
+        <div>
+          <label style={label}>Customer name</label>
+          <input style={input} value={ownerName} onChange={(e) => setOwnerName(e.target.value)} placeholder="Jenna Smith" required />
+        </div>
+        <div>
+          <label style={label}>Customer email (optional)</label>
+          <input style={input} type="email" value={ownerEmail} onChange={(e) => setOwnerEmail(e.target.value)} placeholder="So they can't use it themselves" />
+        </div>
+        <div>
+          <label style={label}>Code</label>
+          <input
+            style={{ ...input, textTransform: 'uppercase', fontFamily: "'IBM Plex Mono', monospace" }}
+            value={shownCode}
+            onChange={(e) => {
+              setCodeTouched(true)
+              setCode(e.target.value)
+            }}
+            placeholder="EBIJENNA"
+            required
+          />
+        </div>
+        <div>
+          <label style={label}>Note (optional)</label>
+          <input style={input} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Only you see this" />
+        </div>
+        <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 14 }}>
+          <button
+            type="submit"
+            disabled={saving || !ownerName.trim() || !shownCode.trim()}
+            style={{ background: '#131b28', color: '#fff', border: 0, borderRadius: 2, padding: '9px 16px', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
+          >
+            {saving ? 'Creating…' : 'Create 5% code'}
+          </button>
+          {error && <span style={{ fontSize: 12.5, color: '#a85b2c' }}>{error}</span>}
+          {created && (
+            <span style={{ fontSize: 12.5, color: '#3f7a63' }}>
+              Created <strong style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{created}</strong>. Give this code to the customer.
+            </span>
+          )}
+        </div>
+      </form>
+
+      <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 26 }}>
+        <thead>
+          <tr>
+            <th style={th}>Code</th>
+            <th style={th}>Customer</th>
+            <th style={th}>Off</th>
+            <th style={th}>Uses</th>
+            <th style={th}>Discount given</th>
+            <th style={th}>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {codes.length === 0 && (
+            <tr>
+              <td style={{ ...td, color: '#5a6875' }} colSpan={6}>
+                No codes yet.
+              </td>
+            </tr>
+          )}
+          {codes.map((c) => (
+            <tr key={c.id} style={{ opacity: c.active ? 1 : 0.55 }}>
+              <td style={{ ...td, fontFamily: "'IBM Plex Mono', monospace", fontWeight: 600 }}>{c.code}</td>
+              <td style={td}>
+                {c.ownerName}
+                {c.ownerEmail && <div style={{ fontSize: 12, color: '#5a6875' }}>{c.ownerEmail}</div>}
+                {c.note && <div style={{ fontSize: 12, color: '#5a6875' }}>{c.note}</div>}
+              </td>
+              <td style={td}>{c.percentOff}%</td>
+              <td style={td}>{c.uses}</td>
+              <td style={td}>{formatMoney(c.discountGiven)}</td>
+              <td style={td}>
+                <button
+                  onClick={() => toggle(c.id, !c.active)}
+                  style={{ background: 'none', border: '1px solid #cfd4da', borderRadius: 2, padding: '4px 10px', fontSize: 12, cursor: 'pointer' }}
+                >
+                  {c.active ? 'Active · turn off' : 'Off · turn on'}
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}

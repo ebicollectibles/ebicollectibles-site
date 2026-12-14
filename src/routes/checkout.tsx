@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { createFileRoute, Link, useRouter } from '@tanstack/react-router'
 import { SquareCardField, squareConfigured, type SquareCardFieldHandle } from '~/components/SquareCardField'
+import { ReferralCodeField } from '~/components/ReferralCodeField'
 import { ApplePayButton } from '~/components/ApplePayButton'
 import { CardBrandLogos } from '~/components/CardBrandLogos'
 import { OrderConfirmation } from '~/components/OrderConfirmation'
@@ -354,7 +355,10 @@ function CheckoutPage() {
       clearTimeout(timer)
     }
   }, [contact.state, contact.street, contact.city, contact.zip])
-  const tax = Math.round(cart.subtotal * taxRate * 100) / 100
+  // Referral code (cart-context): off the merchandise subtotal only, with tax
+  // on what's left, same as computeOrderTotals in placeOrder.
+  const referralDiscount = cart.referralDiscount
+  const tax = Math.round((cart.subtotal - referralDiscount) * taxRate * 100) / 100
 
   // Alaska/Hawaii only — everywhere else keeps the flat cart.shippingCost.
   // Same debounced-preview/authoritative-server-recompute split as tax
@@ -422,7 +426,7 @@ function CheckoutPage() {
   const shipChoicePending = combineOfferable && shipTogetherChoice === null
   const shippingCost = hiAkShippingCost ?? (pendingOrderWaivesShipping || shipTogether ? 0 : cart.shippingCost)
   const shippingLabel = cart.cartEmpty ? '—' : formatMoney(shippingCost)
-  const total = cart.subtotal + shippingCost + tax
+  const total = Math.round((cart.subtotal - referralDiscount + shippingCost + tax) * 100) / 100
 
   // Soft nudge for guest checkout: the typed email matches an account with
   // a compatible pending order, so logging in (rather than continuing as
@@ -1080,6 +1084,7 @@ function CheckoutPage() {
                               amount={amountDue}
                               lineItems={[
                                 { label: 'Subtotal', amount: cart.subtotal },
+                                ...(referralDiscount > 0 ? [{ label: `Referral code ${cart.referral?.code ?? ''}`.trim(), amount: -referralDiscount }] : []),
                                 { label: 'Shipping', amount: shippingCost },
                                 ...(contact.state === 'WA' ? [{ label: 'Tax', amount: tax }] : []),
                                 ...(creditApplied > 0 ? [{ label: 'Store credit', amount: -creditApplied }] : []),
@@ -1201,6 +1206,12 @@ function CheckoutPage() {
               <span style={{ color: '#131b28' }}>Subtotal</span>
               <span style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{formatMoney(cart.subtotal)}</span>
             </div>
+            {referralDiscount > 0 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span style={{ color: '#3f7a63' }}>Referral code {cart.referral?.code}</span>
+                <span style={{ fontFamily: "'IBM Plex Mono', monospace", color: '#3f7a63' }}>-{formatMoney(referralDiscount)}</span>
+              </div>
+            )}
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ color: '#131b28' }}>Shipping</span>
               {shipChoicePending ? (
@@ -1254,6 +1265,7 @@ function CheckoutPage() {
               </div>
             )}
           </div>
+          {!cart.cartEmpty && <ReferralCodeField email={contact.email} />}
           {checkoutAs === 'account' && creditBalance > 0 && (
             <label
               style={{

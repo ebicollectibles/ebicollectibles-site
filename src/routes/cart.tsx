@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { ExpressApplePayButton } from '~/components/ExpressApplePayButton'
+import { ReferralCodeField } from '~/components/ReferralCodeField'
 import { OrderConfirmation } from '~/components/OrderConfirmation'
 import { ShipTogetherChoice } from '~/components/ShipTogetherChoice'
 import { useCombineShippingChoice } from '~/lib/use-combine-shipping'
@@ -241,6 +242,7 @@ function CartPage() {
                 <span style={{ fontSize: 14, color: '#131b28' }}>Subtotal ({cartCount} item{cartCount === 1 ? '' : 's'})</span>
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 20, fontWeight: 500 }}>{formatMoney(subtotal)}</span>
               </div>
+              {!cartEmpty && <ReferralCodeField />}
               <div style={{ fontSize: 11.5, color: '#5a6875', marginTop: 8 }}>Shipping and tax are calculated at checkout.</div>
               {!cartEmpty && shippingCost === STARBUCKS_PROMO_SHIPPING_RATE && (
                 <div style={{ fontSize: 12.5, color: '#a85b2c', marginTop: 8, lineHeight: 1.5 }}>

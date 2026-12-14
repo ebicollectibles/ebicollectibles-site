@@ -294,6 +294,12 @@ export const orders = pgTable('orders', {
   // Store credit redeemed against this order, if any — see
   // server/store-credit.ts. 0 for the vast majority of orders.
   creditApplied: numeric('credit_applied', { precision: 10, scale: 2, mode: 'number' }).notNull().default(0),
+  // Referral code the shopper entered at checkout (see referralCodes below),
+  // and how much it took off the merchandise subtotal. total above is
+  // already net of it: total = subtotal - discountAmount + shipping + tax,
+  // with tax charged on the discounted subtotal.
+  discountCode: text('discount_code'),
+  discountAmount: numeric('discount_amount', { precision: 10, scale: 2, mode: 'number' }).notNull().default(0),
   paymentStatus: text('payment_status').notNull().default('unpaid'), // unpaid | paid | test | failed
   squarePaymentId: text('square_payment_id'),
   // Square's own /v2/orders Order id, set only when createSquareOrder
@@ -851,6 +857,22 @@ export const pendingStoreCredits = pgTable('pending_store_credits', {
   canceledAt: timestamp('canceled_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [index('pending_store_credits_email_idx').on(table.email)])
+
+// Referral codes: the owner gives one to a customer, who passes it to a
+// friend for a percentage off the friend's merchandise subtotal (5% by
+// default). Reusable; the customer the code was made for can't use it on
+// their own orders (ownerEmail). Checked and applied in placeOrder, never
+// trusted from the client.
+export const referralCodes = pgTable('referral_codes', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  code: text('code').notNull(),
+  ownerName: text('owner_name').notNull(),
+  ownerEmail: text('owner_email'),
+  percentOff: numeric('percent_off', { precision: 5, scale: 2, mode: 'number' }).notNull().default(5),
+  active: boolean('active').notNull().default(true),
+  note: text('note'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [uniqueIndex('referral_codes_code_idx').on(table.code)])
 
 // Branded /links/{slug} redirects for posting clean, trackable links outside
 // the site (Discord announcements, etc.) — admin picks the slug (not a
