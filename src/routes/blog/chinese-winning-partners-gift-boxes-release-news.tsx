@@ -26,7 +26,7 @@ const BOXES = [
   {
     name: 'Collection accessory box',
     zh: '决胜拍档 收藏周边礼盒',
-    packs: '1 CM1C pack (20 cards)',
+    packs: '1 jumbo CM1C pack (20 cards)',
     theme: '1',
     extra: '1 card display frame stand: plastic frame, Pokémon standee, Trainer standee and base',
     pick: 'Random, 1 of 14',
@@ -34,7 +34,7 @@ const BOXES = [
   {
     name: 'Battle accessory box',
     zh: '决胜拍档 对战周边礼盒',
-    packs: '3 CM1C packs (5 cards each)',
+    packs: '3 slim CM1C packs (5 cards each)',
     theme: '1',
     extra: '64 art sleeves of a Trainer and their partner Pokémon',
     pick: 'Random, 1 of 14',
@@ -42,7 +42,7 @@ const BOXES = [
   {
     name: 'Gift box',
     zh: '决胜拍档礼盒',
-    packs: '6 CM1C packs (20 cards each)',
+    packs: '6 jumbo CM1C packs (20 cards each)',
     theme: '6',
     extra: 'Metal Pokémon magnet, metal Trainer magnet and metal card display frame',
     pick: 'You choose, 5 versions',
@@ -92,6 +92,7 @@ const TOC = [
   { id: 'contents', label: 'The three boxes compared' },
   { id: 'collection-box', label: 'The collection accessory box: display frames' },
   { id: 'battle-box', label: 'The battle accessory box: art sleeves' },
+  { id: 'which-box', label: 'Which box should you buy?' },
   { id: 'pairs', label: 'All 14 Trainer and partner pairs' },
   { id: 'gift-boxes', label: 'The 5 Winning Partners gift boxes' },
   { id: 'theme-pack', label: 'The Winning Partners theme pack and its odds' },
@@ -124,7 +125,7 @@ const FAQ = [
   },
   {
     q: 'What are the odds of a Special Art Rare?',
-    a: 'Pokémon China gives 4.0% per theme pack for the 5 Special Art Rares together, made in equal numbers. The gift box has 6 theme packs, which works out to roughly a 22% chance of at least one Special Art Rare per gift box. The collection and battle accessory boxes have 1 theme pack each.',
+    a: 'Pokémon China gives 4.0% per theme pack for the 5 Special Art Rares together, made in equal numbers. The gift box has 6 theme packs, which works out to roughly a 22% chance of at least one Special Art Rare per gift box. The collection and battle accessory boxes have 1 theme pack each. For comparison, the Master Ball pattern holo in card 1 is 0.7%.',
   },
   {
     q: 'Are the magnets and frames metal?',
@@ -132,7 +133,11 @@ const FAQ = [
   },
   {
     q: 'Which booster packs are inside?',
-    a: 'CM1C (超群划空), the Simplified Chinese Mega Evolution set collectors call the Chinese Ascended Heroes. The collection accessory box has 1 pack of 20 cards, the battle accessory box has 3 packs of 5 cards, and the gift box has 6 packs of 20 cards.',
+    a: 'CM1C (超群划空), the Simplified Chinese Mega Evolution set collectors call the Chinese Ascended Heroes or Supreme Skies. The collection accessory box has 1 jumbo pack of 20 cards, the battle accessory box has 3 slim packs of 5 cards, and the gift box has 6 jumbo packs of 20 cards.',
+  },
+  {
+    q: 'Is there a guaranteed hit in the theme pack?',
+    a: 'Card 2 is always a holo. On Pokémon China’s odds chart, the lowest result for card 2 is a Trainer’s Pokémon ex holo at 65.0%, and the rest are art illustration holos, special illustration holos and Special Art Rares.',
   },
   {
     q: 'What language are the cards?',
@@ -215,7 +220,7 @@ function WinningPartnersPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Team Rocket’s Mewtwo, Iono’s Bellibolt, Cynthia’s Garchomp and Ethan’s Ho-Oh are among the 14 Trainer and partner pairs in Pokémon China’s Winning Partners boxes. There are display frames, art sleeves and five gift boxes with metal magnets, and every box holds a new 2-card theme pack of Trainer’s Pokémon cards. They come out on January 15, 2027, the same day as CM1C."
+        lede="Team Rocket’s Mewtwo, Iono’s Bellibolt, Cynthia’s Garchomp and Ethan’s Ho-Oh are among the 14 Trainer and partner pairs in Pokémon China’s Winning Partners boxes. There are display frames, art sleeves and five gift boxes with metal magnets, and every box holds a new 2-card theme pack of Trainer’s Pokémon cards with a guaranteed holo. They come out on January 15, 2027, the same day as CM1C."
         cta={{
           heading: 'Looking for Chinese Pokémon cards?',
           body: 'The Winning Partners boxes are not in our shop. See what is coming next, or browse the Chinese Pokémon products we stock.',
@@ -233,7 +238,7 @@ function WinningPartnersPost() {
         </p>
         <p>
           Every box holds a new 2-card pack, the Winning Partners theme pack (<Zh>决胜拍档专题包</Zh>), filled with Trainer’s Pokémon
-          cards, plus booster packs of CM1C, the Mega Evolution set collectors call the Chinese Ascended Heroes. The collection accessory
+          cards, plus booster packs of CM1C, the Mega Evolution set collectors call the Chinese Ascended Heroes or Supreme Skies. The collection accessory
           box adds a card display frame, the battle accessory box adds art sleeves, and the gift box adds metal magnets and a metal frame.
         </p>
 
@@ -384,6 +389,22 @@ function WinningPartnersPost() {
           <figcaption>The 14 art sleeve designs, from Pokémon China’s official image.</figcaption>
         </figure>
 
+        <h2 id="which-box">Which box should you buy?</h2>
+        <ul>
+          <li>
+            <strong>You want a specific pair:</strong> the gift box. It is the only box where you choose, from Iono’s Bellibolt, Team
+            Rocket’s Mewtwo, N’s Zoroark, Marnie’s Grimmsnarl and Steven’s Metagross.
+          </li>
+          <li>
+            <strong>You want the most packs:</strong> also the gift box. Its 6 jumbo packs match the 6 packs in a Chasing Glory jumbo
+            booster box, and it adds 6 theme packs on top.
+          </li>
+          <li>
+            <strong>You collect Trainers:</strong> the collection accessory box for a display frame, or the battle accessory box for
+            sleeves. Each is a surprise from 14 pairs, with a theme pack and CM1C packs inside.
+          </li>
+        </ul>
+
         <h2 id="pairs">All 14 Trainer and partner pairs</h2>
         <p>
           The frames and the sleeves use the same 14 pairs, printed in English on Pokémon China’s design sheets. Five of them also have a gift box of their own.
@@ -502,7 +523,8 @@ function WinningPartnersPost() {
 
         <h2 id="theme-pack">The Winning Partners theme pack and its odds</h2>
         <p>
-          The Winning Partners theme pack (<Zh>决胜拍档专题包</Zh>) is a 2-card pack that comes in all three boxes. Pokémon China puts it simply:
+          The Winning Partners theme pack (<Zh>决胜拍档专题包</Zh>), which many collectors call the Winning Partners promo pack, is a 2-card
+          pack that comes in all three boxes. Pokémon China puts it simply:
           win through the bond between Trainer and Pokémon. Card 1 can be a Trainer’s Pokémon card, and with luck a Poké Ball pattern
           holo or a Master Ball pattern holo. Card 2 can be a Trainer’s Pokémon ex holo, a new Pokémon art illustration holo, a special
           illustration holo of a Pokémon ex, Item or Supporter, or a Special Art Rare. For the Simplified Chinese set built around
@@ -548,6 +570,12 @@ function WinningPartnersPost() {
           </table>
         </div>
         <p className="table-note">From Pokémon China’s official odds chart. Each card within a type is made in equal numbers.</p>
+        <p>
+          The easiest way to read it is as two slots. Card 1 is the bonus slot: most of the time it is a regular card, and the Master Ball
+          pattern holo at 0.7% works out to about one in every 143 packs. Card 2 is the hit slot, and it is always a holo, since the lowest
+          result there is a Trainer’s Pokémon ex holo. A Special Art Rare at 4.0% is about one in every 25 packs, almost six times as likely
+          as a Master Ball holo in card 1.
+        </p>
         <p>
           The ex holos Pokémon China has shown include Ethan’s Ho-Oh ex (<Zh>阿响的凤王ex</Zh>), Lillie’s Clefairy ex and Cynthia’s Garchomp
           ex (<Zh>竹兰的烈咬陆鲨ex</Zh>). The art illustration holos shown include Iono’s Wattrel, Team Rocket’s Mimikyu and N’s Zekrom. The six
@@ -617,8 +645,9 @@ function WinningPartnersPost() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          Winning Partners is a line for people who collect Trainers as much as Pokémon. Fourteen pairs is a lot of choice, and putting five
-          Team Rocket pairs next to Cynthia, Steven and Iono gives it range. The gift box is the one to buy if you want a specific pair and the
+          Winning Partners is a line for people who collect Trainers as much as Pokémon. Fourteen pairs is a lot of choice, with Giovanni and
+          Mewtwo, Cynthia and Garchomp, Iono and Bellibolt and Ethan and Ho-Oh all in the mix. The theme pack is the real draw: a holo in
+          every pack and a Special Art Rare about once every 25. The gift box is the one to buy if you want a specific pair and the
           best shot at a Special Art Rare. The accessory boxes are the fun pick if you like a surprise, with a theme pack in each.
         </p>
 

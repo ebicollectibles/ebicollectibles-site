@@ -360,7 +360,7 @@ function ChineseAscendedHeroesReleasePost() {
 
         <h2 id="ascended-heroes">Why it is called the Chinese Ascended Heroes</h2>
         <p>
-          English collectors already call CM1C the Chinese Ascended Heroes, and it is easy to see why. Ascended Heroes, out in English
+          English collectors already call CM1C the Chinese Ascended Heroes, and some call it Supreme Skies, a translation of its Chinese name. The Ascended Heroes name comes from the Pokémon the two sets share. Ascended Heroes, out in English
           on January 30, 2026 with over 290 cards, is built around Mega Dragonite ex, and so is CM1C: Mega Dragonite on the packs, a
           Mega Dragonite ex Special Art Rare and a gold one at the top. CM1C is a different mix, though. At 251 cards it is smaller,
           and it also brings in cards English players know from Mega Evolution and Phantasmal Flames, such as Mega Charizard X ex,
