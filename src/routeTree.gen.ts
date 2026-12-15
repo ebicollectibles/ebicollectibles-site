@@ -96,6 +96,7 @@ import { Route as BlogChinesePokemonSetsInOrderRouteImport } from './routes/blog
 import { Route as BlogChinesePokemonSlimVsJumboRouteImport } from './routes/blog/chinese-pokemon-slim-vs-jumbo'
 import { Route as BlogChinesePokemonSwordShieldSetsInOrderRouteImport } from './routes/blog/chinese-pokemon-sword-shield-sets-in-order'
 import { Route as BlogChineseVsEnglishPokemonCardsRouteImport } from './routes/blog/chinese-vs-english-pokemon-cards'
+import { Route as BlogChineseWinningPartnersGiftBoxesReleaseNewsRouteImport } from './routes/blog/chinese-winning-partners-gift-boxes-release-news'
 import { Route as BlogCollect151CardOriginsRouteImport } from './routes/blog/collect-151-card-origins'
 import { Route as BlogCollect151FirstPartnerDisplaySetsReleaseNewsRouteImport } from './routes/blog/collect-151-first-partner-display-sets-release-news'
 import { Route as BlogCollect151GatheringReleaseNewsRouteImport } from './routes/blog/collect-151-gathering-release-news'
@@ -786,6 +787,12 @@ const BlogChineseVsEnglishPokemonCardsRoute =
   BlogChineseVsEnglishPokemonCardsRouteImport.update({
     id: '/blog/chinese-vs-english-pokemon-cards',
     path: '/blog/chinese-vs-english-pokemon-cards',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogChineseWinningPartnersGiftBoxesReleaseNewsRoute =
+  BlogChineseWinningPartnersGiftBoxesReleaseNewsRouteImport.update({
+    id: '/blog/chinese-winning-partners-gift-boxes-release-news',
+    path: '/blog/chinese-winning-partners-gift-boxes-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogCollect151CardOriginsRoute =
@@ -2103,6 +2110,7 @@ export interface FileRoutesByFullPath {
   '/blog/chinese-pokemon-slim-vs-jumbo': typeof BlogChinesePokemonSlimVsJumboRoute
   '/blog/chinese-pokemon-sword-shield-sets-in-order': typeof BlogChinesePokemonSwordShieldSetsInOrderRoute
   '/blog/chinese-vs-english-pokemon-cards': typeof BlogChineseVsEnglishPokemonCardsRoute
+  '/blog/chinese-winning-partners-gift-boxes-release-news': typeof BlogChineseWinningPartnersGiftBoxesReleaseNewsRoute
   '/blog/collect-151-card-origins': typeof BlogCollect151CardOriginsRoute
   '/blog/collect-151-first-partner-display-sets-release-news': typeof BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute
   '/blog/collect-151-gathering-release-news': typeof BlogCollect151GatheringReleaseNewsRoute
@@ -2405,6 +2413,7 @@ export interface FileRoutesByTo {
   '/blog/chinese-pokemon-slim-vs-jumbo': typeof BlogChinesePokemonSlimVsJumboRoute
   '/blog/chinese-pokemon-sword-shield-sets-in-order': typeof BlogChinesePokemonSwordShieldSetsInOrderRoute
   '/blog/chinese-vs-english-pokemon-cards': typeof BlogChineseVsEnglishPokemonCardsRoute
+  '/blog/chinese-winning-partners-gift-boxes-release-news': typeof BlogChineseWinningPartnersGiftBoxesReleaseNewsRoute
   '/blog/collect-151-card-origins': typeof BlogCollect151CardOriginsRoute
   '/blog/collect-151-first-partner-display-sets-release-news': typeof BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute
   '/blog/collect-151-gathering-release-news': typeof BlogCollect151GatheringReleaseNewsRoute
@@ -2708,6 +2717,7 @@ export interface FileRoutesById {
   '/blog/chinese-pokemon-slim-vs-jumbo': typeof BlogChinesePokemonSlimVsJumboRoute
   '/blog/chinese-pokemon-sword-shield-sets-in-order': typeof BlogChinesePokemonSwordShieldSetsInOrderRoute
   '/blog/chinese-vs-english-pokemon-cards': typeof BlogChineseVsEnglishPokemonCardsRoute
+  '/blog/chinese-winning-partners-gift-boxes-release-news': typeof BlogChineseWinningPartnersGiftBoxesReleaseNewsRoute
   '/blog/collect-151-card-origins': typeof BlogCollect151CardOriginsRoute
   '/blog/collect-151-first-partner-display-sets-release-news': typeof BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute
   '/blog/collect-151-gathering-release-news': typeof BlogCollect151GatheringReleaseNewsRoute
@@ -3012,6 +3022,7 @@ export interface FileRouteTypes {
     | '/blog/chinese-pokemon-slim-vs-jumbo'
     | '/blog/chinese-pokemon-sword-shield-sets-in-order'
     | '/blog/chinese-vs-english-pokemon-cards'
+    | '/blog/chinese-winning-partners-gift-boxes-release-news'
     | '/blog/collect-151-card-origins'
     | '/blog/collect-151-first-partner-display-sets-release-news'
     | '/blog/collect-151-gathering-release-news'
@@ -3314,6 +3325,7 @@ export interface FileRouteTypes {
     | '/blog/chinese-pokemon-slim-vs-jumbo'
     | '/blog/chinese-pokemon-sword-shield-sets-in-order'
     | '/blog/chinese-vs-english-pokemon-cards'
+    | '/blog/chinese-winning-partners-gift-boxes-release-news'
     | '/blog/collect-151-card-origins'
     | '/blog/collect-151-first-partner-display-sets-release-news'
     | '/blog/collect-151-gathering-release-news'
@@ -3616,6 +3628,7 @@ export interface FileRouteTypes {
     | '/blog/chinese-pokemon-slim-vs-jumbo'
     | '/blog/chinese-pokemon-sword-shield-sets-in-order'
     | '/blog/chinese-vs-english-pokemon-cards'
+    | '/blog/chinese-winning-partners-gift-boxes-release-news'
     | '/blog/collect-151-card-origins'
     | '/blog/collect-151-first-partner-display-sets-release-news'
     | '/blog/collect-151-gathering-release-news'
@@ -3919,6 +3932,7 @@ export interface RootRouteChildren {
   BlogChinesePokemonSlimVsJumboRoute: typeof BlogChinesePokemonSlimVsJumboRoute
   BlogChinesePokemonSwordShieldSetsInOrderRoute: typeof BlogChinesePokemonSwordShieldSetsInOrderRoute
   BlogChineseVsEnglishPokemonCardsRoute: typeof BlogChineseVsEnglishPokemonCardsRoute
+  BlogChineseWinningPartnersGiftBoxesReleaseNewsRoute: typeof BlogChineseWinningPartnersGiftBoxesReleaseNewsRoute
   BlogCollect151CardOriginsRoute: typeof BlogCollect151CardOriginsRoute
   BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute: typeof BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute
   BlogCollect151GatheringReleaseNewsRoute: typeof BlogCollect151GatheringReleaseNewsRoute
@@ -4746,6 +4760,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/chinese-vs-english-pokemon-cards'
       fullPath: '/blog/chinese-vs-english-pokemon-cards'
       preLoaderRoute: typeof BlogChineseVsEnglishPokemonCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/chinese-winning-partners-gift-boxes-release-news': {
+      id: '/blog/chinese-winning-partners-gift-boxes-release-news'
+      path: '/blog/chinese-winning-partners-gift-boxes-release-news'
+      fullPath: '/blog/chinese-winning-partners-gift-boxes-release-news'
+      preLoaderRoute: typeof BlogChineseWinningPartnersGiftBoxesReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/collect-151-card-origins': {
@@ -6340,6 +6361,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogChinesePokemonSwordShieldSetsInOrderRoute:
     BlogChinesePokemonSwordShieldSetsInOrderRoute,
   BlogChineseVsEnglishPokemonCardsRoute: BlogChineseVsEnglishPokemonCardsRoute,
+  BlogChineseWinningPartnersGiftBoxesReleaseNewsRoute:
+    BlogChineseWinningPartnersGiftBoxesReleaseNewsRoute,
   BlogCollect151CardOriginsRoute: BlogCollect151CardOriginsRoute,
   BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute:
     BlogCollect151FirstPartnerDisplaySetsReleaseNewsRoute,

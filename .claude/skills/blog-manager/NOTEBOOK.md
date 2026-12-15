@@ -1054,3 +1054,17 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   photo includes a Spinda with green, shiny-style spots; blind box charms have a magnet inside), "Read more →", hero-v5 share image,
   footer "EBI Collectibles · Pokémon China", colour 15491176. Discord message id 1582157628614647941.
   Lesson from the earlier Starbucks post: never send message text above the card and never a raw URL (Discord adds a second preview).
+
+## Draft: chinese-winning-partners-gift-boxes-release-news (2026-12-15, coordinator request; draft only, not committed)
+- DRAFT (no blog_post_status row), tag 'New release', date 2026-12-15. Pokémon China's 决胜拍档 (Winning Partners) line, release
+  Jan 15, 2027 (same day as CM1C): collection accessory box (1 CM1C 20-card pack, 1 theme pack, plastic frame stand, 1 of 14 random),
+  battle accessory box (3 CM1C 5-card packs, 1 theme pack, 64 sleeves, 1 of 14 random), gift box in 5 versions (6+6 packs, metal
+  Pokémon magnet, Trainer magnet and frame, magnetic). Official: pokemon.cn/tcg/product/22427.html (Dec 11) + products archive
+  (sales channels 宝可梦官方旗舰店及线下合作店铺、宝可梦官方卡牌道馆). Prices on both pages left out.
+- 专题包 translated "theme pack" to match the Journey gift boxes post (启程专题包 = Journey theme pack).
+- 14 pairs from the English printed on the official frame/sleeve sheets. Card names only from text printed on the official card images
+  (5 SARs = the 5 gift box pairs; 6 SIRs incl. Supporter 巴贝娜与荷莲娜, English name not confirmed, left in Chinese).
+- Images: 13 post images (box fronts 560w, frame and sleeve sheets 1200w, 5-box photo 1000 native, 5 magnet pairs 600w, Mewtwo frame,
+  theme pack, SAR strip); odds chart image not used (table instead). Banner hero-v1: collection and battle box fronts as a mirrored
+  pair (±4°), cfg scratchpad wp/cfg.json, jpban/banner.py. CM1C post got a short "Winning Partners boxes, out the same day" section + TOC.
+- PokéNews payload prepared only (scratchpad pokenews_winning_partners.json), not posted.

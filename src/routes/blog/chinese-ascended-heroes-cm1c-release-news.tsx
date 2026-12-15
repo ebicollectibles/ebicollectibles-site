@@ -182,6 +182,7 @@ const TOC = [
   { id: 'parallels', label: 'Poké Ball and Master Ball holos' },
   { id: 'ascended-heroes', label: 'The Chinese Ascended Heroes?' },
   { id: 'japanese-sets', label: 'Which Japanese sets are in CM1C?' },
+  { id: 'winning-partners', label: 'Winning Partners boxes, out the same day' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -696,6 +697,14 @@ function ChineseAscendedHeroesReleasePost() {
           Mega Mawile ex is the exception: the Special Art Rare has no Japanese print. To match CM1C to the English sets you already
           know, see our <Link to="/blog/chinese-pokemon-set-english-equivalents">Chinese set English equivalents</Link> and{' '}
           <Link to="/blog/chinese-pokemon-sets-in-order">every Simplified Chinese set in order</Link>.
+        </p>
+
+        <h2 id="winning-partners">Winning Partners boxes, out the same day</h2>
+        <p>
+          Pokémon China is also releasing its Winning Partners boxes (<Zh>决胜拍档</Zh>) on January 15, 2027, with CM1C packs inside. Each
+          box adds a new 2-card theme pack of Trainer’s Pokémon cards, with Special Art Rares of Team Rocket’s Mewtwo ex and Iono’s Bellibolt
+          ex, plus display frames, sleeves or metal magnets from 14 Trainer and partner pairs. Our{' '}
+          <Link to="/blog/chinese-winning-partners-gift-boxes-release-news">Winning Partners boxes post</Link> covers all three.
         </p>
 
         <h2 id="faq">FAQ</h2>
