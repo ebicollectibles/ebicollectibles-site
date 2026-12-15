@@ -300,7 +300,7 @@ function ChineseAscendedHeroesReleasePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Mega Dragonite ex is the face of CM1C, the Simplified Chinese Mega Evolution set collectors are calling the Chinese Ascended Heroes. Mega Charizard X ex, Mega Gengar ex, Mega Lucario ex and Mega Gardevoir ex come with it, along with a gold Mega Dragonite ex and a Mega Mawile ex Special Art Rare drawn for the Chinese set alone. It lands on January 15, 2027."
+        lede="Mega Dragonite ex is the face of Chinese Ascended Heroes (CM1C), the Simplified Chinese Mega Evolution set. Mega Charizard X ex, Mega Gengar ex, Mega Lucario ex and Mega Gardevoir ex come with it, along with a gold Mega Dragonite ex and a Chinese Exclusive Mega Mawile ex Special Art Rare. It lands on January 15, 2027."
         cta={{
           heading: 'More new releases',
           body: 'See what is new and what is coming up at EBI Collectibles.',

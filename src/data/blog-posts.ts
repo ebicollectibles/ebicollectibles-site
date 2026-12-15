@@ -709,7 +709,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'chinese-ascended-heroes-cm1c-release-news',
     path: '/blog/chinese-ascended-heroes-cm1c-release-news',
-    title: 'Chinese Ascended Heroes: Mega Dragonite, Mega Charizard X and a Mega Mawile Only China Gets',
+    title: 'Chinese Ascended Heroes: Mega Dragonite, Mega Charizard X and a Chinese Exclusive Mega Mawile',
     excerpt:
       'Mega Dragonite ex, Mega Charizard X ex, Mega Gengar ex and a Chinese Exclusive Mega Mawile ex Special Art Rare headline the Chinese Ascended Heroes set (CM1C), out on January 15, 2027.',
     seoTitle: 'Chinese Ascended Heroes CM1C: Release Date, Odds & Chase Cards',
