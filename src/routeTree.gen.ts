@@ -302,7 +302,11 @@ import { Route as SetsChineseVividPortrayalsObsidianCs2aRouteImport } from './ro
 import { Route as SetsChineseWhiteFlareCsv106RouteImport } from './routes/sets/chinese/white-flare-csv10-6'
 import { Route as SetsJapaneseIndexRouteImport } from './routes/sets/japanese/index'
 import { Route as SetsJapanese30thCelebrationM6aRouteImport } from './routes/sets/japanese/30th-celebration-m6a'
+import { Route as SetsJapaneseAbyssEyeM5RouteImport } from './routes/sets/japanese/abyss-eye-m5'
 import { Route as SetsJapaneseAuraSeekerM7RouteImport } from './routes/sets/japanese/aura-seeker-m7'
+import { Route as SetsJapaneseMegaBraveM1lRouteImport } from './routes/sets/japanese/mega-brave-m1l'
+import { Route as SetsJapaneseNihilZeroM3RouteImport } from './routes/sets/japanese/nihil-zero-m3'
+import { Route as SetsJapaneseNinjaSpinnerM4RouteImport } from './routes/sets/japanese/ninja-spinner-m4'
 import { Route as SetsJapaneseStormEmeraldaM6RouteImport } from './routes/sets/japanese/storm-emeralda-m6'
 import { Route as AdminAffiliatesIdDashboardRouteImport } from './routes/admin/affiliates_.$id.dashboard'
 
@@ -1973,10 +1977,32 @@ const SetsJapanese30thCelebrationM6aRoute =
     path: '/sets/japanese/30th-celebration-m6a',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SetsJapaneseAbyssEyeM5Route = SetsJapaneseAbyssEyeM5RouteImport.update({
+  id: '/sets/japanese/abyss-eye-m5',
+  path: '/sets/japanese/abyss-eye-m5',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SetsJapaneseAuraSeekerM7Route =
   SetsJapaneseAuraSeekerM7RouteImport.update({
     id: '/sets/japanese/aura-seeker-m7',
     path: '/sets/japanese/aura-seeker-m7',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SetsJapaneseMegaBraveM1lRoute =
+  SetsJapaneseMegaBraveM1lRouteImport.update({
+    id: '/sets/japanese/mega-brave-m1l',
+    path: '/sets/japanese/mega-brave-m1l',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SetsJapaneseNihilZeroM3Route = SetsJapaneseNihilZeroM3RouteImport.update({
+  id: '/sets/japanese/nihil-zero-m3',
+  path: '/sets/japanese/nihil-zero-m3',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetsJapaneseNinjaSpinnerM4Route =
+  SetsJapaneseNinjaSpinnerM4RouteImport.update({
+    id: '/sets/japanese/ninja-spinner-m4',
+    path: '/sets/japanese/ninja-spinner-m4',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SetsJapaneseStormEmeraldaM6Route =
@@ -2281,7 +2307,11 @@ export interface FileRoutesByFullPath {
   '/sets/chinese/vivid-portrayals-obsidian-cs2a': typeof SetsChineseVividPortrayalsObsidianCs2aRoute
   '/sets/chinese/white-flare-csv10-6': typeof SetsChineseWhiteFlareCsv106Route
   '/sets/japanese/30th-celebration-m6a': typeof SetsJapanese30thCelebrationM6aRoute
+  '/sets/japanese/abyss-eye-m5': typeof SetsJapaneseAbyssEyeM5Route
   '/sets/japanese/aura-seeker-m7': typeof SetsJapaneseAuraSeekerM7Route
+  '/sets/japanese/mega-brave-m1l': typeof SetsJapaneseMegaBraveM1lRoute
+  '/sets/japanese/nihil-zero-m3': typeof SetsJapaneseNihilZeroM3Route
+  '/sets/japanese/ninja-spinner-m4': typeof SetsJapaneseNinjaSpinnerM4Route
   '/sets/japanese/storm-emeralda-m6': typeof SetsJapaneseStormEmeraldaM6Route
   '/account/orders/': typeof AccountOrdersIndexRoute
   '/admin/customers/': typeof AdminCustomersIndexRoute
@@ -2579,7 +2609,11 @@ export interface FileRoutesByTo {
   '/sets/chinese/vivid-portrayals-obsidian-cs2a': typeof SetsChineseVividPortrayalsObsidianCs2aRoute
   '/sets/chinese/white-flare-csv10-6': typeof SetsChineseWhiteFlareCsv106Route
   '/sets/japanese/30th-celebration-m6a': typeof SetsJapanese30thCelebrationM6aRoute
+  '/sets/japanese/abyss-eye-m5': typeof SetsJapaneseAbyssEyeM5Route
   '/sets/japanese/aura-seeker-m7': typeof SetsJapaneseAuraSeekerM7Route
+  '/sets/japanese/mega-brave-m1l': typeof SetsJapaneseMegaBraveM1lRoute
+  '/sets/japanese/nihil-zero-m3': typeof SetsJapaneseNihilZeroM3Route
+  '/sets/japanese/ninja-spinner-m4': typeof SetsJapaneseNinjaSpinnerM4Route
   '/sets/japanese/storm-emeralda-m6': typeof SetsJapaneseStormEmeraldaM6Route
   '/account/orders': typeof AccountOrdersIndexRoute
   '/admin/customers': typeof AdminCustomersIndexRoute
@@ -2878,7 +2912,11 @@ export interface FileRoutesById {
   '/sets/chinese/vivid-portrayals-obsidian-cs2a': typeof SetsChineseVividPortrayalsObsidianCs2aRoute
   '/sets/chinese/white-flare-csv10-6': typeof SetsChineseWhiteFlareCsv106Route
   '/sets/japanese/30th-celebration-m6a': typeof SetsJapanese30thCelebrationM6aRoute
+  '/sets/japanese/abyss-eye-m5': typeof SetsJapaneseAbyssEyeM5Route
   '/sets/japanese/aura-seeker-m7': typeof SetsJapaneseAuraSeekerM7Route
+  '/sets/japanese/mega-brave-m1l': typeof SetsJapaneseMegaBraveM1lRoute
+  '/sets/japanese/nihil-zero-m3': typeof SetsJapaneseNihilZeroM3Route
+  '/sets/japanese/ninja-spinner-m4': typeof SetsJapaneseNinjaSpinnerM4Route
   '/sets/japanese/storm-emeralda-m6': typeof SetsJapaneseStormEmeraldaM6Route
   '/account/orders/': typeof AccountOrdersIndexRoute
   '/admin/customers/': typeof AdminCustomersIndexRoute
@@ -3178,7 +3216,11 @@ export interface FileRouteTypes {
     | '/sets/chinese/vivid-portrayals-obsidian-cs2a'
     | '/sets/chinese/white-flare-csv10-6'
     | '/sets/japanese/30th-celebration-m6a'
+    | '/sets/japanese/abyss-eye-m5'
     | '/sets/japanese/aura-seeker-m7'
+    | '/sets/japanese/mega-brave-m1l'
+    | '/sets/japanese/nihil-zero-m3'
+    | '/sets/japanese/ninja-spinner-m4'
     | '/sets/japanese/storm-emeralda-m6'
     | '/account/orders/'
     | '/admin/customers/'
@@ -3476,7 +3518,11 @@ export interface FileRouteTypes {
     | '/sets/chinese/vivid-portrayals-obsidian-cs2a'
     | '/sets/chinese/white-flare-csv10-6'
     | '/sets/japanese/30th-celebration-m6a'
+    | '/sets/japanese/abyss-eye-m5'
     | '/sets/japanese/aura-seeker-m7'
+    | '/sets/japanese/mega-brave-m1l'
+    | '/sets/japanese/nihil-zero-m3'
+    | '/sets/japanese/ninja-spinner-m4'
     | '/sets/japanese/storm-emeralda-m6'
     | '/account/orders'
     | '/admin/customers'
@@ -3774,7 +3820,11 @@ export interface FileRouteTypes {
     | '/sets/chinese/vivid-portrayals-obsidian-cs2a'
     | '/sets/chinese/white-flare-csv10-6'
     | '/sets/japanese/30th-celebration-m6a'
+    | '/sets/japanese/abyss-eye-m5'
     | '/sets/japanese/aura-seeker-m7'
+    | '/sets/japanese/mega-brave-m1l'
+    | '/sets/japanese/nihil-zero-m3'
+    | '/sets/japanese/ninja-spinner-m4'
     | '/sets/japanese/storm-emeralda-m6'
     | '/account/orders/'
     | '/admin/customers/'
@@ -4073,7 +4123,11 @@ export interface RootRouteChildren {
   SetsChineseVividPortrayalsObsidianCs2aRoute: typeof SetsChineseVividPortrayalsObsidianCs2aRoute
   SetsChineseWhiteFlareCsv106Route: typeof SetsChineseWhiteFlareCsv106Route
   SetsJapanese30thCelebrationM6aRoute: typeof SetsJapanese30thCelebrationM6aRoute
+  SetsJapaneseAbyssEyeM5Route: typeof SetsJapaneseAbyssEyeM5Route
   SetsJapaneseAuraSeekerM7Route: typeof SetsJapaneseAuraSeekerM7Route
+  SetsJapaneseMegaBraveM1lRoute: typeof SetsJapaneseMegaBraveM1lRoute
+  SetsJapaneseNihilZeroM3Route: typeof SetsJapaneseNihilZeroM3Route
+  SetsJapaneseNinjaSpinnerM4Route: typeof SetsJapaneseNinjaSpinnerM4Route
   SetsJapaneseStormEmeraldaM6Route: typeof SetsJapaneseStormEmeraldaM6Route
   AccountOrdersIndexRoute: typeof AccountOrdersIndexRoute
   AdminCustomersIndexRoute: typeof AdminCustomersIndexRoute
@@ -6136,11 +6190,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SetsJapanese30thCelebrationM6aRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sets/japanese/abyss-eye-m5': {
+      id: '/sets/japanese/abyss-eye-m5'
+      path: '/sets/japanese/abyss-eye-m5'
+      fullPath: '/sets/japanese/abyss-eye-m5'
+      preLoaderRoute: typeof SetsJapaneseAbyssEyeM5RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sets/japanese/aura-seeker-m7': {
       id: '/sets/japanese/aura-seeker-m7'
       path: '/sets/japanese/aura-seeker-m7'
       fullPath: '/sets/japanese/aura-seeker-m7'
       preLoaderRoute: typeof SetsJapaneseAuraSeekerM7RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sets/japanese/mega-brave-m1l': {
+      id: '/sets/japanese/mega-brave-m1l'
+      path: '/sets/japanese/mega-brave-m1l'
+      fullPath: '/sets/japanese/mega-brave-m1l'
+      preLoaderRoute: typeof SetsJapaneseMegaBraveM1lRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sets/japanese/nihil-zero-m3': {
+      id: '/sets/japanese/nihil-zero-m3'
+      path: '/sets/japanese/nihil-zero-m3'
+      fullPath: '/sets/japanese/nihil-zero-m3'
+      preLoaderRoute: typeof SetsJapaneseNihilZeroM3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sets/japanese/ninja-spinner-m4': {
+      id: '/sets/japanese/ninja-spinner-m4'
+      path: '/sets/japanese/ninja-spinner-m4'
+      fullPath: '/sets/japanese/ninja-spinner-m4'
+      preLoaderRoute: typeof SetsJapaneseNinjaSpinnerM4RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sets/japanese/storm-emeralda-m6': {
@@ -6534,7 +6616,11 @@ const rootRouteChildren: RootRouteChildren = {
     SetsChineseVividPortrayalsObsidianCs2aRoute,
   SetsChineseWhiteFlareCsv106Route: SetsChineseWhiteFlareCsv106Route,
   SetsJapanese30thCelebrationM6aRoute: SetsJapanese30thCelebrationM6aRoute,
+  SetsJapaneseAbyssEyeM5Route: SetsJapaneseAbyssEyeM5Route,
   SetsJapaneseAuraSeekerM7Route: SetsJapaneseAuraSeekerM7Route,
+  SetsJapaneseMegaBraveM1lRoute: SetsJapaneseMegaBraveM1lRoute,
+  SetsJapaneseNihilZeroM3Route: SetsJapaneseNihilZeroM3Route,
+  SetsJapaneseNinjaSpinnerM4Route: SetsJapaneseNinjaSpinnerM4Route,
   SetsJapaneseStormEmeraldaM6Route: SetsJapaneseStormEmeraldaM6Route,
   AccountOrdersIndexRoute: AccountOrdersIndexRoute,
   AdminCustomersIndexRoute: AdminCustomersIndexRoute,
