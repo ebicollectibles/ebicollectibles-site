@@ -26,7 +26,7 @@ const BOXES = [
   {
     name: 'Collection accessory box',
     zh: '决胜拍档 收藏周边礼盒',
-    packs: '1 jumbo CM1C pack (20 cards)',
+    packs: '1 jumbo Chinese Ascended Heroes pack (20 cards)',
     theme: '1',
     extra: '1 card display frame stand: plastic frame, Pokémon standee, Trainer standee and base',
     pick: 'Random, 1 of 14',
@@ -34,7 +34,7 @@ const BOXES = [
   {
     name: 'Battle accessory box',
     zh: '决胜拍档 对战周边礼盒',
-    packs: '3 slim CM1C packs (5 cards each)',
+    packs: '3 slim Chinese Ascended Heroes packs (5 cards each)',
     theme: '1',
     extra: '64 art sleeves of a Trainer and their partner Pokémon',
     pick: 'Random, 1 of 14',
@@ -42,7 +42,7 @@ const BOXES = [
   {
     name: 'Gift box',
     zh: '决胜拍档礼盒',
-    packs: '6 jumbo CM1C packs (20 cards each)',
+    packs: '6 jumbo Chinese Ascended Heroes packs (20 cards each)',
     theme: '6',
     extra: 'Metal Pokémon magnet, metal Trainer magnet and metal card display frame',
     pick: 'You choose, 5 versions',
@@ -97,7 +97,7 @@ const TOC = [
   { id: 'gift-boxes', label: 'The 5 Winning Partners gift boxes' },
   { id: 'theme-pack', label: 'The Winning Partners theme pack and its odds' },
   { id: 'chase', label: 'The Special Art Rares' },
-  { id: 'packs', label: 'The CM1C booster packs' },
+  { id: 'packs', label: 'The Chinese Ascended Heroes booster packs' },
   { id: 'where-to-buy', label: 'Where to buy them' },
   { id: 'faq', label: 'FAQ' },
 ]
@@ -105,11 +105,11 @@ const TOC = [
 const FAQ = [
   {
     q: 'What are the Chinese Winning Partners boxes?',
-    a: 'Official Simplified Chinese Pokémon TCG boxes from Pokémon China, built around Trainers and their partner Pokémon. There are three: a collection accessory box with a card display frame stand, a battle accessory box with 64 art sleeves, and a gift box in 5 versions with metal magnets and a metal card display frame. Every box holds the new Winning Partners theme pack (决胜拍档专题包) and CM1C booster packs.',
+    a: 'Official Simplified Chinese Pokémon TCG boxes from Pokémon China, built around Trainers and their partner Pokémon. There are three: a collection accessory box with a card display frame stand, a battle accessory box with 64 art sleeves, and a gift box in 5 versions with metal magnets and a metal card display frame. Every box holds the new Winning Partners theme pack (决胜拍档专题包) and Chinese Ascended Heroes (CM1C) booster packs.',
   },
   {
     q: 'When do the Winning Partners boxes come out?',
-    a: 'January 15, 2027, in mainland China. That is the same day as CM1C, the Chinese Ascended Heroes set.',
+    a: 'January 15, 2027, in mainland China. That is the same day as Chinese Ascended Heroes (CM1C), the Simplified Chinese Mega Evolution set.',
   },
   {
     q: 'Can I choose which Trainer I get?',
@@ -133,7 +133,7 @@ const FAQ = [
   },
   {
     q: 'Which booster packs are inside?',
-    a: 'CM1C (超群划空), the Simplified Chinese Mega Evolution set collectors call the Chinese Ascended Heroes or Supreme Skies. The collection accessory box has 1 jumbo pack of 20 cards, the battle accessory box has 3 slim packs of 5 cards, and the gift box has 6 jumbo packs of 20 cards.',
+    a: 'Chinese Ascended Heroes (CM1C, 超群划空), the Simplified Chinese Mega Evolution set, also called Supreme Skies. The collection accessory box has 1 jumbo pack of 20 cards, the battle accessory box has 3 slim packs of 5 cards, and the gift box has 6 jumbo packs of 20 cards.',
   },
   {
     q: 'Is there a guaranteed hit in the theme pack?',
@@ -220,7 +220,7 @@ function WinningPartnersPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Team Rocket’s Mewtwo, Iono’s Bellibolt, Cynthia’s Garchomp and Ethan’s Ho-Oh are among the 14 Trainer and partner pairs in Pokémon China’s Winning Partners boxes. There are display frames, art sleeves and five gift boxes with metal magnets, and every box holds a new 2-card theme pack of Trainer’s Pokémon cards with a guaranteed holo. They come out on January 15, 2027, the same day as CM1C."
+        lede="Team Rocket’s Mewtwo, Iono’s Bellibolt, Cynthia’s Garchomp and Ethan’s Ho-Oh are among the 14 Trainer and partner pairs in Pokémon China’s Winning Partners boxes. There are display frames, art sleeves and five gift boxes with metal magnets, and every box holds a new 2-card theme pack of Trainer’s Pokémon cards with a guaranteed holo. They come out on January 15, 2027, the same day as Chinese Ascended Heroes (CM1C)."
         cta={{
           heading: 'Looking for Chinese Pokémon cards?',
           body: 'The Winning Partners boxes are not in our shop. See what is coming next, or browse the Chinese Pokémon products we stock.',
@@ -238,7 +238,7 @@ function WinningPartnersPost() {
         </p>
         <p>
           Every box holds a new 2-card pack, the Winning Partners theme pack (<Zh>决胜拍档专题包</Zh>), filled with Trainer’s Pokémon
-          cards, plus booster packs of CM1C, the Mega Evolution set collectors call the Chinese Ascended Heroes or Supreme Skies. The collection accessory
+          cards, plus booster packs of Chinese Ascended Heroes (CM1C), the Simplified Chinese Mega Evolution set, also called Supreme Skies. The collection accessory
           box adds a card display frame, the battle accessory box adds art sleeves, and the gift box adds metal magnets and a metal frame.
         </p>
 
@@ -263,7 +263,7 @@ function WinningPartnersPost() {
               <dt>Theme pack</dt>
               <dd>Winning Partners theme pack, 2 cards</dd>
               <dt>Booster packs</dt>
-              <dd>CM1C (Chinese Ascended Heroes)</dd>
+              <dd>Chinese Ascended Heroes (CM1C)</dd>
               <dt>Top chase</dt>
               <dd>5 Special Art Rares, 4.0% per theme pack</dd>
               <dt>Language</dt>
@@ -295,7 +295,7 @@ function WinningPartnersPost() {
             <thead>
               <tr>
                 <th scope="col">Box</th>
-                <th scope="col">CM1C packs</th>
+                <th scope="col">Ascended Heroes packs</th>
                 <th scope="col">Theme packs</th>
                 <th scope="col">Extras</th>
                 <th scope="col">Design</th>
@@ -325,7 +325,7 @@ function WinningPartnersPost() {
 
         <h2 id="collection-box">The collection accessory box: display frames</h2>
         <p>
-          The collection accessory box (<Zh>决胜拍档 收藏周边礼盒</Zh>) holds 1 Winning Partners theme pack, 1 CM1C booster pack of 20
+          The collection accessory box (<Zh>决胜拍档 收藏周边礼盒</Zh>) holds 1 Winning Partners theme pack, 1 Chinese Ascended Heroes booster pack of 20
           cards and 1 card display frame stand. Pokémon China says the stand is made of four parts: a plastic card display frame, a Pokémon
           standee, a Trainer standee and a base, and suggests putting a card in the frame to show off the bond between the Trainer and their Pokémon.
         </p>
@@ -360,7 +360,7 @@ function WinningPartnersPost() {
 
         <h2 id="battle-box">The battle accessory box: art sleeves</h2>
         <p>
-          The battle accessory box (<Zh>决胜拍档 对战周边礼盒</Zh>) holds 1 Winning Partners theme pack, 3 CM1C booster packs of 5 cards and
+          The battle accessory box (<Zh>决胜拍档 对战周边礼盒</Zh>) holds 1 Winning Partners theme pack, 3 Chinese Ascended Heroes booster packs of 5 cards and
           1 set of 64 art sleeves designed around a Trainer and their partner Pokémon. Pokémon China asks which battle pair is your favourite.
           Like the collection box, it holds 1 of 14 designs at random, in equal numbers. The sleeves on the box front are printed Cynthia
           &amp; Garchomp.
@@ -401,7 +401,7 @@ function WinningPartnersPost() {
           </li>
           <li>
             <strong>You collect Trainers:</strong> the collection accessory box for a display frame, or the battle accessory box for
-            sleeves. Each is a surprise from 14 pairs, with a theme pack and CM1C packs inside.
+            sleeves. Each is a surprise from 14 pairs, with a theme pack and Chinese Ascended Heroes packs inside.
           </li>
         </ul>
 
@@ -442,7 +442,7 @@ function WinningPartnersPost() {
 
         <h2 id="gift-boxes">The 5 Winning Partners gift boxes</h2>
         <p>
-          The gift box (<Zh>决胜拍档礼盒</Zh>) is the big one. Each version holds 6 Winning Partners theme packs, 6 CM1C booster packs of 20
+          The gift box (<Zh>决胜拍档礼盒</Zh>) is the big one. Each version holds 6 Winning Partners theme packs, 6 Chinese Ascended Heroes booster packs of 20
           cards, a Pokémon magnet, a Trainer magnet and a card display frame, all in the version’s design. Pokémon China says the magnets and
           the frame are metal and snap together magnetically, so the three pieces can be combined into one display for your cards.
         </p>
@@ -611,9 +611,9 @@ function WinningPartnersPost() {
           packs, a gift box works out to roughly a 22% chance of at least one of the five.
         </p>
 
-        <h2 id="packs">The CM1C booster packs</h2>
+        <h2 id="packs">The Chinese Ascended Heroes booster packs</h2>
         <p>
-          The booster packs in all three boxes are CM1C (<Zh>超群划空</Zh>), the Simplified Chinese Mega Evolution set with Mega Dragonite ex,
+          The booster packs in all three boxes are Chinese Ascended Heroes (CM1C, <Zh>超群划空</Zh>), the Simplified Chinese Mega Evolution set with Mega Dragonite ex,
           Mega Charizard X ex and the Chinese Exclusive Mega Mawile ex Special Art Rare. The collection accessory box has 1 jumbo pack of 20
           cards, the battle accessory box has 3 slim packs of 5 cards, and the gift box has 6 jumbo packs. Our{' '}
           <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">Chinese Ascended Heroes (CM1C) post</Link> covers the set, the odds and
