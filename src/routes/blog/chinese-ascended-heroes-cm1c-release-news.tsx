@@ -171,6 +171,7 @@ const SOURCES = [
 ]
 
 const TOC = [
+  { id: 'ascended-heroes', label: 'Why it is called the Chinese Ascended Heroes' },
   { id: 'slim-or-jumbo', label: 'Slim or jumbo? Odds per pack' },
   { id: 'mega-mawile', label: 'Chinese Exclusive: Mega Mawile ex SAR' },
   { id: 'special-art-rares', label: 'The chase: Special Art Rares' },
@@ -180,7 +181,6 @@ const TOC = [
   { id: 'rarities', label: 'Every rarity, counted' },
   { id: 'card-list', label: 'Every card revealed so far' },
   { id: 'parallels', label: 'Poké Ball and Master Ball holos' },
-  { id: 'ascended-heroes', label: 'The Chinese Ascended Heroes?' },
   { id: 'japanese-sets', label: 'Which Japanese sets are in CM1C?' },
   { id: 'winning-partners', label: 'Winning Partners boxes, out the same day' },
   { id: 'faq', label: 'FAQ' },
@@ -311,11 +311,11 @@ function ChineseAscendedHeroesReleasePost() {
         }}
       >
         <p>
-          Pokémon China announced <Zh>超群划空</Zh> (set code CM1C) on December 6, and it is a turning point: the Simplified
-          Chinese game leaves Scarlet &amp; Violet behind and moves into the Mega Evolution series (<Zh>超级进化</Zh>). It goes on
+          CM1C (<Zh>超群划空</Zh>) is where Simplified Chinese Pokémon cards move into the Mega Evolution era
+          (<Zh>超级进化</Zh>). It goes on
           sale in mainland China on Friday, January 15, 2027, from 10:00 China time, which is 9:00 p.m. Eastern and 6:00 p.m.
-          Pacific on Thursday, January 14. You get 251 cards, two pack sizes, a new gold rarity, and three cards worth planning a
-          budget around: the Mega Dragonite ex Special Art Rare, the gold Mega Dragonite ex, and the Chinese Exclusive Mega Mawile ex.
+          Pacific on Thursday, January 14. There are 251 cards, two pack sizes and a new gold rarity, and three cards everyone will be
+          chasing: the Mega Dragonite ex Special Art Rare, the gold Mega Dragonite ex, and the Chinese Exclusive Mega Mawile ex.
         </p>
 
         <aside className="fact-box" aria-label="CM1C key facts">
@@ -331,24 +331,18 @@ function ChineseAscendedHeroesReleasePost() {
               <dd>CM1C</dd>
               <dt>Series</dt>
               <dd>Mega Evolution</dd>
-              <dt>Announced</dt>
-              <dd>December 6, 2026, by Pokémon China</dd>
-              <dt>Release</dt>
+              <dt>Release date</dt>
               <dd>January 15, 2027, from 10:00 China time</dd>
               <dt>Slim pack</dt>
               <dd>5 cards, 1 holo</dd>
               <dt>Jumbo pack</dt>
               <dd>20 cards, 6 holo</dd>
-              <dt>Box sizes</dt>
-              <dd>Not announced yet</dd>
               <dt>Set size</dt>
               <dd>251 cards: 189 in the main set, 62 secret rares</dd>
               <dt>Chase cards</dt>
               <dd>Mega Dragonite ex SAR and gold MUR, Mega Mawile ex SAR</dd>
               <dt>Chinese Exclusive</dt>
               <dd>Mega Mawile ex SAR 237/189</dd>
-              <dt>Regulation mark</dt>
-              <dd>I on most cards shown</dd>
             </dl>
           </div>
         </aside>
@@ -364,11 +358,21 @@ function ChineseAscendedHeroesReleasePost() {
           </ol>
         </nav>
 
+        <h2 id="ascended-heroes">Why it is called the Chinese Ascended Heroes</h2>
+        <p>
+          English collectors already call CM1C the Chinese Ascended Heroes, and it is easy to see why. Ascended Heroes, out in English
+          on January 30, 2026 with over 290 cards, is built around Mega Dragonite ex, and so is CM1C: Mega Dragonite on the packs, a
+          Mega Dragonite ex Special Art Rare and a gold one at the top. CM1C is a different mix, though. At 251 cards it is smaller,
+          and it also brings in cards English players know from Mega Evolution and Phantasmal Flames, such as Mega Charizard X ex,
+          Mega Gardevoir ex and Mega Lucario ex, all in one Simplified Chinese set. And it has one card Ascended Heroes does not: the
+          Chinese Exclusive Mega Mawile ex Special Art Rare.
+        </p>
+
         <h2 id="slim-or-jumbo">Slim or jumbo?</h2>
         <p>
-          Like the last main Simplified Chinese sets, CM1C comes in two pack sizes with the same card list. The turquoise slim pack is
-          the classic 5 cards with one holo. The black jumbo pack is 20 cards with six holos. Mega Dragonite is on the front of both,
-          and Pokémon China publishes a separate odds chart for each.
+          Like the last main Simplified Chinese sets, CM1C comes in two pack sizes with the same card list. The slim pack is the
+          classic 5 cards with one holo. The jumbo pack is 20 cards with six holos. Pokémon China publishes a separate odds chart for
+          each.
         </p>
         <ul className="card-grid cols-2">
           <li>
@@ -413,8 +417,7 @@ function ChineseAscendedHeroesReleasePost() {
         </div>
         <p className="table-note">From Pokémon China's odds chart for each pack size.</p>
         <p>
-          Those percentages are shares of every card printed, which is hard to picture at the counter. Multiply by the cards in a
-          pack and you get what one pack gives you on average:
+          Here is what that works out to in a single pack, on average:
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-pack" tabIndex={0}>
           <table className="data-table">
@@ -441,10 +444,9 @@ function ChineseAscendedHeroesReleasePost() {
         </div>
         <p className="table-note">Worked out from Pokémon China's charts. Averages over many packs, not a guarantee for any one pack.</p>
         <p>
-          The jumbo pack wins at every holo level. Card for card, it gives you about 37% more from the top group, where the Special
-          Art Rares and the gold card sit (1.00% against 0.73%), and about 26% more from the middle group of Double Rares, Art Rares, Item Super Rares and Master Ball holos. If
-          you want the Mega Dragonite ex chase cards, open jumbo. If you love ripping lots of small packs, slim is the classic way to
-          do it.
+          The jumbo pack has better odds at every holo level, including the top group where the Special Art Rares and the gold card
+          sit. If you want the Mega Dragonite ex chase cards, open jumbo. If you love ripping lots of small packs, slim is the classic
+          way to do it.
         </p>
         <p>
           Box sizes have not been announced yet. For reference, Chasing Glory came in 15-pack slim boxes and 6-pack jumbo boxes; see
@@ -461,11 +463,7 @@ function ChineseAscendedHeroesReleasePost() {
           card Japanese collectors can pull.
         </p>
         <p>
-          The art is pure fun. Mega Mawile charges down a city street with its huge jaws wide open, while Nickit and Gimmighoul
-          bolt for cover behind it. In play it is a Basic Metal Pokémon with 270 HP. Gobble Down does 80 damage for each Prize card
-          you have taken, so it gets scarier the closer you are to winning, and its second attack hits for 260, dropping to 30 if your
-          opponent's Active Pokémon already has damage counters on it. The regular Mega Mawile ex 134/189 is a Double Rare by aky CG
-          Works with the same attacks.
+          There is also a regular Mega Mawile ex 134/189, a Double Rare by aky CG Works.
         </p>
         <ul className="card-grid cols-2">
           <li>
@@ -495,15 +493,12 @@ function ChineseAscendedHeroesReleasePost() {
         <h2 id="special-art-rares">The chase: Special Art Rares</h2>
         <p>
           There are 21 Special Art Rares, and Pokémon China has shown four. The one on top of most want lists is Mega Dragonite ex
-          238/189 by DOM, the set's mascot in full colour, the same illustration Japan got in MEGA Dream ex. It is a Stage 2 Dragon
-          Pokémon with 370 HP, an Ability that swaps your Active Pokémon with one on your Bench once a turn, and a 330-damage attack
-          that discards 2 Energy. Lillie's Determination by satoma is the Supporter to chase.
+          238/189 by DOM, the set's mascot in full colour, the same illustration Japan got in MEGA Dream ex. Lillie's Determination by satoma is the Supporter to chase.
         </p>
         <Grid cards={SAR} cols={3} />
         <p>
-          Then there is a three-card picture. Bulbasaur 190/189 and Ivysaur 191/189 are Art Rares, Mega Venusaur ex 228/189 is a
-          Special Art Rare, and all three are by mashu. Line them up in order and they join into one jungle scene, so this is a trio
-          you will want complete. Japan had the same three cards in Mega Brave.
+          Bulbasaur 190/189 and Ivysaur 191/189 are Art Rares and Mega Venusaur ex 228/189 is a Special Art Rare, all three by mashu.
+          Japan had the same three cards in Mega Brave, and collectors tend to chase them as a set.
         </p>
         <Grid cards={LINKED} cols={3} />
 
@@ -538,21 +533,16 @@ function ChineseAscendedHeroesReleasePost() {
           Pokémon China sums up Mega Evolution as evolution beyond its limit: when a Trainer and Pokémon share a deep bond, the
           Trainer's Key Stone resonates with the Mega Stone the Pokémon holds. The Pokémon changes form, and some even change type. On
           the cards, Mega Evolution Pokémon ex have very high HP and big attacks, some have strong Abilities, and they can be Basic or
-          Evolution Pokémon. The catch: when one is Knocked Out, your opponent takes 3 Prize cards, not 2. There are 20 Double Rares,
+          Evolution Pokémon. The catch: when one is Knocked Out, your opponent takes 3 Prize cards instead of 2. There are 20 Double Rares,
           and these are the Mega Pokémon ex Pokémon China showed:
         </p>
         <Grid cards={MEGA} cols={3} />
         <p>
-          Mega Charizard X ex discards any amount of Fire Energy from your Pokémon for 90 damage each. Mega Gengar ex is a Darkness
-          Pokémon whose Ability makes your opponent take one fewer Prize card when one of your Darkness Pokémon is Knocked Out by an
-          attack from a Pokémon ex. Mega Lucario ex attaches up to 3 Basic Fighting Energy from your discard pile to your Bench while
-          it hits for 130. Mega Gardevoir ex does 50 damage for every Psychic Energy on all your Pokémon. Mega Sharpedo ex hits for 120
-          plus 150 more once it has damage counters on it, and Mega Kangaskhan ex draws 2 cards every turn from the Active Spot.
+          Mega Charizard X ex, Mega Gengar ex, Mega Lucario ex and Mega Gardevoir ex are the big names, with Mega Sharpedo ex and
+          Mega Kangaskhan ex alongside them.
         </p>
         <p>
-          The supporting cast matters too. Oricorio ex 034/189 attaches Basic Fire Energy from your hand to your Benched Fire Pokémon as
-          often as you like while you have a Fire Mega Evolution Pokémon ex in play, which is exactly what Mega Charizard X ex wants.
-          Meganium makes each Basic Grass Energy count as two, and Alakazam draws 3 cards when you evolve into it.
+          Oricorio ex, Meganium and Alakazam round out the cards Pokémon China showed.
         </p>
         <Grid cards={PARTNERS} cols={3} />
 
@@ -560,19 +550,15 @@ function ChineseAscendedHeroesReleasePost() {
         <p>
           The 32 Super Rares split into two groups: 9 Items, Tools and Stadiums, which sit in a more common odds band, and 23 Pokémon and
           Supporters, which share the top band with the Special Art Rares. Mega Charizard X ex gets a full art, and Buddy-Buddy Poffin
-          and Mega Signal get Super Rare Item versions. Look at the corner of the Poffin: it carries regulation mark H, while the other
-          cards Pokémon China showed carry I.
+          and Mega Signal get Super Rare Item versions.
         </p>
         <Grid cards={SUPER} cols={3} />
         <p>
-          On the Trainer side, Canari, the streamer from Lumiose City, searches out up to 4 Lightning Pokémon, and Dawn grabs a Basic,
-          a Stage 1 and a Stage 2 Pokémon in one go. Mega Signal finds any Mega Evolution Pokémon ex in your deck.
+          The Trainers Pokémon China showed include Canari, Dawn and Mega Signal.
         </p>
         <Grid cards={TRAINERS} cols={3} />
         <p>
-          Premium Power Pro adds 30 damage to your Fighting Pokémon's attacks for the turn, a natural fit with Mega Lucario ex. Forest
-          of Vitality lets Grass Pokémon evolve on the turn they are played (except on a player's first turn), and Mystery Garden lets each player, once a turn, discard an Energy
-          from their hand to draw until their hand matches the number of Psychic Pokémon they have in play.
+          Premium Power Pro, Forest of Vitality and Mystery Garden are in the set too.
         </p>
         <Grid cards={MORE_TRAINERS} cols={3} />
 
@@ -649,16 +635,6 @@ function ChineseAscendedHeroesReleasePost() {
           Every Common, Uncommon and Rare card, all 169 of them, also comes as a Poké Ball pattern holo and a Master Ball pattern holo.
           The card is the same, only the holo pattern changes. That adds 338 cards to a true master set, for 589 in total. The Master
           Ball versions share an odds band with the Double Rares and Art Rares, so they are a real chase of their own.
-        </p>
-
-        <h2 id="ascended-heroes">The Chinese Ascended Heroes?</h2>
-        <p>
-          English collectors already call CM1C the Chinese Ascended Heroes, and it is easy to see why. Ascended Heroes, out in English
-          on January 30, 2026 with over 290 cards, is built around Mega Dragonite ex, and so is CM1C: Mega Dragonite on the packs, a
-          Mega Dragonite ex Special Art Rare and a gold one at the top. CM1C is a different mix, though. At 251 cards it is smaller,
-          and it also brings in cards English players know from Mega Evolution and Phantasmal Flames, such as Mega Charizard X ex,
-          Mega Gardevoir ex and Mega Lucario ex, all in one Simplified Chinese set. And it has one card Ascended Heroes does not: the
-          Chinese Exclusive Mega Mawile ex Special Art Rare.
         </p>
 
         <h2 id="japanese-sets">Which Japanese sets are in CM1C?</h2>
