@@ -14,7 +14,7 @@ export const Route = createFileRoute('/sets/japanese/')({
   head: () => ({
     meta: [
       { title: 'Pokémon TCG Japanese Sets: Every Card List | EBI Collectibles' },
-      { name: 'description', content: 'Card lists for Japanese Pokémon TCG sets: Storm Emeralda (M6), 30th Celebration (M6a) and Aura Seeker (M7), with every card and rarity.' },
+      { name: 'description', content: 'Card lists for the Japanese Pokémon TCG Mega Evolution sets: Mega Brave (M1L), Nihil Zero (M3), Ninja Spinner (M4), Abyss Eye (M5), Storm Emeralda (M6), 30th Celebration (M6a) and Aura Seeker (M7), with every card and rarity.' },
       { property: 'og:title', content: 'Pokémon TCG Japanese Sets: Every Card List' },
       { property: 'og:url', content: `${SITE_URL}/sets/japanese` },
     ],

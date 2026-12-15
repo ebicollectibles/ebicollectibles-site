@@ -8,10 +8,8 @@ import type { GemSetConfig, GemSetData } from '~/lib/gem-sets/types'
 import { GemSetPage } from '~/components/gem-set/GemSetPage'
 import { getBlogGuidesFor } from '~/server/blog-status'
 
-// Japanese set page. DRAFT: noindex, and `draft: true` in
-// src/data/japanese-sets-index.ts keeps it off /sets/japanese and out of the
-// sitemap until the owner switches it on. Built on the shared Gem Set engine;
-// this file only supplies the set's data and editorial config.
+// Japanese set page, listed on /sets/japanese and in the sitemap. Built on the shared Gem
+// Set engine; this file only supplies the set's data and editorial config.
 //
 // Mega Brave (M1L), officially 拡張パック「メガブレイブ」. Its cards, together
 // with those of its sister set Mega Symphonia (M1S), were released in English
@@ -26,7 +24,7 @@ const data = buildGemSetData(raw)
 const config: GemSetConfig = {
   routePath: '/sets/japanese/mega-brave-m1l',
   storageKey: 'jp-m1l-have',
-  // Mega Lucario ex, the set's Mega Ultra Rare, leads: its Special Art Rare
+  // Mega Lucario ex, the Pokémon on the pack, leads: its Special Art Rare
   // in the center, its gold Mega Ultra Rare beside it, with the Mega Venusaur
   // ex, Mega Absol ex and Lillie's Determination Special Art Rares around them.
   fanIds: ['087', '089', '088', '092', '091'],
@@ -35,7 +33,6 @@ const config: GemSetConfig = {
   glow1: 'rgb(50 90 170 / .30)',
   glow2: 'rgb(170 60 40 / .22)',
   region: { label: 'Japanese', path: '/sets/japanese', listName: 'Japanese Sets' },
-  noindex: true,
   heroLede:
     'All 92 cards in Mega Brave (M1L), one of the two Japanese sets behind the English Mega Evolution. The 63-card main set has 56 Pokémon and 7 Trainer cards. Secret rares run from 064 to 092: Art Rares, Super Rares, Special Art Rares and a gold Mega Ultra Rare Mega Lucario ex. Tap any card for a closer look and its other printings.',
   pokemonFact: '56',
@@ -50,16 +47,16 @@ const config: GemSetConfig = {
     'Mega Ultra Rare (MUR)': '092',
   },
   aboutParagraphs: [
-    'Mega Brave, 拡張パック「メガブレイブ」, is a Japanese Pokémon TCG expansion in the Mega Evolution series (ポケモンカードゲーム MEGA), released August 1, 2025, with set code M1L. It released on the same day as its sister set Mega Symphonia (M1S). A booster pack has 5 cards.',
+    'Mega Brave, 拡張パック「メガブレイブ」, is a Japanese Pokémon TCG expansion in the Mega Evolution series (ポケモンカードゲーム MEGA), released August 1, 2025, with set code M1L. It released on the same day as its sister set Mega Symphonia (M1S). Mega Lucario ex is on the pack. A booster pack has 5 cards and a box has 30 packs.',
     "The set has 92 cards. The 63-card main set has 56 Pokémon, including 5 Double Rare ex (Mega Venusaur ex, Mega Camerupt ex, Mega Lucario ex, Mega Absol ex and Mega Mawile ex), and 7 Trainer cards (Iron Defender, Premium Power Pro, Fighting Gong, Repel, Lt. Surge's Bargain, Lillie's Determination and Risky Ruins). The 29 secret rares are 12 Art Rares, 11 Super Rares (5 ex Pokémon and 6 Trainer cards), 5 Special Art Rares and one Mega Ultra Rare, a gold Mega Lucario ex.",
     "Mega Brave's cards were released in English as part of Mega Evolution, together with the cards from Mega Symphonia, so the English set is larger and its card numbers differ from the Japanese ones. This page lists the Japanese set as printed, with the official English card names.",
   ],
   faq: [
     { q: 'How many cards are in Mega Brave?', a: '92 cards: a 63-card main set (56 Pokémon and 7 Trainer cards) plus 29 secret rares (12 Art Rare, 11 Super Rare, 5 Special Art Rare and 1 Mega Ultra Rare).' },
     { q: 'What is the English version of Mega Brave?', a: 'Mega Evolution. It combines the cards from Mega Brave and its sister set Mega Symphonia, so it has more cards than the Japanese set and different card numbers.' },
-    { q: 'What are the chase cards?', a: "Mega Lucario ex as the gold Mega Ultra Rare 092/063 and the Special Art Rare 088/063. The other Special Art Rares are Mega Venusaur ex, Mega Absol ex, Lt. Surge's Bargain and Lillie's Determination." },
+    { q: 'What are the chase cards?', a: "Mega Lucario ex, the Pokémon on the pack, as the gold Mega Ultra Rare 092/063 and the Special Art Rare 088/063. The other Special Art Rares are Mega Venusaur ex, Mega Absol ex, Lt. Surge's Bargain and Lillie's Determination." },
     { q: "What's Mega Brave's rarity scheme?", a: 'An 8-tier scheme: Common, Uncommon, Rare, Double Rare, Art Rare, Super Rare, Special Art Rare and Mega Ultra Rare, from most common to rarest.' },
-    { q: 'How many cards are in a pack?', a: '5 cards per booster pack.' },
+    { q: 'How many cards are in a pack?', a: '5 cards per booster pack, and 30 packs per box.' },
     { q: 'When did Mega Brave release?', a: 'August 1, 2025, in Japan, on the same day as Mega Symphonia.' },
     { q: 'What language are the cards in?', a: 'Japanese.' },
   ],
