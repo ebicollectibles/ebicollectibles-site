@@ -508,7 +508,7 @@ function WinningPartnersPost() {
           illustration holo of a Pokémon ex, Item or Supporter, or a Special Art Rare. For the Simplified Chinese set built around
           Trainer’s Pokémon, see our <Link to="/blog/chasing-glory-release-news">Chasing Glory post</Link>.
         </p>
-        <figure style={{ margin: '24px auto', maxWidth: 260 }}>
+        <figure className="news-photo" style={{ maxWidth: 260 }}>
           <img
             src={img('special-pack')}
             alt="The Winning Partners theme pack, printed 决胜拍档专题包"
@@ -567,7 +567,7 @@ function WinningPartnersPost() {
           <li>Marnie’s Grimmsnarl ex (<Zh>玛俐的长毛巨魔ex</Zh>)</li>
           <li>Steven’s Metagross ex (<Zh>大吾的巨金怪ex</Zh>)</li>
         </ul>
-        <figure style={{ margin: '24px auto', maxWidth: 1000 }}>
+        <figure className="news-photo" style={{ maxWidth: 1000 }}>
           <img
             src={img('special-art-rares')}
             alt="The five Winning Partners Special Art Rares: Iono’s Bellibolt ex, Team Rocket’s Mewtwo ex, N’s Zoroark ex, Marnie’s Grimmsnarl ex and Steven’s Metagross ex"
