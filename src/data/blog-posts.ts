@@ -725,16 +725,16 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'chinese-winning-partners-gift-boxes-release-news',
     path: '/blog/chinese-winning-partners-gift-boxes-release-news',
-    title: 'Chinese Winning Partners Boxes: Mewtwo, Iono, Cynthia and Ho-Oh Display Frames, Sleeves and Gift Boxes',
+    title: 'Chinese Winning Partners Display Frames, Sleeves and Gift Boxes: Mewtwo, Iono, Cynthia, Ho-Oh and Everything Inside',
     excerpt:
-      'Team Rocket’s Mewtwo, Iono’s Bellibolt, Cynthia’s Garchomp, Ethan’s Ho-Oh and ten more Trainer and partner pairs star in Pokémon China’s Winning Partners boxes, out January 15, 2027 with a new Trainer’s Pokémon theme pack.',
-    seoTitle: 'Chinese Mega Winning Partners Boxes: Frames, Sleeves, Odds',
+      'Pokémon China’s Winning Partners display frames, art sleeves and gift boxes come out on January 15, 2027, in 14 Trainer and partner designs including Team Rocket’s Mewtwo, Iono’s Bellibolt, Cynthia’s Garchomp and Ethan’s Ho-Oh. Every box adds a new Trainer’s Pokémon theme pack.',
+    seoTitle: 'Chinese Winning Partners Display Frames, Sleeves, Gift Boxes',
     seoDescription:
-      'Pokémon China’s Winning Partners boxes (Jan 15, 2027): 14 Trainer and partner frames and sleeves, 5 gift boxes with Mewtwo and Iono, and theme pack odds.',
+      'Pokémon China’s Winning Partners display frames, art sleeves and 5 gift boxes (Jan 15, 2027): 14 Trainer designs, Mewtwo, Iono and theme pack odds.',
     tag: 'New release',
     date: '2026-12-15',
-    heroImage: `${SITE_URL}/assets/blog/chinese-winning-partners-gift-boxes-release-hero-v3.webp`,
-    heroAlt: 'Winning Partners banner with the Winning Partners theme pack in front of its five Special Art Rares: N’s Zoroark ex in the centre with Iono’s Bellibolt ex, Team Rocket’s Mewtwo ex, Marnie’s Grimmsnarl ex and Steven’s Metagross ex',
+    heroImage: `${SITE_URL}/assets/blog/chinese-winning-partners-gift-boxes-release-hero-v4.webp`,
+    heroAlt: 'Winning Partners banner with the collection accessory box (Lillie and Clefairy display frame) and the battle accessory box (Cynthia and Garchomp sleeves) side by side, and the Team Rocket’s Mewtwo gift box in front',
     glow1: 'rgb(246 196 70 / .26)',
     glow2: 'rgb(70 120 170 / .20)',
   },

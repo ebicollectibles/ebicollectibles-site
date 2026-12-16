@@ -220,7 +220,7 @@ function WinningPartnersPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Team Rocket’s Mewtwo, Iono’s Bellibolt, Cynthia’s Garchomp and Ethan’s Ho-Oh are among the 14 Trainer and partner pairs in Pokémon China’s Winning Partners boxes. There are display frames, art sleeves and five gift boxes with metal magnets, and every box holds a new 2-card theme pack of Trainer’s Pokémon cards with a guaranteed holo. They come out on January 15, 2027, the same day as Chinese Ascended Heroes (CM1C)."
+        lede="Pokémon China’s Winning Partners line is card display frames, art sleeves and five gift boxes with metal magnets, built around 14 Trainer and partner pairs including Team Rocket’s Mewtwo, Iono’s Bellibolt, Cynthia’s Garchomp and Ethan’s Ho-Oh. Every box holds a new 2-card theme pack of Trainer’s Pokémon cards with a guaranteed holo. They come out on January 15, 2027, the same day as Chinese Ascended Heroes (CM1C)."
         cta={{
           heading: 'Looking for Chinese Pokémon cards?',
           body: 'The Winning Partners boxes are not in our shop. See what is coming next, or browse the Chinese Pokémon products we stock.',
