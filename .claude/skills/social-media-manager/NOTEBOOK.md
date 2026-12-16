@@ -158,6 +158,18 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-15 · Daily review (IG views at 48h+). Arcanine went from 8 at 24h
+  to 124: early Metricool numbers lag badly, so judge at 48h, not 24h.
+  Reveal format now: Captain Pikachu 123 (56% skip), Arcanine 124, Gengar 121,
+  Maushold 35, Eevee 10, Gem 7 Psyduck 6 (18h, too early). Lesson: the reveal
+  format reliably lands 100+ on fan favourites; weak results so far are
+  early reads. Scheduled (IG + YT): Collect 151 Journey Pikachu AR 170/151
+  (Chinese Exclusive) 12/15 18:00, Leafeon (Gem Vol. 2) 12/16 03:00, Meowth
+  (Gem Vol. 3) 12/16 09:00. Experiment: does Pikachu repeat the 100+ (same
+  format, second Pikachu card)?
+  Process: worker restarts cut off parallel scheduling batches; schedule one
+  or two posts per call and check getScheduledPosts after each restart.
+
 - 2026-12-14 · Daily review (IG Reels views / reach / skip). Metricool
   timestamps are UTC. Captain Pikachu reveal 105 / 37 / 24.7% (lowest skip
   ever, views > reach means rewatches), Gengar 121 / 98 / 65%, Gold Pikachu
