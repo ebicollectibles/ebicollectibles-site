@@ -472,7 +472,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     seoDescription:
       "The Chinese Chasing Glory Coin Set: 3 slim packs, 1 of 30 featured holos and a matching coin. Team Rocket's Mewtwo ex, gold hidden coin and Master Ball odds.",
     tag: 'New release',
-    date: '2026-12-08',
+    date: '2026-07-16',
     heroImage: `${SITE_URL}/assets/blog/chinese-destined-rivals-coin-set-release-hero-v1.webp`,
     heroAlt: "The Chasing Glory Coin Set bag with Mewtwo and Giovanni on the front, between a rainbow Mewtwo coin and the gold hidden Mewtwo coin",
     glow1: 'rgb(240 140 70 / .28)',
