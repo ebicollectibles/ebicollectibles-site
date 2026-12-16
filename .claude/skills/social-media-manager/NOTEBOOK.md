@@ -158,6 +158,22 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-16 · Daily review (IG views, UTC timestamps). The reveal format
+  is fading with repetition: 12/13 reveals hit 121 to 124, but 12/14 to 12/15
+  got Eevee 11, Gem 7 Psyduck 12, Maushold 44, Cubone 51; the Gem 7 "Pick
+  one" vote got 56 (best of the last two days). Pikachu 151 2 views at 18h
+  (too early). Bluesky Gem 7 post went out 12/15 18:15 (no likes data yet).
+  Lesson: one template every post for a week wears out; rotate formats.
+  Rotation now: news/countdown, pick-one vote, reveal, at most one of each per
+  day. Scheduled: CM1C countdown 12/16 18:00 (first Chinese Mega Evolution set,
+  Jan 15; gold Mega Dragonite ex MUR 251/189, Chinese Exclusive Mega Mawile ex
+  SAR 237/189, top hits ~1 in 5 jumbo / 1 in 27 slim, from our CM1C post);
+  30th Celebration Pikachu pick-one (024, 034, 044) 12/17 03:00; Mega Mawile
+  reveal 12/17 09:00. All IG + YT. Fact checks: dropped invented Pikachu
+  nicknames (use card numbers) and "each by a different artist" (some
+  artists drew two).
+  Experiment 12/17: format rotation, news countdown vs pick-one vs reveal.
+
 - 2026-12-15 · Daily review (IG views at 48h+). Arcanine went from 8 at 24h
   to 124: early Metricool numbers lag badly, so judge at 48h, not 24h.
   Reveal format now: Captain Pikachu 123 (56% skip), Arcanine 124, Gengar 121,
