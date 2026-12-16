@@ -56,15 +56,18 @@ const SUPER: Shown[] = [
 ]
 
 const MEGA: Shown[] = [
+  { n: '141', name: 'Mega Dragonite ex', note: 'Double Rare · 370 HP' },
+  { n: '003', name: 'Mega Venusaur ex', note: 'Double Rare · 380 HP' },
   { n: '026', name: 'Mega Charizard X ex', note: 'Double Rare · 360 HP' },
   { n: '116', name: 'Mega Gengar ex', note: 'Double Rare · 350 HP' },
   { n: '108', name: 'Mega Lucario ex', note: 'Double Rare · 340 HP' },
   { n: '081', name: 'Mega Gardevoir ex', note: 'Double Rare · 360 HP' },
-  { n: '125', name: 'Mega Sharpedo ex', note: 'Double Rare · 330 HP' },
-  { n: '150', name: 'Mega Kangaskhan ex', note: 'Double Rare · 300 HP' },
 ]
 
 const PARTNERS: Shown[] = [
+  { n: '125', name: 'Mega Sharpedo ex', note: 'Double Rare · 330 HP' },
+  { n: '150', name: 'Mega Kangaskhan ex', note: 'Double Rare · 300 HP' },
+  { n: '140', name: 'Dragonair', note: 'Uncommon · 100 HP' },
   { n: '034', name: 'Oricorio ex', note: 'Double Rare · 190 HP' },
   { n: '008', name: 'Meganium', note: 'Rare · 160 HP' },
   { n: '074', name: 'Alakazam', note: 'Rare · 140 HP' },
@@ -95,7 +98,7 @@ const ODDS = [
 // 69.10% of packs. Jumbo: 0.20, 1.38 and 4.42 cards per pack.
 const PER_PACK = [
   { band: 'Pokémon/Supporter Super Rare, Special Art Rare or Mega Ultra Rare', slim: 'about 1 in 27 packs', jumbo: 'about 1 in 5 packs' },
-  { band: 'Double Rare, Art Rare, Item/Tool/Stadium Super Rare or Master Ball holo', slim: 'about 1 in 4 packs', jumbo: 'about 1.4 per pack' },
+  { band: 'Double Rare, Art Rare, Item/Tool/Stadium Super Rare or Master Ball holo', slim: 'about 1 in 4 packs (27%)', jumbo: 'about 1.4 per pack' },
   { band: 'Poké Ball holo or Rare', slim: 'about 7 in 10 packs', jumbo: 'about 4.4 per pack' },
 ]
 
@@ -113,6 +116,7 @@ const RARITIES = [
 
 // Every card Pokémon China showed in the December 6 announcement, in number order.
 const REVEALED = [
+  { n: '003', name: 'Mega Venusaur ex', r: 'Double Rare', ill: '5ban Graphics' },
   { n: '008', name: 'Meganium', r: 'Rare', ill: 'Yoriyuki Ikegami' },
   { n: '026', name: 'Mega Charizard X ex', r: 'Double Rare', ill: 'takuyoa' },
   { n: '034', name: 'Oricorio ex', r: 'Double Rare', ill: 'akagi' },
@@ -123,6 +127,8 @@ const REVEALED = [
   { n: '116', name: 'Mega Gengar ex', r: 'Double Rare', ill: '5ban Graphics' },
   { n: '125', name: 'Mega Sharpedo ex', r: 'Double Rare', ill: '5ban Graphics' },
   { n: '134', name: 'Mega Mawile ex', r: 'Double Rare', ill: 'aky CG Works' },
+  { n: '140', name: 'Dragonair', r: 'Uncommon', ill: 'Gemi' },
+  { n: '141', name: 'Mega Dragonite ex', r: 'Double Rare', ill: 'aky CG Works' },
   { n: '150', name: 'Mega Kangaskhan ex', r: 'Double Rare', ill: '5ban Graphics' },
   { n: '165', name: 'Premium Power Pro', r: 'Uncommon', ill: 'Toyste Beach' },
   { n: '169', name: 'Mega Signal', r: 'Uncommon', ill: 'inose yukie' },
@@ -147,7 +153,7 @@ const SOURCES = [
   {
     jp: 'Mega Brave',
     date: 'August 1, 2025',
-    cards: "Mega Lucario ex, Mega Mawile ex (Double Rare), Mega Venusaur ex SAR with Bulbasaur and Ivysaur, Lillie's Determination, Premium Power Pro",
+    cards: "Mega Lucario ex, Mega Mawile ex (Double Rare), Mega Venusaur ex (Double Rare and SAR) with Bulbasaur and Ivysaur, Lillie's Determination, Premium Power Pro",
     en: 'Mega Evolution (September 26, 2025)',
   },
   {
@@ -165,15 +171,15 @@ const SOURCES = [
   {
     jp: 'MEGA Dream ex',
     date: 'November 28, 2025',
-    cards: 'Mega Dragonite ex SAR and gold MUR, Mega Gengar ex, Canari',
+    cards: 'Mega Dragonite ex (Double Rare, SAR and gold MUR), Dragonair, Mega Gengar ex, Canari',
     en: 'Ascended Heroes (January 30, 2026)',
   },
 ]
 
 const TOC = [
   { id: 'ascended-heroes', label: 'Why it is called the Chinese Ascended Heroes' },
-  { id: 'slim-or-jumbo', label: 'Slim or jumbo? Odds per pack' },
-  { id: 'mega-mawile', label: 'Chinese Exclusive: Mega Mawile ex SAR' },
+  { id: 'slim-or-jumbo', label: 'Slim or jumbo?' },
+  { id: 'mega-mawile', label: 'Chinese Exclusive: Mega Mawile ex' },
   { id: 'special-art-rares', label: 'The chase: Special Art Rares' },
   { id: 'mega-ultra-rare', label: 'Gold Mega Dragonite ex' },
   { id: 'mega-evolution', label: 'Mega Evolution Pokémon ex' },
@@ -182,7 +188,7 @@ const TOC = [
   { id: 'card-list', label: 'Every card revealed so far' },
   { id: 'parallels', label: 'Poké Ball and Master Ball holos' },
   { id: 'japanese-sets', label: 'Which Japanese sets are in CM1C?' },
-  { id: 'winning-partners', label: 'Winning Partners boxes, out the same day' },
+  { id: 'winning-partners', label: 'Winning Partners display frames, sleeves and gift boxes, out the same day' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -196,7 +202,7 @@ const FAQ = [
     a: 'A slim pack has 5 cards: 4 non-holo and 1 holo. A jumbo pack has 20 cards: 14 non-holo and 6 holo. The card list is the same, but the jumbo pack has better published odds for every holo group.',
   },
   {
-    q: 'What are the odds of pulling a Special Art Rare or better?',
+    q: 'What are the odds of pulling a top hit?',
     a: "Pokémon/Supporter Super Rares, Special Art Rares and Mega Ultra Rares make up 0.73% of slim-pack cards and 1.00% of jumbo-pack cards on Pokémon China's charts. That is about one in every 27 slim packs and one in every 5 jumbo packs. Pokémon China does not give separate odds for single cards such as the Mega Mawile ex SAR.",
   },
   {
@@ -314,8 +320,8 @@ function ChineseAscendedHeroesReleasePost() {
           CM1C (<Zh>超群划空</Zh>) is where Simplified Chinese Pokémon cards move into the Mega Evolution era
           (<Zh>超级进化</Zh>). It goes on
           sale in mainland China on Friday, January 15, 2027, from 10:00 China time, which is 9:00 p.m. Eastern and 6:00 p.m.
-          Pacific on Thursday, January 14. There are 251 cards, two pack sizes and a new gold rarity, and three cards everyone will be
-          chasing: the Mega Dragonite ex Special Art Rare, the gold Mega Dragonite ex, and the Chinese Exclusive Mega Mawile ex.
+          Pacific on Thursday, January 14. It has 251 cards, two pack sizes and a new gold rarity. Three cards lead the
+          chase: the Mega Dragonite ex Special Art Rare, the gold Mega Dragonite ex, and the Chinese Exclusive Mega Mawile ex.
         </p>
 
         <aside className="fact-box" aria-label="CM1C key facts">
@@ -327,6 +333,8 @@ function ChineseAscendedHeroesReleasePost() {
               <dd>
                 <Zh>超群划空</Zh> (no official English name)
               </dd>
+              <dt>Also called</dt>
+              <dd>Chinese Ascended Heroes, Supreme Skies</dd>
               <dt>Set code</dt>
               <dd>CM1C</dd>
               <dt>Series</dt>
@@ -498,7 +506,7 @@ function ChineseAscendedHeroesReleasePost() {
         <Grid cards={SAR} cols={3} />
         <p>
           Bulbasaur 190/189 and Ivysaur 191/189 are Art Rares and Mega Venusaur ex 228/189 is a Special Art Rare, all three by mashu.
-          Japan had the same three cards in Mega Brave, and collectors tend to chase them as a set.
+          Place them side by side and the three illustrations join into one picture. Japan had the same three cards in Mega Brave.
         </p>
         <Grid cards={LINKED} cols={3} />
 
@@ -538,11 +546,12 @@ function ChineseAscendedHeroesReleasePost() {
         </p>
         <Grid cards={MEGA} cols={3} />
         <p>
-          Mega Charizard X ex, Mega Gengar ex, Mega Lucario ex and Mega Gardevoir ex are the big names, with Mega Sharpedo ex and
-          Mega Kangaskhan ex alongside them.
+          Mega Dragonite ex leads, with Mega Charizard X ex, Mega Gengar ex, Mega Lucario ex, Mega Gardevoir ex and Mega Venusaur ex
+          behind it.
         </p>
         <p>
-          Oricorio ex, Meganium and Alakazam round out the cards Pokémon China showed.
+          Pokémon China also showed Mega Sharpedo ex and Mega Kangaskhan ex, plus Dragonair, whose Ability can bring an Evolution
+          Pokémon such as Mega Dragonite ex from your deck to your hand, and Oricorio ex, Meganium and Alakazam.
         </p>
         <Grid cards={PARTNERS} cols={3} />
 
@@ -597,7 +606,7 @@ function ChineseAscendedHeroesReleasePost() {
 
         <h2 id="card-list">Every card revealed so far</h2>
         <p>
-          The full card list is not out yet. These are the 27 cards Pokémon China showed in its announcement, with the illustrator
+          The full card list is not out yet. These are the 30 cards Pokémon China showed in its announcement, with the illustrator
           printed on each card. Names are English translations of the Simplified Chinese names.
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-list" tabIndex={0}>
@@ -675,12 +684,12 @@ function ChineseAscendedHeroesReleasePost() {
           <Link to="/blog/chinese-pokemon-sets-in-order">every Simplified Chinese set in order</Link>.
         </p>
 
-        <h2 id="winning-partners">Winning Partners boxes, out the same day</h2>
+        <h2 id="winning-partners">Winning Partners display frames, sleeves and gift boxes, out the same day</h2>
         <p>
           Pokémon China is also releasing its Winning Partners boxes (<Zh>决胜拍档</Zh>) on January 15, 2027, with CM1C packs inside. Each
           box adds a new 2-card theme pack of Trainer’s Pokémon cards, with Special Art Rares of Team Rocket’s Mewtwo ex and Iono’s Bellibolt
           ex, plus display frames, sleeves or metal magnets from 14 Trainer and partner pairs. Our{' '}
-          <Link to="/blog/chinese-winning-partners-gift-boxes-release-news">Winning Partners boxes post</Link> covers all three.
+          <Link to="/blog/chinese-winning-partners-gift-boxes-release-news">Winning Partners display frames, sleeves and gift boxes post</Link> covers all three.
         </p>
 
         <h2 id="faq">FAQ</h2>
@@ -693,10 +702,6 @@ function ChineseAscendedHeroesReleasePost() {
           ))}
         </div>
 
-        <h2 id="news-signup">Pokémon China release news</h2>
-        <p>Join our email list to get Pokémon China news like this.</p>
-        <BlogEmailSignup heading="Get Pokémon China news" body="Join our email list." source="blog-chinese-ascended-heroes-cm1c" doneText="You're on the list." />
-
         <h2 id="our-take">Our take</h2>
         <p>
           Mega Evolution is the biggest change to Simplified Chinese Pokémon in years, and Pokémon China picked the right Pokémon to
@@ -705,6 +710,14 @@ function ChineseAscendedHeroesReleasePost() {
           whether Chinese cards are worth it? Start with{' '}
           <Link to="/blog/chinese-vs-english-pokemon-cards">Chinese vs English Pokémon cards</Link>.
         </p>
+
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-chinese-ascended-heroes-cm1c"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )
