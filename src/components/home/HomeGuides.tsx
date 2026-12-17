@@ -25,13 +25,36 @@ function shortDate(iso: string): string {
 
 const EVERGREEN = ['chinese-pokemon-sets-in-order', 'chinese-gem-pack-hit-rates'] as const
 
-export function HomeGuides({ live }: { live: Record<string, string> }) {
+type GuidesCopy = { eyebrow: string; heading: string; body: string }
+const HOME_COPY: GuidesCopy = {
+  eyebrow: 'From the blog',
+  heading: "Know what's in the box",
+  body: "Release news, set guides with the chase cards, and where each card's art comes from.",
+}
+
+// tags: only posts with these blog tags (e.g. the news on /new-and-upcoming).
+// starter: show the "New to Chinese Pokémon?" box beside the rail.
+export function HomeGuides({
+  live,
+  tags,
+  copy = HOME_COPY,
+  starter = true,
+}: {
+  live: Record<string, string>
+  tags?: readonly string[]
+  copy?: GuidesCopy
+  starter?: boolean
+}) {
   const isLive = (p: BlogPostSummary) => p.slug in live
-  const latest = BLOG_POSTS.filter((p) => isLive(p) && !(EVERGREEN as readonly string[]).includes(p.slug))
+  const latest = BLOG_POSTS.filter(
+    (p) => isLive(p) && !(EVERGREEN as readonly string[]).includes(p.slug) && (!tags || tags.includes(p.tag)),
+  )
     // Newest by publish date, then by when it went live.
     .sort((a, b) => b.date.localeCompare(a.date) || (live[b.slug] ?? '').localeCompare(live[a.slug] ?? ''))
     .slice(0, 8)
-  const evergreen = EVERGREEN.map((s) => BLOG_POSTS.find((p) => p.slug === s)).filter((p): p is BlogPostSummary => !!p && isLive(p))
+  const evergreen = starter
+    ? EVERGREEN.map((s) => BLOG_POSTS.find((p) => p.slug === s)).filter((p): p is BlogPostSummary => !!p && isLive(p))
+    : []
   if (latest.length === 0 && evergreen.length === 0) return null
 
   return (
@@ -39,9 +62,9 @@ export function HomeGuides({ live }: { live: Record<string, string> }) {
       <div className="hp2-wrap">
         <div className="hp2-head">
           <div>
-            <div className="hp2-eyebrow">From the blog</div>
-            <h2 id="hp2-guides">Know what's in the box</h2>
-            <p>Release news, set guides with the chase cards, and where each card's art comes from.</p>
+            <div className="hp2-eyebrow">{copy.eyebrow}</div>
+            <h2 id="hp2-guides">{copy.heading}</h2>
+            <p>{copy.body}</p>
           </div>
           <div className="hp2-head-actions">
             <Link to="/blog" className="hp2-seeall">
