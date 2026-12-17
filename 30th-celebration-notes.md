@@ -48,7 +48,7 @@ Things to watch in this table:
 |---|---|---|---|
 | 001–100 | Pokémon, grouped by type (Grass, Fire, Water, Lightning, Psychic, …) | 100 | C, R, Pikachu Rare, RR |
 | 017–046 | (inside the above) the **30-card Pikachu Rare run**, all named "Pikachu" | 30 | Pikachu Rare |
-| 101–103 | Trainers: Poké Pad, Switch, Ultra Ball | 3 | C |
+| 101–103 | Trainers: Ultra Ball, Poké Pad, Switch (order corrected 2026-12-17 from the printed cards; Chen had the three names shifted) | 3 | C |
 | 104–123 | Art Rares of main-set Pokémon | 20 | AR |
 | 124–133 | Special Art Rares of the main-set ex | 10 | SAR |
 | 134–135 | Futuristic Rares: Mewtwo ex, Mew ex | 2 | FUR |
@@ -217,9 +217,9 @@ Alternatives: 127/103 (the other Pikachu ex SAR), 141 Shining Celebi or 160 Pika
 | 098/103 | Hisuian Zorua | Common (C) |  | Pokémon |
 | 099/103 | Hisuian Zoroark | Common (C) |  | Pokémon |
 | 100/103 | Maushold | Common (C) |  | Pokémon |
-| 101/103 | Poké Pad | Common (C) |  | Trainer (Item) |
-| 102/103 | Switch | Common (C) |  | Trainer (Item) |
-| 103/103 | Ultra Ball | Common (C) |  | Trainer (Item) |
+| 101/103 | Ultra Ball | Common (C) |  | Trainer (Item) |
+| 102/103 | Poké Pad | Common (C) |  | Trainer (Item) |
+| 103/103 | Switch | Common (C) |  | Trainer (Item) |
 | 104/103 | Alolan Exeggutor | Art Rare (AR) | Alolan Exeggutor 002/103 |  |
 | 105/103 | Moltres | Art Rare (AR) | Moltres 006/103 |  |
 | 106/103 | Lapras | Art Rare (AR) | Lapras 011/103 |  |

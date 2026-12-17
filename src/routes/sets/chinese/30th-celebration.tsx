@@ -25,8 +25,9 @@ import { getBlogGuidesFor } from '~/server/blog-status'
 // 1. Three numbering systems collide once `id` is derived from `number`
 //    (buildGemSetData takes the part before the slash): 33 promos are
 //    numbered "001/30th-P"–"033/30th-P", the same leading digits as set
-//    cards "001/103"–"033/103", and 8 basic Energy print no number at
-//    all (Chen calls them "No. 166"–"No. 173"). normalizeCard() below
+//    cards "001/103"–"033/103", and 8 basic Energy print no collector
+//    number, only a type code (GRA, FIR, WAT, LIG, PSY, FIG, DAR, MET;
+//    the data file calls them "No. 166"–"No. 173"). normalizeCard() below
 //    rewrites a promo's number to "P001/30th-P" (matching its own image
 //    filename, P001.webp) and an Energy's to "166/E", so every card's id
 //    is unique before the engine ever sees it.
@@ -102,7 +103,7 @@ const config: GemSetConfig = {
   },
   aboutParagraphs: [
     "30th Celebration is an official Simplified Chinese Pokémon TCG special set for the franchise's 30th anniversary, released September 16, 2026. It is not a Gem Pack or part of a numbered main series. It is a standalone set with a 103-card main set, secret rares, 30 classic reprints and its own promo line. Every card is a holo, and every pack has one of the 30 Pikachu.",
-    "The main set runs 001–103: 100 Pokémon and 3 Trainers (Poké Pad, Switch and Ultra Ball). Its rarities are Common, Rare, Double Rare and a Pikachu Rare tier made for this set, 30 different Pikachu numbered 017–046. There is no Uncommon tier. The secret rares run 104–165: 20 Art Rares, 10 Special Art Rares, 2 Futuristic Rares (Mewtwo ex and Mew ex) and 30 classic reprints of famous cards from 1999 to 2023 in their original frames. Eight basic Energy cards and 33 promos sit outside the numbered set. The promos come in special products, not booster packs. The classic reprints, Energy and promos have no standard rarity tier, so they are listed here as Classic Reprint, Basic Energy and Promo.",
+    "The main set runs 001–103: 100 Pokémon and 3 Trainers (Ultra Ball, Poké Pad and Switch). Its rarities are Common, Rare, Double Rare and a Pikachu Rare tier made for this set, 30 different Pikachu numbered 017–046. There is no Uncommon tier. The secret rares run 104–165: 20 Art Rares, 10 Special Art Rares, 2 Futuristic Rares (Mewtwo ex and Mew ex) and 30 classic reprints of famous cards from 1999 to 2023 in their original frames. Eight basic Energy cards and 33 promos sit outside the numbered set. The promos come in special products, not booster packs. The classic reprints, Energy and promos have no standard rarity tier, so they are listed here as Classic Reprint, Basic Energy and Promo.",
   ],
   faq: [
     { q: 'How many cards are in 30th Celebration?', a: '206 cards: 165 numbered set cards (the 103-card main set plus 62 secret rares: 20 Art Rares, 10 Special Art Rares, 2 Futuristic Rares and 30 classic reprints), 8 basic Energy and 33 promos.' },
