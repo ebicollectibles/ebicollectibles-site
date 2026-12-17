@@ -247,6 +247,7 @@ import { Route as BlogWhiteFlareCardOriginsRouteImport } from './routes/blog/whi
 import { Route as BlogWhiteFlareSetGuideRouteImport } from './routes/blog/white-flare-set-guide'
 import { Route as BlogWhyStreamersOpenGemPacksRouteImport } from './routes/blog/why-streamers-open-gem-packs'
 import { Route as BlogXiamenCardDojoBrionneKeyringReleaseNewsRouteImport } from './routes/blog/xiamen-card-dojo-brionne-keyring-release-news'
+import { Route as BlogYukaMoriiChinesePokemonCardsRouteImport } from './routes/blog/yuka-morii-chinese-pokemon-cards'
 import { Route as BlogZhuhaiCardDojoPalafinPromoReleaseNewsRouteImport } from './routes/blog/zhuhai-card-dojo-palafin-promo-release-news'
 import { Route as BlogsIndexRouteImport } from './routes/blogs/index'
 import { Route as BlogsSplatRouteImport } from './routes/blogs/$'
@@ -1684,6 +1685,12 @@ const BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute =
     path: '/blog/xiamen-card-dojo-brionne-keyring-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogYukaMoriiChinesePokemonCardsRoute =
+  BlogYukaMoriiChinesePokemonCardsRouteImport.update({
+    id: '/blog/yuka-morii-chinese-pokemon-cards',
+    path: '/blog/yuka-morii-chinese-pokemon-cards',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute =
   BlogZhuhaiCardDojoPalafinPromoReleaseNewsRouteImport.update({
     id: '/blog/zhuhai-card-dojo-palafin-promo-release-news',
@@ -2337,6 +2344,7 @@ export interface FileRoutesByFullPath {
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
   '/blog/why-streamers-open-gem-packs': typeof BlogWhyStreamersOpenGemPacksRoute
   '/blog/xiamen-card-dojo-brionne-keyring-release-news': typeof BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute
+  '/blog/yuka-morii-chinese-pokemon-cards': typeof BlogYukaMoriiChinesePokemonCardsRoute
   '/blog/zhuhai-card-dojo-palafin-promo-release-news': typeof BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute
   '/blogs/$': typeof BlogsSplatRoute
   '/go/$slug': typeof GoSlugRoute
@@ -2651,6 +2659,7 @@ export interface FileRoutesByTo {
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
   '/blog/why-streamers-open-gem-packs': typeof BlogWhyStreamersOpenGemPacksRoute
   '/blog/xiamen-card-dojo-brionne-keyring-release-news': typeof BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute
+  '/blog/yuka-morii-chinese-pokemon-cards': typeof BlogYukaMoriiChinesePokemonCardsRoute
   '/blog/zhuhai-card-dojo-palafin-promo-release-news': typeof BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute
   '/blogs/$': typeof BlogsSplatRoute
   '/go/$slug': typeof GoSlugRoute
@@ -2966,6 +2975,7 @@ export interface FileRoutesById {
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
   '/blog/why-streamers-open-gem-packs': typeof BlogWhyStreamersOpenGemPacksRoute
   '/blog/xiamen-card-dojo-brionne-keyring-release-news': typeof BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute
+  '/blog/yuka-morii-chinese-pokemon-cards': typeof BlogYukaMoriiChinesePokemonCardsRoute
   '/blog/zhuhai-card-dojo-palafin-promo-release-news': typeof BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute
   '/blogs/$': typeof BlogsSplatRoute
   '/go/$slug': typeof GoSlugRoute
@@ -3282,6 +3292,7 @@ export interface FileRouteTypes {
     | '/blog/white-flare-set-guide'
     | '/blog/why-streamers-open-gem-packs'
     | '/blog/xiamen-card-dojo-brionne-keyring-release-news'
+    | '/blog/yuka-morii-chinese-pokemon-cards'
     | '/blog/zhuhai-card-dojo-palafin-promo-release-news'
     | '/blogs/$'
     | '/go/$slug'
@@ -3596,6 +3607,7 @@ export interface FileRouteTypes {
     | '/blog/white-flare-set-guide'
     | '/blog/why-streamers-open-gem-packs'
     | '/blog/xiamen-card-dojo-brionne-keyring-release-news'
+    | '/blog/yuka-morii-chinese-pokemon-cards'
     | '/blog/zhuhai-card-dojo-palafin-promo-release-news'
     | '/blogs/$'
     | '/go/$slug'
@@ -3910,6 +3922,7 @@ export interface FileRouteTypes {
     | '/blog/white-flare-set-guide'
     | '/blog/why-streamers-open-gem-packs'
     | '/blog/xiamen-card-dojo-brionne-keyring-release-news'
+    | '/blog/yuka-morii-chinese-pokemon-cards'
     | '/blog/zhuhai-card-dojo-palafin-promo-release-news'
     | '/blogs/$'
     | '/go/$slug'
@@ -4225,6 +4238,7 @@ export interface RootRouteChildren {
   BlogWhiteFlareSetGuideRoute: typeof BlogWhiteFlareSetGuideRoute
   BlogWhyStreamersOpenGemPacksRoute: typeof BlogWhyStreamersOpenGemPacksRoute
   BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute: typeof BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute
+  BlogYukaMoriiChinesePokemonCardsRoute: typeof BlogYukaMoriiChinesePokemonCardsRoute
   BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute: typeof BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute
   BlogsSplatRoute: typeof BlogsSplatRoute
   GoSlugRoute: typeof GoSlugRoute
@@ -5972,6 +5986,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogXiamenCardDojoBrionneKeyringReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/yuka-morii-chinese-pokemon-cards': {
+      id: '/blog/yuka-morii-chinese-pokemon-cards'
+      path: '/blog/yuka-morii-chinese-pokemon-cards'
+      fullPath: '/blog/yuka-morii-chinese-pokemon-cards'
+      preLoaderRoute: typeof BlogYukaMoriiChinesePokemonCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/zhuhai-card-dojo-palafin-promo-release-news': {
       id: '/blog/zhuhai-card-dojo-palafin-promo-release-news'
       path: '/blog/zhuhai-card-dojo-palafin-promo-release-news'
@@ -6811,6 +6832,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogWhyStreamersOpenGemPacksRoute: BlogWhyStreamersOpenGemPacksRoute,
   BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute:
     BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute,
+  BlogYukaMoriiChinesePokemonCardsRoute: BlogYukaMoriiChinesePokemonCardsRoute,
   BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute:
     BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute,
   BlogsSplatRoute: BlogsSplatRoute,
