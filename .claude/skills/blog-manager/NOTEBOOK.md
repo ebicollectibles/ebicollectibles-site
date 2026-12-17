@@ -1115,3 +1115,22 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - Not rendered: local `vite dev` returns 500 on every page in this session (home page too), so the desktop/phone render check is still
   to do before these are reported ready. tsc, vitest (283, incl. banner logo test) and vite build pass.
 - Idea for the owner: the "running now" table and per-dojo opening posts could become a standing series for each new dojo opening.
+
+## Draft: yuka-morii-chinese-pokemon-cards (2026-12-17, coordinator: "a draft for Yuka Morii cards in Chinese up till now 2026"; not committed)
+- DRAFT (no blog_post_status row), tag 'Collecting guide', date 2026-12-17. Artist-post structure (30th Pikachu artists): lede, TOC, who,
+  highlights card grid, at-a-glance, one table per era (SM 25 / SwSh 36 / SV + 30th 26 = 87 rows), how to spot, sets with most,
+  collecting, sets we stock, FAQ 8 (+JSON-LD, ItemList), Our take, email CTA (#release-alerts, source blog-yuka-morii-chinese-pokemon-cards).
+- Card list: Pokémon China's official card database via the duanxr/PTCG-CHS-Datasets mirror (illustratorName field, data to 2026-12-12;
+  clone at /home/user/duanxr/ptcg-chs-datasets) and every card's printed "Illus. Yuka Morii" credit read off the official card image.
+  87 card numbers, 163 printings with holo / Poké Ball / Master Ball / Gem versions, 49 sets/products, 2022-10-27 to 2026-11-06. No Chinese
+  Exclusives. Only SAR: Drapion V CS6bC 156/131; SR Venusaur & Snivy-GX CSM2.5C 063/061; AR Klinklang CSV10.6C 148/086.
+- Japan's official card database (pokemon-card.com illust search) lists 160 cards by her (Dec 17). No official page found for her bio
+  (clay, career start); clay line kept at the coordinator's request, "since the early years" left out.
+- English names for Sun & Moon era products (Storming Emergence, Battle Elite, Shining Synergy, Striking Competition) from set-pack-images.ts;
+  "Travels theme pack" (游历专题包), "Battle Party Set: Darkness", "Happy Set" (嗨皮组合) are our own translations.
+- **Data bug spotted (not fixed, not my file):** src/data/30th-celebration.json names 101/103 Poké Pad, 102 Switch, 103 Ultra Ball; the
+  printed cards are 101 Ultra Ball (高级球), 102 Poké Pad (宝可平板), 103 Switch (宝可梦交替). Images are right, names are rotated.
+- Images: hero-v1 (+ -800, share JPG) via jpban/banner.py, cfg scratchpad yuka/cfg.json: Drapion V SAR front, Venusaur & Snivy-GX and
+  Klinklang mirrored behind (±8°). Sources are the official 300x419 card images, upscaled 4x with the anime ESRGAN model (esr/), so soft.
+  Post images: 3 official card images not on R2 (Venusaur & Snivy-GX, Ducklett, Rowlet) as 300x419 WebP; the rest from R2.
+- Links: set guides, sets in order, what-is-a-gem-pack (live); chinese-pokemon-sword-shield-sets-in-order and how-to-read-chinese-pokemon-cards are drafts: turn live first or with it.
