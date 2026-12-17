@@ -134,3 +134,14 @@ a big release if it is getting close.
   their chase cards, so tell its dev session when card names, numbers or
   rarities in those files change.
 - Do not name or link SCNTCG anywhere on the EBI Collectibles site.
+
+## Shippo
+
+- "Shippo the orders" (or "shippo" an order) means: find the labels the owner
+  already made in Shippo and log them in the Orders sheet (tracking, carrier,
+  weight, dims, cost, platform, payment, dates). It never means making labels.
+- Never buy, create or purchase a shipping label for the owner, in Shippo or
+  anywhere else. Labels the agent makes are not valid. Reading Shippo
+  (transactions, orders, rates, parcels) is fine; writing to it is not.
+- If an order has no label in Shippo yet, leave its shipping cells blank and
+  say which order is missing one.
