@@ -137,6 +137,7 @@ import { Route as BlogFinalFlameDanceSetGuideRouteImport } from './routes/blog/f
 import { Route as BlogFirstPartner30thVol1ReleaseNewsRouteImport } from './routes/blog/first-partner-30th-vol-1-release-news'
 import { Route as BlogFirstPartner30thVol2ReleaseNewsRouteImport } from './routes/blog/first-partner-30th-vol-2-release-news'
 import { Route as BlogFirstPartner30thVol3ReleaseNewsRouteImport } from './routes/blog/first-partner-30th-vol-3-release-news'
+import { Route as BlogFoshanCardDojoMienfooPromoReleaseNewsRouteImport } from './routes/blog/foshan-card-dojo-mienfoo-promo-release-news'
 import { Route as BlogFunismDittoPalmSizeWondersReleaseNewsRouteImport } from './routes/blog/funism-ditto-palm-size-wonders-release-news'
 import { Route as BlogFunismFirstPartnerMiniFiguresReleaseNewsRouteImport } from './routes/blog/funism-first-partner-mini-figures-release-news'
 import { Route as BlogFuturisticPikachuBoxReleaseNewsRouteImport } from './routes/blog/futuristic-pikachu-box-release-news'
@@ -164,6 +165,7 @@ import { Route as BlogGemVol7CardOriginsRouteImport } from './routes/blog/gem-vo
 import { Route as BlogGemVol7ReleaseNewsRouteImport } from './routes/blog/gem-vol-7-release-news'
 import { Route as BlogGemVol7SetGuideRouteImport } from './routes/blog/gem-vol-7-set-guide'
 import { Route as BlogGreninjaSylveonDisplaySetReleaseNewsRouteImport } from './routes/blog/greninja-sylveon-display-set-release-news'
+import { Route as BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRouteImport } from './routes/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news'
 import { Route as BlogHowToReadChinesePokemonCardsRouteImport } from './routes/blog/how-to-read-chinese-pokemon-cards'
 import { Route as BlogJapanese30thCelebrationReleaseNewsRouteImport } from './routes/blog/japanese-30th-celebration-release-news'
 import { Route as BlogJourneyGiftBoxesReleaseNewsRouteImport } from './routes/blog/journey-gift-boxes-release-news'
@@ -174,6 +176,8 @@ import { Route as BlogMasterStrategyDeckRagingBoltDragapultGholdengoReleaseNewsR
 import { Route as BlogMiracleJourneyCardOriginsRouteImport } from './routes/blog/miracle-journey-card-origins'
 import { Route as BlogMiracleJourneyReleaseNewsRouteImport } from './routes/blog/miracle-journey-release-news'
 import { Route as BlogMiracleJourneySetGuideRouteImport } from './routes/blog/miracle-journey-set-guide'
+import { Route as BlogNanchangCardDojoMagmarPromoReleaseNewsRouteImport } from './routes/blog/nanchang-card-dojo-magmar-promo-release-news'
+import { Route as BlogNantongCardDojoCottoneePromoReleaseNewsRouteImport } from './routes/blog/nantong-card-dojo-cottonee-promo-release-news'
 import { Route as BlogNineColorsGatheringFriendsCardOriginsRouteImport } from './routes/blog/nine-colors-gathering-friends-card-origins'
 import { Route as BlogNineColorsGatheringFriendsReleaseNewsRouteImport } from './routes/blog/nine-colors-gathering-friends-release-news'
 import { Route as BlogNineColorsGatheringFriendsSetGuideRouteImport } from './routes/blog/nine-colors-gathering-friends-set-guide'
@@ -187,6 +191,7 @@ import { Route as BlogPikachuDreamPaintingFiguresReleaseNewsRouteImport } from '
 import { Route as BlogPikachuGiftBoxReleaseNewsRouteImport } from './routes/blog/pikachu-gift-box-release-news'
 import { Route as BlogPokemon30thAnniversaryFridgeMagnetsChinaRouteImport } from './routes/blog/pokemon-30th-anniversary-fridge-magnets-china'
 import { Route as BlogPokemon30thShanghaiGoldPikachuCardsNewsRouteImport } from './routes/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
+import { Route as BlogPokemonChinaCardDojoOpenings2026RouteImport } from './routes/blog/pokemon-china-card-dojo-openings-2026'
 import { Route as BlogPokemonChinaNewMerchDecember112026RouteImport } from './routes/blog/pokemon-china-new-merch-december-11-2026'
 import { Route as BlogPrimordialArtsOvergrowCardOriginsRouteImport } from './routes/blog/primordial-arts-overgrow-card-origins'
 import { Route as BlogPrimordialArtsOvergrowReleaseNewsRouteImport } from './routes/blog/primordial-arts-overgrow-release-news'
@@ -209,6 +214,7 @@ import { Route as BlogShadowOfTheBlueSeaBanishSetGuideRouteImport } from './rout
 import { Route as BlogShadowOfTheBlueSeaRoarCardOriginsRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-card-origins'
 import { Route as BlogShadowOfTheBlueSeaRoarReleaseNewsRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-release-news'
 import { Route as BlogShadowOfTheBlueSeaRoarSetGuideRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-set-guide'
+import { Route as BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRouteImport } from './routes/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news'
 import { Route as BlogSimplifiedVsTraditionalChinesePokemonCardsRouteImport } from './routes/blog/simplified-vs-traditional-chinese-pokemon-cards'
 import { Route as BlogSpindaMassOutbreakReleaseNewsRouteImport } from './routes/blog/spinda-mass-outbreak-release-news'
 import { Route as BlogStarbucksChinaPokemonCollaborationMerchRouteImport } from './routes/blog/starbucks-china-pokemon-collaboration-merch'
@@ -240,6 +246,8 @@ import { Route as BlogWhatIsAGemPackRouteImport } from './routes/blog/what-is-a-
 import { Route as BlogWhiteFlareCardOriginsRouteImport } from './routes/blog/white-flare-card-origins'
 import { Route as BlogWhiteFlareSetGuideRouteImport } from './routes/blog/white-flare-set-guide'
 import { Route as BlogWhyStreamersOpenGemPacksRouteImport } from './routes/blog/why-streamers-open-gem-packs'
+import { Route as BlogXiamenCardDojoBrionneKeyringReleaseNewsRouteImport } from './routes/blog/xiamen-card-dojo-brionne-keyring-release-news'
+import { Route as BlogZhuhaiCardDojoPalafinPromoReleaseNewsRouteImport } from './routes/blog/zhuhai-card-dojo-palafin-promo-release-news'
 import { Route as BlogsIndexRouteImport } from './routes/blogs/index'
 import { Route as BlogsSplatRouteImport } from './routes/blogs/$'
 import { Route as GoSlugRouteImport } from './routes/go.$slug'
@@ -1037,6 +1045,12 @@ const BlogFirstPartner30thVol3ReleaseNewsRoute =
     path: '/blog/first-partner-30th-vol-3-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogFoshanCardDojoMienfooPromoReleaseNewsRoute =
+  BlogFoshanCardDojoMienfooPromoReleaseNewsRouteImport.update({
+    id: '/blog/foshan-card-dojo-mienfoo-promo-release-news',
+    path: '/blog/foshan-card-dojo-mienfoo-promo-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogFunismDittoPalmSizeWondersReleaseNewsRoute =
   BlogFunismDittoPalmSizeWondersReleaseNewsRouteImport.update({
     id: '/blog/funism-ditto-palm-size-wonders-release-news',
@@ -1178,6 +1192,12 @@ const BlogGreninjaSylveonDisplaySetReleaseNewsRoute =
     path: '/blog/greninja-sylveon-display-set-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute =
+  BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRouteImport.update({
+    id: '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news',
+    path: '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogHowToReadChinesePokemonCardsRoute =
   BlogHowToReadChinesePokemonCardsRouteImport.update({
     id: '/blog/how-to-read-chinese-pokemon-cards',
@@ -1240,6 +1260,18 @@ const BlogMiracleJourneySetGuideRoute =
   BlogMiracleJourneySetGuideRouteImport.update({
     id: '/blog/miracle-journey-set-guide',
     path: '/blog/miracle-journey-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogNanchangCardDojoMagmarPromoReleaseNewsRoute =
+  BlogNanchangCardDojoMagmarPromoReleaseNewsRouteImport.update({
+    id: '/blog/nanchang-card-dojo-magmar-promo-release-news',
+    path: '/blog/nanchang-card-dojo-magmar-promo-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogNantongCardDojoCottoneePromoReleaseNewsRoute =
+  BlogNantongCardDojoCottoneePromoReleaseNewsRouteImport.update({
+    id: '/blog/nantong-card-dojo-cottonee-promo-release-news',
+    path: '/blog/nantong-card-dojo-cottonee-promo-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogNineColorsGatheringFriendsCardOriginsRoute =
@@ -1318,6 +1350,12 @@ const BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute =
   BlogPokemon30thShanghaiGoldPikachuCardsNewsRouteImport.update({
     id: '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news',
     path: '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogPokemonChinaCardDojoOpenings2026Route =
+  BlogPokemonChinaCardDojoOpenings2026RouteImport.update({
+    id: '/blog/pokemon-china-card-dojo-openings-2026',
+    path: '/blog/pokemon-china-card-dojo-openings-2026',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogPokemonChinaNewMerchDecember112026Route =
@@ -1449,6 +1487,12 @@ const BlogShadowOfTheBlueSeaRoarSetGuideRoute =
   BlogShadowOfTheBlueSeaRoarSetGuideRouteImport.update({
     id: '/blog/shadow-of-the-blue-sea-roar-set-guide',
     path: '/blog/shadow-of-the-blue-sea-roar-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute =
+  BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRouteImport.update({
+    id: '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news',
+    path: '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogSimplifiedVsTraditionalChinesePokemonCardsRoute =
@@ -1632,6 +1676,18 @@ const BlogWhyStreamersOpenGemPacksRoute =
   BlogWhyStreamersOpenGemPacksRouteImport.update({
     id: '/blog/why-streamers-open-gem-packs',
     path: '/blog/why-streamers-open-gem-packs',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute =
+  BlogXiamenCardDojoBrionneKeyringReleaseNewsRouteImport.update({
+    id: '/blog/xiamen-card-dojo-brionne-keyring-release-news',
+    path: '/blog/xiamen-card-dojo-brionne-keyring-release-news',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute =
+  BlogZhuhaiCardDojoPalafinPromoReleaseNewsRouteImport.update({
+    id: '/blog/zhuhai-card-dojo-palafin-promo-release-news',
+    path: '/blog/zhuhai-card-dojo-palafin-promo-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogsIndexRoute = BlogsIndexRouteImport.update({
@@ -2171,6 +2227,7 @@ export interface FileRoutesByFullPath {
   '/blog/first-partner-30th-vol-1-release-news': typeof BlogFirstPartner30thVol1ReleaseNewsRoute
   '/blog/first-partner-30th-vol-2-release-news': typeof BlogFirstPartner30thVol2ReleaseNewsRoute
   '/blog/first-partner-30th-vol-3-release-news': typeof BlogFirstPartner30thVol3ReleaseNewsRoute
+  '/blog/foshan-card-dojo-mienfoo-promo-release-news': typeof BlogFoshanCardDojoMienfooPromoReleaseNewsRoute
   '/blog/funism-ditto-palm-size-wonders-release-news': typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   '/blog/funism-first-partner-mini-figures-release-news': typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   '/blog/futuristic-pikachu-box-release-news': typeof BlogFuturisticPikachuBoxReleaseNewsRoute
@@ -2198,6 +2255,7 @@ export interface FileRoutesByFullPath {
   '/blog/gem-vol-7-release-news': typeof BlogGemVol7ReleaseNewsRoute
   '/blog/gem-vol-7-set-guide': typeof BlogGemVol7SetGuideRoute
   '/blog/greninja-sylveon-display-set-release-news': typeof BlogGreninjaSylveonDisplaySetReleaseNewsRoute
+  '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news': typeof BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute
   '/blog/how-to-read-chinese-pokemon-cards': typeof BlogHowToReadChinesePokemonCardsRoute
   '/blog/japanese-30th-celebration-release-news': typeof BlogJapanese30thCelebrationReleaseNewsRoute
   '/blog/journey-gift-boxes-release-news': typeof BlogJourneyGiftBoxesReleaseNewsRoute
@@ -2208,6 +2266,8 @@ export interface FileRoutesByFullPath {
   '/blog/miracle-journey-card-origins': typeof BlogMiracleJourneyCardOriginsRoute
   '/blog/miracle-journey-release-news': typeof BlogMiracleJourneyReleaseNewsRoute
   '/blog/miracle-journey-set-guide': typeof BlogMiracleJourneySetGuideRoute
+  '/blog/nanchang-card-dojo-magmar-promo-release-news': typeof BlogNanchangCardDojoMagmarPromoReleaseNewsRoute
+  '/blog/nantong-card-dojo-cottonee-promo-release-news': typeof BlogNantongCardDojoCottoneePromoReleaseNewsRoute
   '/blog/nine-colors-gathering-friends-card-origins': typeof BlogNineColorsGatheringFriendsCardOriginsRoute
   '/blog/nine-colors-gathering-friends-release-news': typeof BlogNineColorsGatheringFriendsReleaseNewsRoute
   '/blog/nine-colors-gathering-friends-set-guide': typeof BlogNineColorsGatheringFriendsSetGuideRoute
@@ -2221,6 +2281,7 @@ export interface FileRoutesByFullPath {
   '/blog/pikachu-gift-box-release-news': typeof BlogPikachuGiftBoxReleaseNewsRoute
   '/blog/pokemon-30th-anniversary-fridge-magnets-china': typeof BlogPokemon30thAnniversaryFridgeMagnetsChinaRoute
   '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news': typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
+  '/blog/pokemon-china-card-dojo-openings-2026': typeof BlogPokemonChinaCardDojoOpenings2026Route
   '/blog/pokemon-china-new-merch-december-11-2026': typeof BlogPokemonChinaNewMerchDecember112026Route
   '/blog/primordial-arts-overgrow-card-origins': typeof BlogPrimordialArtsOvergrowCardOriginsRoute
   '/blog/primordial-arts-overgrow-release-news': typeof BlogPrimordialArtsOvergrowReleaseNewsRoute
@@ -2243,6 +2304,7 @@ export interface FileRoutesByFullPath {
   '/blog/shadow-of-the-blue-sea-roar-card-origins': typeof BlogShadowOfTheBlueSeaRoarCardOriginsRoute
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
+  '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news': typeof BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collaboration-merch': typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
@@ -2274,6 +2336,8 @@ export interface FileRoutesByFullPath {
   '/blog/white-flare-card-origins': typeof BlogWhiteFlareCardOriginsRoute
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
   '/blog/why-streamers-open-gem-packs': typeof BlogWhyStreamersOpenGemPacksRoute
+  '/blog/xiamen-card-dojo-brionne-keyring-release-news': typeof BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute
+  '/blog/zhuhai-card-dojo-palafin-promo-release-news': typeof BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute
   '/blogs/$': typeof BlogsSplatRoute
   '/go/$slug': typeof GoSlugRoute
   '/links/$slug': typeof LinksSlugRoute
@@ -2477,6 +2541,7 @@ export interface FileRoutesByTo {
   '/blog/first-partner-30th-vol-1-release-news': typeof BlogFirstPartner30thVol1ReleaseNewsRoute
   '/blog/first-partner-30th-vol-2-release-news': typeof BlogFirstPartner30thVol2ReleaseNewsRoute
   '/blog/first-partner-30th-vol-3-release-news': typeof BlogFirstPartner30thVol3ReleaseNewsRoute
+  '/blog/foshan-card-dojo-mienfoo-promo-release-news': typeof BlogFoshanCardDojoMienfooPromoReleaseNewsRoute
   '/blog/funism-ditto-palm-size-wonders-release-news': typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   '/blog/funism-first-partner-mini-figures-release-news': typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   '/blog/futuristic-pikachu-box-release-news': typeof BlogFuturisticPikachuBoxReleaseNewsRoute
@@ -2504,6 +2569,7 @@ export interface FileRoutesByTo {
   '/blog/gem-vol-7-release-news': typeof BlogGemVol7ReleaseNewsRoute
   '/blog/gem-vol-7-set-guide': typeof BlogGemVol7SetGuideRoute
   '/blog/greninja-sylveon-display-set-release-news': typeof BlogGreninjaSylveonDisplaySetReleaseNewsRoute
+  '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news': typeof BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute
   '/blog/how-to-read-chinese-pokemon-cards': typeof BlogHowToReadChinesePokemonCardsRoute
   '/blog/japanese-30th-celebration-release-news': typeof BlogJapanese30thCelebrationReleaseNewsRoute
   '/blog/journey-gift-boxes-release-news': typeof BlogJourneyGiftBoxesReleaseNewsRoute
@@ -2514,6 +2580,8 @@ export interface FileRoutesByTo {
   '/blog/miracle-journey-card-origins': typeof BlogMiracleJourneyCardOriginsRoute
   '/blog/miracle-journey-release-news': typeof BlogMiracleJourneyReleaseNewsRoute
   '/blog/miracle-journey-set-guide': typeof BlogMiracleJourneySetGuideRoute
+  '/blog/nanchang-card-dojo-magmar-promo-release-news': typeof BlogNanchangCardDojoMagmarPromoReleaseNewsRoute
+  '/blog/nantong-card-dojo-cottonee-promo-release-news': typeof BlogNantongCardDojoCottoneePromoReleaseNewsRoute
   '/blog/nine-colors-gathering-friends-card-origins': typeof BlogNineColorsGatheringFriendsCardOriginsRoute
   '/blog/nine-colors-gathering-friends-release-news': typeof BlogNineColorsGatheringFriendsReleaseNewsRoute
   '/blog/nine-colors-gathering-friends-set-guide': typeof BlogNineColorsGatheringFriendsSetGuideRoute
@@ -2527,6 +2595,7 @@ export interface FileRoutesByTo {
   '/blog/pikachu-gift-box-release-news': typeof BlogPikachuGiftBoxReleaseNewsRoute
   '/blog/pokemon-30th-anniversary-fridge-magnets-china': typeof BlogPokemon30thAnniversaryFridgeMagnetsChinaRoute
   '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news': typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
+  '/blog/pokemon-china-card-dojo-openings-2026': typeof BlogPokemonChinaCardDojoOpenings2026Route
   '/blog/pokemon-china-new-merch-december-11-2026': typeof BlogPokemonChinaNewMerchDecember112026Route
   '/blog/primordial-arts-overgrow-card-origins': typeof BlogPrimordialArtsOvergrowCardOriginsRoute
   '/blog/primordial-arts-overgrow-release-news': typeof BlogPrimordialArtsOvergrowReleaseNewsRoute
@@ -2549,6 +2618,7 @@ export interface FileRoutesByTo {
   '/blog/shadow-of-the-blue-sea-roar-card-origins': typeof BlogShadowOfTheBlueSeaRoarCardOriginsRoute
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
+  '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news': typeof BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collaboration-merch': typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
@@ -2580,6 +2650,8 @@ export interface FileRoutesByTo {
   '/blog/white-flare-card-origins': typeof BlogWhiteFlareCardOriginsRoute
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
   '/blog/why-streamers-open-gem-packs': typeof BlogWhyStreamersOpenGemPacksRoute
+  '/blog/xiamen-card-dojo-brionne-keyring-release-news': typeof BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute
+  '/blog/zhuhai-card-dojo-palafin-promo-release-news': typeof BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute
   '/blogs/$': typeof BlogsSplatRoute
   '/go/$slug': typeof GoSlugRoute
   '/links/$slug': typeof LinksSlugRoute
@@ -2784,6 +2856,7 @@ export interface FileRoutesById {
   '/blog/first-partner-30th-vol-1-release-news': typeof BlogFirstPartner30thVol1ReleaseNewsRoute
   '/blog/first-partner-30th-vol-2-release-news': typeof BlogFirstPartner30thVol2ReleaseNewsRoute
   '/blog/first-partner-30th-vol-3-release-news': typeof BlogFirstPartner30thVol3ReleaseNewsRoute
+  '/blog/foshan-card-dojo-mienfoo-promo-release-news': typeof BlogFoshanCardDojoMienfooPromoReleaseNewsRoute
   '/blog/funism-ditto-palm-size-wonders-release-news': typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   '/blog/funism-first-partner-mini-figures-release-news': typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   '/blog/futuristic-pikachu-box-release-news': typeof BlogFuturisticPikachuBoxReleaseNewsRoute
@@ -2811,6 +2884,7 @@ export interface FileRoutesById {
   '/blog/gem-vol-7-release-news': typeof BlogGemVol7ReleaseNewsRoute
   '/blog/gem-vol-7-set-guide': typeof BlogGemVol7SetGuideRoute
   '/blog/greninja-sylveon-display-set-release-news': typeof BlogGreninjaSylveonDisplaySetReleaseNewsRoute
+  '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news': typeof BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute
   '/blog/how-to-read-chinese-pokemon-cards': typeof BlogHowToReadChinesePokemonCardsRoute
   '/blog/japanese-30th-celebration-release-news': typeof BlogJapanese30thCelebrationReleaseNewsRoute
   '/blog/journey-gift-boxes-release-news': typeof BlogJourneyGiftBoxesReleaseNewsRoute
@@ -2821,6 +2895,8 @@ export interface FileRoutesById {
   '/blog/miracle-journey-card-origins': typeof BlogMiracleJourneyCardOriginsRoute
   '/blog/miracle-journey-release-news': typeof BlogMiracleJourneyReleaseNewsRoute
   '/blog/miracle-journey-set-guide': typeof BlogMiracleJourneySetGuideRoute
+  '/blog/nanchang-card-dojo-magmar-promo-release-news': typeof BlogNanchangCardDojoMagmarPromoReleaseNewsRoute
+  '/blog/nantong-card-dojo-cottonee-promo-release-news': typeof BlogNantongCardDojoCottoneePromoReleaseNewsRoute
   '/blog/nine-colors-gathering-friends-card-origins': typeof BlogNineColorsGatheringFriendsCardOriginsRoute
   '/blog/nine-colors-gathering-friends-release-news': typeof BlogNineColorsGatheringFriendsReleaseNewsRoute
   '/blog/nine-colors-gathering-friends-set-guide': typeof BlogNineColorsGatheringFriendsSetGuideRoute
@@ -2834,6 +2910,7 @@ export interface FileRoutesById {
   '/blog/pikachu-gift-box-release-news': typeof BlogPikachuGiftBoxReleaseNewsRoute
   '/blog/pokemon-30th-anniversary-fridge-magnets-china': typeof BlogPokemon30thAnniversaryFridgeMagnetsChinaRoute
   '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news': typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
+  '/blog/pokemon-china-card-dojo-openings-2026': typeof BlogPokemonChinaCardDojoOpenings2026Route
   '/blog/pokemon-china-new-merch-december-11-2026': typeof BlogPokemonChinaNewMerchDecember112026Route
   '/blog/primordial-arts-overgrow-card-origins': typeof BlogPrimordialArtsOvergrowCardOriginsRoute
   '/blog/primordial-arts-overgrow-release-news': typeof BlogPrimordialArtsOvergrowReleaseNewsRoute
@@ -2856,6 +2933,7 @@ export interface FileRoutesById {
   '/blog/shadow-of-the-blue-sea-roar-card-origins': typeof BlogShadowOfTheBlueSeaRoarCardOriginsRoute
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
+  '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news': typeof BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collaboration-merch': typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
@@ -2887,6 +2965,8 @@ export interface FileRoutesById {
   '/blog/white-flare-card-origins': typeof BlogWhiteFlareCardOriginsRoute
   '/blog/white-flare-set-guide': typeof BlogWhiteFlareSetGuideRoute
   '/blog/why-streamers-open-gem-packs': typeof BlogWhyStreamersOpenGemPacksRoute
+  '/blog/xiamen-card-dojo-brionne-keyring-release-news': typeof BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute
+  '/blog/zhuhai-card-dojo-palafin-promo-release-news': typeof BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute
   '/blogs/$': typeof BlogsSplatRoute
   '/go/$slug': typeof GoSlugRoute
   '/links/$slug': typeof LinksSlugRoute
@@ -3092,6 +3172,7 @@ export interface FileRouteTypes {
     | '/blog/first-partner-30th-vol-1-release-news'
     | '/blog/first-partner-30th-vol-2-release-news'
     | '/blog/first-partner-30th-vol-3-release-news'
+    | '/blog/foshan-card-dojo-mienfoo-promo-release-news'
     | '/blog/funism-ditto-palm-size-wonders-release-news'
     | '/blog/funism-first-partner-mini-figures-release-news'
     | '/blog/futuristic-pikachu-box-release-news'
@@ -3119,6 +3200,7 @@ export interface FileRouteTypes {
     | '/blog/gem-vol-7-release-news'
     | '/blog/gem-vol-7-set-guide'
     | '/blog/greninja-sylveon-display-set-release-news'
+    | '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news'
     | '/blog/how-to-read-chinese-pokemon-cards'
     | '/blog/japanese-30th-celebration-release-news'
     | '/blog/journey-gift-boxes-release-news'
@@ -3129,6 +3211,8 @@ export interface FileRouteTypes {
     | '/blog/miracle-journey-card-origins'
     | '/blog/miracle-journey-release-news'
     | '/blog/miracle-journey-set-guide'
+    | '/blog/nanchang-card-dojo-magmar-promo-release-news'
+    | '/blog/nantong-card-dojo-cottonee-promo-release-news'
     | '/blog/nine-colors-gathering-friends-card-origins'
     | '/blog/nine-colors-gathering-friends-release-news'
     | '/blog/nine-colors-gathering-friends-set-guide'
@@ -3142,6 +3226,7 @@ export interface FileRouteTypes {
     | '/blog/pikachu-gift-box-release-news'
     | '/blog/pokemon-30th-anniversary-fridge-magnets-china'
     | '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
+    | '/blog/pokemon-china-card-dojo-openings-2026'
     | '/blog/pokemon-china-new-merch-december-11-2026'
     | '/blog/primordial-arts-overgrow-card-origins'
     | '/blog/primordial-arts-overgrow-release-news'
@@ -3164,6 +3249,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-card-origins'
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
+    | '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collaboration-merch'
@@ -3195,6 +3281,8 @@ export interface FileRouteTypes {
     | '/blog/white-flare-card-origins'
     | '/blog/white-flare-set-guide'
     | '/blog/why-streamers-open-gem-packs'
+    | '/blog/xiamen-card-dojo-brionne-keyring-release-news'
+    | '/blog/zhuhai-card-dojo-palafin-promo-release-news'
     | '/blogs/$'
     | '/go/$slug'
     | '/links/$slug'
@@ -3398,6 +3486,7 @@ export interface FileRouteTypes {
     | '/blog/first-partner-30th-vol-1-release-news'
     | '/blog/first-partner-30th-vol-2-release-news'
     | '/blog/first-partner-30th-vol-3-release-news'
+    | '/blog/foshan-card-dojo-mienfoo-promo-release-news'
     | '/blog/funism-ditto-palm-size-wonders-release-news'
     | '/blog/funism-first-partner-mini-figures-release-news'
     | '/blog/futuristic-pikachu-box-release-news'
@@ -3425,6 +3514,7 @@ export interface FileRouteTypes {
     | '/blog/gem-vol-7-release-news'
     | '/blog/gem-vol-7-set-guide'
     | '/blog/greninja-sylveon-display-set-release-news'
+    | '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news'
     | '/blog/how-to-read-chinese-pokemon-cards'
     | '/blog/japanese-30th-celebration-release-news'
     | '/blog/journey-gift-boxes-release-news'
@@ -3435,6 +3525,8 @@ export interface FileRouteTypes {
     | '/blog/miracle-journey-card-origins'
     | '/blog/miracle-journey-release-news'
     | '/blog/miracle-journey-set-guide'
+    | '/blog/nanchang-card-dojo-magmar-promo-release-news'
+    | '/blog/nantong-card-dojo-cottonee-promo-release-news'
     | '/blog/nine-colors-gathering-friends-card-origins'
     | '/blog/nine-colors-gathering-friends-release-news'
     | '/blog/nine-colors-gathering-friends-set-guide'
@@ -3448,6 +3540,7 @@ export interface FileRouteTypes {
     | '/blog/pikachu-gift-box-release-news'
     | '/blog/pokemon-30th-anniversary-fridge-magnets-china'
     | '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
+    | '/blog/pokemon-china-card-dojo-openings-2026'
     | '/blog/pokemon-china-new-merch-december-11-2026'
     | '/blog/primordial-arts-overgrow-card-origins'
     | '/blog/primordial-arts-overgrow-release-news'
@@ -3470,6 +3563,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-card-origins'
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
+    | '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collaboration-merch'
@@ -3501,6 +3595,8 @@ export interface FileRouteTypes {
     | '/blog/white-flare-card-origins'
     | '/blog/white-flare-set-guide'
     | '/blog/why-streamers-open-gem-packs'
+    | '/blog/xiamen-card-dojo-brionne-keyring-release-news'
+    | '/blog/zhuhai-card-dojo-palafin-promo-release-news'
     | '/blogs/$'
     | '/go/$slug'
     | '/links/$slug'
@@ -3704,6 +3800,7 @@ export interface FileRouteTypes {
     | '/blog/first-partner-30th-vol-1-release-news'
     | '/blog/first-partner-30th-vol-2-release-news'
     | '/blog/first-partner-30th-vol-3-release-news'
+    | '/blog/foshan-card-dojo-mienfoo-promo-release-news'
     | '/blog/funism-ditto-palm-size-wonders-release-news'
     | '/blog/funism-first-partner-mini-figures-release-news'
     | '/blog/futuristic-pikachu-box-release-news'
@@ -3731,6 +3828,7 @@ export interface FileRouteTypes {
     | '/blog/gem-vol-7-release-news'
     | '/blog/gem-vol-7-set-guide'
     | '/blog/greninja-sylveon-display-set-release-news'
+    | '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news'
     | '/blog/how-to-read-chinese-pokemon-cards'
     | '/blog/japanese-30th-celebration-release-news'
     | '/blog/journey-gift-boxes-release-news'
@@ -3741,6 +3839,8 @@ export interface FileRouteTypes {
     | '/blog/miracle-journey-card-origins'
     | '/blog/miracle-journey-release-news'
     | '/blog/miracle-journey-set-guide'
+    | '/blog/nanchang-card-dojo-magmar-promo-release-news'
+    | '/blog/nantong-card-dojo-cottonee-promo-release-news'
     | '/blog/nine-colors-gathering-friends-card-origins'
     | '/blog/nine-colors-gathering-friends-release-news'
     | '/blog/nine-colors-gathering-friends-set-guide'
@@ -3754,6 +3854,7 @@ export interface FileRouteTypes {
     | '/blog/pikachu-gift-box-release-news'
     | '/blog/pokemon-30th-anniversary-fridge-magnets-china'
     | '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
+    | '/blog/pokemon-china-card-dojo-openings-2026'
     | '/blog/pokemon-china-new-merch-december-11-2026'
     | '/blog/primordial-arts-overgrow-card-origins'
     | '/blog/primordial-arts-overgrow-release-news'
@@ -3776,6 +3877,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-card-origins'
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
+    | '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collaboration-merch'
@@ -3807,6 +3909,8 @@ export interface FileRouteTypes {
     | '/blog/white-flare-card-origins'
     | '/blog/white-flare-set-guide'
     | '/blog/why-streamers-open-gem-packs'
+    | '/blog/xiamen-card-dojo-brionne-keyring-release-news'
+    | '/blog/zhuhai-card-dojo-palafin-promo-release-news'
     | '/blogs/$'
     | '/go/$slug'
     | '/links/$slug'
@@ -4011,6 +4115,7 @@ export interface RootRouteChildren {
   BlogFirstPartner30thVol1ReleaseNewsRoute: typeof BlogFirstPartner30thVol1ReleaseNewsRoute
   BlogFirstPartner30thVol2ReleaseNewsRoute: typeof BlogFirstPartner30thVol2ReleaseNewsRoute
   BlogFirstPartner30thVol3ReleaseNewsRoute: typeof BlogFirstPartner30thVol3ReleaseNewsRoute
+  BlogFoshanCardDojoMienfooPromoReleaseNewsRoute: typeof BlogFoshanCardDojoMienfooPromoReleaseNewsRoute
   BlogFunismDittoPalmSizeWondersReleaseNewsRoute: typeof BlogFunismDittoPalmSizeWondersReleaseNewsRoute
   BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute: typeof BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute
   BlogFuturisticPikachuBoxReleaseNewsRoute: typeof BlogFuturisticPikachuBoxReleaseNewsRoute
@@ -4038,6 +4143,7 @@ export interface RootRouteChildren {
   BlogGemVol7ReleaseNewsRoute: typeof BlogGemVol7ReleaseNewsRoute
   BlogGemVol7SetGuideRoute: typeof BlogGemVol7SetGuideRoute
   BlogGreninjaSylveonDisplaySetReleaseNewsRoute: typeof BlogGreninjaSylveonDisplaySetReleaseNewsRoute
+  BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute: typeof BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute
   BlogHowToReadChinesePokemonCardsRoute: typeof BlogHowToReadChinesePokemonCardsRoute
   BlogJapanese30thCelebrationReleaseNewsRoute: typeof BlogJapanese30thCelebrationReleaseNewsRoute
   BlogJourneyGiftBoxesReleaseNewsRoute: typeof BlogJourneyGiftBoxesReleaseNewsRoute
@@ -4048,6 +4154,8 @@ export interface RootRouteChildren {
   BlogMiracleJourneyCardOriginsRoute: typeof BlogMiracleJourneyCardOriginsRoute
   BlogMiracleJourneyReleaseNewsRoute: typeof BlogMiracleJourneyReleaseNewsRoute
   BlogMiracleJourneySetGuideRoute: typeof BlogMiracleJourneySetGuideRoute
+  BlogNanchangCardDojoMagmarPromoReleaseNewsRoute: typeof BlogNanchangCardDojoMagmarPromoReleaseNewsRoute
+  BlogNantongCardDojoCottoneePromoReleaseNewsRoute: typeof BlogNantongCardDojoCottoneePromoReleaseNewsRoute
   BlogNineColorsGatheringFriendsCardOriginsRoute: typeof BlogNineColorsGatheringFriendsCardOriginsRoute
   BlogNineColorsGatheringFriendsReleaseNewsRoute: typeof BlogNineColorsGatheringFriendsReleaseNewsRoute
   BlogNineColorsGatheringFriendsSetGuideRoute: typeof BlogNineColorsGatheringFriendsSetGuideRoute
@@ -4061,6 +4169,7 @@ export interface RootRouteChildren {
   BlogPikachuGiftBoxReleaseNewsRoute: typeof BlogPikachuGiftBoxReleaseNewsRoute
   BlogPokemon30thAnniversaryFridgeMagnetsChinaRoute: typeof BlogPokemon30thAnniversaryFridgeMagnetsChinaRoute
   BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute: typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
+  BlogPokemonChinaCardDojoOpenings2026Route: typeof BlogPokemonChinaCardDojoOpenings2026Route
   BlogPokemonChinaNewMerchDecember112026Route: typeof BlogPokemonChinaNewMerchDecember112026Route
   BlogPrimordialArtsOvergrowCardOriginsRoute: typeof BlogPrimordialArtsOvergrowCardOriginsRoute
   BlogPrimordialArtsOvergrowReleaseNewsRoute: typeof BlogPrimordialArtsOvergrowReleaseNewsRoute
@@ -4083,6 +4192,7 @@ export interface RootRouteChildren {
   BlogShadowOfTheBlueSeaRoarCardOriginsRoute: typeof BlogShadowOfTheBlueSeaRoarCardOriginsRoute
   BlogShadowOfTheBlueSeaRoarReleaseNewsRoute: typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   BlogShadowOfTheBlueSeaRoarSetGuideRoute: typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
+  BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute: typeof BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute: typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   BlogSpindaMassOutbreakReleaseNewsRoute: typeof BlogSpindaMassOutbreakReleaseNewsRoute
   BlogStarbucksChinaPokemonCollaborationMerchRoute: typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
@@ -4114,6 +4224,8 @@ export interface RootRouteChildren {
   BlogWhiteFlareCardOriginsRoute: typeof BlogWhiteFlareCardOriginsRoute
   BlogWhiteFlareSetGuideRoute: typeof BlogWhiteFlareSetGuideRoute
   BlogWhyStreamersOpenGemPacksRoute: typeof BlogWhyStreamersOpenGemPacksRoute
+  BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute: typeof BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute
+  BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute: typeof BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute
   BlogsSplatRoute: typeof BlogsSplatRoute
   GoSlugRoute: typeof GoSlugRoute
   LinksSlugRoute: typeof LinksSlugRoute
@@ -5090,6 +5202,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogFirstPartner30thVol3ReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/foshan-card-dojo-mienfoo-promo-release-news': {
+      id: '/blog/foshan-card-dojo-mienfoo-promo-release-news'
+      path: '/blog/foshan-card-dojo-mienfoo-promo-release-news'
+      fullPath: '/blog/foshan-card-dojo-mienfoo-promo-release-news'
+      preLoaderRoute: typeof BlogFoshanCardDojoMienfooPromoReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/funism-ditto-palm-size-wonders-release-news': {
       id: '/blog/funism-ditto-palm-size-wonders-release-news'
       path: '/blog/funism-ditto-palm-size-wonders-release-news'
@@ -5279,6 +5398,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogGreninjaSylveonDisplaySetReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news': {
+      id: '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news'
+      path: '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news'
+      fullPath: '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news'
+      preLoaderRoute: typeof BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/how-to-read-chinese-pokemon-cards': {
       id: '/blog/how-to-read-chinese-pokemon-cards'
       path: '/blog/how-to-read-chinese-pokemon-cards'
@@ -5347,6 +5473,20 @@ declare module '@tanstack/react-router' {
       path: '/blog/miracle-journey-set-guide'
       fullPath: '/blog/miracle-journey-set-guide'
       preLoaderRoute: typeof BlogMiracleJourneySetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/nanchang-card-dojo-magmar-promo-release-news': {
+      id: '/blog/nanchang-card-dojo-magmar-promo-release-news'
+      path: '/blog/nanchang-card-dojo-magmar-promo-release-news'
+      fullPath: '/blog/nanchang-card-dojo-magmar-promo-release-news'
+      preLoaderRoute: typeof BlogNanchangCardDojoMagmarPromoReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/nantong-card-dojo-cottonee-promo-release-news': {
+      id: '/blog/nantong-card-dojo-cottonee-promo-release-news'
+      path: '/blog/nantong-card-dojo-cottonee-promo-release-news'
+      fullPath: '/blog/nantong-card-dojo-cottonee-promo-release-news'
+      preLoaderRoute: typeof BlogNantongCardDojoCottoneePromoReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/nine-colors-gathering-friends-card-origins': {
@@ -5438,6 +5578,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
       fullPath: '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
       preLoaderRoute: typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/pokemon-china-card-dojo-openings-2026': {
+      id: '/blog/pokemon-china-card-dojo-openings-2026'
+      path: '/blog/pokemon-china-card-dojo-openings-2026'
+      fullPath: '/blog/pokemon-china-card-dojo-openings-2026'
+      preLoaderRoute: typeof BlogPokemonChinaCardDojoOpenings2026RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/pokemon-china-new-merch-december-11-2026': {
@@ -5592,6 +5739,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/shadow-of-the-blue-sea-roar-set-guide'
       fullPath: '/blog/shadow-of-the-blue-sea-roar-set-guide'
       preLoaderRoute: typeof BlogShadowOfTheBlueSeaRoarSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news': {
+      id: '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news'
+      path: '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news'
+      fullPath: '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news'
+      preLoaderRoute: typeof BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/simplified-vs-traditional-chinese-pokemon-cards': {
@@ -5809,6 +5963,20 @@ declare module '@tanstack/react-router' {
       path: '/blog/why-streamers-open-gem-packs'
       fullPath: '/blog/why-streamers-open-gem-packs'
       preLoaderRoute: typeof BlogWhyStreamersOpenGemPacksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/xiamen-card-dojo-brionne-keyring-release-news': {
+      id: '/blog/xiamen-card-dojo-brionne-keyring-release-news'
+      path: '/blog/xiamen-card-dojo-brionne-keyring-release-news'
+      fullPath: '/blog/xiamen-card-dojo-brionne-keyring-release-news'
+      preLoaderRoute: typeof BlogXiamenCardDojoBrionneKeyringReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/zhuhai-card-dojo-palafin-promo-release-news': {
+      id: '/blog/zhuhai-card-dojo-palafin-promo-release-news'
+      path: '/blog/zhuhai-card-dojo-palafin-promo-release-news'
+      fullPath: '/blog/zhuhai-card-dojo-palafin-promo-release-news'
+      preLoaderRoute: typeof BlogZhuhaiCardDojoPalafinPromoReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blogs/': {
@@ -6480,6 +6648,8 @@ const rootRouteChildren: RootRouteChildren = {
     BlogFirstPartner30thVol2ReleaseNewsRoute,
   BlogFirstPartner30thVol3ReleaseNewsRoute:
     BlogFirstPartner30thVol3ReleaseNewsRoute,
+  BlogFoshanCardDojoMienfooPromoReleaseNewsRoute:
+    BlogFoshanCardDojoMienfooPromoReleaseNewsRoute,
   BlogFunismDittoPalmSizeWondersReleaseNewsRoute:
     BlogFunismDittoPalmSizeWondersReleaseNewsRoute,
   BlogFunismFirstPartnerMiniFiguresReleaseNewsRoute:
@@ -6511,6 +6681,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogGemVol7SetGuideRoute: BlogGemVol7SetGuideRoute,
   BlogGreninjaSylveonDisplaySetReleaseNewsRoute:
     BlogGreninjaSylveonDisplaySetReleaseNewsRoute,
+  BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute:
+    BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute,
   BlogHowToReadChinesePokemonCardsRoute: BlogHowToReadChinesePokemonCardsRoute,
   BlogJapanese30thCelebrationReleaseNewsRoute:
     BlogJapanese30thCelebrationReleaseNewsRoute,
@@ -6524,6 +6696,10 @@ const rootRouteChildren: RootRouteChildren = {
   BlogMiracleJourneyCardOriginsRoute: BlogMiracleJourneyCardOriginsRoute,
   BlogMiracleJourneyReleaseNewsRoute: BlogMiracleJourneyReleaseNewsRoute,
   BlogMiracleJourneySetGuideRoute: BlogMiracleJourneySetGuideRoute,
+  BlogNanchangCardDojoMagmarPromoReleaseNewsRoute:
+    BlogNanchangCardDojoMagmarPromoReleaseNewsRoute,
+  BlogNantongCardDojoCottoneePromoReleaseNewsRoute:
+    BlogNantongCardDojoCottoneePromoReleaseNewsRoute,
   BlogNineColorsGatheringFriendsCardOriginsRoute:
     BlogNineColorsGatheringFriendsCardOriginsRoute,
   BlogNineColorsGatheringFriendsReleaseNewsRoute:
@@ -6549,6 +6725,8 @@ const rootRouteChildren: RootRouteChildren = {
     BlogPokemon30thAnniversaryFridgeMagnetsChinaRoute,
   BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute:
     BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute,
+  BlogPokemonChinaCardDojoOpenings2026Route:
+    BlogPokemonChinaCardDojoOpenings2026Route,
   BlogPokemonChinaNewMerchDecember112026Route:
     BlogPokemonChinaNewMerchDecember112026Route,
   BlogPrimordialArtsOvergrowCardOriginsRoute:
@@ -6584,6 +6762,8 @@ const rootRouteChildren: RootRouteChildren = {
     BlogShadowOfTheBlueSeaRoarReleaseNewsRoute,
   BlogShadowOfTheBlueSeaRoarSetGuideRoute:
     BlogShadowOfTheBlueSeaRoarSetGuideRoute,
+  BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute:
+    BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute,
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute:
     BlogSimplifiedVsTraditionalChinesePokemonCardsRoute,
   BlogSpindaMassOutbreakReleaseNewsRoute:
@@ -6629,6 +6809,10 @@ const rootRouteChildren: RootRouteChildren = {
   BlogWhiteFlareCardOriginsRoute: BlogWhiteFlareCardOriginsRoute,
   BlogWhiteFlareSetGuideRoute: BlogWhiteFlareSetGuideRoute,
   BlogWhyStreamersOpenGemPacksRoute: BlogWhyStreamersOpenGemPacksRoute,
+  BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute:
+    BlogXiamenCardDojoBrionneKeyringReleaseNewsRoute,
+  BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute:
+    BlogZhuhaiCardDojoPalafinPromoReleaseNewsRoute,
   BlogsSplatRoute: BlogsSplatRoute,
   GoSlugRoute: GoSlugRoute,
   LinksSlugRoute: LinksSlugRoute,
