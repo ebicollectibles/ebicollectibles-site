@@ -146,10 +146,11 @@ export const hasPendingOrder = createServerFn({ method: 'GET' })
     // Exception, switched back on: an in-stock cart may wait for an unshipped
     // pre-order (see ALLOW_JOINING_PENDING_PREORDER in server/orders.ts).
     const combineCandidate = !data.hasPreorder && mismatched ? { id: mismatched.id, orderNo: mismatched.orderNo } : null
-    // Adding onto an earlier order is switched off entirely (see
-    // resolveFreeShippingOverride in server/orders.ts).
-    void matchingRows
-    return { waived: false, mismatchedPending: false, combineCandidate }
+    // Adding onto an earlier order is back on (see
+    // ALLOW_ADDING_ONTO_PENDING_ORDERS in server/orders.ts); placeOrder
+    // recomputes this server-side, so this is only the preview.
+    const waived = !data.hasPreorder && matchingRows.length > 0
+    return { waived, mismatchedPending: !waived && !!mismatched, combineCandidate }
   })
 
 // Same check as hasPendingOrder, but by typed email instead of a signed-in
@@ -162,12 +163,12 @@ export const hasPendingOrder = createServerFn({ method: 'GET' })
 // email with an existing account gets linked to it without being told) —
 // surfacing it as a prompt here doesn't expose anything that wasn't already
 // implicitly true of how guest checkout works.
-const ALLOW_GUEST_COMBINE_PROMPT = false
+const ALLOW_GUEST_COMBINE_PROMPT = true
 export const hasPendingOrderForEmail = createServerFn({ method: 'GET' })
   .validator(z.object({ email: z.string().trim().email(), hasPreorder: z.boolean() }))
   .handler(async ({ data }) => {
-    // Switched off with the shipping waiver (see hasPendingOrder above), so
-    // guests are no longer asked to sign in to combine shipping.
+    // Back on with the shipping waiver (see hasPendingOrder above): a guest
+    // whose email has an unshipped order is asked to sign in to combine.
     if (data.hasPreorder || !ALLOW_GUEST_COMBINE_PROMPT) return false
     const { getDb } = await import('~/lib/db/client')
     const { orders, users } = await import('~/lib/db/schema')

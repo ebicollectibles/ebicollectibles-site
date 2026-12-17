@@ -817,7 +817,7 @@ function CheckoutPage() {
                 />
                 {guestPendingOrderMatch && (
                   <div style={{ fontSize: 12, color: '#3f7a63', marginTop: 8, lineHeight: 1.5 }}>
-                    You have an order on this email that hasn't shipped yet —{' '}
+                    You have an order on this email that hasn't shipped yet.{' '}
                     <button
                       type="button"
                       onClick={() => {
@@ -826,7 +826,7 @@ function CheckoutPage() {
                       }}
                       style={{ background: 'none', border: 0, padding: 0, color: '#3f7a63', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}
                     >
-                      sign in
+                      Sign in
                     </button>{' '}
                     to combine shipping and skip the $10 charge.
                   </div>
@@ -1227,7 +1227,7 @@ function CheckoutPage() {
             )}
             {pendingOrderWaivesShipping && !hiAkShippingCost && (
               <div style={{ fontSize: 11.5, color: '#3f7a63', marginTop: -4 }}>
-                Free — you have an order that hasn't shipped yet, so this one ships together with it.
+                Free. You have an order that hasn't shipped yet, so this one ships together with it.
               </div>
             )}
             {!pendingOrderWaivesShipping && combineOfferable && combineCandidate && (
