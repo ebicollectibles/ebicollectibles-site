@@ -53,6 +53,10 @@ export const RARITY_CODE: Record<string, string> = {
   // cards; like the unrated blocks above, that label is a neutral display
   // bucket on Common's color, not a real tier.
   'Mega Ultra Rare (MUR)': 'BWR',
+  // MEGA Dream ex's Mega Attack Rare (MA), the full-art Mega Evolution ex
+  // between its Super Rares and Special Art Rares. Reuses Triple Rare's
+  // color hook; that set has no Triple, ACE SPEC or Futuristic Rare.
+  'Mega Attack Rare (MA)': 'RRR',
   'No Rarity Mark': 'C',
   // Simplified Chinese Sword & Shield tiers (hidden draft set lists).
   // Reuse existing color hooks: VMAX/VSTAR as Triple Rare, Radiant with
@@ -89,6 +93,7 @@ export const RARITY_SYMBOL: Record<string, string> = {
   'Shiny (S)': '✶',
   'Shiny Super Rare (SSR)': '✶✶',
   'Mega Ultra Rare (MUR)': '✧',
+  'Mega Attack Rare (MA)': '✸',
   'No Rarity Mark': '○',
   'Triple Rare (RRR)': '★★★',
   'Amazing Rare (A)': '❂',
