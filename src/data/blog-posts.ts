@@ -1320,7 +1320,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     seoTitle: 'Ditto Squishy Plush Blind Box: All 5 Styles (HOLLY BOX)',
     seoDescription:
       'The HOLLY BOX Pokémon Ditto squishy blind box: all 5 plush Ditto faces, one at random in each box, the display box of five, and whether there is a secret.',
-    tag: 'New release',
+    tag: 'News',
     date: '2026-12-09',
     heroImage: `${SITE_URL}/assets/blog/ditto-squishy-blind-box-release-hero-v5.webp`,
     heroAlt: 'Ditto Squishy Blind Box banner with HOLLY BOX’s official photo of all five plush Ditto',

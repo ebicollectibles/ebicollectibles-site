@@ -48,6 +48,10 @@ const FAQ = [
     a: 'A blind box of small plush Ditto made to be squeezed, from HOLLY BOX, an officially licensed Pokémon toy brand in China. The Chinese name is 百变怪款毛绒随心捏摆件盲盒, roughly "Ditto plush squeeze-as-you-like figure blind box". It carries the Pokémon 30th anniversary logo.',
   },
   {
+    q: 'When did the Ditto squishy blind box come out?',
+    a: 'It went on sale in China in November 2026, from HOLLY BOX’s official store.',
+  },
+  {
     q: 'How many Ditto squishies are there?',
     a: 'Five: Hands on Hips (叉腰款), Angry (生气款), Chew Chew (嚼嚼嚼款), Giggling (偷笑款) and Boo-Hoo (呜呜呜款). Each has its own face.',
   },
@@ -148,7 +152,7 @@ function DittoSquishyReleasePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Ditto, the Pokémon that can turn into anything, is now a squeeze toy. HOLLY BOX’s Ditto squishy blind box has five plush Ditto, from Angry to Boo-Hoo, each with its own face, and every box holds one at random. It carries the Pokémon 30th anniversary branding."
+        lede="Ditto, the Pokémon that can turn into anything, also comes as a squeeze toy. HOLLY BOX’s Ditto squishy blind box, released in China in November 2026, has five plush Ditto, from Angry to Boo-Hoo, each with its own face, and every box holds one at random. It carries the Pokémon 30th anniversary branding."
         cta={{
           heading: 'Shop the Ditto squishy blind box',
           body: 'One plush Ditto at random in every box, from the five styles.',
@@ -162,7 +166,7 @@ function DittoSquishyReleasePost() {
         <p>
           It is a blind box of small plush Ditto made for squeezing, from HOLLY BOX, an officially licensed Pokémon toy brand in China.
           The Chinese name is <Zh>百变怪款毛绒随心捏摆件盲盒</Zh>: a Ditto plush you can squeeze however you like (<Zh>随心捏</Zh>),
-          sized to sit on a desk (<Zh>摆件</Zh>). It is on sale now at HOLLY BOX’s official store in China, and we carry it too:{' '}
+          sized to sit on a desk (<Zh>摆件</Zh>). It went on sale in China in November 2026 at HOLLY BOX’s official store, and we carry it too:{' '}
           <Link to="/products/$id" params={{ id: 'pokemon-chinese-hollybox-ditto-squishy-plush-blind-box' }}>
             HOLLY BOX Ditto squishy blind box
           </Link>
@@ -186,8 +190,8 @@ function DittoSquishyReleasePost() {
               <dd>HOLLY BOX, officially licensed</dd>
               <dt>Branding</dt>
               <dd>Pokémon 30th anniversary</dd>
-              <dt>Status</dt>
-              <dd>On sale now in China</dd>
+              <dt>Released</dt>
+              <dd>November 2026, in China</dd>
               <dt>Type</dt>
               <dd>Plush blind box, made to squeeze</dd>
               <dt>Styles</dt>
