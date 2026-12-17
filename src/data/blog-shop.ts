@@ -35,6 +35,7 @@ const SET_PRODUCTS: Record<string, string[]> = {
     'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box',
     'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box-case',
   ],
+  'ditto-squishy-blind-box': ['pokemon-chinese-hollybox-ditto-squishy-plush-blind-box'],
   'pikachu-30th-plush-keychain': [
     'pokemon-chinese-pikachu-30th-celebration-plush-keychain',
     'pokemon-chinese-pikachu-30th-celebration-plush-keychain-15',

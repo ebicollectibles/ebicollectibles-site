@@ -150,12 +150,11 @@ function DittoSquishyReleasePost() {
         post={post}
         lede="Ditto, the Pokémon that can turn into anything, is now a squeeze toy. HOLLY BOX’s Ditto squishy blind box has five plush Ditto, from Angry to Boo-Hoo, each with its own face, and every box holds one at random. It carries the Pokémon 30th anniversary branding."
         cta={{
-          heading: 'Looking for Ditto blind boxes?',
-          body: 'This HOLLY BOX line is not in our shop. Funism’s Happy Ditto is, along with our other blind boxes.',
+          heading: 'Shop the Ditto squishy blind box',
+          body: 'One plush Ditto at random in every box, from the five styles.',
           links: [
-            { to: '/products/$id', params: { id: 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box' }, label: 'See Funism Happy Ditto' },
-            { to: '/shop', search: { subcategory: 'Blind Box' }, label: 'Browse blind boxes', variant: 'ghost' },
-            { to: '/new-and-upcoming', label: 'New and upcoming', variant: 'ghost' },
+            { to: '/products/$id', params: { id: 'pokemon-chinese-hollybox-ditto-squishy-plush-blind-box' }, label: 'Shop the Ditto squishy' },
+            { to: '/products/$id', params: { id: 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box' }, label: 'See Funism Happy Ditto', variant: 'ghost' },
           ],
         }}
       >
@@ -163,7 +162,11 @@ function DittoSquishyReleasePost() {
         <p>
           It is a blind box of small plush Ditto made for squeezing, from HOLLY BOX, an officially licensed Pokémon toy brand in China.
           The Chinese name is <Zh>百变怪款毛绒随心捏摆件盲盒</Zh>: a Ditto plush you can squeeze however you like (<Zh>随心捏</Zh>),
-          sized to sit on a desk (<Zh>摆件</Zh>). It is on sale now at HOLLY BOX’s official store in China.
+          sized to sit on a desk (<Zh>摆件</Zh>). It is on sale now at HOLLY BOX’s official store in China, and we carry it too:{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-hollybox-ditto-squishy-plush-blind-box' }}>
+            HOLLY BOX Ditto squishy blind box
+          </Link>
+          .
         </p>
         <p>
           There are five styles, each with its own name and its own face, so you are really collecting Ditto’s moods. The line carries
