@@ -119,7 +119,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Are Chinese Exclusive cards printed in English?',
-    a: `${num(NO_ENGLISH)} of the ${num(TOTAL)} have no English version: our card origins posts match every card in each set and find none for them. The other ${num(TOTAL - NO_ENGLISH)} are the Collect 151 Special Art Rares (Alakazam ex, Zapdos ex and Mew ex), whose art was first printed in Japan and is also in English.`,
+    a: `${num(NO_ENGLISH)} of the ${num(TOTAL)} were only released in China: our card origins posts match every card in each set and find no other printing. The other ${num(TOTAL - NO_ENGLISH)} are the Collect 151 Special Art Rares (Alakazam ex, Zapdos ex and Mew ex), whose art was first printed in Japan and is also in English.`,
   },
   {
     q: 'Does every Simplified Chinese set have a Chinese Exclusive?',
@@ -139,7 +139,7 @@ const FAQ: { q: string; a: string }[] = [
     : []),
   {
     q: 'Is there a Chinese Exclusive in the new Mega Evolution set?',
-    a: 'Yes. Pokémon China revealed Mega Mawile ex 237/189, a Special Art Rare by UKUMO uiti, as a brand-new illustration for CM1C, out January 15, 2027. It is not counted on this page yet, since the full CM1C card list is not out.',
+    a: 'Yes. Pokémon China revealed Mega Mawile ex 237/189, a Special Art Rare by UKUMO uiti, as a brand-new illustration for Chinese Ascended Heroes (CM1C), out January 15, 2027. It is not counted on this page yet, since the full card list is not out.',
   },
   {
     q: 'How do I find a Chinese Exclusive on a card list?',
@@ -387,13 +387,13 @@ function ChineseExclusivesPost() {
           </>
         )}
 
-        <h2 id="coming-next">Coming next: Mega Mawile ex (CM1C)</h2>
+        <h2 id="coming-next">Coming next: Mega Mawile ex in Chinese Ascended Heroes</h2>
         <p>
-          The Simplified Chinese Mega Evolution set, CM1C, lands on January 15, 2027 with its own Chinese Exclusive: Mega Mawile ex
+          The Simplified Chinese Mega Evolution set, Chinese Ascended Heroes (CM1C), lands on January 15, 2027 with its own Chinese Exclusive: Mega Mawile ex
           237/189, a Special Art Rare by UKUMO uiti that Pokémon China revealed as a brand-new illustration. Japan&rsquo;s official
           card database lists only a Double Rare and a Super Rare of Mega Mawile ex, both by aky CG Works. It is not counted here
-          until the full CM1C card list is out. See it in our{' '}
-          <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">CM1C release news</Link>.
+          until the full card list is out. See it in our{' '}
+          <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">Chinese Ascended Heroes release news</Link>.
         </p>
         <p>
           Where every other Chinese card comes from in English is in{' '}

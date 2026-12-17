@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import blogCssUrl from '~/styles/blog.css?url'
@@ -41,7 +42,7 @@ const FAQ = [
   },
   {
     q: 'When was the Set Gift Box released?',
-    a: 'June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026.',
+    a: 'June 12, 2026, in mainland China, the same day as Terastal Gathering.',
   },
   {
     q: 'What does the binder look like?',
@@ -238,16 +239,16 @@ function PostSetBox() {
           </table>
         </div>
         <figure style={{ margin: '28px auto', maxWidth: 300 }}>
-          <img src={img('box')} alt="The Eevee version of the Set Gift Box: a gold box with Eevee in a jewelled frame on the front and the Chinese name 伊布 套装礼盒" loading="lazy" width={700} height={929} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('box')} alt="The Eevee version of the Eevee and Friends Set Gift Box, from Pokémon China's product image" loading="lazy" width={700} height={929} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The Eevee version, from Pokémon China’s product image. Pokémon China notes its images are design renders.</figcaption>
         </figure>
 
         <h2 id="versions">The nine versions</h2>
         <p>
-          Each version is its own box, so you pick the Pokémon: {VERSIONS.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Each box is in its Pokémon’s colour with that Pokémon in a jewelled frame on the front.
+          Each version is its own box, so you pick the Pokémon: {VERSIONS.join(', ').replace(/, ([^,]*)$/, ' and $1')}.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 640 }}>
-          <img src={img('boxes')} alt="All nine Set Gift Boxes in three rows: Eevee, Vaporeon and Jolteon; Flareon, Espeon and Umbreon; Leafeon, Glaceon and Sylveon" loading="lazy" width={1200} height={1565} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('boxes')} alt="The nine versions of the Eevee and Friends Set Gift Box, from Pokémon China's product image" loading="lazy" width={1200} height={1565} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The nine versions.</figcaption>
         </figure>
 
@@ -256,7 +257,7 @@ function PostSetBox() {
           Each box has one themed collection binder (<Zh>主题收藏卡册</Zh>) in its Pokémon’s colour. Pokémon China says the front has that Pokémon’s face and the back has the silhouettes of all nine Eevee family Pokémon together. It does not give a page or pocket count.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 640 }}>
-          <img src={img('binders')} alt="The nine binders in three rows, each a single colour with an embossed Pokémon face: gold Eevee, teal Vaporeon, yellow Jolteon, orange Flareon, purple Espeon, grey Umbreon, green Leafeon, blue Glaceon and pink Sylveon" loading="lazy" width={1200} height={1565} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('binders')} alt="The nine Set Gift Box binders, from Pokémon China's product image" loading="lazy" width={1200} height={1565} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The nine binders, in the same order as the boxes.</figcaption>
         </figure>
 
@@ -265,7 +266,7 @@ function PostSetBox() {
           Each box also has one set of 64 themed art sleeves (<Zh>主题艺术卡套</Zh>), with the box’s Pokémon on the back of each sleeve.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 640 }}>
-          <img src={img('sleeves')} alt="Sleeve designs for all nine versions in three rows, each showing that Pokémon in a jewelled frame, with a card back sticking out of one sleeve" loading="lazy" width={1200} height={966} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('sleeves')} alt="The Set Gift Box sleeve designs, from Pokémon China's product image" loading="lazy" width={1200} height={966} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The sleeves for each version.</figcaption>
         </figure>
 
@@ -277,13 +278,13 @@ function PostSetBox() {
           <Link to="/sets/chinese/terastal-gathering-csv9-5">card list</Link> has every card.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 200 }}>
-          <img src={img('pack')} alt="A Terastal Gathering booster pack with Eevee on the front among its evolutions" loading="lazy" width={500} height={940} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('pack')} alt="A Terastal Gathering booster pack, from Pokémon China's product image" loading="lazy" width={500} height={940} style={{ width: '100%', height: 'auto' }} />
           <figcaption>A Terastal Gathering pack.</figcaption>
         </figure>
 
         <h2 id="vs-exclusive">Set Gift Box or Exclusive Gift Box?</h2>
         <p>
-          Pokémon China announced both boxes on the same page. The Set Gift Box is for collecting one Pokémon: a binder and sleeves in its design, with 8 packs to start filling it. The <Link to="/blog/eevee-gift-box-release-news">Exclusive Gift Box</Link> is for playing: 15 packs, Espeon ex and Umbreon ex promos, a playmat, a deck box, sleeves, dice and markers, and no binder.
+          The Set Gift Box is for collecting one Pokémon: a binder and sleeves in its design, with 8 packs to start filling it. The <Link to="/blog/eevee-gift-box-release-news">Exclusive Gift Box</Link> is for playing: 15 packs, Espeon ex and Umbreon ex promos, a playmat, a deck box, sleeves, dice and markers, and no binder.
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-vs" tabIndex={0}>
           <table className="data-table">
@@ -357,8 +358,16 @@ function PostSetBox() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          The box to get if you have a favourite Eevee evolution: you choose the Pokémon, and the binder and sleeves match it. The 8 packs are a start on filling the binder, not a full set.
+          The box to get if you have a favourite Eevee evolution: you choose the Pokémon, and the binder and sleeves match it. The 8 packs are a start on filling the binder. Which one is on your shelf? Want to hear about the next Eevee release?{' '}
+          <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-eevee-set-gift-box"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

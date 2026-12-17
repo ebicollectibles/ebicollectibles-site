@@ -82,7 +82,7 @@ const FAQ = [
   },
   {
     q: 'Can you play with Gem Pack cards?',
-    a: 'Pokémon China says a Gem Pack on its own cannot be used to play; it is a collector line. Viewers buy them for the cards, not for decks.',
+    a: 'Pokémon China says a Gem Pack on its own cannot be used to play; it is a collector line. Viewers buy them for the cards.',
   },
   {
     q: 'Is Gem Vol. 6 the newest Gem Pack?',
@@ -295,13 +295,13 @@ function WhyStreamersPost() {
           </li>
         </ul>
         <p>
-          Price a giveaway by what it brings back, not by what the pack is worth. A pack that keeps ten people in the room for the next
+          Price a giveaway by what it brings back to the stream. A pack that keeps ten people in the room for the next
           auction has paid for itself, and a pack that ends in a brick on camera has not.
         </p>
 
         <h2 id="gem-6">Gem Vol. 6 in 60 seconds</h2>
         <aside className="fact-box" aria-label="Gem Vol. 6 key facts">
-          <img src={card('1907')} alt="Applin 1907/07 Chinese Exclusive full art from Gem Vol. 6: Applin hides in an apple on a sunny kitchen table among fruit and drinks" loading="lazy" width={300} height={419} />
+          <img src={card('1907')} alt="Applin 1907/07 Chinese Exclusive full art from Gem Vol. 6" loading="lazy" width={300} height={419} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>
@@ -432,7 +432,7 @@ function WhyStreamersPost() {
         <h2 id="viewers">Before you bid or buy</h2>
         <ul>
           <li>
-            <strong>Price a pack at its floor, not its ceiling.</strong> Most packs give you a ★ Rare and three lower holos. A full
+            <strong>Price a pack at its floor.</strong> Most packs give you a ★ Rare and three lower holos. A full
             art is a bonus that turns up about once in 14 packs. Bid what the floor is worth to you.
           </li>
           <li>
@@ -441,11 +441,11 @@ function WhyStreamersPost() {
             as the cheapest way to own a specific card: if you want one card, buying the single is almost always cheaper.
           </li>
           <li>
-            <strong>Watch the box, not just the pack.</strong> You should see the sealed box opened on camera and your pack taken
+            <strong>Watch the whole box.</strong> You should see the sealed box opened on camera and your pack taken
             straight from it. If packs come from a loose pile off screen, ask where they came from before you bid.
           </li>
           <li>
-            <strong>Know the call.</strong> A full art is always numbered 07 and marked ★★★. ★★ is a Double Rare, not a full art, so
+            <strong>Know the call.</strong> A full art is always numbered 07 and marked ★★★. ★★ is a Double Rare, so
             ask to see the number if a host calls a hit fast.
           </li>
           <li>
@@ -462,7 +462,7 @@ function WhyStreamersPost() {
         <ul>
           <li>
             <strong>Say the odds on air.</strong> A Rare every pack, a full art about once in 14 packs, no full art promised per box.
-            Say it at the start of each segment, not only when someone asks.
+            Say it at the start of each segment.
           </li>
           <li>
             <strong>Light for holo.</strong> Mount the camera overhead and light from two sides at an angle, over a plain dark mat. One
@@ -491,7 +491,7 @@ function WhyStreamersPost() {
         </ul>
 
         <h2 id="not-a-fit">Where Gem Packs are the wrong call</h2>
-        <p>Gem Packs are a great stream product, not a perfect one. Good hosts know where they fall short:</p>
+        <p>Gem Packs are a great stream product with a few weak spots, and good hosts know them:</p>
         <ul>
           <li>
             <strong>Players.</strong> Gem cards are a collector line and cannot be used to play on their own. A room of players

@@ -71,9 +71,9 @@ const ABOUT: Record<string, { name: string; what: string }> = {
   SR: { name: 'Super Rare', what: 'Full arts of Pokémon ex and Trainers, numbered after the Art Rares.' },
   SAR: { name: 'Special Art Rare', what: 'Full illustrations of Pokémon ex and Trainers.' },
   UR: { name: 'Ultra Rare', what: 'Gold cards of Pokémon ex, Trainers and Energy, at the end of the numbering.' },
-  ACE: { name: 'ACE SPEC Rare', what: 'ACE SPEC Trainer and Energy cards. They are numbered in the main set, not as secret rares, and a deck can hold only one ACE SPEC card.' },
+  ACE: { name: 'ACE SPEC Rare', what: 'ACE SPEC Trainer and Energy cards. They are numbered in the main set, and a deck can hold only one ACE SPEC card.' },
   BWR: { name: 'Black White Rare', what: 'One card per set, the last number: Zekrom ex in Black Bolt and Reshiram ex in White Flare.' },
-  S: { name: 'Shiny', what: 'Main-set Pokémon in their shiny colors with star sparkles around them, numbered as secret rares.' },
+  S: { name: 'Shiny', what: 'Main-set Pokémon in their shiny forms, numbered as secret rares.' },
   SSR: { name: 'Shiny Super Rare', what: 'Shiny full arts of Pokémon ex.' },
   'Pikachu Rare': { name: 'Pikachu Rare', what: 'Thirty Pikachu cards, each with its own art, numbered inside the main set. In place of a letter, the card shows a Pikachu face and a count out of 30.' },
   FUR: { name: 'Futuristic Rare', what: 'Mewtwo ex and Mew ex by YOSHIROTTEN, numbered after the Special Art Rares.' },
@@ -185,7 +185,7 @@ const FAQ = [
   },
   {
     q: 'What is MUR on a Chinese Pokémon card?',
-    a: 'MUR is Mega Ultra Rare, the top rarity of the Simplified Chinese Mega Evolution set CM1C, out January 15, 2027. Pokémon China lists 3 in the set. The one shown so far is a gold Mega Dragonite ex numbered 251/189.',
+    a: 'MUR is Mega Ultra Rare, the top rarity of the Simplified Chinese Mega Evolution set, Chinese Ascended Heroes (CM1C), out January 15, 2027. Pokémon China lists 3 in the set. The one shown so far is Mega Dragonite ex 251/189.',
   },
   {
     q: 'What do the stars on Gem Pack cards mean?',
@@ -521,12 +521,12 @@ function ChineseCardRaritiesPost() {
 
         <h2 id="mur">Coming next: Mega Ultra Rare (MUR)</h2>
         <p>
-          The Simplified Chinese Mega Evolution set, CM1C, arrives on January 15, 2027 and brings a new top rarity: Mega Ultra Rare,
+          The Simplified Chinese Mega Evolution set, Chinese Ascended Heroes (CM1C), arrives on January 15, 2027 and brings a new top rarity: Mega Ultra Rare,
           marked MUR. Pokémon China&rsquo;s announcement lists 3 of them at the very end of the numbering. The one shown so
-          far is Mega Dragonite ex 251/189, printed all in gold. Its odds charts put the Mega Ultra Rares in the top band with the Pokémon and Supporter Super Rares and
+          far is Mega Dragonite ex 251/189. Its odds charts put the Mega Ultra Rares in the top band with the Pokémon and Supporter Super Rares and
           the Special Art Rares: 0.73% of slim-pack cards and 1.00% of jumbo-pack cards, the same shares as the Scarlet &amp; Violet
-          sets. CM1C is not on the counts below until its full card list is out. Our{' '}
-          <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">CM1C release news</Link> has every card revealed so far, including
+          sets. Chinese Ascended Heroes is not on the counts below until its full card list is out. Our{' '}
+          <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">Chinese Ascended Heroes release news</Link> has every card revealed so far, including
           the Chinese Exclusive Mega Mawile ex Special Art Rare.
         </p>
 

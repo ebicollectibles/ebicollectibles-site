@@ -261,7 +261,7 @@ function ChineseBoosterBoxGuaranteedHitsPost() {
         <aside className="fact-box" aria-label="Chinese booster box key facts">
           <img
             src={`${SITE_URL}/assets/sets/packs/black-crystal-blaze-csv5.webp`}
-            alt="A Black Crystal Blaze slim booster pack with Charizard on the front"
+            alt="A Black Crystal Blaze slim booster pack"
             loading="lazy"
             width={405}
             height={760}
@@ -374,7 +374,7 @@ function ChineseBoosterBoxGuaranteedHitsPost() {
           </table>
         </div>
         <p className="table-note">
-          Averages from Pok&eacute;mon China&rsquo;s odds charts, not guarantees. The top group is the same in every chart: about {fmt(topPerSlimBox, 2)} per slim box and about {fmt(topPerJumboBox)} per jumbo box. {setBy('CSV6C').name} uses the same top group shares;
+          Averages from Pok&eacute;mon China&rsquo;s odds charts. The top group is the same in every chart: about {fmt(topPerSlimBox, 2)} per slim box and about {fmt(topPerJumboBox)} per jumbo box. {setBy('CSV6C').name} uses the same top group shares;
           its full chart is in its <Link to="/blog/true-mystery-set-guide">set guide</Link>. The Double Rare group also holds Art Rares,
           Master Ball pattern holos and, in {names(['CSV7C', 'CSV8C', 'CSV9C'])}, ACE SPEC Rares. The top group is Super Rare, Special
           Art Rare and Ultra Rare, or Black White Rare in Black Bolt and White Flare.
@@ -416,7 +416,7 @@ function ChineseBoosterBoxGuaranteedHitsPost() {
         </div>
         <p className="table-note">
           Worked out from the top group share ({pct(TOP_SLIM)} slim, {pct(TOP_JUMBO)} jumbo), treating each card as an independent
-          draw. Real boxes are packed in batches, so read these as long-run rates, not a forecast for one box.
+          draw. Real boxes are packed in batches, so read these as long-run rates.
         </p>
         <p>
           The test: if a box with no Super Rare, Special Art Rare or Ultra Rare would ruin your night, buy the single you want, or
@@ -551,7 +551,7 @@ function ChineseBoosterBoxGuaranteedHitsPost() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          Open a Chinese box for the holos and the odds, not for a promised card. A jumbo box is the better bet for top cards by count,
+          Open a Chinese box for the holos and the odds. A jumbo box is the better bet for top cards by count,
           with about one per box on average. If you want one specific Special Art Rare, the table above shows how many boxes that
           usually takes, and buying the single is often the surer route.
         </p>

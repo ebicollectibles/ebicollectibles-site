@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import blogCssUrl from '~/styles/blog.css?url'
@@ -29,10 +30,9 @@ const img = (name: string) => `${SITE_URL}/assets/blog/pokemon-china-new-merch-d
 
 const GLANCE = [
   { num: '4', label: 'New lines on December 11' },
-  { num: '9', label: 'Pikachu 30th magnet designs shown' },
-  { num: '5', label: 'Christmas Pikachu figures' },
+  { num: '5', label: 'Christmas Pikachu dolls (Japan lists five)' },
   { num: '3', label: 'Starter dioramas in wave 2' },
-  { num: '10:00', label: 'Release time, China, Dec 11' },
+  { num: 'Dec 11', label: 'On sale in China' },
 ]
 
 const TOC = [
@@ -53,39 +53,31 @@ const LINEUP = [
     name: 'Spinda Mass Outbreak',
     zh: '晃晃斑大量出现',
     brand: 'Pokémon Center',
-    shown: 'Spinda plush in two sizes and plush charms, each with different spots',
+    pokemon: 'Spinda',
   },
   {
     id: 'magnets',
     name: 'Pokémon 30th fridge magnets: Pikachu collection',
     zh: '宝可梦30周年冰箱贴 皮卡丘集合',
     brand: 'Pokémon Center',
-    shown: 'Nine Pikachu “30” magnet designs',
+    pokemon: 'Pikachu',
   },
   {
     id: 'christmas',
     name: 'Christmas Preparation (new items)',
     zh: '圣诞准备',
     brand: 'Pokémon Center',
-    shown: 'Pikachu in a sleigh pulled by Clodsire, five small Christmas Pikachu',
+    pokemon: 'Pikachu and Clodsire',
   },
   {
     id: 'dioramas',
     name: 'Pokémon scene figure blind box wave 2: A Brand New Journey',
     zh: '宝可梦场景手办盲盒 第2弹 崭新的启程',
     brand: 'Pokémon',
-    shown: 'Sinnoh, Unova and Kalos starter dioramas',
+    pokemon: 'Sinnoh, Unova and Kalos starters',
   },
 ]
 
-// The five flocked Christmas Pikachu, as pictured in the official photos.
-const DOLLS = [
-  'Pikachu dressed as a Christmas tree, with a star on top and a big bow',
-  'Pikachu in a Santa hat, waving',
-  'Sleepy Pikachu in a Santa hat, hugging a round treat',
-  'Pikachu in a Santa hat with a fluffy white beard',
-  'Pikachu lying on its tummy under a gift box',
-]
 
 // The three dioramas in wave 2. Chinese names are the official Chinese Pokémon names.
 const DIORAMAS = [
@@ -96,7 +88,6 @@ const DIORAMAS = [
     w: 400,
     pokemon: 'Piplup, Turtwig, Chimchar',
     zh: '波加曼、草苗龟、小火焰猴',
-    scene: 'Snow, a snowy fir tree and a Route 217 sign',
   },
   {
     region: 'Unova',
@@ -105,7 +96,6 @@ const DIORAMAS = [
     w: 512,
     pokemon: 'Snivy, Tepig, Oshawott',
     zh: '藤藤蛇、暖暖猪、水水獭',
-    scene: 'A pink-topped stand with a sign board',
   },
   {
     region: 'Kalos',
@@ -114,33 +104,26 @@ const DIORAMAS = [
     w: 515,
     pokemon: 'Chespin, Fennekin, Froakie',
     zh: '哈力栗、火狐狸、呱呱泡蛙',
-    scene: 'A café table with a coffee cup and a quilted chair',
   },
 ]
 
-// The three sales channels named in Pokémon China's post, in its order.
-const CHANNELS = [
-  { name: 'Official flagship store', zh: '宝可梦官方旗舰店', what: 'Pokémon’s official store in China' },
-  { name: 'Official card dojos', zh: '宝可梦官方卡牌道馆', what: 'Pokémon China’s own card and merch stores' },
-  { name: 'Official pop-up stores', zh: '宝可梦官方快闪店&慢闪店', what: 'Short and longer-running official pop-ups' },
-]
 
 const FAQ = [
   {
     q: 'What did Pokémon China release on December 11, 2026?',
-    a: 'Four lines: the Pokémon 30th fridge magnets Pikachu collection, new items for the Pokémon Center Christmas Preparation line (Pikachu in a sleigh pulled by Clodsire, and five small Christmas Pikachu figures), wave 2 of the Pokémon scene figure blind box, A Brand New Journey (Sinnoh, Unova and Kalos starter dioramas), and the Spinda Mass Outbreak series. They went on sale at 10:00 China time.',
+    a: 'Four lines: the Pokémon 30th fridge magnets Pikachu collection, new items for the Pokémon Center Christmas Preparation line (Pikachu in a sleigh pulled by Clodsire, and five small Christmas Pikachu figures), wave 2 of the Pokémon scene figure blind box, A Brand New Journey (Sinnoh, Unova and Kalos starter dioramas), and the Spinda Mass Outbreak series.',
   },
   {
     q: 'Which Pokémon pulls Pikachu’s sleigh?',
-    a: 'Clodsire (土王). The same plush is sold in Japan as プレゼントお届けチュウぬいぐるみ ピカチュウ ドオー, and ドオー is Clodsire’s Japanese name. Clodsire wears a Santa hat with a white fur trim and a green bow, and Pikachu rides in the red sleigh behind it.',
+    a: 'Clodsire (土王). The same plush is sold in Japan as プレゼントお届けチュウぬいぐるみ ピカチュウ ドオー, and ドオー is Clodsire’s Japanese name.',
   },
   {
     q: 'How big is the Pikachu and Clodsire sleigh plush?',
-    a: 'Pokémon China has not listed a size. The Japanese version on Pokémon Center Online measures 17.5 × 41 × 16 cm and weighs 220 g, and its Pikachu is 11.0 × 7.5 × 7.0 cm. The Japanese listing also says Pikachu comes out of the sleigh, so other plush can take a ride.',
+    a: 'Pokémon China has not listed a size. The Japanese version on Pokémon Center Online measures 17.5 × 41 × 16 cm. The Japanese listing also says Pikachu comes out of the sleigh, so other plush can take a ride.',
   },
   {
-    q: 'Are the small Christmas Pikachu figures a blind box?',
-    a: 'In Japan, yes: Pokémon Center Online lists five flocked Christmas Pikachu (ふわふわドール), one at random in each box, about 5 cm tall, and a box of five holding all five. Pokémon China shows the same five figures but has not said how it sells them; that is down to each store.',
+    q: 'Are the small Christmas Pikachu dolls a blind box?',
+    a: 'In Japan, yes: Pokémon Center Online lists five Christmas Pikachu dolls (ふわふわドール), one at random in each box, about 5 cm tall, and a box of five holding all five. Pokémon China has not said how it sells them.',
   },
   {
     q: 'What does 崭新的启程 mean?',
@@ -148,7 +131,7 @@ const FAQ = [
   },
   {
     q: 'Which starters are in scene figure blind box wave 2?',
-    a: 'Three dioramas: Piplup, Turtwig and Chimchar in the snow by a Route 217 sign (Sinnoh); Snivy, Tepig and Oshawott (Unova); and Chespin, Fennekin and Froakie at a café table (Kalos). In Japan each box holds one of the three at random, and a box of three holds all three.',
+    a: 'Three dioramas: Piplup, Turtwig and Chimchar (Sinnoh); Snivy, Tepig and Oshawott (Unova); and Chespin, Fennekin and Froakie (Kalos). In Japan each box holds one of the three at random, and a box of three holds all three.',
   },
   {
     q: 'How many Pikachu 30th fridge magnets are there?',
@@ -156,7 +139,7 @@ const FAQ = [
   },
   {
     q: 'Where are the December 11 products sold?',
-    a: 'At Pokémon’s official flagship store (宝可梦官方旗舰店), the official card dojos (宝可梦官方卡牌道馆) and the official pop-up stores (宝可梦官方快闪店&慢闪店) in China.',
+    a: 'At Pokémon China’s official stores in mainland China.',
   },
   {
     q: 'Can I buy these products outside China?',
@@ -164,7 +147,7 @@ const FAQ = [
   },
   {
     q: 'Is the Spinda Mass Outbreak series part of this release?',
-    a: 'Yes. It launched the same day, December 11, 2026, from Pokémon Center China, with Spinda plush in different spot patterns, plush charms and a fridge magnet blind box. We cover it in its own post.',
+    a: 'Yes. It launched the same day, December 11, 2026, from Pokémon Center China, a Spinda series built on the different spot patterns every Spinda has. We cover it in its own post.',
   },
 ]
 
@@ -247,7 +230,7 @@ function PokemonChinaDec11Post() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Nine Pikachu 30th anniversary fridge magnets, Pikachu riding a sleigh pulled by Clodsire, five flocked Christmas Pikachu, and starter dioramas with Piplup, Snivy and Fennekin. Here is what Pokémon China put on sale on December 11, 2026."
+        lede="Pikachu gets its own collection in the Pokémon 30th anniversary fridge magnets, Pikachu rides a sleigh pulled by Clodsire, and Piplup, Snivy and Fennekin lead a set of starter dioramas. Here is what Pokémon China put on sale on December 11, 2026, Spinda included."
         cta={{
           heading: 'Looking for Chinese Pokémon merch?',
           body: 'These December 11 products are not in our shop. See what is coming next, or browse the Chinese Pokémon products we stock.',
@@ -259,7 +242,7 @@ function PokemonChinaDec11Post() {
       >
         <p>
           <strong>CHINA, December 13, 2026:</strong> Pokémon China’s weekly new products post (<Zh>宝可梦商品速报</Zh>) on its
-          official Weibo, published on December 9, named four lines for December 11 at 10:00: the Pikachu collection of its 30th
+          official Weibo named four lines for December 11: the Pikachu collection of its 30th
           anniversary fridge magnets, new pieces for the Pokémon Center Christmas Preparation line, wave 2 of the Pokémon scene
           figure blind box, and the Spinda Mass Outbreak series. All four went on sale at Pokémon’s official stores in China.
         </p>
@@ -276,7 +259,7 @@ function PokemonChinaDec11Post() {
         <aside className="fact-box" aria-label="Pokémon China December 11 key facts">
           <img
             src={img('pikachu-clodsire-sleigh')}
-            alt="Pokémon Center Christmas Preparation plush: Clodsire in a Santa hat pulling Pikachu in a red sleigh"
+            alt="The Pokémon Center Christmas Preparation Pikachu and Clodsire sleigh plush, from Pokémon China's official photo"
             loading="lazy"
             width={800}
             height={800}
@@ -287,17 +270,13 @@ function PokemonChinaDec11Post() {
               <dt>From</dt>
               <dd>Pokémon China (Pokémon Center China)</dd>
               <dt>Release</dt>
-              <dd>December 11, 2026, 10:00 China time</dd>
-              <dt>Announced</dt>
-              <dd>December 9, on Pokémon China’s official Weibo</dd>
+              <dd>December 11, 2026</dd>
               <dt>Pokémon</dt>
               <dd>Pikachu, Clodsire, Spinda, and the Sinnoh, Unova and Kalos starters</dd>
               <dt>New lines</dt>
               <dd>30th Pikachu magnets, Christmas Preparation, scene figure blind box wave 2, Spinda Mass Outbreak</dd>
               <dt>Sold at</dt>
-              <dd>Official flagship store, card dojos and pop-up stores in China</dd>
-              <dt>Limits</dt>
-              <dd>Set by each store</dd>
+              <dd>Pokémon China’s official stores</dd>
             </dl>
           </div>
         </aside>
@@ -329,7 +308,7 @@ function PokemonChinaDec11Post() {
                 <th scope="col">Line</th>
                 <th scope="col">Chinese name</th>
                 <th scope="col">Brand on the card</th>
-                <th scope="col">What the card shows</th>
+                <th scope="col">Pokémon</th>
               </tr>
             </thead>
             <tbody>
@@ -342,7 +321,7 @@ function PokemonChinaDec11Post() {
                     <Zh>{l.zh}</Zh>
                   </td>
                   <td>{l.brand}</td>
-                  <td>{l.shown}</td>
+                  <td>{l.pokemon}</td>
                 </tr>
               ))}
             </tbody>
@@ -360,8 +339,7 @@ function PokemonChinaDec11Post() {
         <p>
           The headline of the week. Pokémon China’s post opens with it: “30周年，皮卡丘集合大登场！”, the Pikachu collection
           arriving for the 30th anniversary. The product is the Pokémon 30th fridge magnet Pikachu collection (
-          <Zh>宝可梦30周年冰箱贴 皮卡丘集合</Zh>), under the Pokémon Center brand (<Zh>宝可梦中心</Zh>). The products card marks the panel with a
-          flagship store ribbon (<Zh>宝可梦官方旗舰店</Zh>).
+          <Zh>宝可梦30周年冰箱贴 皮卡丘集合</Zh>), under the Pokémon Center brand (<Zh>宝可梦中心</Zh>).
         </p>
         <Photo
           name="magnets-panel"
@@ -376,7 +354,7 @@ function PokemonChinaDec11Post() {
         </p>
         <Photo
           name="pikachu-magnets"
-          alt="Official Pokémon Center photo of the Pikachu 30th fridge magnets: Pikachu designs on red 30 and Poké Ball shapes, with the Pokémon and 30th anniversary logos"
+          alt="The Pikachu 30th fridge magnets, from Pokémon China's official photo"
           w={800}
           h={800}
           max={640}
@@ -391,38 +369,30 @@ function PokemonChinaDec11Post() {
         <h2 id="christmas">Christmas Preparation: Pikachu and Clodsire</h2>
         <p>
           Christmas Preparation (<Zh>圣诞准备</Zh>) is Pokémon Center’s holiday line for 2026, built on art of Pikachu helping get
-          ready for Christmas. It is the same line Japan’s Pokémon Centers launched on October 24, 2026 as クリスマスじゅんびチュウ！,
-          and the China photos match the Japanese products.
+          ready for Christmas. It is the same line Japan’s Pokémon Centers launched on October 24, 2026 as クリスマスじゅんびチュウ！.
         </p>
         <Photo
           name="christmas-panel"
-          alt="The Christmas Preparation panel from Pokémon China's products card: Clodsire pulling Pikachu in a sleigh, and five small flocked Christmas Pikachu figures"
+          alt="The Christmas Preparation panel from Pokémon China's products card"
           w={488}
           h={470}
           max={440}
         />
         <h3>Pikachu in Clodsire’s sleigh</h3>
         <p>
-          The showpiece of the December 11 wave. Clodsire (<Zh>土王</Zh>) wears a Santa hat with white fur trim and a green bow,
-          and pulls a red plush sleigh by a red cord. Pikachu rides in the sleigh in its own Santa hat. In Japan this is the
+          The showpiece of the December 11 wave: Pikachu and Clodsire (<Zh>土王</Zh>), with a sleigh. In Japan this is the
           プレゼントお届けチュウぬいぐるみ ピカチュウ ドオー, a present delivery plush; its Pokémon Center Online listing gives
-          17.5 × 41 × 16 cm and 220 g, with an 11 cm Pikachu, and says Pikachu lifts out, so another plush can ride in the
-          sleigh. Pokémon China has not published its own size.
+          17.5 × 41 × 16 cm and says Pikachu lifts out, so another plush can ride in the sleigh. Pokémon China has not published
+          its own size.
         </p>
-        <h3>Five flocked Christmas Pikachu</h3>
+        <h3>Christmas Pikachu dolls</h3>
         <p>
-          Alongside it are five small, fuzzy-coated Pikachu figures. In Japan they are the ふわふわドール, a flocked doll
-          collection: five designs, one at random in each box, each about 5 cm tall, and a box of five that holds all five.
-          Pokémon China pictures the same five:
+          Alongside it are small Christmas Pikachu dolls. In Japan they are the ふわふわドール: five designs, one at random in each
+          box, each about 5 cm tall, and a box of five that holds all five.
         </p>
-        <ul>
-          {DOLLS.map((d) => (
-            <li key={d}>{d}</li>
-          ))}
-        </ul>
         <Photo
           name="christmas-pikachu-dolls"
-          alt="Official Pokémon Center photo of five flocked Christmas Pikachu figures on red: a Christmas tree Pikachu, Santa hat Pikachu waving, sleepy Pikachu with a treat, Pikachu with a white beard and Pikachu under a gift box"
+          alt="The Christmas Pikachu dolls, from Pokémon China's official photo"
           w={800}
           h={800}
           max={640}
@@ -431,13 +401,12 @@ function PokemonChinaDec11Post() {
         <h2 id="dioramas">Scene figure blind box wave 2: A Brand New Journey</h2>
         <p>
           Wave 2 of the Pokémon scene figure blind box (<Zh>宝可梦场景手办盲盒 第2弹</Zh>) has the subtitle{' '}
-          <Zh>崭新的启程</Zh>, “A Brand New Journey”, and it is all about starter Pokémon. The dioramas each show a
-          region’s three starters on a round brown base with a gold plate naming the region, and the official photo carries the
-          Pokémon 30th anniversary logo.
+          <Zh>崭新的启程</Zh>, “A Brand New Journey”, and it is all about starter Pokémon: each diorama has one region’s
+          three starters.
         </p>
         <Photo
           name="scene-figures"
-          alt="Official photo of the Pokémon scene figure blind box wave 2, A Brand New Journey: Unova, Kalos and Sinnoh starter dioramas on a window sill"
+          alt="The Pokémon scene figure blind box wave 2, A Brand New Journey, from Pokémon China's official photo"
           w={800}
           h={800}
           max={640}
@@ -449,7 +418,7 @@ function PokemonChinaDec11Post() {
             <figure key={d.file} style={{ margin: 0, width: Math.round(d.w * 0.5), maxWidth: '30%', textAlign: 'center' }}>
               <img
                 src={img(`diorama-${d.file}`)}
-                alt={`${d.region} starter diorama: ${d.pokemon}, ${d.scene.toLowerCase()}`}
+                alt={`${d.region} starter diorama: ${d.pokemon}`}
                 loading="lazy"
                 width={d.w}
                 height={480}
@@ -471,7 +440,6 @@ function PokemonChinaDec11Post() {
                 <th scope="col">Region</th>
                 <th scope="col">Starters</th>
                 <th scope="col">Chinese names</th>
-                <th scope="col">Scene</th>
                 <th scope="col">Base plate</th>
               </tr>
             </thead>
@@ -483,7 +451,6 @@ function PokemonChinaDec11Post() {
                   <td>
                     <Zh>{d.zh}</Zh>
                   </td>
-                  <td>{d.scene}</td>
                   <td>{d.base}</td>
                 </tr>
               ))}
@@ -491,11 +458,8 @@ function PokemonChinaDec11Post() {
           </table>
         </div>
         <p>
-          The Sinnoh scene is a nod to Route 217, the snowbound route of Diamond and Pearl. The Unova plate reads ISSYU, from the
-          Japanese name for the region, a sign of where the set comes from: in Japan it is Journey with You! Anniversary{' '}
-          新たなる旅立ち (“A New Journey Begins” on the box), released through Pokémon Center Online on November 16, 2026, with the
-          Re-Ment logo on its box. Japan sells it as three designs, one at random per box with no choosing, or a box of three with
-          one of each, and lists it for ages 15 and up.
+          In Japan the series is Journey with You! Anniversary 新たなる旅立ち (“A New Journey Begins” on the box), out since
+          November 16, 2026. Japan sells it as three designs, one at random per box, or a box of three with one of each.
         </p>
         <p>
           Japan’s series runs to three waves: Kanto, Johto and Hoenn starters in はじまりの冒険, this Sinnoh, Unova and Kalos wave,
@@ -505,46 +469,20 @@ function PokemonChinaDec11Post() {
 
         <h2 id="spinda">Spinda Mass Outbreak</h2>
         <p>
-          The fourth line is a crowd of Spinda plush, every one with different spots, and a green-spotted Spinda hiding among them.
-          Pokémon Center China’s Spinda Mass Outbreak (<Zh>晃晃斑大量出现</Zh>) also launched on December 11, with plush, plush
-          charms and a fridge magnet blind box.
+          The fourth line is Spinda, the Pokémon whose spot pattern is different on every one. Pokémon Center China’s Spinda Mass Outbreak (<Zh>晃晃斑大量出现</Zh>) also launched on December 11, with a series
+          built on those different spots.
         </p>
         <p>
           <strong>
-            Full details, the lineup and the green Spinda:{' '}
+            Full details and the lineup:{' '}
             <Link to="/blog/spinda-mass-outbreak-release-news">Spinda Mass Outbreak: Pokémon Center China’s Spinda plush series</Link>.
           </strong>
         </p>
 
         <h2 id="where-to-buy">Where they are sold</h2>
         <p>
-          All four lines are sold at Pokémon China's official stores:
+          All four lines are sold at Pokémon China's official stores in mainland China, including its official flagship store.
         </p>
-        <div className="table-scroll" role="group" aria-labelledby="tbl-channels" tabIndex={0}>
-          <table className="data-table">
-            <caption id="tbl-channels" className="sr-only">
-              Where Pokémon China sells its December 11 products
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Where</th>
-                <th scope="col">Chinese name</th>
-                <th scope="col">What it is</th>
-              </tr>
-            </thead>
-            <tbody>
-              {CHANNELS.map((c) => (
-                <tr key={c.name}>
-                  <th scope="row">{c.name}</th>
-                  <td>
-                    <Zh>{c.zh}</Zh>
-                  </td>
-                  <td>{c.what}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
 
         <h2 id="outside-china">Getting them outside China</h2>
         <p>
@@ -574,9 +512,18 @@ function PokemonChinaDec11Post() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          The Pikachu magnets are the ones to watch, since Pikachu now has a batch of its own in the 30th magnet series. Clodsire hauling Pikachu’s sleigh is the most charming
-          plush of the season, and a Route 217 diorama is a lovely pickup for anyone who started in Sinnoh.
+          The Pikachu magnets are the ones to watch, since Pikachu now has a collection of its own in the 30th magnet series. The
+          Pikachu and Clodsire sleigh is the holiday plush of the season, and the dioramas are an easy pick for anyone who started
+          in Sinnoh, Unova or Kalos. Which one would you take home? Want to hear about the next Pokémon China release?{' '}
+          <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-pokemon-china-new-merch-december-11"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

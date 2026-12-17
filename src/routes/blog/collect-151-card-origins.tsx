@@ -341,7 +341,7 @@ function OriginsTable({ list, caption }: { list: typeof rows; caption: string })
                 </td>
                 {r.src === 'NEW' ? (
                   <td colSpan={2}>
-                    <span className="cell-none">New art, not in Japanese or English</span>
+                    <span className="cell-none">New art, a Chinese Exclusive</span>
                     <span className="cell-sub">Illus. {r.illus}</span>
                   </td>
                 ) : (

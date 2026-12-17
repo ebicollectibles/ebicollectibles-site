@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import * as React from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import blogCssUrl from '~/styles/blog.css?url'
@@ -83,11 +84,11 @@ const FAQ = [
   },
   {
     q: 'What are the rarest Mega Rayquaza ex cards?',
-    a: 'Mega Rayquaza ex has four versions: the Double Rare 058/076, the Super Rare 095/076, the Special Art Rare 110/076 by Kazuki Minami, and the gold Mega Ultra Rare 113/076, the last card in the set.',
+    a: 'Mega Rayquaza ex has four versions: the Double Rare 058/076, the Super Rare 095/076, the Special Art Rare 110/076 by Kazuki Minami, and the Mega Ultra Rare 113/076, the last card in the set.',
   },
   {
     q: 'What are the pull rates for Storm Emeralda?',
-    a: 'The Pokémon Company has not published pull rates for the Japanese set. The official facts are the pack and box: 5 cards a pack, packed at random, and 30 packs a box. The top of the set is the six Special Art Rares and the gold Mega Rayquaza ex 113/076.',
+    a: 'The Pokémon Company has not published pull rates for the Japanese set. The official facts are the pack and box: 5 cards a pack, packed at random, and 30 packs a box. The top of the set is the six Special Art Rares and the Mega Ultra Rare Mega Rayquaza ex 113/076.',
   },
   {
     q: 'Does Storm Emeralda have basic Energy cards?',
@@ -95,11 +96,11 @@ const FAQ = [
   },
   {
     q: 'Is Storm Emeralda the Japanese version of Delta Reign?',
-    a: 'Yes. Storm Emeralda is the Japanese set behind the English Delta Reign, and Pokémon lists the English set at over 135 cards, so the numbering does not match.',
+    a: 'Yes. Storm Emeralda is the Japanese set behind the English Delta Reign. The two sets are not card-for-card twins, so the numbering does not match.',
   },
   {
     q: 'Are the English card names official?',
-    a: 'The Pokémon names are their official English names. The trainer card names are the ones these cards have in the English Delta Reign set, not names from a Japanese official page.',
+    a: 'The Pokémon names are their official English names. The trainer card names are the ones these cards have in the English Delta Reign set.',
   },
   {
     q: 'What language are the cards?',
@@ -181,13 +182,13 @@ function StormEmeraldaPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Mega Rayquaza ex comes four ways in Storm Emeralda (M6), all the way up to a gold Mega Ultra Rare. Japan's set arrived on July 31, 2026, with 113 cards, Special Art Rares of Mega Golisopod ex, Raikou ex and Mega Golurk ex, and a two-piece Stadium you play as one card."
+        lede="Mega Rayquaza ex comes four ways in Storm Emeralda (M6), all the way up to a Mega Ultra Rare. Japan's set arrived on July 31, 2026, with 113 cards, Special Art Rares of Mega Golisopod ex, Raikou ex and Mega Golurk ex, and a two-piece Stadium you play as one card."
         cta={{
-          heading: 'More new releases',
-          body: 'See what is new and what is coming up at EBI Collectibles.',
+          heading: 'Shop Storm Emeralda',
+          body: 'We stock the Japanese Storm Emeralda booster box: 30 packs of 5 cards.',
           links: [
-            { to: '/new-and-upcoming', label: 'See new and upcoming releases' },
-            { to: '/blog', label: 'Read more release news', variant: 'ghost' },
+            { to: '/products/$id', params: { id: 'pokemon-japanese-storm-emeralda-m6-booster-box' }, label: 'Shop the Storm Emeralda booster box' },
+            { to: '/new-and-upcoming', label: 'See new and upcoming releases', variant: 'ghost' },
           ],
         }}
       >
@@ -197,13 +198,12 @@ function StormEmeraldaPost() {
           <Ja>拡張パック「ストームエメラルダ」</Ja>, and it released in Japan on Friday, July 31, 2026.
         </p>
         <p>
-          Mega Rayquaza ex is the set's star. It is on the front of the booster pack and the box. Its attack shares the set's name.
-          The set has 113 cards: a 76-card main set and 37 secret rares, including a Special Art Rare and a gold Mega Ultra Rare of
+          Mega Rayquaza ex is the set's star, and its attack shares the set's name.
+          The set has 113 cards: a 76-card main set and 37 secret rares, including a Special Art Rare and a Mega Ultra Rare of
           Mega Rayquaza ex.
         </p>
         <p>
-          The Pokémon names in this post are their official English names. Attack and Ability names are given in Japanese, with what
-          they do in English. The full card list is on our{' '}
+          The Pokémon names in this post are their official English names. The full card list is on our{' '}
           <Link to="/sets/japanese/storm-emeralda-m6">Japanese Storm Emeralda card list</Link>.
         </p>
 
@@ -272,14 +272,16 @@ function StormEmeraldaPost() {
           </table>
         </div>
         <p>
-          Both the pack and the box show Mega Rayquaza coiling through yellow lightning on a blue and red background, with the set
-          name in green Japanese letters along the bottom. The set code M6 and "5 cards at random" are printed in the top corner of the
-          pack.
+          The pack has the set code M6 and "5 cards at random" printed on it. We stock the{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-japanese-storm-emeralda-m6-booster-box' }}>
+            Storm Emeralda booster box
+          </Link>
+          .
         </p>
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={img('booster-pack')} alt="The Japanese Storm Emeralda booster pack, with Mega Rayquaza coiling through yellow lightning and the set name in green Japanese letters along the bottom" loading="lazy" width={520} height={926} style={productStyle} />
+              <img src={img('booster-pack')} alt="The Japanese Storm Emeralda booster pack" loading="lazy" width={520} height={926} style={productStyle} />
               <figcaption>
                 <strong>Booster pack</strong>5 cards
               </figcaption>
@@ -287,48 +289,36 @@ function StormEmeraldaPost() {
           </li>
           <li>
             <figure>
-              <img src={img('booster-box')} alt="The Japanese Storm Emeralda booster box, open at the top with two rows of packs showing, and Mega Rayquaza on the raised lid" loading="lazy" width={900} height={1052} style={productStyle} />
+              <img src={img('booster-box')} alt="The Japanese Storm Emeralda booster box" loading="lazy" width={900} height={1052} style={productStyle} />
               <figcaption>
                 <strong>Booster box</strong>30 packs
               </figcaption>
             </figure>
           </li>
         </ul>
-        <p>
-          The set came out in July, and Pokémon Center Online has since sold the box again by lottery.
-        </p>
 
         <h2 id="mega-rayquaza">Mega Rayquaza ex</h2>
         <p>
-          Mega Rayquaza ex is a Colorless-type Basic Pokémon with 280 HP. Its Ability, <Ja>はしゃのほうこう</Ja>, works once when you
-          put it onto your Bench from your hand during your turn: you look at the top 4 cards of your deck and may attach a basic
-          Energy from them to it. Its attack, <Ja>ストームエメラルダ</Ja> (the set's name), costs a Fire, a Lightning and a Colorless
-          Energy and does 50 damage for each Fire and Lightning Energy attached to all of your Pokémon. As a Mega Evolution ex, it
-          gives up 3 Prize cards when it is Knocked Out.
+          Mega Rayquaza ex comes in four versions, all with the same game text:
         </p>
-        <p>There are four versions, all with the same text:</p>
         <ul>
           <li>
-            <strong>058/076, Double Rare</strong>, illustrated by takuyoa. Mega Rayquaza bursts toward you with its jaws open, against
-            pink lightning and blue streaks.
+            <strong>058/076, Double Rare</strong>, illustrated by takuyoa.
           </li>
           <li>
-            <strong>095/076, Super Rare</strong>, illustrated by 5ban Graphics. A full-card Mega Rayquaza on a textured yellow and
-            blue background.
+            <strong>095/076, Super Rare</strong>, illustrated by 5ban Graphics.
           </li>
           <li>
-            <strong>110/076, Special Art Rare</strong>, illustrated by Kazuki Minami. Mega Rayquaza twists through a storm of golden
-            light and red streaks.
+            <strong>110/076, Special Art Rare</strong>, illustrated by Kazuki Minami.
           </li>
           <li>
-            <strong>113/076, Mega Ultra Rare</strong>, illustrated by takuyoa. The whole card is gold, with Mega Rayquaza drawn in
-            gold line art. It is the last card in the set.
+            <strong>113/076, Mega Ultra Rare</strong>, illustrated by takuyoa. It is the last card in the set.
           </li>
         </ul>
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={img('mega-rayquaza-ex')} alt="Mega Rayquaza ex 058/076 by takuyoa: Mega Rayquaza bursting forward with its jaws open, against pink lightning and blue streaks" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('mega-rayquaza-ex')} alt="Mega Rayquaza ex 058/076 Double Rare by takuyoa" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Mega Rayquaza ex</strong>058/076 · Double Rare
               </figcaption>
@@ -336,7 +326,7 @@ function StormEmeraldaPost() {
           </li>
           <li>
             <figure>
-              <img src={img('mega-rayquaza-ex-sr')} alt="Mega Rayquaza ex 095/076 Super Rare by 5ban Graphics: a full-card Mega Rayquaza on a textured yellow and blue background" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('mega-rayquaza-ex-sr')} alt="Mega Rayquaza ex 095/076 Super Rare by 5ban Graphics" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Mega Rayquaza ex</strong>095/076 · Super Rare
               </figcaption>
@@ -344,7 +334,7 @@ function StormEmeraldaPost() {
           </li>
           <li>
             <figure>
-              <img src={img('mega-rayquaza-ex-sar')} alt="Mega Rayquaza ex 110/076 Special Art Rare by Kazuki Minami: Mega Rayquaza twisting through a storm of golden light and red streaks" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('mega-rayquaza-ex-sar')} alt="Mega Rayquaza ex 110/076 Special Art Rare by Kazuki Minami" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Mega Rayquaza ex</strong>110/076 · Special Art Rare
               </figcaption>
@@ -352,7 +342,7 @@ function StormEmeraldaPost() {
           </li>
           <li>
             <figure>
-              <img src={img('mega-rayquaza-ex-mur')} alt="Mega Rayquaza ex 113/076 Mega Ultra Rare by takuyoa: an all-gold card with Mega Rayquaza drawn in gold line art" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('mega-rayquaza-ex-mur')} alt="Mega Rayquaza ex 113/076 Mega Ultra Rare by takuyoa" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Mega Rayquaza ex</strong>113/076 · Mega Ultra Rare
               </figcaption>
@@ -364,32 +354,25 @@ function StormEmeraldaPost() {
         <p>Next to Mega Rayquaza ex, the set has five more Special Art Rares, three Pokémon and two Supporters:</p>
         <ul>
           <li>
-            <strong>Mega Golisopod ex 107/076</strong>, illustrated by nagimiso. A Grass-type Stage 1 Pokémon with 340 HP, slashing
-            with its claws over bright coloured streaks.
+            <strong>Mega Golisopod ex 107/076</strong>, illustrated by nagimiso.
           </li>
           <li>
-            <strong>Raikou ex 108/076</strong>, illustrated by Oku. A Lightning-type Basic Pokémon with 200 HP, leaping down through
-            lightning among tall rock pillars.
+            <strong>Raikou ex 108/076</strong>, illustrated by Oku.
           </li>
           <li>
-            <strong>Mega Golurk ex 109/076</strong>, illustrated by Takeshi Nakamura. A Psychic-type Stage 1 Pokémon with 350 HP,
-            glowing yellow in front of old ruins at sunset.
+            <strong>Mega Golurk ex 109/076</strong>, illustrated by Takeshi Nakamura.
           </li>
           <li>
-            <strong>Aarune 111/076</strong> (<Ja>ギリー</Ja>), illustrated by Shimaris Yukichi. Aarune runs along a forest path by a
-            waterfall, holding up a red flag. The Supporter lets you search your deck for up to 3 Supporter and Stadium cards in total
-            and put them into your hand.
+            <strong>Aarune 111/076</strong> (<Ja>ギリー</Ja>), illustrated by Shimaris Yukichi.
           </li>
           <li>
-            <strong>Zinnia's Trust 112/076</strong> (<Ja>ヒガナの信頼</Ja>), illustrated by Teeziro. Zinnia sits on a rock in streaks of
-            light. The Supporter switches your Active Pokémon with one on your Bench, then moves 1 Energy from the Pokémon that went to
-            the Bench onto the new Active Pokémon.
+            <strong>Zinnia's Trust 112/076</strong> (<Ja>ヒガナの信頼</Ja>), illustrated by Teeziro.
           </li>
         </ul>
         <ul className="card-grid cols-3">
           <li>
             <figure>
-              <img src={img('mega-golisopod-ex-sar')} alt="Mega Golisopod ex 107/076 Special Art Rare by nagimiso: Mega Golisopod slashing with its claws over bright coloured streaks" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('mega-golisopod-ex-sar')} alt="Mega Golisopod ex 107/076 Special Art Rare by nagimiso" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Mega Golisopod ex</strong>107/076 · Special Art Rare
               </figcaption>
@@ -397,7 +380,7 @@ function StormEmeraldaPost() {
           </li>
           <li>
             <figure>
-              <img src={img('raikou-ex-sar')} alt="Raikou ex 108/076 Special Art Rare by Oku: Raikou leaping down through lightning among tall rock pillars" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('raikou-ex-sar')} alt="Raikou ex 108/076 Special Art Rare by Oku" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Raikou ex</strong>108/076 · Special Art Rare
               </figcaption>
@@ -405,7 +388,7 @@ function StormEmeraldaPost() {
           </li>
           <li>
             <figure>
-              <img src={img('mega-golurk-ex-sar')} alt="Mega Golurk ex 109/076 Special Art Rare by Takeshi Nakamura: Mega Golurk glowing yellow in front of old ruins at sunset" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('mega-golurk-ex-sar')} alt="Mega Golurk ex 109/076 Special Art Rare by Takeshi Nakamura" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Mega Golurk ex</strong>109/076 · Special Art Rare
               </figcaption>
@@ -413,7 +396,7 @@ function StormEmeraldaPost() {
           </li>
           <li>
             <figure>
-              <img src={img('aarune-sar')} alt="Aarune 111/076 Special Art Rare by Shimaris Yukichi: Aarune running along a forest path by a waterfall, holding up a red flag" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('aarune-sar')} alt="Aarune 111/076 Special Art Rare by Shimaris Yukichi" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Aarune</strong>111/076 · Special Art Rare
               </figcaption>
@@ -421,7 +404,7 @@ function StormEmeraldaPost() {
           </li>
           <li>
             <figure>
-              <img src={img('zinnias-trust-sar')} alt="Zinnia's Trust 112/076 Special Art Rare by Teeziro: Zinnia sitting on a rock in streaks of light" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('zinnias-trust-sar')} alt="Zinnia's Trust 112/076 Special Art Rare by Teeziro" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Zinnia's Trust</strong>112/076 · Special Art Rare
               </figcaption>
@@ -436,14 +419,13 @@ function StormEmeraldaPost() {
           you put both halves from your hand into play together, as one Stadium.
         </p>
         <p>
-          Legendary Summit is made for Mega Rayquaza ex. While it is in play, when either player's Colorless Pokémon is Knocked Out
-          by damage from an attack, the opponent takes 1 fewer Prize card. The official site points out that a Knocked Out Mega
-          Rayquaza ex then gives up 2 Prize cards instead of 3. Together, the two halves show a range of mountains under a yellow storm.
+          Legendary Summit is the one made for Mega Rayquaza ex: the official site points out that it lowers the Prize cards a
+          Knocked Out Mega Rayquaza ex gives up.
         </p>
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={img('legendary-summit-left')} alt="Legendary Summit 073/076, the left half: storm clouds over mountain peaks lit yellow" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('legendary-summit-left')} alt="Legendary Summit 073/076, the left half" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Legendary Summit</strong>073/076 · Left half
               </figcaption>
@@ -451,7 +433,7 @@ function StormEmeraldaPost() {
           </li>
           <li>
             <figure>
-              <img src={img('legendary-summit-right')} alt="Legendary Summit 074/076, the right half: the rest of the mountain range under the storm, with a bird flying low over it" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('legendary-summit-right')} alt="Legendary Summit 074/076, the right half" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Legendary Summit</strong>074/076 · Right half
               </figcaption>
@@ -525,9 +507,7 @@ function StormEmeraldaPost() {
         <h2 id="english">Storm Emeralda and Delta Reign</h2>
         <p>
           Storm Emeralda is the Japanese set behind the English Mega Evolution: Delta Reign, which Pokémon released on November 6,
-          2026. The two are not card-for-card twins. Pokémon lists Delta Reign at over 135 cards against Storm Emeralda&rsquo;s 113,
-          and an English pack holds 10 cards and a basic Energy where a Japanese pack holds 5, so the collector numbers do not line
-          up between the two.
+          2026. The two are not card-for-card twins, so the collector numbers do not line up between the two.
         </p>
         <p>
           The trainer card names in this post are the names these cards have in the English Delta Reign set.
@@ -545,11 +525,18 @@ function StormEmeraldaPost() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          Mega Rayquaza ex is on every pack and has four versions, from the Double Rare to the gold Mega Ultra Rare. The Kazuki Minami
-          Special Art Rare and the gold card are the two to chase, and Raikou ex by Oku is the best of the rest. Players get something
-          new too: Legendary Summit cuts what a Knocked Out Mega Rayquaza ex gives up from 3 Prize cards to 2. For a newer Japanese
-          set, see our <Link to="/blog/aura-seeker-release-news">Aura Seeker release news</Link>.
+          Mega Rayquaza ex has four versions, from the Double Rare to the Mega Ultra Rare. The Kazuki Minami Special Art Rare and the
+          Mega Ultra Rare are the two to chase, and Raikou ex by Oku is the pick of the rest. Which Mega Rayquaza would you put in
+          your binder? Want to hear about the next Japanese set? <a href="#release-alerts">Get email alerts for new releases</a>.
+          For a newer Japanese set, see our <Link to="/blog/aura-seeker-release-news">Aura Seeker release news</Link>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon releases like this one."
+          source="blog-storm-emeralda"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

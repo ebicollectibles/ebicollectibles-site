@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import blogCssUrl from '~/styles/blog.css?url'
@@ -42,7 +43,7 @@ const FAQ = [
   },
   {
     q: "When was the Badge Set released?",
-    a: "June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026.",
+    a: "June 12, 2026, in mainland China, the same day as Terastal Gathering.",
   },
   {
     q: "How many badges are there to collect?",
@@ -50,7 +51,7 @@ const FAQ = [
   },
   {
     q: "What are the odds of a hidden badge?",
-    a: "Pokémon China gives the hidden badge rate as 1%, so about 1 set in 100 has a hidden badge, and any one hidden design is about 1 in 900. It is a rate for the whole print run, not a promise for any one case of sets.",
+    a: "Pokémon China gives the hidden badge rate as 1%, so about 1 set in 100 has a hidden badge, and any one hidden design is about 1 in 900. It is a rate for the whole print run, so one case of sets can have more or fewer.",
   },
   {
     q: "Can I choose which Pokémon I get?",
@@ -233,7 +234,7 @@ function PostBadge() {
           </table>
         </div>
         <figure style={{ margin: '28px auto', maxWidth: 300 }}>
-          <img src={img('box')} alt="The Eevee and Friends Badge Set: a white hanging box with round badges of Sylveon, Vaporeon, Umbreon and Eevee on the front" loading="lazy" width={604} height={1280} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('box')} alt="The Eevee and Friends Badge Set, from Pokémon China's product image" loading="lazy" width={604} height={1280} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The Eevee and Friends Badge Set, from Pokémon China’s product image. Pokémon China notes its images are design renders.</figcaption>
         </figure>
 
@@ -250,14 +251,14 @@ function PostBadge() {
           Every set has one badge, packed at random. Pokémon China says the 72 regular badges are made in equal numbers and each shows the Eevee family in a different moment, some asleep, some running, some tilting their heads. There are eight for each of the nine Pokémon.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 820 }}>
-          <img src={img('badges')} alt="The 72 regular badges in rows of eight, one row each for Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon and Sylveon" loading="lazy" width={1400} height={1577} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('badges')} alt="The 72 regular Eevee and Friends badges, from Pokémon China's product image" loading="lazy" width={1400} height={1577} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The 72 regular badges.</figcaption>
         </figure>
         <p>
           The 9 hidden badges, also made in equal numbers, are one for each Pokémon.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 820 }}>
-          <img src={img('hidden')} alt="The nine hidden badges in a row, one for each of Eevee and its eight evolutions" loading="lazy" width={1400} height={147} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('hidden')} alt="The 9 hidden Eevee and Friends badges, from Pokémon China's product image" loading="lazy" width={1400} height={147} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The 9 hidden badges.</figcaption>
         </figure>
 
@@ -331,12 +332,11 @@ function PostBadge() {
           </table>
         </div>
         <p className="table-note">
-          Chance of at least one = 1 − 0.99 to the power of the sets opened. The 354 sets for all 72 regular designs is 72 × (1 + 1/2 +
-          … + 1/72) ÷ 99%. Both use the printed 1% rate and assume each design is printed equally, as Pokémon China says.
+          Both figures use the printed 1% rate and assume each design is printed equally, as Pokémon China says.
         </p>
 
         <h2 id="released-with">What else came out the same day</h2>
-        <p>Pokémon China announced this badge set on May 25, 2026, together with the other Eevee products below, all with Terastal Gathering packs and all released on June 12, 2026:</p>
+        <p>These Eevee products, all with Terastal Gathering packs, came out on June 12, 2026, too:</p>
         <ul>
           <li>
             <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon. See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
@@ -385,8 +385,16 @@ function PostBadge() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          The big collecting job of the four: 72 regular badges and 9 hidden, with no way to pick your Pokémon. One set is a pack and a surprise badge; a full run of the 72 regular badges takes about 354 sets on average.
+          The big collecting job of the four: 72 regular badges and 9 hidden, with no way to pick your Pokémon. One set is a pack and a surprise badge; a full run of the 72 regular badges takes about 354 sets on average. Which Eevee badge would you keep? Want to hear about the
+          next Eevee release? <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-eevee-badge-set"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

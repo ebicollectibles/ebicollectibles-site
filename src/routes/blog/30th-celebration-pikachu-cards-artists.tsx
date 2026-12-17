@@ -526,7 +526,7 @@ const FAQ = [
   },
   {
     q: 'Which Pikachu is 01/30?',
-    a: "Ken Sugimori's, numbered 023/128 in English and 017/103 in Japanese and Chinese. It has 70 HP and the attack Thunder Shock.",
+    a: "Ken Sugimori's, numbered 023/128 in English and 017/103 in Japanese and Chinese. Its attack is Thunder Shock.",
   },
   {
     q: 'Which of the 30 Pikachu is the rarest?',
@@ -685,8 +685,7 @@ function PikachuArtistsPost() {
           name is printed at the bottom left, after "Illus.".
         </p>
         <p>
-          All 30 are Basic Lightning Pokémon with Fighting weakness, but no two play the same: HP runs from 50 to 80, and each card
-          has its own attacks. Card text below is from the English cards.
+          Each card has its own attacks. Attack names below are from the English cards.
         </p>
 
         <h2 id="checklist">Checklist: all 30 at a glance</h2>
@@ -694,7 +693,7 @@ function PikachuArtistsPost() {
         <div className="table-scroll" role="group" aria-labelledby="tbl-checklist" tabIndex={0}>
           <table className="data-table origins-table">
             <caption id="tbl-checklist" className="sr-only">
-              All 30 Pikachu in 30th Celebration with their numbers, artists, HP and attacks
+              All 30 Pikachu in 30th Celebration with their numbers, artists and attacks
             </caption>
             <thead>
               <tr>
@@ -702,7 +701,6 @@ function PikachuArtistsPost() {
                 <th scope="col">English</th>
                 <th scope="col">Chinese and Japanese</th>
                 <th scope="col">Illustrator</th>
-                <th scope="col">HP</th>
                 <th scope="col">Attacks</th>
                 <th scope="col">How to get it</th>
               </tr>
@@ -714,7 +712,6 @@ function PikachuArtistsPost() {
                   <td>{num(c.no)}/128</td>
                   <td>{cnNum(c.no)}/103</td>
                   <td>{c.illus}</td>
-                  <td>{c.hp}</td>
                   <td>{moveNames(c)}</td>
                   <td>{FIGURES.has(c.no - 22) ? 'Packs, figure box' : 'Packs'}</td>
                 </tr>
@@ -768,16 +765,6 @@ function PikachuArtistsPost() {
             have two attacks: 15/30, 19/30, 20/30, 23/30 and 24/30.
           </li>
           <li>
-            <strong>HP and Retreat Cost vary.</strong> 13 have 70 HP, 11 have 60, four have 80 (05, 18, 27 and
-            28/30) and two have 50 (09 and 10/30). 09/30 by Atsushi Furusawa is the only one with no Retreat Cost, and 05, 27 and 28/30
-            need three Energy to retreat.
-          </li>
-          <li>
-            <strong>The hardest fixed hit.</strong> Shimaris Yukichi's 28/30 does a flat 100 with Satisfied Spark. Nurikabe's 27/30
-            also reaches 100 with Fighting Lightning, but only against a Pokémon ex, and USGMEN's 12/30 can go higher with Pika
-            Chain, 40 for each of your Pikachu and Pikachu ex in play.
-          </li>
-          <li>
             <strong>12 of them became figures.</strong> Pokémon China turned 12 of the 30 into{' '}
             <Link to="/blog/pikachu-dream-painting-figures-release-news">Dream Painting Pikachu figures</Link>, marked below.
           </li>
@@ -799,8 +786,7 @@ function PikachuArtistsPost() {
                   <div className="artist-head">
                     <h3>{c.illus}</h3>
                     <p className="artist-num">
-                      <span>Pikachu {of30(c.no)}/30</span> · <span>{num(c.no)}/128</span> · <span>CN {cnNum(c.no)}/103</span> ·{' '}
-                      <span>{c.hp} HP</span> · <span>Retreat {c.retreat}</span>
+                      <span>Pikachu {of30(c.no)}/30</span> · <span>{num(c.no)}/128</span> · <span>CN {cnNum(c.no)}/103</span>
                     </p>
                     <p className="artist-moves">
                       {c.moves.map((m, i) => (
@@ -808,9 +794,7 @@ function PikachuArtistsPost() {
                           {i > 0 && <br />}
                           <strong>
                             {m.kind === 'Ability' ? `Ability: ${m.name}` : m.name}
-                            {m.damage ? ` · ${m.damage} damage` : ''}
                           </strong>
-                          {m.text ? `. ${m.text}` : ''}
                         </span>
                       ))}
                     </p>

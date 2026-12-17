@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import blogCssUrl from '~/styles/blog.css?url'
@@ -44,11 +45,11 @@ const FAQ = [
   },
   {
     q: "When was the Collection Goods Gift Box released?",
-    a: "June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026.",
+    a: "June 12, 2026, in mainland China, the same day as Terastal Gathering.",
   },
   {
     q: "What are the odds of a hidden or super hidden set?",
-    a: "Pokémon China gives 7.5% for a hidden set and 2.5% for a super hidden set, so about 1 box in 13 is hidden and 1 in 40 is super hidden. These are rates for the whole print run, not a promise for any one case of boxes.",
+    a: "Pokémon China gives 7.5% for a hidden set and 2.5% for a super hidden set, so about 1 box in 13 is hidden and 1 in 40 is super hidden. These are rates for the whole print run, so one case of boxes can have more or fewer.",
   },
   {
     q: "Are the damage counter box and magnet random?",
@@ -237,7 +238,7 @@ function PostGift() {
           </table>
         </div>
         <figure style={{ margin: '28px auto', maxWidth: 300 }}>
-          <img src={img('box')} alt="The Eevee version of the Collection Goods Gift Box: a gold and silver box with Eevee on a rounded panel and a round Eevee damage counter box in the corner" loading="lazy" width={700} height={1278} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('box')} alt="The Eevee version of the Eevee and Friends Collection Goods Gift Box, from Pokémon China's product image" loading="lazy" width={700} height={1278} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The Eevee version, from Pokémon China’s product image. Pokémon China notes its images are design renders.</figcaption>
         </figure>
 
@@ -254,7 +255,7 @@ function PostGift() {
           One version for each of Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon and Sylveon. The goods inside always show the version’s Pokémon. What is random is whether you get the regular, hidden or super hidden design.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 560 }}>
-          <img src={img('versions')} alt="The nine Collection Goods Gift Boxes side by side, one for each of Eevee and its eight evolutions, each with its Pokémon on a rounded panel" loading="lazy" width={1400} height={2518} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('versions')} alt="The nine versions of the Eevee and Friends Collection Goods Gift Box, from Pokémon China's product image" loading="lazy" width={1400} height={2518} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The nine versions.</figcaption>
         </figure>
         <h2 id="goods">The damage counter boxes and magnets</h2>
@@ -262,15 +263,15 @@ function PostGift() {
           Each box holds one damage counter storage box and one metal magnet as a matching set. Every Pokémon has three designs of the set: regular, hidden and super hidden, so there are 27 in all.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 700 }}>
-          <img src={img('regular')} alt="The nine regular sets: for each Pokémon a rectangular metal magnet and a round damage counter box showing that Pokémon" loading="lazy" width={1100} height={1218} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('regular')} alt="The regular damage counter box and magnet sets, from Pokémon China's product image" loading="lazy" width={1100} height={1218} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The nine regular sets.</figcaption>
         </figure>
         <figure style={{ margin: '28px auto', maxWidth: 700 }}>
-          <img src={img('hidden')} alt="The nine hidden sets: a magnet and damage counter box for each of Eevee and its eight evolutions, with different art from the regular sets" loading="lazy" width={1100} height={1215} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('hidden')} alt="The hidden damage counter box and magnet sets, from Pokémon China's product image" loading="lazy" width={1100} height={1215} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The nine hidden sets.</figcaption>
         </figure>
         <figure style={{ margin: '28px auto', maxWidth: 700 }}>
-          <img src={img('super-hidden')} alt="The nine super hidden sets: a magnet and damage counter box for each of Eevee and its eight evolutions, with their own art" loading="lazy" width={1100} height={1215} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('super-hidden')} alt="The super hidden damage counter box and magnet sets, from Pokémon China's product image" loading="lazy" width={1100} height={1215} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The nine super hidden sets.</figcaption>
         </figure>
 
@@ -306,12 +307,11 @@ function PostGift() {
         </p>
         <p>
           Chasing one Pokémon’s three designs takes patience. Counting hidden or super hidden together (10% per box), you have about
-          a 41% chance of at least one in 5 boxes and 65% in 10. The super hidden alone is about 22% in 10 boxes and 40% in 20, worked
-          out as 1 − (1 − rate) to the power of the boxes opened.
+          a 65% chance of at least one in 10 boxes. The super hidden alone is about 22% in 10 boxes and 40% in 20.
         </p>
 
         <h2 id="released-with">What else came out the same day</h2>
-        <p>Pokémon China announced this gift box on May 25, 2026, together with the other Eevee products below, all with Terastal Gathering packs and all released on June 12, 2026:</p>
+        <p>These Eevee products, all with Terastal Gathering packs, came out on June 12, 2026, too:</p>
         <ul>
           <li>
             <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon. See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
@@ -360,8 +360,16 @@ function PostGift() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          The pick for players: two Terastal Gathering packs plus a damage counter box and magnet you can use at the table. The chase is the super hidden design, at 1 box in 40 for your chosen Pokémon.
+          The pick for players: two Terastal Gathering packs plus a damage counter box and magnet you can use at the table. The chase is the super hidden design, at 1 box in 40 for your chosen Pokémon. Which Eevee would you pick for your table? Want
+          to hear about the next Eevee release? <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-eevee-collection-gift-box"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

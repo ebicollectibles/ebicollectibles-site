@@ -65,7 +65,6 @@ const RELEASES = [
     slug: 'journey',
     path: '/sets/chinese/collect-151-journey',
     date: 'January 17, 2025',
-    cover: 'Pikachu',
     own: 'Pikachu 170/151 (Art Rare)',
     boosted: 'Not stated',
   },
@@ -75,7 +74,6 @@ const RELEASES = [
     slug: 'hope',
     path: '/sets/chinese/collect-151-hope',
     date: 'April 18, 2025',
-    cover: 'Psyduck and Pikachu',
     own: 'Pikachu 171/151 (Art Rare)',
     boosted: 'Water, Dragon, Colorless',
   },
@@ -85,7 +83,6 @@ const RELEASES = [
     slug: 'surprise',
     path: '/sets/chinese/collect-151-surprise',
     date: 'July 18, 2025',
-    cover: 'Gengar and Pikachu',
     own: 'Pikachu 172/151 (Art Rare), Alakazam ex 189/151 and Mew ex 191/151 (Special Art Rares)',
     boosted: 'Grass, Psychic, Darkness',
   },
@@ -95,7 +92,6 @@ const RELEASES = [
     slug: 'gathering',
     path: '/sets/chinese/collect-151-gathering',
     date: 'October 17, 2025',
-    cover: 'Pikachu, Vulpix and Cubone',
     own: 'Pikachu 173/151 (Art Rare), Zapdos ex 190/151 (Special Art Rare)',
     boosted: 'Fire, Lightning, Fighting',
   },
@@ -297,7 +293,7 @@ function Collect151SetGuide() {
               <figure>
                 <img
                   src={packImg(r.slug)}
-                  alt={`Collect 151: ${r.name} booster pack with ${r.cover} on the front`}
+                  alt={`Collect 151: ${r.name} booster pack`}
                   loading="lazy"
                   width={r.slug === 'journey' ? 416 : 405}
                   height={760}
@@ -381,7 +377,7 @@ function Collect151SetGuide() {
 
         <h2 id="special-art-rares">All 3 Special Art Rares</h2>
         <p>
-          These are numbered 189 to 191. Mew ex 191/151 by USGMEN shows Mew curled up in a bubble, which is why collectors call it the
+          These are numbered 189 to 191. Mew ex 191/151 by USGMEN is the one collectors call the
           Bubble Mew. Alakazam ex 189/151 by Shinya Komatsu is also a Surprise card, and Zapdos ex 190/151 by Shiburingaru is in Gathering.
         </p>
         <Gallery cards={pick([191, 189, 190])} cols={3} />
@@ -390,7 +386,7 @@ function Collect151SetGuide() {
 
         <h2 id="pikachu">The 4 Pikachu Art Rares</h2>
         <p>
-          Pikachu is on every Collect 151 pack, and every release has its own Pikachu Art Rare, numbered 170 to 173 in release order.
+          Every release has its own Pikachu Art Rare, numbered 170 to 173 in release order.
           All four are by Oswaldo KATO. Pokémon China describes the last two: in Surprise, Gengar hides behind the trees while Pikachu
           looks around under a full moon, and in Gathering, a crowd of Pikachu plays in a sunny forest with Cubone and Vulpix.
         </p>
@@ -399,7 +395,7 @@ function Collect151SetGuide() {
         <h2 id="mew">Gold Mew ex and the Shiny Super Rares</h2>
         <p>
           Mew is number 151, and Mew ex comes at five rarities, more than any other Pokémon ex in the set. The gold Ultra Rare 192/151
-          is the top card of the list. The Shiny Super Rares, 186 to 188, are full arts of Wigglytuff ex, Alakazam ex and Mew ex in their shiny colors.
+          is the top card of the list. The Shiny Super Rares, 186 to 188, are full arts of Wigglytuff ex, Alakazam ex and Mew ex in their shiny forms.
         </p>
         <Gallery cards={pick([192, 188, 187, 186])} cols={4} />
 
@@ -409,8 +405,8 @@ function Collect151SetGuide() {
 
         <h2 id="shiny">All 18 Shiny cards</h2>
         <p>
-          Collect 151 is the only Chinese Scarlet & Violet set in our card lists with the Shiny rarity. Each Shiny card shows a main-set
-          Pokémon in its shiny colors with star sparkles around it. They are numbered 152 to 169, again in Pokédex order.
+          Collect 151 is the only Chinese Scarlet & Violet set in our card lists with the Shiny rarity. Each Shiny card is a main-set
+          Pokémon in its shiny form. They are numbered 152 to 169, again in Pokédex order.
         </p>
         <Gallery cards={pick([152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169])} cols={6} />
 

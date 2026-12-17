@@ -202,7 +202,7 @@ function AreChineseCardsRealPost() {
           line: “Pokémon” and “<Zh>宝可梦</Zh>” are both Nintendo trademarks.
         </p>
         <p>
-          It is a full game, not only a collector product. Pokémon China runs official tournaments in mainland China, and its formats
+          It is a full game as well as a collector product. Pokémon China runs official tournaments in mainland China, and its formats
           page lists cards from the Sun &amp; Moon, Sword &amp; Shield and Scarlet &amp; Violet series for its Open format.
         </p>
         <p>

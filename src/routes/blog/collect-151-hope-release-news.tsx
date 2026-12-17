@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { BuyStrip } from '~/components/blog/BlogShop'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -169,7 +170,7 @@ function Collect151HopeReleasePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Psyduck and Pikachu front Collect 151: Hope, out April 18, 2025, with Squirtle, Eevee and Jigglypuff on the pack around them. It keeps the full Kanto list, Charizard ex and the gold Mew ex included, adds a Pikachu and Psyduck Art Rare of its own, and turns up more Water, Dragon and Colorless pattern holos."
+        lede="Pikachu, Charizard ex and the gold Mew ex are all back in Collect 151: Hope, out April 18, 2025. It keeps the full Kanto list, adds a Pikachu Art Rare of its own, and turns up more Water, Dragon and Colorless pattern holos."
         cta={{
           heading: 'Collect 151: Hope',
           body: 'See every card on the full card list, or read the set guide for all four releases.',
@@ -191,7 +192,7 @@ function Collect151HopeReleasePost() {
         <aside className="fact-box" aria-label="Collect 151: Hope key facts">
           <img
             src={PACK}
-            alt="Collect 151: Hope booster pack with Psyduck and Pikachu on the front"
+            alt="Collect 151: Hope booster pack"
             loading="lazy"
             width={405}
             height={760}
@@ -238,13 +239,10 @@ function Collect151HopeReleasePost() {
           gold Mew ex can come from any of them. What changes is the pack art, a few cards found in only one release, and which types
           of Poké Ball and Master Ball pattern holos turn up more often.
         </p>
-        <p>
-          Hope is the second release. Its pack shows Psyduck and Pikachu, with Jigglypuff, Eevee and Squirtle around them.
-        </p>
 
         <h2 id="own-cards">Hope's own card</h2>
         <p>
-          Hope's own card is Pikachu 171/151, an Art Rare by Oswaldo KATO, with Pikachu and Psyduck in a meadow. When it announced Hope, Pokémon China said more new Pikachu Art Rares would follow in later releases, and Surprise and Gathering each have one.
+          Hope's own card is Pikachu 171/151, an Art Rare by Oswaldo KATO. When it announced Hope, Pokémon China said more new Pikachu Art Rares would follow in later releases, and Surprise and Gathering each have one.
         </p>
         <Grid cards={OWN} cols={1} />
         <p>
@@ -332,10 +330,18 @@ function Collect151HopeReleasePost() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          Hope is the release for Water, Dragon and Colorless pattern holo collectors, and for anyone who wants the Pikachu and
-          Psyduck Art Rare. Everything else in the shared list, from Charizard ex to the gold Mew ex, pulls the same as in any other
-          release. If the Mew ex Special Art Rare is the goal, Surprise is the release to open.
+          Hope is the release for Water, Dragon and Colorless pattern holo collectors, and for anyone who wants its Pikachu
+          Art Rare. Everything else in the shared list, from Charizard ex to the gold Mew ex, pulls the same as in any other
+          release. If the Mew ex Special Art Rare is the goal, Surprise is the release to open. Which of the four Pikachu Art Rares is your
+          favourite? Want to hear about the next release? <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-collect-151-hope"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

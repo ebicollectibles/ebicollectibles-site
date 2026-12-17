@@ -368,7 +368,7 @@ function HowToReadChineseCardsPost() {
         <p>
           Gem Packs number their cards differently. Each card number has two parts: the first two digits are the Pokémon and the next
           two are its version. In Gem Vol 7, 0307/07 is Misty&rsquo;s Psyduck, version 07 of 7, the full art. The rarity is a symbol
-          after the number, not a letter: ● Common, ◆ Uncommon, ★ Rare, ★★ Double Rare and ★★★ Triple Rare. New to Gem Packs? Start
+          after the number: ● Common, ◆ Uncommon, ★ Rare, ★★ Double Rare and ★★★ Triple Rare. New to Gem Packs? Start
           with <Link to="/blog/what-is-a-gem-pack">what a Gem Pack is</Link>. Our{' '}
           <Link to="/blog/gem-vol-7-set-guide">Gem Vol 7 set guide</Link> shows how to tell the seven versions apart, and our{' '}
           <Link to="/blog/chinese-gem-pack-hit-rates">Gem Pack hit rates guide</Link> covers the odds.

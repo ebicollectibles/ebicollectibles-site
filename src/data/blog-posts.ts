@@ -146,7 +146,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-pokemon-set-english-equivalents',
     title: 'Chinese Pokémon Sets and Their English Equivalents',
     excerpt:
-      'The Chinese Prismatic Evolutions is Terastal Gathering, and Chasing Glory is mostly Destined Rivals. Which English sets every Simplified Chinese Pokémon set takes its cards from, counted card by card, plus the reverse lookup and the upcoming Mega set CM1C.',
+      'The Chinese Prismatic Evolutions is Terastal Gathering, and Chasing Glory is mostly Destined Rivals. Which English sets every Simplified Chinese Pokémon set takes its cards from, counted card by card, plus the reverse lookup and the upcoming Chinese Ascended Heroes (CM1C).',
     seoTitle: 'Chinese Pokémon Sets: English Equivalents for Every Set',
     seoDescription:
       'Every Simplified Chinese Pokémon set and its English equivalent, card by card: Terastal Gathering is Prismatic Evolutions, plus each CSV set and Gem Pack.',
@@ -458,7 +458,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     tag: 'New release',
     date: '2026-06-12',
     heroImage: `${SITE_URL}/assets/blog/eevee-coin-set-release-hero-v2.webp`,
-    heroAlt: "The Eevee version of the Coin Set box between a red regular Eevee coin and the gold hidden Eevee coin",
+    heroAlt: "The Eevee version of the Coin Set box between a regular Eevee coin and the gold hidden Eevee coin",
     glow1: 'rgb(240 196 110 / .28)',
     glow2: 'rgb(140 190 240 / .22)',
   },
@@ -522,7 +522,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     tag: 'New release',
     date: '2026-06-12',
     heroImage: `${SITE_URL}/assets/blog/eevee-set-gift-box-release-hero-v2.webp`,
-    heroAlt: "The Eevee version of the Eevee and Friends Set Gift Box in front of the gold Eevee binder and the pink Sylveon binder",
+    heroAlt: "The Eevee version of the Eevee and Friends Set Gift Box in front of the Eevee and Sylveon binders",
     glow1: 'rgb(240 196 110 / .28)',
     glow2: 'rgb(236 160 200 / .22)',
   },
@@ -829,14 +829,14 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/storm-emeralda-release-news',
     title: 'Storm Emeralda (Japanese M6): Release Date, Mega Rayquaza ex and the 113-Card List',
     excerpt:
-      'Mega Rayquaza ex comes four ways in Storm Emeralda (M6), up to a gold Mega Ultra Rare, with Special Art Rares of Raikou ex, Mega Golisopod ex and Mega Golurk ex. Japan\'s set arrived on July 31, 2026.',
+      'Mega Rayquaza ex comes four ways in Storm Emeralda (M6), up to a Mega Ultra Rare, with Special Art Rares of Raikou ex, Mega Golisopod ex and Mega Golurk ex. Japan\'s set arrived on July 31, 2026.',
     seoTitle: 'Storm Emeralda (Japanese M6): Mega Rayquaza ex & Card List',
     seoDescription:
       'Japanese Storm Emeralda (M6), out July 31, 2026: all four Mega Rayquaza ex cards, Raikou ex and Mega Golurk ex SARs, the 113-card rarity count and box.',
     tag: 'New release',
     date: '2026-07-31',
     heroImage: `${SITE_URL}/assets/blog/storm-emeralda-release-hero-v2.webp`,
-    heroAlt: 'A Japanese Storm Emeralda booster pack with the Mega Rayquaza ex Special Art Rare 110/076 in front and the gold Mega Rayquaza ex Mega Ultra Rare behind',
+    heroAlt: 'A Japanese Storm Emeralda booster pack with the Mega Rayquaza ex Special Art Rare 110/076 in front and the Mega Rayquaza ex Mega Ultra Rare behind',
     glow1: 'rgb(96 214 140 / .28)',
     glow2: 'rgb(236 72 60 / .20)',
   },
@@ -913,7 +913,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/collect-151-journey-release-news',
     title: 'Collect 151 Journey Is Here: Pikachu, Mew and All 151 Kanto Pokémon in Chinese',
     excerpt:
-      'Pikachu, Charizard, Mew and every original Kanto Pokémon in Simplified Chinese. Collect 151: Journey opened the set on January 17, 2025, with a running Pikachu Art Rare that no other release has.',
+      'Pikachu, Charizard, Mew and every original Kanto Pokémon in Simplified Chinese. Collect 151: Journey opened the set on January 17, 2025, with a Pikachu Art Rare that no other release has.',
     seoTitle: 'Chinese Collect 151 Journey (151C): Pikachu AR & Release Info',
     seoDescription:
       'Chinese Pokémon TCG Collect 151 Journey (151C), out January 17, 2025: all 151 Kanto Pokémon, Charizard ex, the gold Mew ex and the Journey Pikachu AR.',
@@ -927,12 +927,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'collect-151-hope-release-news',
     path: '/blog/collect-151-hope-release-news',
-    title: 'Collect 151 Hope Is Here: A Pikachu and Psyduck Art Rare and More Water, Dragon and Colorless Holos',
+    title: 'Collect 151 Hope Is Here: A New Pikachu Art Rare and More Water, Dragon and Colorless Holos',
     excerpt:
-      'Psyduck and Pikachu lead Collect 151: Hope, with Squirtle, Eevee and Jigglypuff on the pack. Same 192-card list as Journey, a Pikachu and Psyduck Art Rare of its own, and more Water, Dragon and Colorless pattern holos.',
+      'Pikachu, Charizard ex and the gold Mew ex are all back in Collect 151: Hope. Same 192-card list as Journey, a Pikachu Art Rare of its own, and more Water, Dragon and Colorless pattern holos.',
     seoTitle: 'Chinese Collect 151 Hope (151C): Pikachu AR & Release Info',
     seoDescription:
-      'Chinese Pokémon TCG Collect 151 Hope (151C), out April 18, 2025: the Pikachu and Psyduck Art Rare, boosted Water, Dragon and Colorless holos and coin sets.',
+      'Chinese Pokémon TCG Collect 151 Hope (151C), out April 18, 2025: the Hope Pikachu Art Rare, boosted Water, Dragon and Colorless holos and coin sets.',
     tag: 'New release',
     date: '2025-04-18',
     heroImage: `${SITE_URL}/assets/blog/collect-151-hope-release-hero-v1.webp`,
@@ -1347,10 +1347,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/pokemon-china-new-merch-december-11-2026',
     title: 'Pokémon China’s December 11 Merch: Pikachu 30th Magnets, Christmas Pikachu, a Starter Diorama Blind Box and Spinda',
     excerpt:
-      'Nine Pikachu 30th anniversary fridge magnets, Pikachu riding a sleigh pulled by Clodsire, five flocked Christmas Pikachu and starter dioramas with Piplup, Snivy and Fennekin: the new Pokémon China merch of December 11, 2026.',
+      'Pikachu 30th anniversary fridge magnets, Pikachu riding a sleigh pulled by Clodsire, Christmas Pikachu dolls and starter dioramas with Piplup, Snivy and Fennekin: the new Pokémon China merch of December 11, 2026.',
     seoTitle: 'Pokémon China Dec 11 Merch: Pikachu 30th Magnets & Christmas',
     seoDescription:
-      'Pokémon China’s Dec 11, 2026 merch: nine Pikachu 30th magnets, the Pikachu and Clodsire sleigh plush, Christmas Pikachu, starter dioramas and Spinda.',
+      'Pokémon China’s Dec 11, 2026 merch: Pikachu 30th magnets, the Pikachu and Clodsire sleigh plush, Christmas Pikachu, starter dioramas and Spinda.',
     tag: 'News',
     date: '2026-12-13',
     heroImage: `${SITE_URL}/assets/blog/pokemon-china-new-merch-december-11-2026-hero-v1.webp`,
@@ -1379,14 +1379,14 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/welcome-back-pikachu-plush-release-news',
     title: 'Welcome Back! Pikachu 1/1: Japan’s Round 1997 Pikachu Plush Returns for Pokémon’s 30th',
     excerpt:
-      'Fat Pikachu is back in Japan. Japanese toy maker Takara Tomy has remade its round, life-size 1997 Pikachu plush for Pokémon’s 30th anniversary: about 40 cm tall, with the Japanese tag remade close to the original. Out in Japan February 28, 2026, and sold in mainland China by Takara Tomy China.',
+      'Fat Pikachu is back in Japan. Japanese toy maker Takara Tomy has remade its life-size 1997 Pikachu plush for Pokémon’s 30th anniversary: about 40 cm tall, with the Japanese tag remade close to the original. Out in Japan February 28, 2026, and sold in mainland China by Takara Tomy China.',
     seoTitle: 'Fat Pikachu Plush Is Back: Japan’s Welcome Back! Pikachu 1/1',
     seoDescription:
-      'Takara Tomy’s Japanese remake of the round 1997 life-size Pikachu plush (Chonkachu): about 40 cm, out in Japan Feb 28, 2026, also sold in China.',
+      'Takara Tomy’s Japanese remake of the 1997 life-size Pikachu plush (Chonkachu): about 40 cm, out in Japan Feb 28, 2026, also sold in China.',
     tag: 'New release',
     date: '2026-12-10',
     heroImage: `${SITE_URL}/assets/blog/welcome-back-pikachu-plush-release-hero-v1.webp`,
-    heroAlt: 'The round Welcome Back! Pikachu 1/1 plush from Takara Tomy, with its remade Pikachu 1/1 tag on its front',
+    heroAlt: 'The Welcome Back! Pikachu 1/1 plush from Takara Tomy, with its remade Pikachu 1/1 tag',
     glow1: 'rgb(246 206 60 / .30)',
     glow2: 'rgb(200 150 70 / .22)',
   },

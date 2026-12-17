@@ -114,7 +114,7 @@ const FAQ: { q: string; a: string }[] = [
     return {
       q: `What is ${s.name} (${s.code}) in English?`,
       a: `${main.length === 1 ? 'Mostly' : 'There is no single one. Mostly'} ${joinList(main.map((x) => `${x.set} (${num(x.cards)} cards)`))}, out of ${num(e.total)}.${
-        e.noEnglish > 0 ? ` ${num(e.noEnglish)} ${e.noEnglish === 1 ? 'card has' : 'cards have'} no English version.` : ''
+        e.noEnglish > 0 ? ` ${num(e.noEnglish)} ${e.noEnglish === 1 ? 'card is a Chinese Exclusive' : 'cards are Chinese Exclusives'}, only released in China.` : ''
       }`,
     }
   }),
@@ -123,8 +123,8 @@ const FAQ: { q: string; a: string }[] = [
     a: 'Its cards match English 151 (166 cards) and Paldean Fates (22 cards), and Japanese Pokémon Card 151 (SV2a) and Shiny Treasure ex (SV4a). The other 4 cards are new Pikachu Art Rares. The main set has the same numbers as English 151, 001 to 151.',
   },
   {
-    q: 'What is the Chinese Mega Evolution set CM1C in English?',
-    a: 'There is no single English set. The cards Pokémon China has shown for CM1C, out January 15, 2027, are in English Mega Evolution, Phantasmal Flames and Ascended Heroes, and in Japanese Mega Brave, Mega Symphonia, Inferno X and MEGA Dream ex. Its Mega Mawile ex Special Art Rare is a Chinese Exclusive with no English version.',
+    q: 'What is Chinese Ascended Heroes (CM1C) in English?',
+    a: 'There is no single English set. The cards Pokémon China has shown for Chinese Ascended Heroes (CM1C), out January 15, 2027, are in English Mega Evolution, Phantasmal Flames and Ascended Heroes, and in Japanese Mega Brave, Mega Symphonia, Inferno X and MEGA Dream ex. Its Mega Mawile ex Special Art Rare is a Chinese Exclusive with no English version.',
   },
   {
     q: 'What is the Chinese 30th Celebration in Japanese and English?',
@@ -272,7 +272,7 @@ function EnglishEquivalentsPost() {
             <strong>Gem Packs</strong> are their own line, with no single English set. Their art is reprinted from several English sets.
           </li>
           <li>
-            <strong>Chinese Exclusives</strong> mostly have no English version. They are listed in{' '}
+            <strong>Chinese Exclusives</strong> are mostly only released in China. They are listed in{' '}
             <Link to="/blog/chinese-exclusive-pokemon-cards">Every Chinese Exclusive Pokémon card</Link>.
           </li>
         </ul>
@@ -340,7 +340,7 @@ function EnglishEquivalentsPost() {
                   {s.name} ({s.code}), {num(e.total)} cards:
                 </strong>{' '}
                 {joinList(e.english.map((x) => `${x.set} ${num(x.cards)}`))}
-                {e.noEnglish > 0 && `, and ${num(e.noEnglish)} with no English version`}.
+                {e.noEnglish > 0 && `, and ${num(e.noEnglish)} Chinese ${e.noEnglish === 1 ? 'Exclusive' : 'Exclusives'}`}.
                 {origins && (
                   <>
                     {' '}
@@ -394,7 +394,7 @@ function EnglishEquivalentsPost() {
               <tr>
                 <th scope="row">Ascended Heroes</th>
                 <td>
-                  Partly in CM1C, out January 15, 2027 (see <a href="#cm1c">below</a>)
+                  Partly in Chinese Ascended Heroes, out January 15, 2027 (see <a href="#cm1c">below</a>)
                 </td>
               </tr>
             </tbody>
@@ -422,13 +422,13 @@ function EnglishEquivalentsPost() {
           })}
         </ul>
 
-        <h2 id="cm1c">Coming next: CM1C, the Chinese Mega Evolution set</h2>
+        <h2 id="cm1c">Coming next: Chinese Ascended Heroes (CM1C)</h2>
         <p>
           The Simplified Chinese Mega Evolution set, CM1C, lands on January 15, 2027 with Mega Dragonite ex as its face. Collectors call it the
-          Chinese Ascended Heroes, but it is not a one to one match. The cards Pokémon China has shown come from four Japanese releases:
+          Chinese Ascended Heroes, though it does not match the English set card for card. The cards Pokémon China has shown come from four Japanese releases:
           Mega Brave and Mega Symphonia, Inferno X and MEGA Dream ex. In English, those cards are spread across Mega Evolution,
           Phantasmal Flames and Ascended Heroes. One card has no print anywhere else: the Chinese Exclusive Mega Mawile ex Special Art
-          Rare. Our <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">CM1C release news</Link> lists every card revealed so
+          Rare. Our <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">Chinese Ascended Heroes release news</Link> lists every card revealed so
           far.
         </p>
 

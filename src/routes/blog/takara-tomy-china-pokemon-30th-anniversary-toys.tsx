@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import * as React from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -139,7 +140,7 @@ const FAQ = [
   },
   {
     q: 'Does Singing Pikachu actually sing?',
-    a: 'No. Singing Pikachu is a small Moncolle figure posed mid-song, with its eyes shut, mouth open and one paw on its chest. Takara Tomy China lists it as plastic, with no batteries or sound. The name describes the pose.',
+    a: 'No. Singing Pikachu is a small Moncolle figure. Takara Tomy China lists it as plastic, with no batteries or sound.',
   },
   {
     q: 'Which Pokémon are in the Moncolle 30th anniversary 3-pack?',
@@ -151,11 +152,11 @@ const FAQ = [
   },
   {
     q: 'What is the Pikachu Selection?',
-    a: 'A Japanese Moncolle series of nine Pikachu figures for Pokémon’s 30th anniversary, each in a different pose and each sold on its own: singing, eating, meeting, going out, looking, sleeping, connecting, choosing and continuing. Takara Tomy China lists Singing Pikachu so far.',
+    a: 'A Japanese Moncolle series of nine Pikachu figures for Pokémon’s 30th anniversary, each sold on its own: singing, eating, meeting, going out, looking, sleeping, connecting, choosing and continuing. Takara Tomy China lists Singing Pikachu so far.',
   },
   {
     q: 'Is 绒绒捧捧皮卡丘 the same as Poké-fuwa?',
-    a: 'Yes. 绒绒捧捧皮卡丘 (996866CN) is Takara Tomy China’s release of Palm-sized Pikachu Poké-fuwa, the small flocked Pikachu that, in its Japanese version, talks and lights up its cheeks when you pet or shake it. Takara Tomy China’s photos include the Japanese promotional image, and the Chinese box carries the Pokémon 30th logo.',
+    a: 'Yes. 绒绒捧捧皮卡丘 (996866CN) is Takara Tomy China’s release of Palm-sized Pikachu Poké-fuwa, the small flocked Pikachu that, in its Japanese version, talks and lights up its cheeks when you pet or shake it. The Chinese box carries the Pokémon 30th logo.',
   },
   {
     q: 'When were they released in China?',
@@ -167,7 +168,7 @@ const FAQ = [
   },
   {
     q: 'Are the China versions different from the Japanese ones?',
-    a: 'The toys are the same designs. The China versions have Simplified Chinese names and boxes, item numbers ending in CN, and the Chinese Pokémon logo 宝可梦. Takara Tomy China also lists where each is made, such as Vietnam for the Moncolle figures and Dongguan, Guangdong for the Pikachu 1/1 plush.',
+    a: 'The toys are the same designs. The China versions have Simplified Chinese names and boxes, item numbers ending in CN, and the Chinese Pokémon logo 宝可梦.',
   },
   {
     q: 'How can I buy them from outside China?',
@@ -279,7 +280,7 @@ function TakaraTomyChina30thPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Pikachu sings in China now. Takara Tomy China has brought Takara Tomy's Pokémon 30th anniversary toys to the mainland: Singing Pikachu from the Pikachu Selection, the round life-size Pikachu 1/1 plush, the fuzzy palm-sized Poké-fuwa Pikachu, and a Moncolle box of Bulbasaur, Charmander and Squirtle. Here is every 30th item on its official site, with Chinese names, item numbers and the Japanese original of each."
+        lede="Pikachu sings in China now. Takara Tomy China has brought Takara Tomy's Pokémon 30th anniversary toys to the mainland: Singing Pikachu from the Pikachu Selection, the life-size Pikachu 1/1 plush, the palm-sized Poké-fuwa Pikachu, and a Moncolle box of Bulbasaur, Charmander and Squirtle. Here is every 30th item on its official site, with Chinese names, item numbers and the Japanese original of each."
         cta={{
           heading: 'Looking for 30th anniversary Pikachu?',
           body: 'Takara Tomy’s 30th toys are not in our shop. Pokémon China’s 30th anniversary Pikachu plush keychains are, in 30 styles.',
@@ -342,23 +343,20 @@ function TakaraTomyChina30thPost() {
 
         <h2 id="singing-pikachu">Singing Pikachu (Pikachu Selection)</h2>
         <p>
-          Singing Pikachu is the headline of the Moncolle range in China. It is a small Moncolle figure of Pikachu caught
-          mid-song: eyes shut, mouth wide open, one paw pressed to its chest and the other raised, tail out behind it. In
+          Singing Pikachu is the headline of the Moncolle range in China. It is a small Moncolle figure of Pikachu. In
           China it is <Zh>宝可梦30周年 皮卡丘精选系列 唱歌的皮卡丘</Zh>, item 088110CN, and in Japan it is{' '}
           <Ja>うたうピカチュウ</Ja> from Takara Tomy's <Ja>ピカチュウセレクション</Ja> (Pikachu Selection), which went on sale in Japan
           on April 18, 2026.
         </p>
         <p>
-          Despite the name, it is a still figure, not a sound toy. Takara Tomy China lists it as plastic, for ages 4 and up, made in Vietnam, in a
-          box of 88 × 40 × 88 mm. The singing is all in the pose, and Takara Tomy's own scene shows it performing on a tree stump to
-          an audience of other Moncolle, Jigglypuff and Fuecoco among them.
+          Despite the name, it is a still figure with no sound. Takara Tomy China lists it as plastic, for ages 4 and up.
         </p>
         <ul className="card-grid cols-2">
           <li>
             <figure>
               <img
                 src={img('singing-pikachu')}
-                alt="Singing Pikachu Moncolle figure: Pikachu with its eyes shut and mouth open in song, one paw on its chest and the other raised"
+                alt="Singing Pikachu Moncolle figure, from Takara Tomy China's product photo"
                 loading="lazy"
                 width={492}
                 height={545}
@@ -374,7 +372,7 @@ function TakaraTomyChina30thPost() {
             <figure>
               <img
                 src={img('singing-pikachu-box')}
-                alt="The Chinese Singing Pikachu box with the Pokémon 30th logo, the Takara Tomy logo and the words 皮卡丘精选系列 and 唱歌的皮卡丘"
+                alt="The Chinese Singing Pikachu box, marked 皮卡丘精选系列 and 唱歌的皮卡丘"
                 loading="lazy"
                 width={800}
                 height={800}
@@ -390,7 +388,7 @@ function TakaraTomyChina30thPost() {
         <figure style={{ margin: '28px auto', maxWidth: 760 }}>
           <img
             src={img('singing-pikachu-scene')}
-            alt="Singing Pikachu performing on a tree stump in a night forest, watched by Jigglypuff, Fuecoco and other Pokémon figures"
+            alt="Takara Tomy's scene photo for Singing Pikachu"
             loading="lazy"
             width={960}
             height={661}
@@ -402,13 +400,13 @@ function TakaraTomyChina30thPost() {
         <h2 id="pikachu-selection">The nine Pikachu of the Pikachu Selection</h2>
         <p>
           In Japan, Singing Pikachu opened a series of nine. Takara Tomy's Pikachu Selection is a Pokémon 30th anniversary Moncolle
-          line with a different Pikachu pose in each box, each sold on its own, and Takara Tomy invites collectors to complete the
+          line with a different Pikachu in each box, each sold on its own, and Takara Tomy invites collectors to complete the
           set. The ninth, <Ja>つづくピカチュウ</Ja>, is dated December 5, 2026 in Japan. Takara Tomy China lists Singing Pikachu so far.
         </p>
         <figure style={{ margin: '24px auto', maxWidth: 760 }}>
           <img
             src={img('pikachu-selection-nine')}
-            alt="Takara Tomy's chart of all nine Pikachu Selection Moncolle figures, each Pikachu in a different pose with its Japanese name"
+            alt="Takara Tomy's chart of the nine Pikachu Selection Moncolle figures"
             loading="lazy"
             width={960}
             height={597}
@@ -456,10 +454,7 @@ function TakaraTomyChina30thPost() {
           Pokémon 30th anniversary Moncolle First Partner Pokémon Set, Kanto Region.
         </p>
         <p>
-          The three figures stand in the poses of Takara Tomy's group photo: Bulbasaur crouched with its mouth open, Charmander with
-          both arms up and its tail flame burning, and Squirtle braced low, ready to move. Takara Tomy China lists the set as plastic,
-          for ages 4 and up, made in Vietnam, in a 170 × 70 × 55 mm window box with the 30th logo and a Poké Ball on the front. In
-          Japan it went on sale on February 28, 2026.
+          Takara Tomy China lists the set as plastic, for ages 4 and up. In Japan it went on sale on February 28, 2026.
         </p>
         <ul className="card-grid cols-2">
           <li>
@@ -481,7 +476,7 @@ function TakaraTomyChina30thPost() {
             <figure>
               <img
                 src={img('kanto-box')}
-                alt="The Chinese box of the Kanto set, a window box with the 30th logo showing Bulbasaur, Charmander and Squirtle, marked 宝可梦30周年纪念 梦可垒 启程3只套组"
+                alt="The Chinese box of the Kanto set, marked 宝可梦30周年纪念 梦可垒 启程3只套组"
                 loading="lazy"
                 width={800}
                 height={800}
@@ -502,14 +497,13 @@ function TakaraTomyChina30thPost() {
         <h2 id="pikachu-1-1">Welcome Back! Pikachu 1/1</h2>
         <p>
           The big one. <Zh>宝可梦 30周年纪念 欢迎回来！皮卡丘1/1等身大</Zh>, item 086000CN, is the Chinese release of Takara Tomy's{' '}
-          <Ja>おかえり！ピカチュウ1/1</Ja>: a remake of the round, life-size Pikachu plush Tomy sold in Japan in 1997, about 40 cm tall,
-          with its tag remade close to the original. Takara Tomy China lists super-soft sheared plush fabric, 100% polyester filling,
-          ages 3 and up, made in Dongguan, Guangdong, in a 280 × 400 × 290 mm box. In Japan it went on sale on February 28, 2026.
+          <Ja>おかえり！ピカチュウ1/1</Ja>: a remake of the life-size Pikachu plush Tomy sold in Japan in 1997, about 40 cm tall,
+          with its tag remade close to the original. Takara Tomy China lists it for ages 3 and up. In Japan it went on sale on February 28, 2026.
         </p>
         <figure style={{ margin: '24px auto', maxWidth: 360 }}>
           <img
             src={wbImg('front')}
-            alt="Welcome Back! Pikachu 1/1: a round yellow Pikachu plush with black-tipped ears, red cheeks and its Pikachu 1/1 tag"
+            alt="Welcome Back! Pikachu 1/1, from Takara Tomy's product photo"
             loading="lazy"
             width={650}
             height={740}
@@ -518,14 +512,14 @@ function TakaraTomyChina30thPost() {
         </figure>
         <p>
           We cover it in full, from the 1997 original to the tag and how to tell the two apart, in{' '}
-          <Link to="/blog/welcome-back-pikachu-plush-release-news">Welcome Back! Pikachu 1/1: the round 1997 Pikachu plush returns</Link>.
+          <Link to="/blog/welcome-back-pikachu-plush-release-news">Welcome Back! Pikachu 1/1: the 1997 Pikachu plush returns</Link>.
         </p>
 
         <h2 id="poke-fuwa">Palm-sized Pikachu Poké-fuwa</h2>
         <p>
           <Zh>宝可梦 绒绒捧捧皮卡丘</Zh>, item 996866CN, is the Chinese release of Takara Tomy's <Ja>てのひらピカチュウ ぽけふわ</Ja>, which
           Takara Tomy Asia calls Palm-sized Pikachu Poké-fuwa. The Chinese name says it well: a fuzzy Pikachu you hold in both hands.
-          Takara Tomy China's photos include the Japanese promotional image, and the Chinese box carries the Pokémon 30th logo.
+          The Chinese box carries the Pokémon 30th logo.
         </p>
         <p>
           Takara Tomy describes the Japanese version as about 13 cm tall with a soft flocked surface. Pet it or rock it in your hand
@@ -537,7 +531,7 @@ function TakaraTomyChina30thPost() {
             <figure>
               <img
                 src={wbImg('pokefuwa', 2)}
-                alt="Palm-sized Pikachu Poké-fuwa: a small flocked Pikachu figure sitting with one ear bent"
+                alt="Palm-sized Pikachu Poké-fuwa, from Takara Tomy's product photo"
                 loading="lazy"
                 width={680}
                 height={932}
@@ -553,7 +547,7 @@ function TakaraTomyChina30thPost() {
             <figure>
               <img
                 src={img('pokefuwa-box')}
-                alt="The Chinese Poké-fuwa box, a clear box marked 绒绒捧捧皮卡丘 with the Pokémon 30th logo in the corner"
+                alt="The Chinese Poké-fuwa box, marked 绒绒捧捧皮卡丘"
                 loading="lazy"
                 width={800}
                 height={800}
@@ -568,8 +562,7 @@ function TakaraTomyChina30thPost() {
 
         <h2 id="china-versions">What is different about the China versions</h2>
         <p>
-          The toys themselves are Takara Tomy's Japanese designs. What changes is everything around them, and Takara Tomy China's
-          listings and photos show it:
+          The toys themselves are Takara Tomy's Japanese designs. What changes is everything around them:
         </p>
         <ul>
           <li>
@@ -583,10 +576,6 @@ function TakaraTomyChina30thPost() {
           <li>
             <strong>CN item numbers.</strong> China's numbers end in CN. Takara Tomy Asia lists the same Pikachu 1/1 and Kanto set
             as 086000 and 996347, so the number without CN is the one to search outside mainland China.
-          </li>
-          <li>
-            <strong>Where they are made.</strong> Takara Tomy China lists Vietnam for Singing Pikachu and the Kanto set, Dongguan,
-            Guangdong for Pikachu 1/1, and Huazhou, Guangdong for Poké-fuwa.
           </li>
           <li>
             <strong>Fewer pieces of each line, so far.</strong> One of nine Pikachu Selection figures and one of nine regional
@@ -616,7 +605,7 @@ function TakaraTomyChina30thPost() {
             <figure>
               <img
                 src={img('companion-plush')}
-                alt="Talking companion Pikachu plush: a soft, fluffy sitting Pikachu with large eyes"
+                alt="Talking companion Pikachu plush, from Takara Tomy China's product photo"
                 loading="lazy"
                 width={700}
                 height={934}
@@ -632,7 +621,7 @@ function TakaraTomyChina30thPost() {
             <figure>
               <img
                 src={img('friendly-house-bag')}
-                alt="The Moncolle Friendly House Bag opened out into a small room with a slide and seesaw, with a Moncolle Pikachu inside"
+                alt="The Moncolle Friendly House Bag, Pikachu, from Takara Tomy China's product photo"
                 loading="lazy"
                 width={700}
                 height={553}
@@ -648,7 +637,7 @@ function TakaraTomyChina30thPost() {
             <figure>
               <img
                 src={img('captain-pikachu')}
-                alt="Captain Pikachu shoulder plush lying flat in its captain's hat, made to sit on a shoulder or bag strap"
+                alt="Captain Pikachu shoulder plush, from Takara Tomy China's product photo"
                 loading="lazy"
                 width={700}
                 height={690}
@@ -664,24 +653,21 @@ function TakaraTomyChina30thPost() {
         <ul>
           <li>
             <strong>Talking companion plush.</strong> A fluffy Pikachu plush with a voice unit inside: super-soft sheared plush,
-            polyester filling, ages 4 and up. Takara Tomy China's page lists two item numbers, 937562 and 996859, and its photos show
-            the Japanese box, <Ja>おうちにポケモン PIKACHU</Ja>, along with the Eevee from the same Japanese line.
+            polyester filling, ages 4 and up. Its Japanese original is <Ja>おうちにポケモン PIKACHU</Ja>.
           </li>
           <li>
-            <strong>Moncolle Friendly House Bag, Pikachu.</strong> A Pikachu-face carry case that opens into a little room, with a
-            Moncolle Pikachu, a slide, a seesaw and snack pieces in the box. Other Moncolle shown in the photos are sold separately.
+            <strong>Moncolle Friendly House Bag, Pikachu.</strong> A carry case that opens into a little room, with a Moncolle
+            Pikachu in the box.
             Its Japanese original is <Ja>なかよしおへやバッグ ピカチュウ</Ja>.
           </li>
           <li>
-            <strong>Shoulder Captain Pikachu.</strong> Captain Pikachu in his hat, made to lie across a shoulder or clip onto a bag
-            strap.
+            <strong>Shoulder Captain Pikachu.</strong> A Captain Pikachu plush made to sit on your shoulder (<Zh>趴肩</Zh>).
           </li>
         </ul>
 
         <h2 id="buy-outside-china">How to buy them from outside China</h2>
         <p>
-          Takara Tomy China sells these through its official Tmall flagship store, and its site also links an official JD store.
-          Both are Chinese marketplaces. From abroad, a few things help:
+          Takara Tomy China sells these through its official Tmall flagship store, a Chinese marketplace. From abroad, a few things help:
         </p>
         <ul>
           <li>
@@ -700,16 +686,12 @@ function TakaraTomyChina30thPost() {
             <strong>Decide which box you want.</strong> The toys match the Japanese versions, so the box is the difference: Simplified
             Chinese from China, Japanese from Japan.
           </li>
-          <li>
-            <strong>Add things up before you buy.</strong> Moncolle figures are small and light to ship; Pikachu 1/1 comes in a box
-            of 280 × 400 × 290 mm, so shipping it costs much more.
-          </li>
         </ul>
 
         <h2 id="more-30th">More Pokémon 30th anniversary goods from China</h2>
         <p>
           Takara Tomy is one of several makers marking the 30th in China. Pokémon China released{' '}
-          <Link to="/blog/pikachu-30th-plush-keychain-release-news">30 Pikachu plush keychains</Link>, each with its own face, and the{' '}
+          <Link to="/blog/pikachu-30th-plush-keychain-release-news">30 Pikachu plush keychains</Link>, in 30 styles, and the{' '}
           <Link to="/blog/30th-celebration-release-news">30th Celebration</Link> card set, with a Pikachu in every pack. The{' '}
           <Link to="/blog/futuristic-pikachu-box-release-news">Futuristic Box</Link> adds two Pikachu ex promos, and the{' '}
           <Link to="/blog/pokemon-30th-shanghai-gold-pikachu-cards-news">Shanghai celebration</Link> brought gold Pikachu cards.
@@ -730,8 +712,16 @@ function TakaraTomyChina30thPost() {
           The pick of the China lineup is Singing Pikachu: a small, cheerful figure in a Simplified Chinese 30th box, and the easiest
           way to own a piece of the anniversary from Takara Tomy. The Kanto set is the one for anyone who started with Red and Green,
           and Pikachu 1/1 is the statement piece. If you collect boxes as much as toys, the Chinese packaging is what makes these
-          different from the Japanese ones, so keep them boxed.
+          different from the Japanese ones, so keep them boxed. Which one would you put on your shelf? Want to hear about the next
+          release like this? <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon releases like this one."
+          source="blog-takara-tomy-china-pokemon-30th-anniversary-toys"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

@@ -1068,3 +1068,22 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   theme pack, SAR strip); odds chart image not used (table instead). Banner hero-v1: collection and battle box fronts as a mirrored
   pair (±4°), cfg scratchpad wp/cfg.json, jpban/banner.py. CM1C post got a short "Winning Partners boxes, out the same day" section + TOC.
 - PokéNews payload prepared only (scratchpad pokenews_winning_partners.json), not posted.
+
+## Draft pass: non-Sword & Shield drafts, owner's standing rules (2026-12-17, coordinator request; drafts only, not committed)
+- 30 drafts touched: Eevee x5, Collect 151 x4 + set guide + card origins, Japanese 30th Celebration, Storm Emeralda, Dec 11 merch,
+  Takara Tomy Mega Moncolle and 30th toys, Welcome Back Pikachu, Starbucks merch, 30th Pikachu artists, 11 evergreen guides.
+- Image-derived text removed everywhere (alts and captions now "X, from <official source>'s product image"; pose/colour/scene lines,
+  Dec 11 DOLLS list, diorama scene column, "nine" magnets, Clodsire costume, Collect 151 pack-art lines for Journey/Hope, Hope's
+  "Pikachu and Psyduck Art Rare" (Psyduck seen in art only; title/excerpt now "A New Pikachu Art Rare"), Moncolle "wings spread",
+  "streamers", Starbucks Cup Buddies/card holders/hoodie colours). Surprise/Gathering pack lines kept, reworded as Pokémon China's
+  words (pokemon.cn/tcg/product/15486.html names the cover Pokémon and the boosted types).
+- Less technical: Storm Emeralda and Japanese 30th lost HP/attack/Ability text, FUTURISTIC BOX and deck-set contents trimmed, English
+  pack makeup and "over 135/150 cards" lines cut; 30th artists lost HP/Retreat column and effect text (attack names kept); Eevee math
+  formulas, announcement dates and 10:00 times cut; Moncolle/Welcome Back/30th toys lost JAN codes, box sizes, factory towns, pop-up.
+- Email CTAs (Spinda pattern, source blog-<slug minus -release-news>) added to 17 release/product posts; body says "Pokémon releases"
+  on Japanese/Takara Tomy posts. Shop links added: Eevee coin sets, Storm Emeralda M6 box, Chinese 30th box (Japanese 30th CTA),
+  Collect 151 Dream Painting figure blind box (Journey).
+- Bare "CM1C" now "Chinese Ascended Heroes (CM1C)" in 5 guides; "no English version" framing replaced with Chinese Exclusive /
+  "only released in China"; ~25 "X, not Y" asides rewritten.
+- Not done (owner to decide): banners (see report), journey-gift-boxes post still has a Psyduck-and-Pikachu pack alt (out of scope).
+- tsc, vitest (283) and vite build pass.

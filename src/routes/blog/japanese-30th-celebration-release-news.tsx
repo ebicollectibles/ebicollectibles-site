@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import * as React from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import blogCssUrl from '~/styles/blog.css?url'
@@ -69,7 +70,7 @@ const TOC = [
 const FAQ = [
   {
     q: 'What is the Japanese 30th Celebration set?',
-    a: 'A Japanese Pokémon TCG expansion made for the game\'s 30th anniversary, set code M6a. Its Japanese name is 拡張パック「30th CELEBRATION」. Pikachu ex leads the set, and Pikachu, Mew and Mewtwo are on the pack.',
+    a: 'A Japanese Pokémon TCG expansion made for the game\'s 30th anniversary, set code M6a. Its Japanese name is 拡張パック「30th CELEBRATION」. Pikachu ex leads the set.',
   },
   {
     q: 'When did 30th Celebration release in Japan?',
@@ -101,7 +102,7 @@ const FAQ = [
   },
   {
     q: 'Are the English card names official?',
-    a: 'The Pokémon names are their official English names. Attack and Ability names in this post are given in Japanese with what they do in English.',
+    a: 'The Pokémon names are their official English names.',
   },
   {
     q: 'What language are the cards?',
@@ -185,11 +186,11 @@ function Japanese30thCelebrationPost() {
         post={post}
         lede="Every card holo, a Pikachu in every pack, and a brand-new rarity: Japan's 30th Celebration (M6a) arrived on September 16, 2026, with Futuristic Rare Mew ex and Mewtwo ex by YOSHIROTTEN, two Pikachu ex and 30 classic cards back in their original-style frames."
         cta={{
-          heading: 'More new releases',
-          body: 'See what is new and what is coming up at EBI Collectibles.',
+          heading: 'Shop 30th Celebration',
+          body: 'We stock the Simplified Chinese 30th Celebration booster box, with the same 30 Pikachu cards, numbered 017 to 046 as in Japan.',
           links: [
-            { to: '/new-and-upcoming', label: 'See new and upcoming releases' },
-            { to: '/blog', label: 'Read more release news', variant: 'ghost' },
+            { to: '/products/$id', params: { id: 'pokemon-chinese-30th-celebration-booster-box' }, label: 'Shop the Chinese 30th Celebration box' },
+            { to: '/new-and-upcoming', label: 'See new and upcoming releases', variant: 'ghost' },
           ],
         }}
       >
@@ -200,13 +201,12 @@ function Japanese30thCelebrationPost() {
           Japan on Wednesday, September 16, 2026, and the official site announces it as a worldwide simultaneous release.
         </p>
         <p>
-          Pikachu, Mew and Mewtwo are on the front of the pack and the box, and Pikachu ex leads the set. Every card in a pack is holo,
+          Pikachu ex leads the set. Every card in a pack is holo,
           and every pack has one of 30 special Pikachu cards and one basic Energy. The set also brings a new rarity, the Futuristic
           Rare, and 30 classic cards from the game's history in their original-style frames.
         </p>
         <p>
-          The Pokémon names in this post are their official English names. Attack and Ability names are given in Japanese, with what
-          they do in English. The full card list is on our{' '}
+          The Pokémon names in this post are their official English names. The full card list is on our{' '}
           <Link to="/sets/japanese/30th-celebration-m6a">Japanese 30th Celebration card list</Link>.
         </p>
 
@@ -277,14 +277,12 @@ function Japanese30thCelebrationPost() {
           </table>
         </div>
         <p>
-          The pack shows Pikachu in front, with Mew and Mewtwo behind it on a streaked rainbow background and the gold 30th
-          Celebration logo below. The set code M6a, "6 cards at random" and "all holo cards" are printed in the top corner. The box
-          uses the same design.
+          The set code M6a, "6 cards at random" and "all holo cards" are printed on the pack.
         </p>
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={img('booster-pack')} alt="The Japanese 30th Celebration booster pack: Pikachu in front of Mew and Mewtwo, with the gold 30th Celebration logo along the bottom" loading="lazy" width={520} height={1047} style={productStyle} />
+              <img src={img('booster-pack')} alt="The Japanese 30th Celebration booster pack" loading="lazy" width={520} height={1047} style={productStyle} />
               <figcaption>
                 <strong>Booster pack</strong>6 cards
               </figcaption>
@@ -292,7 +290,7 @@ function Japanese30thCelebrationPost() {
           </li>
           <li>
             <figure>
-              <img src={img('booster-box')} alt="The Japanese 30th Celebration booster box, open at the top with two rows of packs showing, and Pikachu on the raised lid" loading="lazy" width={900} height={1051} style={productStyle} />
+              <img src={img('booster-box')} alt="The Japanese 30th Celebration booster box" loading="lazy" width={900} height={1051} style={productStyle} />
               <figcaption>
                 <strong>Booster box</strong>20 packs
               </figcaption>
@@ -302,25 +300,20 @@ function Japanese30thCelebrationPost() {
 
         <h2 id="pikachu-ex">Pikachu ex</h2>
         <p>
-          There are two Pikachu ex in the main set, and each has a Special Art Rare. All four are Lightning-type Basic Pokémon with 190
-          HP.
+          There are two Pikachu ex in the main set, and each has a Special Art Rare:
         </p>
         <ul>
           <li>
-            <strong>Pikachu ex 047/103</strong>, a Double Rare illustrated by 5ban Graphics. Pikachu leaps through confetti in a park.
-            Its first attack, <Ja>ピカピカパレード</Ja>, lets you put any number of Basic Pokémon from your deck onto your Bench. Its
-            second, <Ja>10まんボルト</Ja>, does 200 damage and discards all Energy from Pikachu ex.
+            <strong>Pikachu ex 047/103</strong>, a Double Rare illustrated by 5ban Graphics.
           </li>
           <li>
-            <strong>Pikachu ex 048/103</strong>, a Double Rare illustrated by takuyoa. Pikachu dives forward in a purple-lit city at
-            night. Its first attack, <Ja>ビリビリフィーバー</Ja>, attaches any number of basic Energy from your hand to your Pokémon in
-            any way you like. Its second, <Ja>かみなり</Ja>, does 200 damage and 30 damage to Pikachu ex itself.
+            <strong>Pikachu ex 048/103</strong>, a Double Rare illustrated by takuyoa.
           </li>
         </ul>
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={img('pikachu-ex-047')} alt="Pikachu ex 047/103 by 5ban Graphics: Pikachu leaping with a fist out through confetti and lightning in a park" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('pikachu-ex-047')} alt="Pikachu ex 047/103 Double Rare by 5ban Graphics" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Pikachu ex</strong>047/103 · Double Rare
               </figcaption>
@@ -328,7 +321,7 @@ function Japanese30thCelebrationPost() {
           </li>
           <li>
             <figure>
-              <img src={img('pikachu-ex-048')} alt="Pikachu ex 048/103 by takuyoa: Pikachu diving forward with sparks around it, against purple city lights" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('pikachu-ex-048')} alt="Pikachu ex 048/103 Double Rare by takuyoa" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Pikachu ex</strong>048/103 · Double Rare
               </figcaption>
@@ -336,14 +329,13 @@ function Japanese30thCelebrationPost() {
           </li>
         </ul>
         <p>
-          Both Special Art Rares are illustrated by kantaro and have the same attacks as the Double Rare before them. The official site
-          says the set's Art Rares and Special Art Rares show Pokémon at different times of one day, and these two are a pair: 126/103
-          is a daytime parade, and 127/103 is a night celebration with fireworks.
+          Both Special Art Rares, 126/103 and 127/103, are illustrated by kantaro. The official site says the set's Art Rares and
+          Special Art Rares show Pokémon at different times of one day.
         </p>
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={img('pikachu-ex-126-sar')} alt="Pikachu ex 126/103 Special Art Rare by kantaro: Pikachu running at the front of a crowded daytime parade of Pokémon, with Fuecoco beside it and confetti in the air" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('pikachu-ex-126-sar')} alt="Pikachu ex 126/103 Special Art Rare by kantaro" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Pikachu ex</strong>126/103 · Special Art Rare
               </figcaption>
@@ -351,7 +343,7 @@ function Japanese30thCelebrationPost() {
           </li>
           <li>
             <figure>
-              <img src={img('pikachu-ex-127-sar')} alt="Pikachu ex 127/103 Special Art Rare by kantaro: Pikachu dancing at a night celebration with Eevee and Hisuian Zorua, fireworks above and Umbreon in the corner" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('pikachu-ex-127-sar')} alt="Pikachu ex 127/103 Special Art Rare by kantaro" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Pikachu ex</strong>127/103 · Special Art Rare
               </figcaption>
@@ -362,25 +354,12 @@ function Japanese30thCelebrationPost() {
         <h2 id="futuristic-rare">Futuristic Rare: Mewtwo ex and Mew ex</h2>
         <p>
           Futuristic Rare (FUR) is a new rarity in this set. There are two, Mewtwo ex 134/103 and Mew ex 135/103, and the official site
-          says both illustrations were drawn for the 30th anniversary by graphic artist YOSHIROTTEN. Both show the Pokémon with a
-          glossy, colourful sheen among floating Energy symbols, and the 30th anniversary Pikachu mark on each is in rainbow colours.
+          says both illustrations were drawn for the 30th anniversary by graphic artist YOSHIROTTEN.
         </p>
-        <ul>
-          <li>
-            <strong>Mewtwo ex 134/103.</strong> A Psychic-type Basic Pokémon with 230 HP. Its first attack, <Ja>フォトンバレット</Ja>,
-            does 50 damage to each of your opponent's Pokémon ex. Its second, <Ja>サイキックフォース</Ja>, does 230 damage, and Mewtwo
-            ex cannot attack during your next turn.
-          </li>
-          <li>
-            <strong>Mew ex 135/103.</strong> A Psychic-type Basic Pokémon with 160 HP. Its Ability, <Ja>きおくのらせん</Ja>, lets it
-            use every attack of your Benched Pokémon, as long as it has the Energy for them. Its attack, <Ja>テレポートブレイク</Ja>,
-            does 30 damage, and you may switch Mew ex with one of your Benched Pokémon.
-          </li>
-        </ul>
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={img('mewtwo-ex-fur')} alt="Mewtwo ex 134/103 Futuristic Rare by YOSHIROTTEN: a glossy purple Mewtwo standing among floating Energy symbols" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('mewtwo-ex-fur')} alt="Mewtwo ex 134/103 Futuristic Rare by YOSHIROTTEN" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Mewtwo ex</strong>134/103 · Futuristic Rare
               </figcaption>
@@ -388,7 +367,7 @@ function Japanese30thCelebrationPost() {
           </li>
           <li>
             <figure>
-              <img src={img('mew-ex-fur')} alt="Mew ex 135/103 Futuristic Rare by YOSHIROTTEN: a glossy rainbow Mew floating among Energy symbols on a pale green background" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('mew-ex-fur')} alt="Mew ex 135/103 Futuristic Rare by YOSHIROTTEN" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Mew ex</strong>135/103 · Futuristic Rare
               </figcaption>
@@ -409,7 +388,7 @@ function Japanese30thCelebrationPost() {
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={img('pikachu-017')} alt="Pikachu 017/103 by Ken Sugimori: Pikachu standing in a grassy field with small sparks around it" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('pikachu-017')} alt="Pikachu 017/103 by Ken Sugimori" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Pikachu</strong>017/103 · 01/30 · Ken Sugimori
               </figcaption>
@@ -417,7 +396,7 @@ function Japanese30thCelebrationPost() {
           </li>
           <li>
             <figure>
-              <img src={img('pikachu-030')} alt="Pikachu 030/103 by OKACHEKE: Pikachu peeking out between the wooden posts of a staircase" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('pikachu-030')} alt="Pikachu 030/103 by OKACHEKE" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Pikachu</strong>030/103 · 14/30 · OKACHEKE
               </figcaption>
@@ -428,7 +407,7 @@ function Japanese30thCelebrationPost() {
         <h2 id="classics">30 classic cards</h2>
         <p>
           Cards 136 to 165 bring back 30 cards that the official site says symbolize the game's 30 years, printed again in their
-          original-style frames. They start with Pikachu and Charizard in the original 1996 card frame, both
+          original-style frames. They start with Pikachu and Charizard, both
           illustrated by Mitsuhiro Arita, and end with Magikarp at 165. Darkrai &amp; Cresselia LEGEND is made of two cards, 151 and 152.
         </p>
         <p>
@@ -438,7 +417,7 @@ function Japanese30thCelebrationPost() {
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={img('classic-pikachu-136')} alt="Pikachu 136/103 in the 1996 card frame, by Mitsuhiro Arita: a round Pikachu on a holo starry background" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('classic-pikachu-136')} alt="Pikachu 136/103 classic card by Mitsuhiro Arita" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Pikachu</strong>136/103 · Classic
               </figcaption>
@@ -446,7 +425,7 @@ function Japanese30thCelebrationPost() {
           </li>
           <li>
             <figure>
-              <img src={img('classic-charizard-137')} alt="Charizard 137/103 in the 1996 card frame, by Mitsuhiro Arita: Charizard breathing fire on a red holo background" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('classic-charizard-137')} alt="Charizard 137/103 classic card by Mitsuhiro Arita" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Charizard</strong>137/103 · Classic
               </figcaption>
@@ -523,17 +502,13 @@ function Japanese30thCelebrationPost() {
             <strong>
               30th CELEBRATION FUTURISTIC BOX, September 16.
             </strong>{' '}
-            A set of playing accessories in a design by YOSHIROTTEN, with two Pikachu ex promos. It is sold only through Pokémon Center
-            Online, and the official page says Pokémon Centers and Pokémon Stores may carry it later.
+            A set of playing accessories in a design by YOSHIROTTEN, with two Pikachu ex promos.
           </li>
           <li>
             <strong>
               Premium Deck Set Espeon &amp; Umbreon (<Ja>プレミアムデッキセット エーフィ・ブラッキー</Ja>), September 16.
             </strong>{' '}
-            Two ready-to-play 60-card decks, one built around Espeon ex and one around Umbreon ex, with full-illustration Espeon ex and
-            Umbreon ex cards in them. It also has 2 sheets of damage counters and markers, an Espeon coin and an Umbreon coin, a paper
-            playmat, a sliding tin double deck case and two guides. The official page notes that some cards are reprints from earlier
-            series.
+            Two ready-to-play 60-card decks, one built around Espeon ex and one around Umbreon ex.
           </li>
           <li>
             <strong>
@@ -545,14 +520,13 @@ function Japanese30thCelebrationPost() {
           </li>
         </ul>
         <p>
-          The official FUTURISTIC BOX contents are: two Pikachu ex promos (one of each), 2 Pokémon coins, 12 metal damage-counter dice,
-          a metal Poison marker and a metal Burn marker, 64 deck sleeves, a flip deck case, a display frame, a half-size rubber playmat, a flip
-          damage-counter case and a flip playmat case. No booster packs are listed.
+          The FUTURISTIC BOX holds the two Pikachu ex promos with sleeves, a deck case, a playmat, a display frame, coins and dice. The
+          official contents list has no booster packs.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 728 }}>
           <img
             src={img('futuristic-box-contents')}
-            alt="Everything in the 30th CELEBRATION FUTURISTIC BOX laid out: the box, the two Pikachu ex promos, a display frame, a playmat and its case, sleeves, a deck case, damage-counter dice, markers and coins, all in a rainbow Poké Ball design"
+            alt="The 30th CELEBRATION FUTURISTIC BOX and its contents, from the official product page"
             loading="lazy"
             width={1200}
             height={753}
@@ -562,12 +536,12 @@ function Japanese30thCelebrationPost() {
         </figure>
         <p>
           The two promos are Pikachu ex 131/M-P and 132/M-P. The official page calls them Futuristic Rare style, and like Mewtwo ex and
-          Mew ex in the set they are illustrated by YOSHIROTTEN. They have the same attacks as Pikachu ex 047/103 and 048/103.
+          Mew ex in the set they are illustrated by YOSHIROTTEN.
         </p>
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={img('futuristic-box-pikachu-ex-131')} alt="Pikachu ex 131/M-P promo by YOSHIROTTEN: a glossy rainbow Pikachu waving among floating Energy symbols on a pale background" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('futuristic-box-pikachu-ex-131')} alt="Pikachu ex 131/M-P promo by YOSHIROTTEN" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Pikachu ex</strong>131/M-P · Promo
               </figcaption>
@@ -575,7 +549,7 @@ function Japanese30thCelebrationPost() {
           </li>
           <li>
             <figure>
-              <img src={img('futuristic-box-pikachu-ex-132')} alt="Pikachu ex 132/M-P promo by YOSHIROTTEN: a glossy pink and purple Pikachu among floating Energy symbols on a dark purple background" loading="lazy" width={788} height={1100} style={cardStyle} />
+              <img src={img('futuristic-box-pikachu-ex-132')} alt="Pikachu ex 132/M-P promo by YOSHIROTTEN" loading="lazy" width={788} height={1100} style={cardStyle} />
               <figcaption>
                 <strong>Pikachu ex</strong>132/M-P · Promo
               </figcaption>
@@ -585,7 +559,7 @@ function Japanese30thCelebrationPost() {
         <ul className="card-grid cols-2">
           <li>
             <figure>
-              <img src={img('premium-deck-set')} alt="The 30th CELEBRATION Premium Deck Set Espeon and Umbreon box, with the Espeon ex and Umbreon ex cards showing in the window" loading="lazy" width={600} height={861} style={productStyle} />
+              <img src={img('premium-deck-set')} alt="The 30th CELEBRATION Premium Deck Set Espeon and Umbreon" loading="lazy" width={600} height={861} style={productStyle} />
               <figcaption>
                 <strong>Premium Deck Set</strong>Espeon &amp; Umbreon
               </figcaption>
@@ -593,7 +567,7 @@ function Japanese30thCelebrationPost() {
           </li>
           <li>
             <figure>
-              <img src={img('card-set')} alt="The 30th CELEBRATION Card Set for Bulbasaur, Charmander and Squirtle, with the three holo cards in the window" loading="lazy" width={900} height={648} style={productStyle} />
+              <img src={img('card-set')} alt="The 30th CELEBRATION Card Set, Bulbasaur, Charmander and Squirtle version" loading="lazy" width={900} height={648} style={productStyle} />
               <figcaption>
                 <strong>Card Set</strong>Bulbasaur, Charmander &amp; Squirtle version
               </figcaption>
@@ -608,8 +582,7 @@ function Japanese30thCelebrationPost() {
         </p>
         <p>
           The English 30th Celebration launched the same day too, as part of Pokémon&rsquo;s worldwide simultaneous release. It is
-          built differently from the Japanese set. Pokémon lists it at over 150 cards, and an
-          English pack holds five foil cards plus a foil basic Energy, where a Japanese pack holds six holo cards.
+          built differently from the Japanese set, so the card numbers do not line up.
         </p>
 
         <h2 id="faq">FAQ</h2>
@@ -625,9 +598,17 @@ function Japanese30thCelebrationPost() {
         <h2 id="our-take">Our take</h2>
         <p>
           Every pack is all holo and has a special Pikachu in it, so no pack feels empty. The chase is clear: the two YOSHIROTTEN
-          Futuristic Rares and the kantaro Pikachu ex pair, with the 1996-frame Charizard close behind. For the set that came next
+          Futuristic Rares and the kantaro Pikachu ex pair, with the classic Charizard close behind. Which one would you pull first? Want to hear about the
+          next Japanese set? <a href="#release-alerts">Get email alerts for new releases</a>. For the set that came next
           in Japan, see our <Link to="/blog/aura-seeker-release-news">Aura Seeker release news</Link>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon releases like this one."
+          source="blog-japanese-30th-celebration"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

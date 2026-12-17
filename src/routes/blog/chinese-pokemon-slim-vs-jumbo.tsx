@@ -329,7 +329,7 @@ function SlimVsJumboPost() {
             </tbody>
           </table>
         </div>
-        <p className="table-note">Averages from the official print shares, not guarantees. Individual boxes vary.</p>
+        <p className="table-note">Averages from the official print shares. Individual boxes vary.</p>
         <p>
           A jumbo box has fewer packs but more cards: {jumboBoxCards} against {slimBoxCards}, and more than twice the holos. A slim box
           gives you {SLIM.perBox} packs to open against {JUMBO.perBox}.
@@ -343,9 +343,9 @@ function SlimVsJumboPost() {
           sizes, except {tg.name}, which has a single 10-card pack. So do three of the four Collect 151 releases.
         </p>
         <p>
-          The upcoming Mega Evolution set, CM1C, keeps the same two sizes when it lands on January 15, 2027: a 5-card pack with 1 holo
+          The upcoming Mega Evolution set, Chinese Ascended Heroes (CM1C), keeps the same two sizes when it lands on January 15, 2027: a 5-card pack with 1 holo
           and a 20-card pack with 6 holos, with the same 0.73% and 1.00% top-group shares. Our{' '}
-          <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">CM1C release news</Link> has its full odds.
+          <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">Chinese Ascended Heroes release news</Link> has its full odds.
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-sets" tabIndex={0}>
           <table className="data-table">

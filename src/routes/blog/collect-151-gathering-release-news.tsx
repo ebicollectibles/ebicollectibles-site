@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { BuyStrip } from '~/components/blog/BlogShop'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -192,7 +193,7 @@ function Collect151GatheringReleasePost() {
         <aside className="fact-box" aria-label="Collect 151: Gathering key facts">
           <img
             src={PACK}
-            alt="Collect 151: Gathering booster pack with Pikachu, Vulpix and Cubone on the front"
+            alt="Collect 151: Gathering booster pack"
             loading="lazy"
             width={405}
             height={760}
@@ -240,7 +241,8 @@ function Collect151GatheringReleasePost() {
           of Poké Ball and Master Ball pattern holos turn up more often.
         </p>
         <p>
-          Gathering is the fourth release. Its pack shows a group of Pikachu, with Vulpix and Cubone.
+          Gathering is the fourth release. Pokémon China says the Vulpix, Pikachu and Cubone on its pack hint at the boosted Fire,
+          Lightning and Fighting pattern holos.
         </p>
 
         <h2 id="own-cards">Gathering's own cards</h2>
@@ -331,10 +333,18 @@ function Collect151GatheringReleasePost() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          Gathering finishes the set. Open it for the Zapdos ex Special Art Rare, the sunny crowd-of-Pikachu Art Rare and Fire,
+          Gathering finishes the set. Open it for the Zapdos ex Special Art Rare, the last Pikachu Art Rare and Fire,
           Lightning and Fighting pattern holos. With Gathering out, all four Pikachu Art Rares and all three Special Art Rares are in
-          circulation, so a full Collect 151 master set is finally possible.
+          circulation, so a full Collect 151 master set is finally possible. How close is yours? Want to hear about the next release?{' '}
+          <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-collect-151-gathering"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

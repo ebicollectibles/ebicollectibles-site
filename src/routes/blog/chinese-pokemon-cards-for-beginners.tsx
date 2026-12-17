@@ -219,8 +219,8 @@ function BeginnersGuidePost() {
         <p>Three things set them apart from English cards:</p>
         <ul>
           <li>
-            <strong>Different products.</strong> Main expansions come in slim and jumbo packs, and there is a collector line, the Gem
-            Packs, that has no English version at all.
+            <strong>Different products.</strong> Main expansions come in slim and jumbo packs, and there is a Chinese Exclusive collector line, the Gem
+            Packs, only released in China.
           </li>
           <li>
             <strong>Chinese Exclusives.</strong> Some cards carry art printed only in Simplified Chinese. They are the cards Chinese
@@ -301,12 +301,12 @@ function BeginnersGuidePost() {
         </div>
         <p className="table-note">
           Pack contents and odds from Pokémon China&rsquo;s product pages and odds charts. Box sizes are the boxes we sell: Gem Pack Vol. 3
-          to Vol. {volNo(LATEST.code)} hold 18 packs (Vols. 1 and 2 hold 15). Averages, not promises: cards are packed at random.
+          to Vol. {volNo(LATEST.code)} hold 18 packs (Vols. 1 and 2 hold 15). These are averages, and cards are packed at random.
         </p>
         <ul className="card-grid cols-3">
           <li>
             <figure>
-              <img src={pack('gem-vol-4')} alt="Gem Pack Vol. 4 booster pack with Ponyta on the front" loading="lazy" width={418} height={760} style={{ aspectRatio: '418/760', background: 'none', boxShadow: 'none' }} />
+              <img src={pack('gem-vol-4')} alt="Gem Pack Vol. 4 booster pack" loading="lazy" width={418} height={760} style={{ aspectRatio: '418/760', background: 'none', boxShadow: 'none' }} />
               <figcaption>
                 <strong>Gem Pack</strong>4 cards, all holo
               </figcaption>
@@ -426,7 +426,7 @@ function BeginnersGuidePost() {
         <ul>
           <li>
             <strong>Want Pokémon ex and Special Art Rares.</strong> The big chase cards of the Scarlet &amp; Violet era are in the main
-            expansions, not the Gem Packs.
+            expansions.
           </li>
           <li>
             <strong>Want to play.</strong> Main expansion cards are the playable set in mainland China.
@@ -552,8 +552,8 @@ function BeginnersGuidePost() {
             <Zh>宝可梦</Zh>.
           </li>
           <li>
-            <strong>Expecting a full art in every Gem Pack box.</strong> The guarantee is one Rare or better per pack, not a full art
-            per box.
+            <strong>Expecting a full art in every Gem Pack box.</strong> The guarantee is one Rare or better per pack. A full art
+            per box is never promised.
           </li>
           <li>
             <strong>Buying a Gem Pack box to build a deck.</strong> Gem Packs are a collector line. For a deck, open a jumbo box.

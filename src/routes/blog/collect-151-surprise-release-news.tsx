@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { BuyStrip } from '~/components/blog/BlogShop'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -194,7 +195,7 @@ function Collect151SurpriseReleasePost() {
         <aside className="fact-box" aria-label="Collect 151: Surprise key facts">
           <img
             src={PACK}
-            alt="Collect 151: Surprise booster pack with Gengar and Pikachu on the front"
+            alt="Collect 151: Surprise booster pack"
             loading="lazy"
             width={405}
             height={760}
@@ -242,12 +243,13 @@ function Collect151SurpriseReleasePost() {
           of Poké Ball and Master Ball pattern holos turn up more often.
         </p>
         <p>
-          Surprise is the third release. Its pack shows Pikachu with Gengar, Gastly, Ekans and Parasect.
+          Surprise is the third release. Pokémon China says its pack shows Pikachu with Gengar, Gastly, Ekans and Parasect, a hint at
+          the boosted Grass, Psychic and Darkness pattern holos.
         </p>
 
         <h2 id="own-cards">Surprise's own cards</h2>
         <p>
-          Surprise has more cards of its own than any other release. Pikachu 172/151 is an Art Rare by Oswaldo KATO. Pokémon China describes it as Gengar hiding behind the trees while Pikachu looks around, with Parasect in the distance and Ekans close by, all under a full moon. Surprise also has two of the set's three Special Art Rares: Mew ex 191/151 by USGMEN and Alakazam ex 189/151 by Shinya Komatsu. Mew ex 191 shows Mew curled up in a bubble, which is why collectors call it the Bubble Mew.
+          Surprise has more cards of its own than any other release. Pikachu 172/151 is an Art Rare by Oswaldo KATO. Pokémon China describes it as Gengar hiding behind the trees while Pikachu looks around, with Parasect in the distance and Ekans close by, all under a full moon. Surprise also has two of the set's three Special Art Rares: Mew ex 191/151 by USGMEN and Alakazam ex 189/151 by Shinya Komatsu. Collectors call Mew ex 191 the Bubble Mew.
         </p>
         <Grid cards={OWN} cols={3} />
         <p>
@@ -277,7 +279,7 @@ function Collect151SurpriseReleasePost() {
             <strong>Collect 151 ex coin sets: Surprise (<Zh>收集啦151硬币套装ex 惊</Zh>):</strong> 12 versions, one for each Pokémon ex. Each has a holo of its Pokémon ex (1 in 100 is a special illustration version instead), a coin, three 5-card Surprise packs and one 20-card Surprise pack.
           </li>
           <li>
-            <strong>2025 Pokémon Mid-Autumn gift box (<Zh>2025宝可梦中秋礼盒</Zh>):</strong> Released September 12, 2025, with one 20-card Surprise pack, a 15.8 cm bone china plate of Pikachu, Clefairy, Squirtle, Rowlet and Jigglypuff under a full moon (with a stand), and a picture-frame lamp.
+            <strong>2025 Pokémon Mid-Autumn gift box (<Zh>2025宝可梦中秋礼盒</Zh>):</strong> One 20-card Surprise pack, a 15.8 cm bone china plate of Pikachu, Clefairy, Squirtle, Rowlet and Jigglypuff under a full moon (with a stand), and a picture-frame lamp.
           </li>
         </ul>
         <p>
@@ -341,9 +343,17 @@ function Collect151SurpriseReleasePost() {
         <h2 id="our-take">Our take</h2>
         <p>
           Surprise is the release to open for Collect 151's top chase. The Mew ex and Alakazam ex Special Art Rares live only here, the
-          Gengar Pikachu is the moodiest of the four Art Rares, and the gold Mew ex and Charizard ex Super Rare are in the mix like
-          every release. Grass, Psychic and Darkness pattern holo collectors get the boosted types too.
+          Pikachu and Gengar hide-and-seek Art Rare is here too, and the gold Mew ex and Charizard ex Super Rare are in the mix like
+          every release. Grass, Psychic and Darkness pattern holo collectors get the boosted types too. Are you chasing the Bubble Mew or
+          the Alakazam? Want to hear about the next release? <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-collect-151-surprise"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

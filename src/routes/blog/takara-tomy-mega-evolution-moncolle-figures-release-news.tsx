@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh } from '~/components/blog/Zh'
 import * as React from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -109,9 +110,7 @@ const SPECS = [
   { k: 'Height', v: 'About 3.7 to 7.5 cm; Mega Rayquaza about 10 cm' },
   { k: 'Material', v: 'Plastic (PVC)' },
   { k: 'Recommended age', v: '4 years and up' },
-  { k: 'Made in', v: 'Vietnam' },
   { k: 'Sold through', v: 'Takara Tomy China’s official Tmall flagship store' },
-  { k: 'Item numbers', v: 'The last six digits of the Japanese JAN barcode' },
 ]
 
 const FAQ = [
@@ -133,7 +132,7 @@ const FAQ = [
   },
   {
     q: 'Are the Chinese and Japanese Mega Moncolle the same figures?',
-    a: 'By the official listings, yes. Each Chinese item number matches the last six digits of the Japanese JAN barcode, both sides list the figures as made in Vietnam for ages 4 and up, and the box photos on Takara Tomy China’s own pages show the Japanese モンコレ boxes. The difference is where they are sold: Takara Tomy China sells through its Tmall flagship store.',
+    a: 'By the official listings, yes. The Chinese item numbers match the Japanese ones, and the box photos on Takara Tomy China’s own pages show the Japanese モンコレ boxes. The difference is where they are sold: Takara Tomy China sells through its Tmall flagship store.',
   },
   {
     q: 'Which Mega Moncolle are Tmall exclusives?',
@@ -145,11 +144,11 @@ const FAQ = [
   },
   {
     q: 'Is there a Mega Dragonite Moncolle?',
-    a: 'Yes, in Japan. Pokémon Center Online lists Moncolle Mega Dragonite (モンコレ メガカイリュー), about 7 cm, released July 25, 2026. Takara Tomy China’s site does not list it. Mega Dragonite ex is also the face of the Chinese CM1C card set out January 15, 2027.',
+    a: 'Yes, in Japan. Pokémon Center Online lists Moncolle Mega Dragonite (モンコレ メガカイリュー), about 7 cm, released July 25, 2026. Takara Tomy China’s site does not list it. Mega Dragonite ex is also the face of the Chinese Ascended Heroes (CM1C) card set, out January 15, 2027.',
   },
   {
     q: 'Is there a Mega Mawile Moncolle?',
-    a: 'Yes. Mega Mawile (超级大嘴娃, item 990765) is about 5 cm and is on Takara Tomy China’s list. It pairs well with the Chinese Exclusive Mega Mawile ex Special Art Rare in the CM1C card set.',
+    a: 'Yes. Mega Mawile (超级大嘴娃, item 990765) is about 5 cm and is on Takara Tomy China’s list. It pairs well with the Chinese Exclusive Mega Mawile ex Special Art Rare in Chinese Ascended Heroes (CM1C).',
   },
   {
     q: 'What is 梦可垒?',
@@ -157,7 +156,7 @@ const FAQ = [
   },
   {
     q: 'How do I find a specific figure from outside China?',
-    a: 'Search the six-digit item number, such as 933144 for Mega Rayquaza, or the full JAN code, 4904810 followed by that number (4904810933144). The same code finds the figure in Chinese and Japanese listings.',
+    a: 'Search the six-digit item number, such as 933144 for Mega Rayquaza, or the Chinese name, such as 超级裂空座.',
   },
 ]
 
@@ -255,7 +254,7 @@ function MegaMoncollePost() {
         <p>
           Takara Tomy China's official site lists 17 Mega figures. Fifteen come from the Mega Evolution line, which Takara Tomy
           sells in Japan as <Ja>メガシンカ モンコレ</Ja>. Two more, MS-51 Mega Charizard X and MS-07 Mega Garchomp, sit in the
-          regular numbered MS line. Every one has its own item number, and that number is the key to finding it anywhere.
+          regular numbered MS line. Every one has its own item number.
         </p>
 
         <aside className="fact-box" aria-label="Mega Evolution Moncolle key facts">
@@ -296,7 +295,7 @@ function MegaMoncollePost() {
         <p>
           Takara Tomy's own page for the line explains the mechanic in one breath: Mega Evolution is a further evolution past the
           limit of evolution, open only to some Pokémon, that releases hidden power for a while and lifts the Pokémon above its
-          normal form. Mega Mawile, Mega Gengar, Mega Lucario and Mega Charizard X all have Moncolle figures and cards in CM1C,
+          normal form. Mega Mawile, Mega Gengar, Mega Lucario and Mega Charizard X all have Moncolle figures and cards in Chinese Ascended Heroes,
           so a shelf of figures next to a binder of cards is an easy display to build.
         </p>
 
@@ -343,7 +342,7 @@ function MegaMoncollePost() {
           </table>
         </div>
         <p className="table-note">
-          Japan release dates are the dates Pokémon Center Online lists for the same barcode. Mega Rayquaza's height is Japan's
+          Japan release dates are the dates Pokémon Center Online lists for the same figure. Mega Rayquaza's height is Japan's
           figure, since Takara Tomy China gives none. Japan lists Mega Charizard Y at about 7.5 cm and Mega Venusaur at about 5
           cm, and its MS figures at about 3 to 4 cm. Takara Tomy China gives no release dates.
         </p>
@@ -379,16 +378,16 @@ function MegaMoncollePost() {
         <ul>
           <li>
             <strong>Mega Charizard X and Mega Charizard Y.</strong> China has both forms. Mega Charizard Y (<Zh>超级喷火龙Y</Zh>,
-            933120) is a 6 cm figure in the Mega Evolution line, wings spread. Mega Charizard X (<Zh>超级喷火龙X</Zh>, 912088) is
-            MS-51 from the regular MS line, black and blue with its blue flames, at 4.5 cm.
+            933120) is a 6 cm figure in the Mega Evolution line. Mega Charizard X (<Zh>超级喷火龙X</Zh>, 912088) is
+            MS-51 from the regular MS line, at 4.5 cm.
           </li>
           <li>
-            <strong>Mega Mewtwo X and Mega Mewtwo Y.</strong> Both forms again: the muscular X (955696, 6.8 cm), a Tmall exclusive
-            in China, and the slimmer Y (955665, 7.5 cm), one of the tallest standard figures in the line.
+            <strong>Mega Mewtwo X and Mega Mewtwo Y.</strong> Both forms again: X (955696, 6.8 cm), a Tmall exclusive
+            in China, and Y (955665, 7.5 cm), one of the tallest standard figures in the line.
           </li>
           <li>
-            <strong>Mega Rayquaza.</strong> The centerpiece (<Zh>超级裂空座</Zh>, 933144). It stands about 10 cm, coiled with its
-            yellow streamers, and comes in a bigger box than the rest, 170 × 190 × 80 mm.
+            <strong>Mega Rayquaza.</strong> The centerpiece (<Zh>超级裂空座</Zh>, 933144). It stands about 10 cm and comes in a
+            bigger box than the rest.
           </li>
         </ul>
         <p>
@@ -404,17 +403,15 @@ function MegaMoncollePost() {
           figures are numbered in the MS line; Takara Tomy China also lists ML figures, which come in bigger boxes.
         </p>
         <p>
-          The Mega Evolution figures get their own box. Takara Tomy China's photos show a black carbon-check box with a rainbow
-          Mega Evolution arc behind the figure, the Pokémon's Japanese name and category in a yellow label, the age mark{' '}
-          <Ja>対象年齢 4才以上</Ja>, and the line <Ja>超ハイクオリティのポケモンフィギュア!</Ja>, “a super high-quality Pokémon
-          figure!”
+          The Mega Evolution figures get their own box, printed with the line{' '}
+          <Ja>超ハイクオリティのポケモンフィギュア!</Ja>, “a super high-quality Pokémon figure!”
         </p>
         <ul className="card-grid cols-2">
           <li>
             <figure>
               <img
                 src={img('box-gengar')}
-                alt="The Moncolle Mega Gengar box: a black carbon-check box with a rainbow arc, the Mega Gengar figure pictured and Japanese text"
+                alt="The Moncolle Mega Gengar box, from Takara Tomy China's product photo"
                 loading="lazy"
                 width={800}
                 height={800}
@@ -429,14 +426,14 @@ function MegaMoncollePost() {
             <figure>
               <img
                 src={img('mawile-scene')}
-                alt="A Moncolle Mega Mawile figure on a desk in front of two Mega Mawile boxes"
+                alt="A Moncolle Mega Mawile figure with its box, from Takara Tomy China's product photo"
                 loading="lazy"
                 width={800}
                 height={800}
                 style={{ aspectRatio: '1 / 1', objectFit: 'cover' }}
               />
               <figcaption>
-                <strong>Mega Mawile out of the box</strong>About 5 cm, with its two huge jaws
+                <strong>Mega Mawile</strong>About 5 cm
               </figcaption>
             </figure>
           </li>
@@ -445,13 +442,12 @@ function MegaMoncollePost() {
         <h2 id="size">How big are they?</h2>
         <p>
           Small enough to line up on a shelf, big enough to show the detail. By Takara Tomy China's captions, most Mega figures
-          stand 5 to 7.5 cm (2 to 3 inches). Mega Gengar is the smallest at about 3.7 cm, because it is short and wide rather than
-          tall. The two MS figures are about 4.5 cm. Mega Rayquaza is about 10 cm, coiled up with its long yellow streamers.
+          stand 5 to 7.5 cm (2 to 3 inches). Mega Gengar is the smallest at about 3.7 cm.
+          The two MS figures are about 4.5 cm. Mega Rayquaza is about 10 cm.
         </p>
         <p>
-          Takara Tomy China lists most Mega boxes at 80 × 120 × 75 mm, and Mega Gyarados's height is measured standing on its white water base,
-          which comes with it. Takara Tomy China lists every figure as plastic for ages 4 and up, made in Vietnam; Japan gives the
-          material as PVC.
+          Mega Gyarados's height is measured on its base, which comes with it. Takara Tomy China lists every figure as plastic, for
+          ages 4 and up.
         </p>
 
         <h2 id="china-japan">China or Japan: how to tell them apart</h2>
@@ -460,13 +456,7 @@ function MegaMoncollePost() {
         </p>
         <ul>
           <li>
-            <strong>The item number is the barcode.</strong> Each Chinese item number is the last six digits of the Japanese JAN
-            code. Mega Rayquaza is 933144 in China and 4904810933144 in Japan; Mega Garchomp is 096382 and 4904810096382. All 17
-            match.
-          </li>
-          <li>
-            <strong>Same factory country.</strong> Takara Tomy China and Pokémon Center Online both list the figures as made in
-            Vietnam.
+            <strong>Same item numbers.</strong> Each Chinese item number matches the Japanese one. All 17 match.
           </li>
           <li>
             <strong>Same box.</strong> The box photos on Takara Tomy China's own product pages show the Japanese{' '}
@@ -483,13 +473,13 @@ function MegaMoncollePost() {
 
         <h2 id="tmall">The three Tmall exclusives</h2>
         <p>
-          Takara Tomy China marks three Mega figures with a red <Zh>天猫限定贩卖品</Zh> badge on their product photos: sold only on
+          Takara Tomy China marks three Mega figures with a <Zh>天猫限定贩卖品</Zh> badge on their product photos: sold only on
           Tmall. They are Mega Lucario (955672), Mega Gyarados (955689) and Mega Mewtwo X (955696).
         </p>
         <figure style={{ margin: '24px auto 30px', maxWidth: 420 }}>
           <img
             src={img('tmall-lucario')}
-            alt="Takara Tomy China's product photo for Moncolle Mega Lucario with the red Tmall exclusive badge and a Chinese caption giving its height as about 6.5 cm"
+            alt="Takara Tomy China's product photo for Moncolle Mega Lucario, with its Tmall exclusive badge"
             loading="lazy"
             width={800}
             height={800}
@@ -504,7 +494,7 @@ function MegaMoncollePost() {
         <p>
           Japan's Mega Moncolle line is bigger than China's. These Mega figures are on Takara Tomy Japan's lineup or Pokémon
           Center Online, but not on Takara Tomy China's site as of December 10, 2026. The biggest news for card collectors is Mega
-          Dragonite, the same Pokémon that fronts CM1C.
+          Dragonite, the same Pokémon that fronts Chinese Ascended Heroes.
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-japan" tabIndex={0}>
           <table className="data-table">
@@ -515,19 +505,17 @@ function MegaMoncollePost() {
               <tr>
                 <th scope="col">Figure</th>
                 <th scope="col">Japanese name</th>
-                <th scope="col">JAN</th>
                 <th scope="col">Height</th>
                 <th scope="col">Japan release</th>
               </tr>
             </thead>
             <tbody>
               {JAPAN_ONLY.map((f) => (
-                <tr key={f.jan}>
+                <tr key={f.slug}>
                   <th scope="row">{f.en}</th>
                   <td>
                     <Ja>{f.ja}</Ja>
                   </td>
-                  <td>{f.jan}</td>
                   <td>{f.height}</td>
                   <td>{f.jp}</td>
                 </tr>
@@ -550,7 +538,7 @@ function MegaMoncollePost() {
         </ul>
         <p>
           Yellow Mega Lucario is the Mega Evolution of Roy's yellow Lucario, as Pokémon Center Online describes it. The newer
-          Mega Charizard X is a separate figure from MS-51: about 6 cm, in the Mega Evolution box, with its own barcode.
+          Mega Charizard X is a separate figure from MS-51: about 6 cm, in the Mega Evolution box.
         </p>
 
         <h2 id="where-sold">Where they are sold</h2>
@@ -563,7 +551,6 @@ function MegaMoncollePost() {
         <ul>
           <li>
             <strong>Search the item number.</strong> 933144 finds Mega Rayquaza, 933120 Mega Charizard Y, 955696 Mega Mewtwo X.
-            Add 4904810 in front for the full barcode.
           </li>
           <li>
             <strong>Search the Chinese name.</strong> <Zh>超级喷火龙Y</Zh>, <Zh>超级裂空座</Zh> or <Zh>梦可垒 超级</Zh> find the
@@ -587,7 +574,7 @@ function MegaMoncollePost() {
           12 Pokémon. Pokémon China's{' '}
           <Link to="/blog/pikachu-30th-plush-keychain-release-news">30 Pikachu plush keychains</Link> and the{' '}
           <Link to="/blog/pokemon-30th-shanghai-gold-pikachu-cards-news">Shanghai 30th celebration</Link> round out the year. For
-          the cards, the <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">CM1C release news</Link> covers Mega Dragonite
+          the cards, the <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">Chinese Ascended Heroes release news</Link> covers Mega Dragonite
           ex, Mega Charizard X ex, Mega Gengar ex and the Chinese Exclusive Mega Mawile ex.
         </p>
 
@@ -603,11 +590,18 @@ function MegaMoncollePost() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          Mega Rayquaza is the one to own: about 10 cm against 5 to 7.5 cm for most of the line, with streamers that make it look
-          like it is moving. After that, buy in pairs. Mega Charizard X with Mega Charizard Y and Mega Mewtwo X with Mega Mewtwo Y look
-          better together than apart. And with CM1C on the way, Mega Mawile next to its Chinese Exclusive Special Art Rare is a
-          small display with a story behind it.
+          Mega Rayquaza is the one to own: about 10 cm against 5 to 7.5 cm for most of the line. After that, buy in pairs. Mega Charizard X with Mega Charizard Y and Mega Mewtwo X with Mega Mewtwo Y look
+          better together than apart. And with Chinese Ascended Heroes on the way, Mega Mawile next to its Chinese Exclusive Special Art Rare
+          is a small display with a story behind it. Which Mega would you start with? Want to hear about the next release?{' '}
+          <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon releases like this one."
+          source="blog-takara-tomy-mega-evolution-moncolle-figures"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )
