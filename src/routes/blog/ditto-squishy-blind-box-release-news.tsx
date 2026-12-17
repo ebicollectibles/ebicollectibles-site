@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { BuyStrip } from '~/components/blog/BlogShop'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -15,11 +16,11 @@ const img = (name: string) => `${SITE_URL}/assets/blog/ditto-squishy-${name}-v1.
 // The five styles, with the names HOLLY BOX prints on its own product photos.
 // Ordered with the classic Ditto smile first.
 const STYLES = [
-  { slug: 'hips', name: 'Hands on Hips', zh: '叉腰款', look: 'The classic Ditto smile, hands on its hips' },
-  { slug: 'angry', name: 'Angry', zh: '生气款', look: 'Both arms up, a flat frown' },
-  { slug: 'chew', name: 'Chew Chew', zh: '嚼嚼嚼款', look: 'A wobbly, chewing mouth' },
-  { slug: 'snicker', name: 'Giggling', zh: '偷笑款', look: 'Hands over a wide pink grin' },
-  { slug: 'sob', name: 'Boo-Hoo', zh: '呜呜呜款', look: 'Eyes squeezed shut, a pink pout' },
+  { slug: 'hips', name: 'Hands on Hips', zh: '叉腰款' },
+  { slug: 'angry', name: 'Angry', zh: '生气款' },
+  { slug: 'chew', name: 'Chew Chew', zh: '嚼嚼嚼款' },
+  { slug: 'snicker', name: 'Giggling', zh: '偷笑款' },
+  { slug: 'sob', name: 'Boo-Hoo', zh: '呜呜呜款' },
 ]
 
 const TOC = [
@@ -48,7 +49,7 @@ const FAQ = [
   },
   {
     q: 'How many Ditto squishies are there?',
-    a: 'Five: Hands on Hips (叉腰款), Angry (生气款), Chew Chew (嚼嚼嚼款), Giggling (偷笑款) and Boo-Hoo (呜呜呜款). Each has its own face and pose.',
+    a: 'Five: Hands on Hips (叉腰款), Angry (生气款), Chew Chew (嚼嚼嚼款), Giggling (偷笑款) and Boo-Hoo (呜呜呜款). Each has its own face.',
   },
   {
     q: 'Is there a secret or hidden Ditto?',
@@ -64,11 +65,11 @@ const FAQ = [
   },
   {
     q: 'Does the face change when you squeeze it?',
-    a: 'No. Each Ditto has its own embroidered face, so the five styles are five different moods. You can squish it as much as you like and it goes back to shape.',
+    a: 'No. Each of the five styles has its own face, so the five are five different moods.',
   },
   {
     q: 'Is the HOLLY BOX Ditto squishy official?',
-    a: 'Yes. It is sold by HOLLY BOX’s official store in China, and the box and product images carry the Pokémon logo, the 30th anniversary logo and the Pokémon copyright line. Each Ditto also has a sewn-in Pokémon tag.',
+    a: 'Yes. It is sold by HOLLY BOX’s official store in China, and it carries the Pokémon logo and the 30th anniversary branding.',
   },
   {
     q: 'Is this the same as Funism’s Happy Ditto?',
@@ -147,7 +148,7 @@ function DittoSquishyReleasePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Five squishy plush Ditto, each pulling a different face, from Angry Ditto with its arms in the air to Chew Chew Ditto mid-bite. HOLLY BOX sells them as a Pokémon 30th anniversary blind box, one random Ditto to a box."
+        lede="Ditto, the Pokémon that can turn into anything, is now a squeeze toy. HOLLY BOX’s Ditto squishy blind box has five plush Ditto, from Angry to Boo-Hoo, each with its own face, and every box holds one at random. It carries the Pokémon 30th anniversary branding."
         cta={{
           heading: 'Looking for Ditto blind boxes?',
           body: 'This HOLLY BOX line is not in our shop. Funism’s Happy Ditto is, along with our other blind boxes.',
@@ -165,13 +166,12 @@ function DittoSquishyReleasePost() {
           sized to sit on a desk (<Zh>摆件</Zh>). It is on sale now at HOLLY BOX’s official store in China.
         </p>
         <p>
-          There are five styles. All of them are the same lavender blob, but each one has its own embroidered face and its own pose,
-          so you are really collecting Ditto’s moods. The box, the product photos and the sewn-in tag all carry the Pokémon logo, and
-          the promotion carries the Pokémon 30th anniversary “Since 1996” logo too.
+          There are five styles, each with its own name and its own face, so you are really collecting Ditto’s moods. The line carries
+          the Pokémon 30th anniversary branding.
         </p>
 
         <aside className="fact-box" aria-label="Ditto squishy key facts">
-          <img src={img('group')} alt="All five HOLLY BOX Ditto squishy plush styles together on a stack of boxes" loading="lazy" width={800} height={800} />
+          <img src={img('group')} alt="All five HOLLY BOX Ditto squishy plush styles, from HOLLY BOX’s official photo" loading="lazy" width={800} height={800} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>
@@ -211,8 +211,9 @@ function DittoSquishyReleasePost() {
         <h2 id="styles">All 5 Ditto squishies</h2>
         <p>
           HOLLY BOX names each style on its own product photos. In English they are {STYLES.slice(0, -1).map((s) => s.name).join(', ')} and{' '}
-          {STYLES[STYLES.length - 1].name}. Hands on Hips is the one with Ditto’s classic dot eyes and long smile, the face most people
-          picture. Angry is the easiest to spot on a shelf, since it is the only one with both arms in the air.
+          {STYLES[STYLES.length - 1].name}. Which one is yours? If you have a friend who loves Ditto,
+          send them this post and see which one they pick. Want to hear about the next release like this?{' '}
+          <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
         <ul className="card-grid cols-3">
           {STYLES.map((s) => (
@@ -223,7 +224,6 @@ function DittoSquishyReleasePost() {
                   <strong>
                     {s.name} <Zh>{s.zh}</Zh>
                   </strong>
-                  {s.look}
                 </figcaption>
               </figure>
             </li>
@@ -238,7 +238,6 @@ function DittoSquishyReleasePost() {
               <tr>
                 <th scope="col">Style</th>
                 <th scope="col">Chinese name</th>
-                <th scope="col">Face and pose</th>
               </tr>
             </thead>
             <tbody>
@@ -248,7 +247,6 @@ function DittoSquishyReleasePost() {
                   <td>
                     <Zh>{s.zh}</Zh>
                   </td>
-                  <td>{s.look}</td>
                 </tr>
               ))}
             </tbody>
@@ -257,13 +255,11 @@ function DittoSquishyReleasePost() {
 
         <h2 id="in-each-box">What comes in each box?</h2>
         <p>
-          One plush Ditto. The box is a six-sided carton printed with a big Ditto, its Chinese name <Zh>百变怪</Zh> and its Pokédex
-          number, No. 0132. One side panel shows the full lineup (<Zh>全款展示</Zh>), another sells the soft plush feel. You do not
-          know which Ditto you have until you open it.
+          One plush Ditto. The box is printed with Ditto’s Chinese name <Zh>百变怪</Zh> and its Pokédex number, No. 0132, and one side
+          panel shows the full lineup (<Zh>全款展示</Zh>). You do not know which Ditto you have until you open it.
         </p>
         <p>
-          The Ditto itself is plush all over, with a Pokémon tag sewn into one side. It is made to be squished: HOLLY BOX sells it as a
-          squeeze toy for stress relief as much as a desk ornament.
+          HOLLY BOX sells it as a squeeze toy for stress relief (<Zh>解压</Zh>) as much as a desk ornament.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 360 }}>
           <img
@@ -357,9 +353,17 @@ function DittoSquishyReleasePost() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          Ditto is a blob with a face, and a soft plush blob you can squish is about as true to the Pokémon as merch gets. Five moods,
-          no secret to chase, and a box small enough to finish without a fight. Boo-Hoo Ditto is our favorite.
+          Ditto is a blob with a face, so a plush Ditto you can squeeze suits it well. With five
+          styles and no secret shown, the set is easy to finish. Boo-Hoo Ditto is our favorite.
         </p>
+
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-ditto-squishy-blind-box"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

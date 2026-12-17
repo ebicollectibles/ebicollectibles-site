@@ -1299,14 +1299,14 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/ditto-squishy-blind-box-release-news',
     title: 'Ditto Squishy Blind Box: All 5 Plush Ditto Faces From HOLLY BOX',
     excerpt:
-      'Five squishy plush Ditto, from Angry Ditto with its arms in the air to Chew Chew Ditto, in a Pokémon 30th anniversary blind box from HOLLY BOX. Each hexagonal box hides one of the five.',
+      'Five squishy plush Ditto, from Angry to Boo-Hoo, in a Pokémon 30th anniversary blind box from HOLLY BOX. Every box hides one of the five at random.',
     seoTitle: 'Ditto Squishy Plush Blind Box: All 5 Styles (HOLLY BOX)',
     seoDescription:
       'The HOLLY BOX Pokémon Ditto squishy blind box: all 5 plush Ditto faces, one at random in each box, the display box of five, and whether there is a secret.',
     tag: 'New release',
     date: '2026-12-09',
-    heroImage: `${SITE_URL}/assets/blog/ditto-squishy-blind-box-release-hero-v1.webp`,
-    heroAlt: 'The hexagonal HOLLY BOX Ditto squishy blind box with three plush Ditto in front: Giggling Ditto, Angry Ditto with its arms up, and Chew Chew Ditto',
+    heroImage: `${SITE_URL}/assets/blog/ditto-squishy-blind-box-release-hero-v2.webp`,
+    heroAlt: 'Ditto Squishy Blind Box banner with all five HOLLY BOX plush Ditto: Hands on Hips, Boo-Hoo, Giggling, Angry and Chew Chew',
     glow1: 'rgb(192 160 240 / .30)',
     glow2: 'rgb(120 160 230 / .20)',
   },
