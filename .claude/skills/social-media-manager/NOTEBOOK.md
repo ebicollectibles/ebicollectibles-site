@@ -158,6 +158,19 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-17 · Daily review (IG views). Leafeon reveal 154 / 56.5% skip
+  (best ever, 12/16 03:00), Meowth reveal 7 (12/16 09:00), Pikachu 151 23,
+  CM1C countdown 16 at 18h, Cubone 52, Gem 7 pick 56. Same format, same
+  week, results from 7 to 154: our tiny account gets very uneven
+  distribution, so judge formats on the average of 3+ posts, not one.
+  Eeveelutions are our most reliable topic (Sylveon 110, Leafeon 154).
+  Scheduled (IG + YT): Articuno/Zapdos/Moltres 30th tournament promos news
+  12/17 18:00 (fact check: prelims run at dojos across China, not only
+  Shanghai, so the hook says "tournament players in China"); Sylveon Gem 2
+  reveal 12/18 03:00; Eevee/Leafeon/Umbreon pick-one 12/18 09:00.
+  Experiment 12/18: Eeveelution topic in two formats on the same day
+  (reveal vs pick-one).
+
 - 2026-12-17 · Owner: "Is bluesky getting views, if not change up strat."
   Checked the public API: 2 followers, 31 posts, every post 0 to 3 likes
   (likely the same 2 people). Broadcasting into an empty follower list does
