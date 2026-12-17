@@ -6,7 +6,7 @@
 // the post itself.
 import { SITE_URL, R2_IMAGE_HOST } from '~/lib/gem-sets/constants'
 
-export type BlogPostSlug = 'chinese-pokemon-sets-in-order' | 'chinese-pokemon-cards-for-beginners' | 'why-streamers-open-gem-packs' | 'chinese-pokemon-sword-shield-sets-in-order' | 'how-to-read-chinese-pokemon-cards' | 'chinese-pokemon-card-rarities' | 'chinese-pokemon-slim-vs-jumbo' | 'are-chinese-pokemon-cards-real' | 'simplified-vs-traditional-chinese-pokemon-cards' | 'chinese-vs-english-pokemon-cards' | 'are-chinese-pokemon-cards-tournament-legal' | 'chinese-exclusive-pokemon-cards' | 'what-is-a-gem-pack' | 'chinese-pokemon-set-english-equivalents' | 'gem-vol-7-release-news' | 'gem-vol-7-set-guide' | 'gem-vol-7-card-origins' | 'gem-vol-6-release-news' | 'gem-vol-6-set-guide' | 'gem-vol-6-card-origins' | 'gem-vol-5-release-news' | 'gem-vol-5-set-guide' | 'gem-vol-5-card-origins' | 'gem-vol-4-release-news' | 'gem-vol-4-set-guide' | 'gem-vol-4-card-origins' | 'gem-vol-3-release-news' | 'gem-vol-3-set-guide' | 'gem-vol-3-card-origins' | 'gem-vol-2-release-news' | 'gem-vol-2-set-guide' | 'gem-vol-2-card-origins' | 'gem-vol-1-release-news' | 'gem-vol-1-set-guide' | 'gem-vol-1-card-origins' | '30th-celebration-release-news' | '30th-celebration-set-guide' | '30th-celebration-card-origins' | 'chasing-glory-release-news' | 'chasing-glory-set-guide' | 'chasing-glory-card-origins' | 'terastal-gathering-release-news' | 'terastal-gathering-set-guide' | 'terastal-gathering-card-origins' | 'reward-round-release-news' | 'reward-round-set-guide' | 'reward-round-card-origins' | 'fearless-terastal-release-news' | 'fearless-terastal-set-guide' | 'fearless-terastal-card-origins' | 'eternal-birth-release-news' | 'eternal-birth-set-guide' | 'eternal-birth-card-origins' | 'miracle-journey-release-news' | 'miracle-journey-set-guide' | 'miracle-journey-card-origins' | 'black-crystal-blaze-release-news' | 'black-crystal-blaze-set-guide' | 'black-crystal-blaze-card-origins' | 'black-bolt-white-flare-release-news' | 'black-bolt-set-guide' | 'black-bolt-card-origins' | 'white-flare-set-guide' | 'white-flare-card-origins' | 'true-mystery-release-news' | 'true-mystery-set-guide' | 'true-mystery-card-origins' | 'blade-awakening-release-news' | 'blade-awakening-set-guide' | 'blade-awakening-card-origins' | 'brilliant-fantasy-release-news' | 'brilliant-fantasy-set-guide' | 'brilliant-fantasy-card-origins' | 'stellar-crystal-release-news' | 'stellar-crystal-set-guide' | 'stellar-crystal-card-origins' | 'pikachu-dream-painting-figures-release-news' | 'funism-ditto-palm-size-wonders-release-news' | 'ditto-squishy-blind-box-release-news' | 'spinda-mass-outbreak-release-news' | 'pokemon-30th-anniversary-fridge-magnets-china' | 'pokemon-china-new-merch-december-11-2026' | 'takara-tomy-mega-evolution-moncolle-figures-release-news' | 'welcome-back-pikachu-plush-release-news' | 'takara-tomy-china-pokemon-30th-anniversary-toys' | 'team-rocket-briefcase-release-news' | 'pikachu-gift-box-release-news' | 'day-night-gift-box-release-news' | 'greninja-sylveon-display-set-release-news' | 'charizard-figure-box-release-news' | 'nuzzle-cheeks-plush-card-display-release-news' | 'eevee-gift-box-release-news' | 'gem-badge-set-1-release-news' | 'gem-badge-set-2-release-news' | 'eevee-coin-set-release-news' | 'chinese-destined-rivals-coin-set-release-news' | 'eevee-collection-gift-box-release-news' | 'eevee-badge-set-release-news' | 'eevee-set-gift-box-release-news' | 'eevee-quicksand-pendant-gift-box-release-news' | 'pikachu-30th-plush-keychain-release-news' | 'funism-first-partner-mini-figures-release-news' | 'first-partner-30th-vol-1-release-news' | 'first-partner-30th-vol-2-release-news' | 'first-partner-30th-vol-3-release-news' | 'aura-seeker-release-news' | 'chinese-ascended-heroes-cm1c-release-news' | 'chinese-winning-partners-gift-boxes-release-news' | 'pokemon-30th-shanghai-gold-pikachu-cards-news' | 'starbucks-china-pokemon-lenticular-cards' | 'starbucks-china-pokemon-collaboration-merch' | '30th-celebration-pikachu-cards-artists' | 'futuristic-pikachu-box-release-news' | 'lisia-gift-box-release-news' | 'ogerpon-mask-gift-box-release-news' | 'lillie-n-battle-box-release-news' | 'japanese-30th-celebration-release-news' | 'storm-emeralda-release-news' | 'master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news' | 'master-strategy-deck-charizard-gardevoir-miraidon-release-news' | 'espeon-umbreon-deluxe-deck-release-news' | 'journey-gift-boxes-release-news' | 'collect-151-first-partner-display-sets-release-news' | 'eevee-dream-painting-figures-release-news' | 'dream-painting-151-vol-1-release-news' | 'dream-painting-water-vol-2-release-news' | 'chinese-gem-pack-hit-rates' | 'chinese-booster-box-guaranteed-hits' | 'collect-151-journey-release-news' | 'collect-151-hope-release-news' | 'collect-151-surprise-release-news' | 'collect-151-gathering-release-news' | 'collect-151-set-guide' | 'collect-151-card-origins' | 'dynamax-clash-thunder-release-news' | 'dynamax-clash-thunder-card-origins' | 'dynamax-clash-thunder-set-guide' | 'dynamax-clash-flame-release-news' | 'dynamax-clash-flame-card-origins' | 'dynamax-clash-flame-set-guide' | 'dynamax-tactics-release-news' | 'dynamax-tactics-card-origins' | 'dynamax-tactics-set-guide' | 'vivid-portrayals-obsidian-release-news' | 'vivid-portrayals-obsidian-card-origins' | 'vivid-portrayals-obsidian-set-guide' | 'vivid-portrayals-indigo-release-news' | 'vivid-portrayals-indigo-card-origins' | 'vivid-portrayals-indigo-set-guide' | 'brilliant-counterattack-release-news' | 'brilliant-counterattack-card-origins' | 'brilliant-counterattack-set-guide' | 'primordial-arts-overgrow-release-news' | 'primordial-arts-overgrow-card-origins' | 'primordial-arts-overgrow-set-guide' | 'primordial-arts-torrent-release-news' | 'primordial-arts-torrent-card-origins' | 'primordial-arts-torrent-set-guide' | 'scorching-skies-release-news' | 'scorching-skies-card-origins' | 'scorching-skies-set-guide' | 'nine-colors-gathering-friends-release-news' | 'nine-colors-gathering-friends-card-origins' | 'nine-colors-gathering-friends-set-guide' | 'nine-colors-gathering-origin-release-news' | 'nine-colors-gathering-origin-card-origins' | 'nine-colors-gathering-origin-set-guide' | 'final-flame-dance-release-news' | 'final-flame-dance-card-origins' | 'final-flame-dance-set-guide' | 'brave-stars-charm-release-news' | 'brave-stars-charm-card-origins' | 'brave-stars-charm-set-guide' | 'brave-stars-brave-release-news' | 'brave-stars-brave-card-origins' | 'brave-stars-brave-set-guide' | 'shadow-of-glory-release-news' | 'shadow-of-glory-card-origins' | 'shadow-of-glory-set-guide' | 'shadow-of-the-blue-sea-roar-release-news' | 'shadow-of-the-blue-sea-roar-card-origins' | 'shadow-of-the-blue-sea-roar-set-guide' | 'shadow-of-the-blue-sea-banish-release-news' | 'shadow-of-the-blue-sea-banish-card-origins' | 'shadow-of-the-blue-sea-banish-set-guide' | 'victory-stars-release-news' | 'victory-stars-card-origins' | 'victory-stars-set-guide'
+export type BlogPostSlug = 'chinese-pokemon-sets-in-order' | 'chinese-pokemon-cards-for-beginners' | 'why-streamers-open-gem-packs' | 'chinese-pokemon-sword-shield-sets-in-order' | 'how-to-read-chinese-pokemon-cards' | 'chinese-pokemon-card-rarities' | 'chinese-pokemon-slim-vs-jumbo' | 'are-chinese-pokemon-cards-real' | 'simplified-vs-traditional-chinese-pokemon-cards' | 'chinese-vs-english-pokemon-cards' | 'are-chinese-pokemon-cards-tournament-legal' | 'chinese-exclusive-pokemon-cards' | 'what-is-a-gem-pack' | 'chinese-pokemon-set-english-equivalents' | 'gem-vol-7-release-news' | 'gem-vol-7-set-guide' | 'gem-vol-7-card-origins' | 'gem-vol-6-release-news' | 'gem-vol-6-set-guide' | 'gem-vol-6-card-origins' | 'gem-vol-5-release-news' | 'gem-vol-5-set-guide' | 'gem-vol-5-card-origins' | 'gem-vol-4-release-news' | 'gem-vol-4-set-guide' | 'gem-vol-4-card-origins' | 'gem-vol-3-release-news' | 'gem-vol-3-set-guide' | 'gem-vol-3-card-origins' | 'gem-vol-2-release-news' | 'gem-vol-2-set-guide' | 'gem-vol-2-card-origins' | 'gem-vol-1-release-news' | 'gem-vol-1-set-guide' | 'gem-vol-1-card-origins' | '30th-celebration-release-news' | '30th-celebration-set-guide' | '30th-celebration-card-origins' | 'chasing-glory-release-news' | 'chasing-glory-set-guide' | 'chasing-glory-card-origins' | 'terastal-gathering-release-news' | 'terastal-gathering-set-guide' | 'terastal-gathering-card-origins' | 'reward-round-release-news' | 'reward-round-set-guide' | 'reward-round-card-origins' | 'fearless-terastal-release-news' | 'fearless-terastal-set-guide' | 'fearless-terastal-card-origins' | 'eternal-birth-release-news' | 'eternal-birth-set-guide' | 'eternal-birth-card-origins' | 'miracle-journey-release-news' | 'miracle-journey-set-guide' | 'miracle-journey-card-origins' | 'black-crystal-blaze-release-news' | 'black-crystal-blaze-set-guide' | 'black-crystal-blaze-card-origins' | 'black-bolt-white-flare-release-news' | 'black-bolt-set-guide' | 'black-bolt-card-origins' | 'white-flare-set-guide' | 'white-flare-card-origins' | 'true-mystery-release-news' | 'true-mystery-set-guide' | 'true-mystery-card-origins' | 'blade-awakening-release-news' | 'blade-awakening-set-guide' | 'blade-awakening-card-origins' | 'brilliant-fantasy-release-news' | 'brilliant-fantasy-set-guide' | 'brilliant-fantasy-card-origins' | 'stellar-crystal-release-news' | 'stellar-crystal-set-guide' | 'stellar-crystal-card-origins' | 'pikachu-dream-painting-figures-release-news' | 'funism-ditto-palm-size-wonders-release-news' | 'ditto-squishy-blind-box-release-news' | 'spinda-mass-outbreak-release-news' | 'pokemon-china-card-dojo-openings-2026' | 'zhuhai-card-dojo-palafin-promo-release-news' | 'nanchang-card-dojo-magmar-promo-release-news' | 'shenzhen-futian-card-dojo-blitzle-promo-release-news' | 'foshan-card-dojo-mienfoo-promo-release-news' | 'nantong-card-dojo-cottonee-promo-release-news' | 'guangzhou-liwan-card-dojo-steenee-promo-release-news' | 'xiamen-card-dojo-brionne-keyring-release-news' | 'pokemon-30th-anniversary-fridge-magnets-china' | 'pokemon-china-new-merch-december-11-2026' | 'takara-tomy-mega-evolution-moncolle-figures-release-news' | 'welcome-back-pikachu-plush-release-news' | 'takara-tomy-china-pokemon-30th-anniversary-toys' | 'team-rocket-briefcase-release-news' | 'pikachu-gift-box-release-news' | 'day-night-gift-box-release-news' | 'greninja-sylveon-display-set-release-news' | 'charizard-figure-box-release-news' | 'nuzzle-cheeks-plush-card-display-release-news' | 'eevee-gift-box-release-news' | 'gem-badge-set-1-release-news' | 'gem-badge-set-2-release-news' | 'eevee-coin-set-release-news' | 'chinese-destined-rivals-coin-set-release-news' | 'eevee-collection-gift-box-release-news' | 'eevee-badge-set-release-news' | 'eevee-set-gift-box-release-news' | 'eevee-quicksand-pendant-gift-box-release-news' | 'pikachu-30th-plush-keychain-release-news' | 'funism-first-partner-mini-figures-release-news' | 'first-partner-30th-vol-1-release-news' | 'first-partner-30th-vol-2-release-news' | 'first-partner-30th-vol-3-release-news' | 'aura-seeker-release-news' | 'chinese-ascended-heroes-cm1c-release-news' | 'chinese-winning-partners-gift-boxes-release-news' | 'pokemon-30th-shanghai-gold-pikachu-cards-news' | 'starbucks-china-pokemon-lenticular-cards' | 'starbucks-china-pokemon-collaboration-merch' | '30th-celebration-pikachu-cards-artists' | 'futuristic-pikachu-box-release-news' | 'lisia-gift-box-release-news' | 'ogerpon-mask-gift-box-release-news' | 'lillie-n-battle-box-release-news' | 'japanese-30th-celebration-release-news' | 'storm-emeralda-release-news' | 'master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news' | 'master-strategy-deck-charizard-gardevoir-miraidon-release-news' | 'espeon-umbreon-deluxe-deck-release-news' | 'journey-gift-boxes-release-news' | 'collect-151-first-partner-display-sets-release-news' | 'eevee-dream-painting-figures-release-news' | 'dream-painting-151-vol-1-release-news' | 'dream-painting-water-vol-2-release-news' | 'chinese-gem-pack-hit-rates' | 'chinese-booster-box-guaranteed-hits' | 'collect-151-journey-release-news' | 'collect-151-hope-release-news' | 'collect-151-surprise-release-news' | 'collect-151-gathering-release-news' | 'collect-151-set-guide' | 'collect-151-card-origins' | 'dynamax-clash-thunder-release-news' | 'dynamax-clash-thunder-card-origins' | 'dynamax-clash-thunder-set-guide' | 'dynamax-clash-flame-release-news' | 'dynamax-clash-flame-card-origins' | 'dynamax-clash-flame-set-guide' | 'dynamax-tactics-release-news' | 'dynamax-tactics-card-origins' | 'dynamax-tactics-set-guide' | 'vivid-portrayals-obsidian-release-news' | 'vivid-portrayals-obsidian-card-origins' | 'vivid-portrayals-obsidian-set-guide' | 'vivid-portrayals-indigo-release-news' | 'vivid-portrayals-indigo-card-origins' | 'vivid-portrayals-indigo-set-guide' | 'brilliant-counterattack-release-news' | 'brilliant-counterattack-card-origins' | 'brilliant-counterattack-set-guide' | 'primordial-arts-overgrow-release-news' | 'primordial-arts-overgrow-card-origins' | 'primordial-arts-overgrow-set-guide' | 'primordial-arts-torrent-release-news' | 'primordial-arts-torrent-card-origins' | 'primordial-arts-torrent-set-guide' | 'scorching-skies-release-news' | 'scorching-skies-card-origins' | 'scorching-skies-set-guide' | 'nine-colors-gathering-friends-release-news' | 'nine-colors-gathering-friends-card-origins' | 'nine-colors-gathering-friends-set-guide' | 'nine-colors-gathering-origin-release-news' | 'nine-colors-gathering-origin-card-origins' | 'nine-colors-gathering-origin-set-guide' | 'final-flame-dance-release-news' | 'final-flame-dance-card-origins' | 'final-flame-dance-set-guide' | 'brave-stars-charm-release-news' | 'brave-stars-charm-card-origins' | 'brave-stars-charm-set-guide' | 'brave-stars-brave-release-news' | 'brave-stars-brave-card-origins' | 'brave-stars-brave-set-guide' | 'shadow-of-glory-release-news' | 'shadow-of-glory-card-origins' | 'shadow-of-glory-set-guide' | 'shadow-of-the-blue-sea-roar-release-news' | 'shadow-of-the-blue-sea-roar-card-origins' | 'shadow-of-the-blue-sea-roar-set-guide' | 'shadow-of-the-blue-sea-banish-release-news' | 'shadow-of-the-blue-sea-banish-card-origins' | 'shadow-of-the-blue-sea-banish-set-guide' | 'victory-stars-release-news' | 'victory-stars-card-origins' | 'victory-stars-set-guide'
 
 export interface BlogPostSummary {
   slug: BlogPostSlug
@@ -1325,6 +1325,134 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     heroAlt: 'Pokémon 30th anniversary fridge magnets banner with Pikachu magnets from Pokémon Center China',
     glow1: 'rgb(246 200 72 / .26)',
     glow2: 'rgb(220 70 80 / .18)',
+  },
+  {
+    slug: 'pokemon-china-card-dojo-openings-2026',
+    path: '/blog/pokemon-china-card-dojo-openings-2026',
+    title: 'Pokémon China’s 2026 Card Dojo Openings: Every Promo Card, From Articuno to Palafin',
+    excerpt:
+      'Articuno, Togekiss, Volcarona, Spinda, Uxie and 21 more: every Pokémon China official card dojo that opened in 2026, its opening promo card and number, how the cards were handed out, and the dojos opening next.',
+    seoTitle: 'Pokémon China Card Dojo (Gym) Promos 2026: Every Opening',
+    seoDescription:
+      'Every Pokémon China official card dojo (gym) of 2026 and its promo card, from Articuno 433/SV-P to Palafin 491/SV-P, and how the cards are handed out.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/pokemon-china-card-dojo-openings-2026-hero-v1.webp`,
+    heroAlt: 'Pokémon China card dojo promos of 2026 banner with the Articuno, Togekiss, Volcarona, Spinda and Uxie promo cards',
+    glow1: 'rgb(110 170 230 / .24)',
+    glow2: 'rgb(244 180 66 / .16)',
+  },
+  {
+    slug: 'zhuhai-card-dojo-palafin-promo-release-news',
+    path: '/blog/zhuhai-card-dojo-palafin-promo-release-news',
+    title: 'Palafin 491/SV-P: The Promo Card of Pokémon China’s New Zhuhai Card Dojo',
+    excerpt:
+      'Palafin is the opening promo card of Pokémon China’s official card dojo in Zhuhai, handed out from December 5, 2026 to February 4, 2027. The card, how to get one, and the other dojo promos running in Guangdong.',
+    seoTitle: 'Palafin 491/SV-P Promo: Pokémon China Zhuhai Card Dojo',
+    seoDescription:
+      'Palafin 491/SV-P is the opening promo card of Pokémon China’s Zhuhai card dojo, Dec 5, 2026 to Feb 4, 2027: the card, how to get it and where.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/zhuhai-card-dojo-palafin-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Zhuhai card dojo banner with Pokémon China’s Palafin 491/SV-P promo card',
+    glow1: 'rgb(96 176 236 / .26)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'nanchang-card-dojo-magmar-promo-release-news',
+    path: '/blog/nanchang-card-dojo-magmar-promo-release-news',
+    title: 'Magmar 492/SV-P: The Promo Card of Pokémon China’s New Nanchang Card Dojo',
+    excerpt:
+      'Magmar is the opening promo card of Pokémon China’s official card dojo in Nanchang, handed out from December 5, 2026 to February 4, 2027. The card, how to get one, and where the dojo is.',
+    seoTitle: 'Magmar 492/SV-P Promo: Pokémon China Nanchang Card Dojo',
+    seoDescription:
+      'Magmar 492/SV-P is the opening promo card of Pokémon China’s Nanchang card dojo, Dec 5, 2026 to Feb 4, 2027: the card, how to get it and where.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/nanchang-card-dojo-magmar-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Nanchang card dojo banner with Pokémon China’s Magmar 492/SV-P promo card',
+    glow1: 'rgb(240 124 62 / .26)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'shenzhen-futian-card-dojo-blitzle-promo-release-news',
+    path: '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news',
+    title: 'Blitzle 436/SV-P: The Promo Card of Pokémon China’s Shenzhen Futian Card Dojo',
+    excerpt:
+      'Blitzle is the opening promo card of Pokémon China’s Shenzhen Futian card dojo, the dojo named after it, handed out until January 7, 2027. The card, how to get one, and the other Guangdong dojo promos running now.',
+    seoTitle: 'Blitzle 436/SV-P Promo: Shenzhen Futian Card Dojo',
+    seoDescription:
+      'Blitzle 436/SV-P is the opening promo card of Pokémon China’s Shenzhen Futian (Blitzle) card dojo, Nov 8, 2026 to Jan 7, 2027: the card and how to get it.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Shenzhen Futian card dojo banner with Pokémon China’s Blitzle 436/SV-P promo card',
+    glow1: 'rgb(244 204 64 / .24)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'foshan-card-dojo-mienfoo-promo-release-news',
+    path: '/blog/foshan-card-dojo-mienfoo-promo-release-news',
+    title: 'Mienfoo 368/SV-P: The Promo Card of Pokémon China’s Foshan Card Dojo',
+    excerpt:
+      'Mienfoo is the opening promo card of Pokémon China’s official card dojo in Foshan, handed out until January 13, 2027. The card, how to get one, and the other Guangdong dojo promos running now.',
+    seoTitle: 'Mienfoo 368/SV-P Promo: Pokémon China Foshan Card Dojo',
+    seoDescription:
+      'Mienfoo 368/SV-P is the opening promo card of Pokémon China’s Foshan card dojo, Nov 14, 2026 to Jan 13, 2027: the card, how to get it and where.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/foshan-card-dojo-mienfoo-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Foshan card dojo banner with Pokémon China’s Mienfoo 368/SV-P promo card',
+    glow1: 'rgb(232 162 64 / .24)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'nantong-card-dojo-cottonee-promo-release-news',
+    path: '/blog/nantong-card-dojo-cottonee-promo-release-news',
+    title: 'Cottonee 497/SV-P: The Promo Card of Pokémon China’s New Nantong Card Dojo',
+    excerpt:
+      'Cottonee is the opening promo card of Pokémon China’s official card dojo in Nantong, opening December 18, 2026 with the card handed out until February 17, 2027. The card, how to get one, and where the dojo is.',
+    seoTitle: 'Cottonee 497/SV-P Promo: Pokémon China Nantong Card Dojo',
+    seoDescription:
+      'Cottonee 497/SV-P is the opening promo card of Pokémon China’s Nantong card dojo, Dec 18, 2026 to Feb 17, 2027: the card, how to get it and where.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/nantong-card-dojo-cottonee-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Nantong card dojo banner with Pokémon China’s Cottonee 497/SV-P promo card',
+    glow1: 'rgb(150 206 120 / .24)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'guangzhou-liwan-card-dojo-steenee-promo-release-news',
+    path: '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news',
+    title: 'Steenee 435/SV-P: The Promo Card of Pokémon China’s New Guangzhou Liwan Card Dojo',
+    excerpt:
+      'Steenee is the opening promo card of Pokémon China’s Guangzhou Liwan card dojo, the dojo named after it, opening December 19, 2026 with the card handed out until February 18, 2027. The card, how to get one, and the other Guangdong promos.',
+    seoTitle: 'Steenee 435/SV-P Promo: Guangzhou Liwan Card Dojo',
+    seoDescription:
+      'Steenee 435/SV-P is the opening promo card of Pokémon China’s Guangzhou Liwan card dojo, Dec 19, 2026 to Feb 18, 2027: the card and how to get it.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Guangzhou Liwan card dojo banner with Pokémon China’s Steenee 435/SV-P promo card',
+    glow1: 'rgb(176 212 70 / .24)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'xiamen-card-dojo-brionne-keyring-release-news',
+    path: '/blog/xiamen-card-dojo-brionne-keyring-release-news',
+    title: 'Xiamen Card Dojo Opens December 19 With a Brionne Keyring',
+    excerpt:
+      'Pokémon China’s official card dojo in Xiamen opens on December 19, 2026, and its opening gift is a Brionne acrylic keyring instead of a promo card: 12,000 of them, until February 18, 2027. How to get one and where the dojo is.',
+    seoTitle: 'Xiamen Pokémon Card Dojo Opening: Brionne Keyring Gift',
+    seoDescription:
+      'Pokémon China’s Xiamen card dojo opens Dec 19, 2026 with a Brionne acrylic keyring as its opening gift, 12,000 made: how to get one and where the dojo is.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/xiamen-card-dojo-brionne-keyring-release-news-hero-v1.webp`,
+    heroAlt: 'Xiamen card dojo banner with Pokémon China’s Brionne acrylic keyring opening gift',
+    glow1: 'rgb(120 192 240 / .24)',
+    glow2: 'rgb(60 70 110 / .16)',
   },
   {
     slug: 'spinda-mass-outbreak-release-news',

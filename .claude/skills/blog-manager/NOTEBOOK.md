@@ -1087,3 +1087,31 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   "only released in China"; ~25 "X, not Y" asides rewritten.
 - Not done (owner to decide): banners (see report), journey-gift-boxes post still has a Psyduck-and-Pikachu pack alt (out of scope).
 - tsc, vitest (283) and vite build pass.
+
+## Drafts: Pokémon China card dojo openings of 2026, hub + 7 opening posts (2026-12-17, coordinator request; drafts only, not committed)
+- DRAFTS (no blog_post_status rows), tag 'News', date 2026-12-17. Hub `pokemon-china-card-dojo-openings-2026` plus one post per running or
+  upcoming opening: zhuhai-card-dojo-palafin-promo-release-news, nanchang-card-dojo-magmar-promo-release-news,
+  shenzhen-futian-card-dojo-blitzle-promo-release-news, foshan-card-dojo-mienfoo-promo-release-news, nantong-card-dojo-cottonee-promo-release-news,
+  guangzhou-liwan-card-dojo-steenee-promo-release-news, xiamen-card-dojo-brionne-keyring-release-news.
+- Shared files (new, mine only): data `src/data/dojo-openings-2026.ts` (every 2026 opening, official address, card number, illustrator,
+  regulation mark, source page id) and layout `src/components/blog/dojo/DojoPromoPost.tsx` (head, JSON-LD, key facts, claim steps, address,
+  "running now" table, outside China, FAQ, take, email CTA with source blog-<slug> + mid-post #release-alerts link). Each route writes its
+  own lede, intro, card section (Pokédex text printed on the card, translated), nearby section, FAQ (8) and take. The "running now" table
+  is computed for DOJO_AS_OF = 2026-12-17: update that constant (or the copy) if these go live much later.
+- Official sources only (pokemon.cn/tcg/campaign/<id>.html, every page re-fetched 2026-12-17): 27 openings in the research list confirmed
+  word for word, plus two newer ones found in the pokemon.cn post sitemap: Nantong (25168, Dec 16: Dec 18 to Feb 17, Cottonee 497/SV-P,
+  illus. Kyoko Umemoto) and Guangzhou Liwan (Steenee) (25125, Dec 15: Dec 19 to Feb 18, Steenee 435/SV-P, illus. Kariya). Xiamen's gift is
+  named on its page: “花漾海狮” (Brionne) acrylic keyring, 12,000, one per person. Nanjing confirmed as 宝可梦官方卡牌道馆-南京 by campaign 22188
+  (May 31 summer list). Event promos (hub table) from tcg/event 21675, 23275, 23393, 23993, 24391, 24711, 24622, 24951.
+- Card numbers, illustrators, regulation marks and card text read from the text printed on the official card images (contact sheets in
+  scratchpad dojoposts/prev). Larvitar's regulation mark is unreadable in its small source (550 px) and is left blank.
+- Left out as unconfirmed: Hangzhou Binjiang opening with Lotad (no official page in the sitemap), Guangzhou anniversary Lilligant card,
+  Roaring Moon ex 117/SV-P in 2026, any Weibo-only dojo promo. The qualifying spend amount is left out everywhere (no prices).
+  English attack names not used (not confirmed): attacks shown in Chinese with the effect in English. 庆祝开场乐 498/SV-P left in Chinese.
+- Images (public/assets/blog): 26 hub thumbnails `pokemon-china-card-dojo-openings-2026-<pokemon>-v1.webp` (300 w), 6 single cards
+  `<slug>-card-v1.webp` (480 w), Xiamen keyring cut-out `<slug>-keyring-v1.webp` (440 w, transparent, cut from the 1344x1792 official image).
+  Banners `<slug>-hero-v1.webp` + `-800` + share JPG, jpban/banner.py, configs scratchpad dojoposts/cfg-*.json (render.sh does all three).
+  Hub: fan of Spinda, Uxie, Togekiss, Volcarona with Articuno in front. Single posts: their own card (h 690, -5°); Xiamen: the keyring.
+- Not rendered: local `vite dev` returns 500 on every page in this session (home page too), so the desktop/phone render check is still
+  to do before these are reported ready. tsc, vitest (283, incl. banner logo test) and vite build pass.
+- Idea for the owner: the "running now" table and per-dojo opening posts could become a standing series for each new dojo opening.
