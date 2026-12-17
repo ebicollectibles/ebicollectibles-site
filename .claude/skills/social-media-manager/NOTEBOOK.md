@@ -158,6 +158,20 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-17 · Owner: "Is bluesky getting views, if not change up strat."
+  Checked the public API: 2 followers, 31 posts, every post 0 to 3 likes
+  (likely the same 2 people). Broadcasting into an empty follower list does
+  nothing on Bluesky: there is no recommendation feed for new accounts; reach
+  comes from topic feeds (picked up by keywords and hashtags) and from
+  replying in other people's threads. Our posts carried no hashtags.
+  New Bluesky strategy: stop daily broadcast posts there. Post only when we
+  have real news or a strong image (about 2 to 3 a week), always with
+  #PokemonTCG and #PokemonCards plus the Pokémon's name so topic feeds pick
+  it up, image first, link last. The bigger lever is replies and quote posts
+  on active Pokémon TCG accounts, which Metricool can't do; that needs the
+  owner (a few replies a day) or direct Bluesky access. Effort moves to
+  Instagram and YouTube, where views are.
+
 - 2026-12-16 · Daily review (IG views, UTC timestamps). The reveal format
   is fading with repetition: 12/13 reveals hit 121 to 124, but 12/14 to 12/15
   got Eevee 11, Gem 7 Psyduck 12, Maushold 44, Cubone 51; the Gem 7 "Pick
