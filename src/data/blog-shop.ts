@@ -229,6 +229,8 @@ export function blogSetKeyForProduct(productId: string): string | null {
 // as a set's booster box and its accessory. Each one leads the other's
 // "You may also like" row.
 const COMPANION_GROUPS: string[][] = [
+  // The two Ditto blind boxes: HOLLYBOX squishy and Funism Happy Ditto.
+  ['pokemon-chinese-hollybox-ditto-squishy-plush-blind-box', 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box'],
 ]
 
 /** Ids of the products that go with this one, for the top of its "You may also like" row. */
