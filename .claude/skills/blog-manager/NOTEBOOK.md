@@ -1229,3 +1229,4 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - 2026-12-18 Gem Vol 8: short link dn-pokenews-gem-vol-8 -> /blog/gem-vol-8-release-news?ref=dn (utm discord/pokenews/gem-vol-8-release-news),
   redirect tested (final URL carries ref=dn + utm), test click reset to 0. PokéNews embed payload prepared (scratchpad pokenews_gem8.json), card only,
   links use the short link. Not posted by this role. Post still a draft at time of prep. Convention (from earlier PokéNews links): dn-pokenews-<post>.
+- 2026-12-18 Gem Vol 8 release news turned LIVE on the owner's direct instruction ("Gem 8 flip live"), blog_post_status row written 19:31Z.
