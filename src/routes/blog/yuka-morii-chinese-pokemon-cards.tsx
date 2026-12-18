@@ -396,7 +396,7 @@ function YukaMoriiPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede={`Yuka Morii makes Pokémon out of clay, and her cards have been part of Simplified Chinese Pokémon since the day it launched. Her Drapion V Special Art Rare, Venusaur & Snivy-GX and Klinklang are the big ones. Here are all ${TOTAL} of her Chinese cards, with the set, number and rarity of each.`}
+        lede={`Yuka Morii has been sculpting Pokémon in clay for the card game since around 2000, and her cards have been part of Simplified Chinese Pokémon since the day it launched. Her Drapion V Special Art Rare, Venusaur & Snivy-GX and Klinklang are the big ones. Here are all ${TOTAL} of her Chinese cards, with the set, number and rarity of each.`}
         cta={{
           heading: 'Collect Chinese Pokémon cards',
           body: 'Browse every Simplified Chinese set, or shop the Chinese Pokémon products we stock, including White Flare and 30th Celebration.',
@@ -431,9 +431,15 @@ function YukaMoriiPost() {
 
         <h2 id="who">Who is Yuka Morii?</h2>
         <p>
-          Yuka Morii (<span lang="ja">森井ユカ</span>) is a Japanese artist who makes Pokémon out of clay. Her card illustrations are
-          photographs of the clay figures she sculpts, so her cards are easy to tell apart from painted or digital art. As of
-          December 2026, Japan&apos;s official card database lists 160 cards credited to her.
+          Yuka Morii (<span lang="ja">森井ユカ</span>) is a Japanese artist and designer, and one of the longest-serving names in the
+          Pokémon card game. She has been making Pokémon cards since around 2000, in the Neo era, and her work reached English players
+          in Neo Discovery in 2001. More than 25 years later she is still on new sets.
+        </p>
+        <p>
+          Her cards are not drawn. She sculpts each Pokémon in clay, builds a small scene around it and photographs it, which is why
+          her cards look like nothing else in a binder. Cards are only part of her work: she trained in design, creates mascots and
+          toys, has written books on design and everyday objects, and teaches design. Her clay Pokémon have also been shown in
+          exhibitions of their own. As of December 2026, Japan&apos;s official card database lists 160 cards credited to her.
         </p>
         <p>
           Her Chinese cards carry her credit the same way as in other languages, in Latin letters at the bottom left. The illustrations

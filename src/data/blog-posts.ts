@@ -643,16 +643,16 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'yuka-morii-chinese-pokemon-cards',
     path: '/blog/yuka-morii-chinese-pokemon-cards',
-    title: 'Every Yuka Morii Card in Simplified Chinese: Drapion V, Venusaur & Snivy-GX and the Full List to 2026',
+    title: 'Yuka Morii’s Clay Pokémon Cards in Chinese: Every Card From Rowlet to Drapion V',
     excerpt:
-      'Yuka Morii makes Pokémon out of clay, and her cards have been in Simplified Chinese since launch day. Here is every one of her 87 Chinese cards up to December 2026, from the Drapion V Special Art Rare, Venusaur & Snivy-GX and Klinklang to Magnemite, Minccino and the 30th Celebration Ultra Ball, with set, number and rarity.',
+      'Yuka Morii has sculpted Pokémon in clay for the card game since around 2000, and her cards have been in Simplified Chinese since launch day. Here is every one of her 87 Chinese cards up to December 2026, from the Drapion V Special Art Rare, Venusaur & Snivy-GX and Klinklang to Magnemite, Minccino and the 30th Celebration Ultra Ball, with set, number and rarity.',
     seoTitle: 'Yuka Morii Chinese Pokémon Cards: Full List to 2026',
     seoDescription:
       'All 87 Simplified Chinese Pokémon cards by Yuka Morii: Drapion V SAR, Venusaur & Snivy-GX, Klinklang, Magnemite and more, with set, number and rarity.',
     tag: 'Collecting guide',
     date: '2026-12-17',
-    heroImage: `${SITE_URL}/assets/blog/yuka-morii-chinese-pokemon-cards-hero-v1.webp`,
-    heroAlt: 'The Simplified Chinese Drapion V Special Art Rare in front, with Venusaur & Snivy-GX and Klinklang behind it, beside the headline Yuka Morii Chinese Cards',
+    heroImage: `${SITE_URL}/assets/blog/yuka-morii-chinese-pokemon-cards-hero-v2.webp`,
+    heroAlt: 'Yuka Morii banner with her Simplified Chinese Venusaur & Snivy-GX, Rowlet and Klinklang cards over a blurred scene from her Drapion V card',
     glow1: 'rgb(236 168 98 / .26)',
     glow2: 'rgb(110 75 140 / .30)',
   },
