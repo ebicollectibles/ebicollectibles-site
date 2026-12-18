@@ -165,6 +165,7 @@ import { Route as BlogGemVol6SetGuideRouteImport } from './routes/blog/gem-vol-6
 import { Route as BlogGemVol7CardOriginsRouteImport } from './routes/blog/gem-vol-7-card-origins'
 import { Route as BlogGemVol7ReleaseNewsRouteImport } from './routes/blog/gem-vol-7-release-news'
 import { Route as BlogGemVol7SetGuideRouteImport } from './routes/blog/gem-vol-7-set-guide'
+import { Route as BlogGemVol8ReleaseNewsRouteImport } from './routes/blog/gem-vol-8-release-news'
 import { Route as BlogGreninjaSylveonDisplaySetReleaseNewsRouteImport } from './routes/blog/greninja-sylveon-display-set-release-news'
 import { Route as BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRouteImport } from './routes/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news'
 import { Route as BlogHowToReadChinesePokemonCardsRouteImport } from './routes/blog/how-to-read-chinese-pokemon-cards'
@@ -1194,6 +1195,11 @@ const BlogGemVol7ReleaseNewsRoute = BlogGemVol7ReleaseNewsRouteImport.update({
 const BlogGemVol7SetGuideRoute = BlogGemVol7SetGuideRouteImport.update({
   id: '/blog/gem-vol-7-set-guide',
   path: '/blog/gem-vol-7-set-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogGemVol8ReleaseNewsRoute = BlogGemVol8ReleaseNewsRouteImport.update({
+  id: '/blog/gem-vol-8-release-news',
+  path: '/blog/gem-vol-8-release-news',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogGreninjaSylveonDisplaySetReleaseNewsRoute =
@@ -2283,6 +2289,7 @@ export interface FileRoutesByFullPath {
   '/blog/gem-vol-7-card-origins': typeof BlogGemVol7CardOriginsRoute
   '/blog/gem-vol-7-release-news': typeof BlogGemVol7ReleaseNewsRoute
   '/blog/gem-vol-7-set-guide': typeof BlogGemVol7SetGuideRoute
+  '/blog/gem-vol-8-release-news': typeof BlogGemVol8ReleaseNewsRoute
   '/blog/greninja-sylveon-display-set-release-news': typeof BlogGreninjaSylveonDisplaySetReleaseNewsRoute
   '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news': typeof BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute
   '/blog/how-to-read-chinese-pokemon-cards': typeof BlogHowToReadChinesePokemonCardsRoute
@@ -2601,6 +2608,7 @@ export interface FileRoutesByTo {
   '/blog/gem-vol-7-card-origins': typeof BlogGemVol7CardOriginsRoute
   '/blog/gem-vol-7-release-news': typeof BlogGemVol7ReleaseNewsRoute
   '/blog/gem-vol-7-set-guide': typeof BlogGemVol7SetGuideRoute
+  '/blog/gem-vol-8-release-news': typeof BlogGemVol8ReleaseNewsRoute
   '/blog/greninja-sylveon-display-set-release-news': typeof BlogGreninjaSylveonDisplaySetReleaseNewsRoute
   '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news': typeof BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute
   '/blog/how-to-read-chinese-pokemon-cards': typeof BlogHowToReadChinesePokemonCardsRoute
@@ -2920,6 +2928,7 @@ export interface FileRoutesById {
   '/blog/gem-vol-7-card-origins': typeof BlogGemVol7CardOriginsRoute
   '/blog/gem-vol-7-release-news': typeof BlogGemVol7ReleaseNewsRoute
   '/blog/gem-vol-7-set-guide': typeof BlogGemVol7SetGuideRoute
+  '/blog/gem-vol-8-release-news': typeof BlogGemVol8ReleaseNewsRoute
   '/blog/greninja-sylveon-display-set-release-news': typeof BlogGreninjaSylveonDisplaySetReleaseNewsRoute
   '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news': typeof BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute
   '/blog/how-to-read-chinese-pokemon-cards': typeof BlogHowToReadChinesePokemonCardsRoute
@@ -3240,6 +3249,7 @@ export interface FileRouteTypes {
     | '/blog/gem-vol-7-card-origins'
     | '/blog/gem-vol-7-release-news'
     | '/blog/gem-vol-7-set-guide'
+    | '/blog/gem-vol-8-release-news'
     | '/blog/greninja-sylveon-display-set-release-news'
     | '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news'
     | '/blog/how-to-read-chinese-pokemon-cards'
@@ -3558,6 +3568,7 @@ export interface FileRouteTypes {
     | '/blog/gem-vol-7-card-origins'
     | '/blog/gem-vol-7-release-news'
     | '/blog/gem-vol-7-set-guide'
+    | '/blog/gem-vol-8-release-news'
     | '/blog/greninja-sylveon-display-set-release-news'
     | '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news'
     | '/blog/how-to-read-chinese-pokemon-cards'
@@ -3876,6 +3887,7 @@ export interface FileRouteTypes {
     | '/blog/gem-vol-7-card-origins'
     | '/blog/gem-vol-7-release-news'
     | '/blog/gem-vol-7-set-guide'
+    | '/blog/gem-vol-8-release-news'
     | '/blog/greninja-sylveon-display-set-release-news'
     | '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news'
     | '/blog/how-to-read-chinese-pokemon-cards'
@@ -4195,6 +4207,7 @@ export interface RootRouteChildren {
   BlogGemVol7CardOriginsRoute: typeof BlogGemVol7CardOriginsRoute
   BlogGemVol7ReleaseNewsRoute: typeof BlogGemVol7ReleaseNewsRoute
   BlogGemVol7SetGuideRoute: typeof BlogGemVol7SetGuideRoute
+  BlogGemVol8ReleaseNewsRoute: typeof BlogGemVol8ReleaseNewsRoute
   BlogGreninjaSylveonDisplaySetReleaseNewsRoute: typeof BlogGreninjaSylveonDisplaySetReleaseNewsRoute
   BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute: typeof BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute
   BlogHowToReadChinesePokemonCardsRoute: typeof BlogHowToReadChinesePokemonCardsRoute
@@ -5452,6 +5465,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/gem-vol-7-set-guide'
       fullPath: '/blog/gem-vol-7-set-guide'
       preLoaderRoute: typeof BlogGemVol7SetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/gem-vol-8-release-news': {
+      id: '/blog/gem-vol-8-release-news'
+      path: '/blog/gem-vol-8-release-news'
+      fullPath: '/blog/gem-vol-8-release-news'
+      preLoaderRoute: typeof BlogGemVol8ReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/greninja-sylveon-display-set-release-news': {
@@ -6764,6 +6784,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogGemVol7CardOriginsRoute: BlogGemVol7CardOriginsRoute,
   BlogGemVol7ReleaseNewsRoute: BlogGemVol7ReleaseNewsRoute,
   BlogGemVol7SetGuideRoute: BlogGemVol7SetGuideRoute,
+  BlogGemVol8ReleaseNewsRoute: BlogGemVol8ReleaseNewsRoute,
   BlogGreninjaSylveonDisplaySetReleaseNewsRoute:
     BlogGreninjaSylveonDisplaySetReleaseNewsRoute,
   BlogGuangzhouLiwanCardDojoSteeneePromoReleaseNewsRoute:

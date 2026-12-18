@@ -1203,3 +1203,25 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   accent yarn pink (236,140,160); Audino AR scene (4x ESRGAN of the 300px official image, so soft) blended in from x 712.
 - Links: black-bolt, 30th-celebration, chasing-glory, blade-awakening set guides, chinese-pokemon-sets-in-order, /sets/chinese (all live).
 - tsc, vitest (283, logo test passes) and vite build pass (routeTree.gen.ts regenerated). Not rendered in dev (dev loader 500s here).
+
+## Draft: gem-vol-8-release-news (2026-12-18, coordinator: "Gem8 blog post announcement crawl web"; draft only, not committed)
+- DRAFT (no blog_post_status row), tag 'New release', date 2026-12-18. Copies gem-vol-7-release-news section order; adds a "Cards revealed
+  so far" table, a 2027 New Year gift box section and the BlogEmailSignup end section (#release-alerts, source blog-gem-vol-8) + one mid-post
+  anchor. CTA: Gem Vol 7 box + /new-and-upcoming. Links Gem Vol 7 release news, what-is-a-gem-pack, chinese-gem-pack-hit-rates (live).
+- Official source: pokemon.cn/tcg/product/25063.html (posted 2026-12-18, found via post-sitemap2.xml). Name 宝可梦集换式卡牌游戏 超级进化
+  Pokémon宝石包 VOL.8; release 2027-01-15 10:00; 4 holos a pack; every Pokémon has a 艺术插画 full art; 茸茸羊 (Flaaffy) full art is
+  全新 (new art); finishes named: 属性纹样, 大师球纹样, 宝石包logo. Binder 宝可梦收藏卡册 Pokémon宝石包 VOL.8 茸茸羊, 30 pockets, same day.
+  Gift box: pokemon.cn/tcg/product/25076.html (2027宝可梦新春礼盒, Jan 15 10:00: 3 Gem VOL.8 packs, 2 超群划空 5-card packs, magnet,
+  3 window clings; says odds are on the official product page, which is not up yet). Prices on both pages left out.
+- From the official images: pack code CBB8C, 随机封入4张卡牌; Flaaffy 0601 to 0607/07 (● ● ◆ ◆ ★ ★★ ★★★), illus. miki kudo, mark J;
+  key visual shows full arts of Togekiss, Meowth, Flaaffy, Budew, Dreepy. Their numbers are too small to read with certainty (looked like
+  1107, 0207, 0907, 1807), so only names are in the post. Key visual logo reads 朱&紫 while the product name says 超级进化: era not stated in post.
+- NOT official yet: card count, Pokémon count, box size (Vols 4-7: 18 packs), print shares / odds chart, sales channels, full card list.
+  So NO src/data/gem-vol-8.json yet. When the full list is out: create gem-vol-8.json from gem-vol-7.json, tell the SCNTCG dev session,
+  fill the post's count/odds/box rows, and start the set guide + card origins.
+- Images (public/assets/blog/gem-vol-8-*): booster-pack (500 wide, transparent), flaaffy-0601..0606 (300x419), flaaffy-0607-600,
+  flaaffy-binder (640x749, cut from white), key-visual and new-year-gift-box (1200x901). All from the official 2026-12 uploads, sharp.
+- Banner release-hero-v1 (+ -800, share JPG): scratchpad gem8/banner_gem8.py (jpban/banner.py layout, archivo-w125 title like Vol 7,
+  blurred pack-art wash, 0601 behind, pack, 0607 in front). Logo test passes.
+- No competitor coverage of Vol 8 yet (EN/ZH search, Dec 18). Pokémon China Weibo had no Gem 8 post at the time of checking.
+- tsc, vitest (283) and vite build pass (routeTree.gen.ts regenerated). Not rendered in a browser.
