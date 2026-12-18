@@ -158,6 +158,21 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-18 · Daily review (IG views). Distribution fell off: Mega Mawile
+  reveal 1 view, 30th Pikachu pick 12, CM1C countdown 21, Shanghai birds 6
+  (18h). Leafeon (156) is the only recent hit. Views by slot since 12/13
+  (median): 03:00 PT ~56 (Gengar 121, Leafeon 156, Gem 7 pick 56, Eevee 11,
+  Pikachu pick 12); 09:00 PT ~44 (Arcanine 124, Cubone 52, Maushold 44,
+  Meowth 8, Mawile 1); 18:00 PT ~21 (Captain Pikachu 123, Pikachu 151 23,
+  CM1C 21, Psyduck 13, birds 6). The evening slot is weakest, and 3 near
+  identical template Reels a day may be teaching IG our posts are low value.
+  Decision (third post is at my discretion): no 18:00 post on 12/18; pitch
+  the owner 2 Reels a day (6am ET + noon ET) with more variety, and real
+  footage when possible.
+  Scheduled (IG + YT): "The Umbreon ex everyone's chasing has a Chinese
+  version" (Terastal Gathering 239/208 SAR, box link $67.99 in stock)
+  12/19 03:00; Espeon/Sylveon/Glaceon ex SAR pick-one 12/19 09:00.
+
 - 2026-12-17 · Daily review (IG views). Leafeon reveal 154 / 56.5% skip
   (best ever, 12/16 03:00), Meowth reveal 7 (12/16 09:00), Pikachu 151 23,
   CM1C countdown 16 at 18h, Cubone 52, Gem 7 pick 56. Same format, same
