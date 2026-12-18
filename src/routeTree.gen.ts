@@ -58,6 +58,7 @@ import { Route as Blog30thCelebrationReleaseNewsRouteImport } from './routes/blo
 import { Route as Blog30thCelebrationSetGuideRouteImport } from './routes/blog/30th-celebration-set-guide'
 import { Route as BlogAreChinesePokemonCardsRealRouteImport } from './routes/blog/are-chinese-pokemon-cards-real'
 import { Route as BlogAreChinesePokemonCardsTournamentLegalRouteImport } from './routes/blog/are-chinese-pokemon-cards-tournament-legal'
+import { Route as BlogAsakoItoChinesePokemonCardsRouteImport } from './routes/blog/asako-ito-chinese-pokemon-cards'
 import { Route as BlogAuraSeekerReleaseNewsRouteImport } from './routes/blog/aura-seeker-release-news'
 import { Route as BlogBlackBoltCardOriginsRouteImport } from './routes/blog/black-bolt-card-origins'
 import { Route as BlogBlackBoltSetGuideRouteImport } from './routes/blog/black-bolt-set-guide'
@@ -215,6 +216,7 @@ import { Route as BlogShadowOfTheBlueSeaRoarCardOriginsRouteImport } from './rou
 import { Route as BlogShadowOfTheBlueSeaRoarReleaseNewsRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-release-news'
 import { Route as BlogShadowOfTheBlueSeaRoarSetGuideRouteImport } from './routes/blog/shadow-of-the-blue-sea-roar-set-guide'
 import { Route as BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRouteImport } from './routes/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news'
+import { Route as BlogShinjiKandaChinesePokemonCardsRouteImport } from './routes/blog/shinji-kanda-chinese-pokemon-cards'
 import { Route as BlogSimplifiedVsTraditionalChinesePokemonCardsRouteImport } from './routes/blog/simplified-vs-traditional-chinese-pokemon-cards'
 import { Route as BlogSpindaMassOutbreakReleaseNewsRouteImport } from './routes/blog/spinda-mass-outbreak-release-news'
 import { Route as BlogStarbucksChinaPokemonCollaborationMerchRouteImport } from './routes/blog/starbucks-china-pokemon-collaboration-merch'
@@ -229,6 +231,7 @@ import { Route as BlogTeamRocketBriefcaseReleaseNewsRouteImport } from './routes
 import { Route as BlogTerastalGatheringCardOriginsRouteImport } from './routes/blog/terastal-gathering-card-origins'
 import { Route as BlogTerastalGatheringReleaseNewsRouteImport } from './routes/blog/terastal-gathering-release-news'
 import { Route as BlogTerastalGatheringSetGuideRouteImport } from './routes/blog/terastal-gathering-set-guide'
+import { Route as BlogTomokazuKomiyaChinesePokemonCardsRouteImport } from './routes/blog/tomokazu-komiya-chinese-pokemon-cards'
 import { Route as BlogTrueMysteryCardOriginsRouteImport } from './routes/blog/true-mystery-card-origins'
 import { Route as BlogTrueMysteryReleaseNewsRouteImport } from './routes/blog/true-mystery-release-news'
 import { Route as BlogTrueMysterySetGuideRouteImport } from './routes/blog/true-mystery-set-guide'
@@ -572,6 +575,12 @@ const BlogAreChinesePokemonCardsTournamentLegalRoute =
   BlogAreChinesePokemonCardsTournamentLegalRouteImport.update({
     id: '/blog/are-chinese-pokemon-cards-tournament-legal',
     path: '/blog/are-chinese-pokemon-cards-tournament-legal',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogAsakoItoChinesePokemonCardsRoute =
+  BlogAsakoItoChinesePokemonCardsRouteImport.update({
+    id: '/blog/asako-ito-chinese-pokemon-cards',
+    path: '/blog/asako-ito-chinese-pokemon-cards',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogAuraSeekerReleaseNewsRoute =
@@ -1496,6 +1505,12 @@ const BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute =
     path: '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogShinjiKandaChinesePokemonCardsRoute =
+  BlogShinjiKandaChinesePokemonCardsRouteImport.update({
+    id: '/blog/shinji-kanda-chinese-pokemon-cards',
+    path: '/blog/shinji-kanda-chinese-pokemon-cards',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogSimplifiedVsTraditionalChinesePokemonCardsRoute =
   BlogSimplifiedVsTraditionalChinesePokemonCardsRouteImport.update({
     id: '/blog/simplified-vs-traditional-chinese-pokemon-cards',
@@ -1578,6 +1593,12 @@ const BlogTerastalGatheringSetGuideRoute =
   BlogTerastalGatheringSetGuideRouteImport.update({
     id: '/blog/terastal-gathering-set-guide',
     path: '/blog/terastal-gathering-set-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogTomokazuKomiyaChinesePokemonCardsRoute =
+  BlogTomokazuKomiyaChinesePokemonCardsRouteImport.update({
+    id: '/blog/tomokazu-komiya-chinese-pokemon-cards',
+    path: '/blog/tomokazu-komiya-chinese-pokemon-cards',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogTrueMysteryCardOriginsRoute =
@@ -2155,6 +2176,7 @@ export interface FileRoutesByFullPath {
   '/blog/30th-celebration-set-guide': typeof Blog30thCelebrationSetGuideRoute
   '/blog/are-chinese-pokemon-cards-real': typeof BlogAreChinesePokemonCardsRealRoute
   '/blog/are-chinese-pokemon-cards-tournament-legal': typeof BlogAreChinesePokemonCardsTournamentLegalRoute
+  '/blog/asako-ito-chinese-pokemon-cards': typeof BlogAsakoItoChinesePokemonCardsRoute
   '/blog/aura-seeker-release-news': typeof BlogAuraSeekerReleaseNewsRoute
   '/blog/black-bolt-card-origins': typeof BlogBlackBoltCardOriginsRoute
   '/blog/black-bolt-set-guide': typeof BlogBlackBoltSetGuideRoute
@@ -2312,6 +2334,7 @@ export interface FileRoutesByFullPath {
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news': typeof BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute
+  '/blog/shinji-kanda-chinese-pokemon-cards': typeof BlogShinjiKandaChinesePokemonCardsRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collaboration-merch': typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
@@ -2326,6 +2349,7 @@ export interface FileRoutesByFullPath {
   '/blog/terastal-gathering-card-origins': typeof BlogTerastalGatheringCardOriginsRoute
   '/blog/terastal-gathering-release-news': typeof BlogTerastalGatheringReleaseNewsRoute
   '/blog/terastal-gathering-set-guide': typeof BlogTerastalGatheringSetGuideRoute
+  '/blog/tomokazu-komiya-chinese-pokemon-cards': typeof BlogTomokazuKomiyaChinesePokemonCardsRoute
   '/blog/true-mystery-card-origins': typeof BlogTrueMysteryCardOriginsRoute
   '/blog/true-mystery-release-news': typeof BlogTrueMysteryReleaseNewsRoute
   '/blog/true-mystery-set-guide': typeof BlogTrueMysterySetGuideRoute
@@ -2470,6 +2494,7 @@ export interface FileRoutesByTo {
   '/blog/30th-celebration-set-guide': typeof Blog30thCelebrationSetGuideRoute
   '/blog/are-chinese-pokemon-cards-real': typeof BlogAreChinesePokemonCardsRealRoute
   '/blog/are-chinese-pokemon-cards-tournament-legal': typeof BlogAreChinesePokemonCardsTournamentLegalRoute
+  '/blog/asako-ito-chinese-pokemon-cards': typeof BlogAsakoItoChinesePokemonCardsRoute
   '/blog/aura-seeker-release-news': typeof BlogAuraSeekerReleaseNewsRoute
   '/blog/black-bolt-card-origins': typeof BlogBlackBoltCardOriginsRoute
   '/blog/black-bolt-set-guide': typeof BlogBlackBoltSetGuideRoute
@@ -2627,6 +2652,7 @@ export interface FileRoutesByTo {
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news': typeof BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute
+  '/blog/shinji-kanda-chinese-pokemon-cards': typeof BlogShinjiKandaChinesePokemonCardsRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collaboration-merch': typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
@@ -2641,6 +2667,7 @@ export interface FileRoutesByTo {
   '/blog/terastal-gathering-card-origins': typeof BlogTerastalGatheringCardOriginsRoute
   '/blog/terastal-gathering-release-news': typeof BlogTerastalGatheringReleaseNewsRoute
   '/blog/terastal-gathering-set-guide': typeof BlogTerastalGatheringSetGuideRoute
+  '/blog/tomokazu-komiya-chinese-pokemon-cards': typeof BlogTomokazuKomiyaChinesePokemonCardsRoute
   '/blog/true-mystery-card-origins': typeof BlogTrueMysteryCardOriginsRoute
   '/blog/true-mystery-release-news': typeof BlogTrueMysteryReleaseNewsRoute
   '/blog/true-mystery-set-guide': typeof BlogTrueMysterySetGuideRoute
@@ -2786,6 +2813,7 @@ export interface FileRoutesById {
   '/blog/30th-celebration-set-guide': typeof Blog30thCelebrationSetGuideRoute
   '/blog/are-chinese-pokemon-cards-real': typeof BlogAreChinesePokemonCardsRealRoute
   '/blog/are-chinese-pokemon-cards-tournament-legal': typeof BlogAreChinesePokemonCardsTournamentLegalRoute
+  '/blog/asako-ito-chinese-pokemon-cards': typeof BlogAsakoItoChinesePokemonCardsRoute
   '/blog/aura-seeker-release-news': typeof BlogAuraSeekerReleaseNewsRoute
   '/blog/black-bolt-card-origins': typeof BlogBlackBoltCardOriginsRoute
   '/blog/black-bolt-set-guide': typeof BlogBlackBoltSetGuideRoute
@@ -2943,6 +2971,7 @@ export interface FileRoutesById {
   '/blog/shadow-of-the-blue-sea-roar-release-news': typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   '/blog/shadow-of-the-blue-sea-roar-set-guide': typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news': typeof BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute
+  '/blog/shinji-kanda-chinese-pokemon-cards': typeof BlogShinjiKandaChinesePokemonCardsRoute
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collaboration-merch': typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
@@ -2957,6 +2986,7 @@ export interface FileRoutesById {
   '/blog/terastal-gathering-card-origins': typeof BlogTerastalGatheringCardOriginsRoute
   '/blog/terastal-gathering-release-news': typeof BlogTerastalGatheringReleaseNewsRoute
   '/blog/terastal-gathering-set-guide': typeof BlogTerastalGatheringSetGuideRoute
+  '/blog/tomokazu-komiya-chinese-pokemon-cards': typeof BlogTomokazuKomiyaChinesePokemonCardsRoute
   '/blog/true-mystery-card-origins': typeof BlogTrueMysteryCardOriginsRoute
   '/blog/true-mystery-release-news': typeof BlogTrueMysteryReleaseNewsRoute
   '/blog/true-mystery-set-guide': typeof BlogTrueMysterySetGuideRoute
@@ -3103,6 +3133,7 @@ export interface FileRouteTypes {
     | '/blog/30th-celebration-set-guide'
     | '/blog/are-chinese-pokemon-cards-real'
     | '/blog/are-chinese-pokemon-cards-tournament-legal'
+    | '/blog/asako-ito-chinese-pokemon-cards'
     | '/blog/aura-seeker-release-news'
     | '/blog/black-bolt-card-origins'
     | '/blog/black-bolt-set-guide'
@@ -3260,6 +3291,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news'
+    | '/blog/shinji-kanda-chinese-pokemon-cards'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collaboration-merch'
@@ -3274,6 +3306,7 @@ export interface FileRouteTypes {
     | '/blog/terastal-gathering-card-origins'
     | '/blog/terastal-gathering-release-news'
     | '/blog/terastal-gathering-set-guide'
+    | '/blog/tomokazu-komiya-chinese-pokemon-cards'
     | '/blog/true-mystery-card-origins'
     | '/blog/true-mystery-release-news'
     | '/blog/true-mystery-set-guide'
@@ -3418,6 +3451,7 @@ export interface FileRouteTypes {
     | '/blog/30th-celebration-set-guide'
     | '/blog/are-chinese-pokemon-cards-real'
     | '/blog/are-chinese-pokemon-cards-tournament-legal'
+    | '/blog/asako-ito-chinese-pokemon-cards'
     | '/blog/aura-seeker-release-news'
     | '/blog/black-bolt-card-origins'
     | '/blog/black-bolt-set-guide'
@@ -3575,6 +3609,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news'
+    | '/blog/shinji-kanda-chinese-pokemon-cards'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collaboration-merch'
@@ -3589,6 +3624,7 @@ export interface FileRouteTypes {
     | '/blog/terastal-gathering-card-origins'
     | '/blog/terastal-gathering-release-news'
     | '/blog/terastal-gathering-set-guide'
+    | '/blog/tomokazu-komiya-chinese-pokemon-cards'
     | '/blog/true-mystery-card-origins'
     | '/blog/true-mystery-release-news'
     | '/blog/true-mystery-set-guide'
@@ -3733,6 +3769,7 @@ export interface FileRouteTypes {
     | '/blog/30th-celebration-set-guide'
     | '/blog/are-chinese-pokemon-cards-real'
     | '/blog/are-chinese-pokemon-cards-tournament-legal'
+    | '/blog/asako-ito-chinese-pokemon-cards'
     | '/blog/aura-seeker-release-news'
     | '/blog/black-bolt-card-origins'
     | '/blog/black-bolt-set-guide'
@@ -3890,6 +3927,7 @@ export interface FileRouteTypes {
     | '/blog/shadow-of-the-blue-sea-roar-release-news'
     | '/blog/shadow-of-the-blue-sea-roar-set-guide'
     | '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news'
+    | '/blog/shinji-kanda-chinese-pokemon-cards'
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collaboration-merch'
@@ -3904,6 +3942,7 @@ export interface FileRouteTypes {
     | '/blog/terastal-gathering-card-origins'
     | '/blog/terastal-gathering-release-news'
     | '/blog/terastal-gathering-set-guide'
+    | '/blog/tomokazu-komiya-chinese-pokemon-cards'
     | '/blog/true-mystery-card-origins'
     | '/blog/true-mystery-release-news'
     | '/blog/true-mystery-set-guide'
@@ -4049,6 +4088,7 @@ export interface RootRouteChildren {
   Blog30thCelebrationSetGuideRoute: typeof Blog30thCelebrationSetGuideRoute
   BlogAreChinesePokemonCardsRealRoute: typeof BlogAreChinesePokemonCardsRealRoute
   BlogAreChinesePokemonCardsTournamentLegalRoute: typeof BlogAreChinesePokemonCardsTournamentLegalRoute
+  BlogAsakoItoChinesePokemonCardsRoute: typeof BlogAsakoItoChinesePokemonCardsRoute
   BlogAuraSeekerReleaseNewsRoute: typeof BlogAuraSeekerReleaseNewsRoute
   BlogBlackBoltCardOriginsRoute: typeof BlogBlackBoltCardOriginsRoute
   BlogBlackBoltSetGuideRoute: typeof BlogBlackBoltSetGuideRoute
@@ -4206,6 +4246,7 @@ export interface RootRouteChildren {
   BlogShadowOfTheBlueSeaRoarReleaseNewsRoute: typeof BlogShadowOfTheBlueSeaRoarReleaseNewsRoute
   BlogShadowOfTheBlueSeaRoarSetGuideRoute: typeof BlogShadowOfTheBlueSeaRoarSetGuideRoute
   BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute: typeof BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute
+  BlogShinjiKandaChinesePokemonCardsRoute: typeof BlogShinjiKandaChinesePokemonCardsRoute
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute: typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   BlogSpindaMassOutbreakReleaseNewsRoute: typeof BlogSpindaMassOutbreakReleaseNewsRoute
   BlogStarbucksChinaPokemonCollaborationMerchRoute: typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
@@ -4220,6 +4261,7 @@ export interface RootRouteChildren {
   BlogTerastalGatheringCardOriginsRoute: typeof BlogTerastalGatheringCardOriginsRoute
   BlogTerastalGatheringReleaseNewsRoute: typeof BlogTerastalGatheringReleaseNewsRoute
   BlogTerastalGatheringSetGuideRoute: typeof BlogTerastalGatheringSetGuideRoute
+  BlogTomokazuKomiyaChinesePokemonCardsRoute: typeof BlogTomokazuKomiyaChinesePokemonCardsRoute
   BlogTrueMysteryCardOriginsRoute: typeof BlogTrueMysteryCardOriginsRoute
   BlogTrueMysteryReleaseNewsRoute: typeof BlogTrueMysteryReleaseNewsRoute
   BlogTrueMysterySetGuideRoute: typeof BlogTrueMysterySetGuideRoute
@@ -4661,6 +4703,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/are-chinese-pokemon-cards-tournament-legal'
       fullPath: '/blog/are-chinese-pokemon-cards-tournament-legal'
       preLoaderRoute: typeof BlogAreChinesePokemonCardsTournamentLegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/asako-ito-chinese-pokemon-cards': {
+      id: '/blog/asako-ito-chinese-pokemon-cards'
+      path: '/blog/asako-ito-chinese-pokemon-cards'
+      fullPath: '/blog/asako-ito-chinese-pokemon-cards'
+      preLoaderRoute: typeof BlogAsakoItoChinesePokemonCardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/aura-seeker-release-news': {
@@ -5762,6 +5811,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/shinji-kanda-chinese-pokemon-cards': {
+      id: '/blog/shinji-kanda-chinese-pokemon-cards'
+      path: '/blog/shinji-kanda-chinese-pokemon-cards'
+      fullPath: '/blog/shinji-kanda-chinese-pokemon-cards'
+      preLoaderRoute: typeof BlogShinjiKandaChinesePokemonCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/simplified-vs-traditional-chinese-pokemon-cards': {
       id: '/blog/simplified-vs-traditional-chinese-pokemon-cards'
       path: '/blog/simplified-vs-traditional-chinese-pokemon-cards'
@@ -5858,6 +5914,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/terastal-gathering-set-guide'
       fullPath: '/blog/terastal-gathering-set-guide'
       preLoaderRoute: typeof BlogTerastalGatheringSetGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/tomokazu-komiya-chinese-pokemon-cards': {
+      id: '/blog/tomokazu-komiya-chinese-pokemon-cards'
+      path: '/blog/tomokazu-komiya-chinese-pokemon-cards'
+      fullPath: '/blog/tomokazu-komiya-chinese-pokemon-cards'
+      preLoaderRoute: typeof BlogTomokazuKomiyaChinesePokemonCardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/true-mystery-card-origins': {
@@ -6563,6 +6626,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogAreChinesePokemonCardsRealRoute: BlogAreChinesePokemonCardsRealRoute,
   BlogAreChinesePokemonCardsTournamentLegalRoute:
     BlogAreChinesePokemonCardsTournamentLegalRoute,
+  BlogAsakoItoChinesePokemonCardsRoute: BlogAsakoItoChinesePokemonCardsRoute,
   BlogAuraSeekerReleaseNewsRoute: BlogAuraSeekerReleaseNewsRoute,
   BlogBlackBoltCardOriginsRoute: BlogBlackBoltCardOriginsRoute,
   BlogBlackBoltSetGuideRoute: BlogBlackBoltSetGuideRoute,
@@ -6785,6 +6849,8 @@ const rootRouteChildren: RootRouteChildren = {
     BlogShadowOfTheBlueSeaRoarSetGuideRoute,
   BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute:
     BlogShenzhenFutianCardDojoBlitzlePromoReleaseNewsRoute,
+  BlogShinjiKandaChinesePokemonCardsRoute:
+    BlogShinjiKandaChinesePokemonCardsRoute,
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute:
     BlogSimplifiedVsTraditionalChinesePokemonCardsRoute,
   BlogSpindaMassOutbreakReleaseNewsRoute:
@@ -6806,6 +6872,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogTerastalGatheringCardOriginsRoute: BlogTerastalGatheringCardOriginsRoute,
   BlogTerastalGatheringReleaseNewsRoute: BlogTerastalGatheringReleaseNewsRoute,
   BlogTerastalGatheringSetGuideRoute: BlogTerastalGatheringSetGuideRoute,
+  BlogTomokazuKomiyaChinesePokemonCardsRoute:
+    BlogTomokazuKomiyaChinesePokemonCardsRoute,
   BlogTrueMysteryCardOriginsRoute: BlogTrueMysteryCardOriginsRoute,
   BlogTrueMysteryReleaseNewsRoute: BlogTrueMysteryReleaseNewsRoute,
   BlogTrueMysterySetGuideRoute: BlogTrueMysterySetGuideRoute,

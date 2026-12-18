@@ -94,7 +94,7 @@ export const POLYCHROMATIC_PRODUCTS = (half: 'Friends' | 'Origin'): SwshProduct[
     contents: 'A binder and Radiant Energy theme packs, with six random Nine Colors Gathering 25-card packs',
   },
   {
-    name: 'Pokémon Art Illustration Festival Scene Poké Ball and Premier Ball Gift Boxes',
+    name: 'Pokémon Art Illustration Festival Scene Poké Ball and Ultra Ball Gift Boxes',
     zh: '精灵球/高级球礼盒：宝可梦艺术插画庆典 景',
     released: 'June 28, 2024',
     contents: 'A storage ball and holo cards, with one random Nine Colors Gathering 25-card pack',

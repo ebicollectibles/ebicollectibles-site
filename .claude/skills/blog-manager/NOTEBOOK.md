@@ -1134,3 +1134,72 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   Klinklang mirrored behind (±8°). Sources are the official 300x419 card images, upscaled 4x with the anime ESRGAN model (esr/), so soft.
   Post images: 3 official card images not on R2 (Venusaur & Snivy-GX, Ducklett, Rowlet) as 300x419 WebP; the rest from R2.
 - Links: set guides, sets in order, what-is-a-gem-pack (live); chinese-pokemon-sword-shield-sets-in-order and how-to-read-chinese-pokemon-cards are drafts: turn live first or with it.
+
+## Draft: shinji-kanda-chinese-pokemon-cards (2026-12-18, coordinator request; draft only, not committed)
+- DRAFT (no blog_post_status row), tag 'Collecting guide', date 2026-12-18. Copy of the Yuka Morii artist-post structure: lede, TOC, who,
+  highlights grid (8), at-a-glance, one table per era (SWSH 9 / SV + 30th 24 = 33 rows, CardZoom thumbs), how to spot, sets with most,
+  collecting, sets we stock, FAQ 8 (+JSON-LD, ItemList), Our take, email CTA (#release-alerts, source blog-shinji-kanda-chinese-pokemon-cards).
+- Card list: Pokémon China's official card data (duanxr/PTCG-CHS-Datasets raw ptcg_chs_infos.json, latest commit on 2026-12-18, newest
+  product 2026-12-04; scratchpad kanda/), illustratorName "Shinji Kanda": 88 printings, 33 card numbers/products, 24 sets/products,
+  2024-06-18 (Brave Stars) to 2026-11-06 (Black Bolt). Every card's printed "Illus. Shinji Kanda" read off the official card image
+  (contact sheets kanda/credits*.png, hard.png). Merged rows: Collect 151 Aerodactyl (event pack + 4 releases), Battle Party 共梦 上/下
+  Moltres, Eternal Birth Slowbro + Dream Painting Water figure set (151PROMOf2, note). Gem: Vol 3 Absol 01-06, Vol 5 Magneton 07 only
+  (Triple Rare), Vol 6 Kecleon 01-06. No Chinese Exclusives. Big cards: Giratina V SR CS6bC 150/131, Roaring Moon ex SAR CSV9.5C 240/208,
+  Seismitoad AR CSV10.5C 109/086, Pikachu 30thC 034/103 (18/30), Magikarp 30thC 165/103 (Classic).
+- Career (no source named in text): Japan's official card database lists 43 cards by him (Dec 18); his Japanese cards start with Star
+  Birth (S9, Jan 2022: Magmar, Sawk); Lost Origin Giratina V 186/196 = Lost Abyss 111/100 = Chinese 150/131 (JP number from the official
+  JP card image). English Brilliant Stars debut and TCG Pocket from fan sites only (used as plain fact, medium confidence). Medium/style
+  not stated: no official source.
+- Our own English names: "Battle Party (共梦/耀梦)", "Pokémon Metal Deck Box Set" (宝可梦金属卡组收纳盒套装), Happy Set 改造包 kept in Chinese.
+- Images: 6 thumbs (120x168) + 6 zooms (330x459) for the deck/gift box/promo cards not on R2 (shinji-kanda-thumb/zoom-*-v1.webp); rest R2.
+  Banner hero-v1 (+ -800, share JPG): jpban/banner.py text (cfg kanda/cfg.json, gold accent) + scene crop of the Giratina V art blended in
+  (kanda/comp.py). Art source: Japan's official 868x1212 S11 Giratina V image (same illustration, crop holds no card text), ESRGAN x4plus,
+  because the Chinese image is only 300x419. Backdrop shinji-kanda-backdrop-v1.webp (blurred same scene). Logo box measured 125,100,384,167.
+- tsc (only another agent's komiya file errors), vite build pass; vitest failures are only the Asako Ito draft's missing banner files.
+  Not rendered in a browser (server bundle doesn't start locally).
+
+## Draft: tomokazu-komiya-chinese-pokemon-cards (2026-12-18, coordinator: artist post for "Komiya"; not committed)
+- DRAFT (no blog_post_status row), tag 'Collecting guide', date 2026-12-18. Same structure as the Yuka Morii post (lede, TOC, who,
+  highlights grid, at-a-glance, one table per era with CardZoom thumbs, how to spot, sets with most, collecting, sets we stock, FAQ 8
+  + JSON-LD + ItemList, Our take, email CTA #release-alerts, source blog-tomokazu-komiya-chinese-pokemon-cards).
+- Artist: "Komiya" = Tomokazu Komiya, the only match in both the Simplified Chinese data (illustratorName) and Japan's official card
+  database (illust search "Komiya" = "Tomokazu Komiya" = 186 cards, Dec 18).
+- Card list: duanxr/PTCG-CHS-Datasets ptcg_chs_infos.json (raw at HEAD, Dec 18; newest product 2026-12-04), every card's printed
+  "Illus. Tomokazu Komiya" credit read off the official card image (contact sheets scratchpad komiya/cred*.png). 89 card numbers,
+  155 printings, 48 products, SM 22 / SwSh 41 / SV + 30th 26. Merged: Collect 151 releases + Dream Painting figure set (Gengar),
+  Battle Party 耀梦 上/下 (Farfetch'd 118/207). Top: Eevee & Snorlax-GX SR CSM2cC 171/150; ARs Frigibax/Arctibax/Baxcalibur CSV3C
+  131-133/130, Brute Bonnet CSV6C 135/128, Karrablast CSV10.5C 094/086; 30th Pikachu 026/103 (10/30, rarity Pikachu Rare as in our data;
+  CN data says 无标记). Left out: Pikachu V-UNION 109-112/S-P (database credits 25 artists; no readable credit on the images).
+- Our own English names: "Battle Party: Shared Dreams (下) reward pack" (对战派对 共梦 下 奖赏包), "Battle Party: Shining Dreams"
+  (对战派对 耀梦), "Happy Set: Pikachu, Clefairy, Turtwig and Gimmighoul", "Happy Set: Decidueye, Melmetal, Koraidon and Miraidon",
+  "Happy Set: Trainer's Pokémon", "Primordial Arts V Starter Deck", "Pokémon Art Illustration Festival Scene gift boxes".
+- Bio: started on the TCG in 1996 at 25 and judged the TCG Illustration Contest 2022 (official contest page, already used in the 30th
+  Pikachu artists post); Pokémon Center merch; TCG Pocket (fan databases only, medium confidence); no Japanese name given.
+- Images: hero-v1 (+ -800, share JPG): jpban/banner.py text (cfg scratchpad komiya/work/cfg.json, blank art) + komiya/work/comp.py
+  composite of the Eevee & Snorlax-GX art (official 300x419 image, x4plus ESRGAN, crop 62,140 to 1140,792, TAG TEAM label masked),
+  so a little soft. Backdrop tomokazu-komiya-backdrop-v1 (blurred crop of the same art). 47 thumbs (120x168) + 47 zooms (330 w) for
+  cards not on R2; the other 42 rows use R2 images.
+- tsc, vitest (283) and vite build pass. Not rendered (build is Cloudflare preset; no local preview run).
+
+## Draft: asako-ito-chinese-pokemon-cards (2026-12-18, coordinator: artist guide for the crochet artist the owner calls "Ito"; not committed)
+- DRAFT (no blog_post_status row), tag 'Collecting guide', date 2026-12-18. Copy of the Yuka Morii artist-post structure: lede, TOC, who,
+  highlights grid, at-a-glance, one table per era (SM 12 / SwSh 15 / SV + 30th 6 = 33 rows), how to spot, sets with most, collecting,
+  sets we stock, FAQ 8 (+JSON-LD, ItemList), Our take, email CTA (#release-alerts, source blog-asako-ito-chinese-pokemon-cards).
+- "Ito" = Asako Ito (credit "Illus. Asako Ito"), the crochet (amigurumi) artist. Not KEIICHIRO ITO (3D CG) or Ito Kyoko.
+- Card list: duanxr/PTCG-CHS-Datasets ptcg_chs_infos.json (latest main, same file as the 12-17 copy, data to 2026-12-04 products),
+  illustratorName == "Asako Ito" exactly. **Trap:** a substring search for "asako" also matches "Masako Tomii" (43 printings); those are
+  hers, not Ito's. All 33 card numbers confirmed by the "Illus. Asako Ito" credit on the official card images (scratchpad ito/credits*.png).
+  33 card numbers, 58 printings (holo / Poké Ball / Master Ball versions), 28 sets/products, 2022-10-27 to 2026-11-06.
+  Big cards: Audino AR Black Bolt 156/086 (only AR), Pikachu 021/103 30th Celebration (05/30, Pikachu Rare), Altaria 008/011 in the
+  宝可梦艺术插画庆典 景 gift boxes (CSJC), Electrode R 065/150 (only Rare). No Chinese Exclusives, no Gem Pack card.
+- Career facts: crochet/amigurumi, card shows a photo of the piece (widely reported, medium confidence); since 2016 with Poliwag (Japan's
+  official card search lists her Poliwag in SM1M Collection Moon, oldest product); 43 cards on pokemon-card.com illust search (Dec 18).
+  English Altaria (Crown Zenith) and Audino (Black Bolt) named as best known. Nothing else public.
+- Our translations: "Battle Party: Shared Dreams (下)" (对战派对 共梦 下, code printed CSVE1C), "Pokémon Art Illustration Festival: Scene
+  gift boxes". **Spotted, not fixed (not my file):** src/data/swsh-blog/products.ts calls 高级球 "Premier Ball"; 高级球 is Ultra Ball.
+- Images: 18 thumbs (120x168, ~5 KB) + 18 zooms (330x461, ~27 KB, x4plus ESRGAN of the official 300x419 image, so tiny print can look
+  slightly redrawn) for cards not on R2; R2 images for the rest. Highlights reuse the zoom files. Backdrop asako-ito-backdrop-v1 (blurred
+  Audino AR scene). Banner hero-v1 (+ -800, share JPG): scratchpad ito/banner_scene.py (banner.py + a "scene" step) and ito/cfg.json;
+  accent yarn pink (236,140,160); Audino AR scene (4x ESRGAN of the 300px official image, so soft) blended in from x 712.
+- Links: black-bolt, 30th-celebration, chasing-glory, blade-awakening set guides, chinese-pokemon-sets-in-order, /sets/chinese (all live).
+- tsc, vitest (283, logo test passes) and vite build pass (routeTree.gen.ts regenerated). Not rendered in dev (dev loader 500s here).
