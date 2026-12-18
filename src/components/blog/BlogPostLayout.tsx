@@ -16,12 +16,15 @@ export function BlogPostLayout({
   cta,
   wide = false,
   updated,
+  backdrop,
 }: {
   post: BlogPostSummary
   /** Reading column for text, with the hero image and `.breakout` blocks spanning the full 1170px width. */
   wide?: boolean
   /** When the post went live (ISO); shown as "Updated" when later than its publish date. */
   updated?: string | null
+  /** Optional themed backdrop image behind the top of the page (title band and hero), fading out down the page. */
+  backdrop?: string
   lede: string
   children: React.ReactNode
   cta: {
@@ -47,7 +50,11 @@ export function BlogPostLayout({
     // author) and its body. Screen readers get a single article landmark
     // whose first heading is the h1, and reader modes / e-readers pick up
     // the title, date and byline together with the text.
-    <article className={wide ? 'ebi-blog is-wide' : 'ebi-blog'} style={{ '--glow-1': post.glow1, '--glow-2': post.glow2 } as React.CSSProperties}>
+    <article
+      className={`${wide ? 'ebi-blog is-wide' : 'ebi-blog'}${backdrop ? ' has-backdrop' : ''}`}
+      style={{ '--glow-1': post.glow1, '--glow-2': post.glow2 } as React.CSSProperties}
+    >
+      {backdrop && <div className="page-backdrop" aria-hidden="true" style={{ backgroundImage: `url(${backdrop})` }} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }} />
       <header className="hero">
         <div className="wrap-narrow">

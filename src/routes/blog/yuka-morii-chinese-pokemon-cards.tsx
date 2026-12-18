@@ -396,6 +396,7 @@ function YukaMoriiPost() {
         updated={status.liveAt}
         wide
         post={post}
+        backdrop={`${SITE_URL}/assets/blog/yuka-morii-backdrop-v1.webp`}
         lede={`Yuka Morii has been sculpting Pokémon in clay for the card game since around 2000, and her cards have been part of Simplified Chinese Pokémon since the day it launched. Her Drapion V Special Art Rare, Venusaur & Snivy-GX and Klinklang are the big ones. Here are all ${TOTAL} of her Chinese cards, with the set, number and rarity of each.`}
         cta={{
           heading: 'Collect Chinese Pokémon cards',
