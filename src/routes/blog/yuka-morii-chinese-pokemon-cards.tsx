@@ -534,7 +534,7 @@ function YukaMoriiPost() {
               <p>
                 Sword &amp; Shield ran in Simplified Chinese from May 2023 to the end of 2024 and gave her the most cards of any era,{' '}
                 {byEra('swsh').length}, including the Drapion V Special Art Rare. Read more in{' '}
-                <Link to="/blog/chinese-pokemon-sword-shield-sets-in-order">every Chinese Sword &amp; Shield set in order</Link>.
+                <Link to="/sets/chinese">our Chinese set lists</Link>, which include every Sword &amp; Shield set.
               </p>
             )}
             {e.era === 'sv' && (
@@ -564,9 +564,8 @@ function YukaMoriiPost() {
           </li>
         </ol>
         <p>
-          New to Chinese cards? Our guide to{' '}
-          <Link to="/blog/how-to-read-chinese-pokemon-cards">reading a Chinese Pokémon card</Link> explains set codes, numbers and
-          rarity marks.
+          New to Chinese cards? Our <Link to="/blog/chinese-pokemon-sets-in-order">Chinese sets in order</Link> guide explains how the
+          sets fit together, and every <Link to="/sets/chinese">Chinese set list</Link> shows each card&apos;s number and rarity.
         </p>
 
         <h2 id="most">Which sets have the most</h2>
