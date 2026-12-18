@@ -1,4 +1,5 @@
 import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
+import { CardZoom } from '~/components/blog/CardZoom'
 import { Zh, zh } from '~/components/blog/Zh'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import blogCssUrl from '~/styles/blog.css?url'
@@ -316,14 +317,11 @@ function CardTable({ era, id }: { era: Era; id: string }) {
               <th scope="row">
                 <div className="card-cell">
                   {c.img && (
-                    <img
-                      className="card-thumb"
-                      src={c.img}
+                    <CardZoom
+                      thumb={c.img}
+                      full={c.img.replace('yuka-morii-thumb-', 'yuka-morii-zoom-')}
                       alt={`${c.en} ${c.no.split(' to ')[0]}, Simplified Chinese card`}
-                      loading="lazy"
-                      decoding="async"
-                      width={60}
-                      height={84}
+                      label={`${c.en} ${c.no.split(' to ')[0]}`}
                     />
                   )}
                   <div>
