@@ -15,6 +15,8 @@ const asset = (name: string) => `${SITE_URL}/assets/blog/yuka-morii-${name}-v1.w
 const r2 = (path: string) => `${R2_IMAGE_HOST}/Chinese/${path}`
 /** 120px table thumbnails of official card images, for cards not in our set data. */
 const thumb = (name: string) => `${SITE_URL}/assets/blog/yuka-morii-thumb-${name}-v1.webp`
+/** Larger official card images (about 600px wide) for the tap-to-enlarge view, where Pokémon China publishes one. */
+const zoomImg = (name: string) => `${SITE_URL}/assets/blog/yuka-morii-zoom-${name}.webp`
 
 type Era = 'sm' | 'swsh' | 'sv'
 
@@ -38,6 +40,8 @@ interface MoriiCard {
   note?: string
   /** Small card image for the table: our R2 set images, or a thumbnail of the official card image */
   img?: string
+  /** Larger image for the enlarged view, when a sharper official image exists */
+  zoom?: string
 }
 
 // Every Simplified Chinese Pokémon TCG card credited to Yuka Morii, up to
@@ -88,13 +92,13 @@ const CARDS: MoriiCard[] = [
   { era: 'swsh', set: "Brilliant Counterattack", zhSet: "强化包 璀璨反击", code: 'CS2.5C', no: '042/059', en: "Taillow", zh: "傲骨燕", rarity: 'Common', year: 2023, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs2-5/Cards/0042.webp') },
   { era: 'swsh', set: "Primordial Arts: Overgrow", zhSet: "补充包 洪荒演武 茂", code: 'CS3aC', no: '019/125', en: "Salandit", zh: "夜盗火蜥", rarity: 'Common', year: 2023, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs3a/Cards/0019.webp') },
   { era: 'swsh', set: "Primordial Arts: Overgrow", zhSet: "补充包 洪荒演武 茂", code: 'CS3aC', no: '068/125', en: "Clobbopus", zh: "拳拳蛸", rarity: 'Common', year: 2023, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs3a/Cards/0068.webp') },
-  { era: 'swsh', set: "Scorching Skies", zhSet: "强化包 怒炎灼天", code: 'CS3.5C', no: '007/066', en: "Castform Sunny Form", zh: "飘浮泡泡 太阳的样子", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs3-5/Cards/0007.webp') },
+  { era: 'swsh', set: "Scorching Skies", zhSet: "强化包 怒炎灼天", code: 'CS3.5C', no: '007/066', en: "Castform Sunny Form", zh: "飘浮泡泡 太阳的样子", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs3-5/Cards/0007.webp'), zoom: zoomImg('cs3-5c-007-v1') },
   { era: 'swsh', set: "Scorching Skies", zhSet: "强化包 怒炎灼天", code: 'CS3.5C', no: '014/066', en: "Sizzlipede", zh: "烧火蚣", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs3-5/Cards/0014.webp') },
   { era: 'swsh', set: "Scorching Skies", zhSet: "强化包 怒炎灼天", code: 'CS3.5C', no: '031/066', en: "Woobat", zh: "滚滚蝙蝠", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs3-5/Cards/0031.webp') },
   { era: 'swsh', set: "Nine Colors Gathering: Friends", zhSet: "补充包 九彩汇聚 朋", code: 'CS4aC', no: '050/132', en: "Tynamo", zh: "麻麻小鱼", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs4a/Cards/0050.webp') },
   { era: 'swsh', set: "Nine Colors Gathering: Friends", zhSet: "补充包 九彩汇聚 朋", code: 'CS4aC', no: '071/132', en: "Pumpkaboo", zh: "南瓜精", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs4a/Cards/0071.webp') },
   { era: 'swsh', set: "Nine Colors Gathering: Origin", zhSet: "补充包 九彩汇聚 源", code: 'CS4bC', no: '035/132', en: "Snom", zh: "雪吞虫", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs4b/Cards/0035.webp') },
-  { era: 'swsh', set: "Radiant Energy theme pack", zhSet: "辉耀能量", code: 'CS4.1C', no: '001/004', en: "Ducklett", zh: "鸭宝宝", rarity: 'No rarity mark', year: 2024, note: 'In the Radiant Energy Art Sleeves and Collection Binder gift boxes', img: asset('ducklett-radiant-energy-001') },
+  { era: 'swsh', set: "Radiant Energy theme pack", zhSet: "辉耀能量", code: 'CS4.1C', no: '001/004', en: "Ducklett", zh: "鸭宝宝", rarity: 'No rarity mark', year: 2024, note: 'In the Radiant Energy Art Sleeves and Collection Binder gift boxes', img: asset('ducklett-radiant-energy-001'), zoom: zoomImg('cs4-1c-001-v1') },
   { era: 'swsh', set: "Final Flame Dance", zhSet: "强化包 终末炎舞", code: 'CS4.5C', no: '029/063', en: "Sandshrew", zh: "穿山鼠", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs4-5/Cards/0029.webp') },
   { era: 'swsh', set: "Starter Deck 100", zhSet: "起始卡组100", code: 'CS4DaC', no: '068/414', en: "Salandit", zh: "夜盗火蜥", rarity: 'No rarity mark', year: 2024, img: thumb('cs4dac-068') },
   { era: 'swsh', set: "Starter Deck 100", zhSet: "起始卡组100", code: 'CS4DaC', no: '074/414', en: "Sizzlipede", zh: "烧火蚣", rarity: 'No rarity mark', year: 2024, img: thumb('cs4dac-074') },
@@ -109,12 +113,12 @@ const CARDS: MoriiCard[] = [
   { era: 'swsh', set: "Shadow of Glory", zhSet: "强化包 暗影夺辉", code: 'CS5.5C', no: '009/066', en: "Litwick", zh: "烛光灵", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs5-5/Cards/0009.webp') },
   { era: 'swsh', set: "Shadow of Glory", zhSet: "强化包 暗影夺辉", code: 'CS5.5C', no: '043/066', en: "Machop", zh: "腕力", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs5-5/Cards/0043.webp') },
   { era: 'swsh', set: "Shadow of the Blue Sea: Roar", zhSet: "补充包 碧海暗影 啸", code: 'CS6aC', no: '092/131', en: "Pawniard", zh: "驹刀小兵", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs6a/Cards/0092.webp') },
-  { era: 'swsh', set: "Shadow of the Blue Sea: Banish", zhSet: "补充包 碧海暗影 逐", code: 'CS6bC', no: '067/131', en: "Baltoy", zh: "天秤偶", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs6b/Cards/0067.webp') },
+  { era: 'swsh', set: "Shadow of the Blue Sea: Banish", zhSet: "补充包 碧海暗影 逐", code: 'CS6bC', no: '067/131', en: "Baltoy", zh: "天秤偶", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs6b/Cards/0067.webp'), zoom: zoomImg('cs6bc-067-v1') },
   { era: 'swsh', set: "Shadow of the Blue Sea: Banish", zhSet: "补充包 碧海暗影 逐", code: 'CS6bC', no: '156/131', en: "Drapion V", zh: "龙王蝎V", rarity: 'Special Art Rare', year: 2024, img: r2('Sword%20and%20Shield/cs6b/Cards/0156.webp') },
   { era: 'swsh', set: "Victory Stars", zhSet: "强化包 胜象星引", code: 'CS6.5C', no: '002/072', en: "Seedot", zh: "橡实果", rarity: 'Common', year: 2024, versions: 'Standard and random holo', img: r2('Sword%20and%20Shield/cs6-5/Cards/0002.webp') },
-  { era: 'swsh', set: "Variety Treasure Box", zhSet: "收藏周边礼盒 百变宝盒", code: 'CSZC', no: '014/066', en: "Pumpkaboo", zh: "南瓜精", rarity: 'No rarity mark', year: 2024, img: thumb('cszc-014') },
-  { era: 'sv', set: "Collect 151", zhSet: "收集啦151", code: '151C', no: '081/151', en: "Magnemite", zh: "小磁怪", rarity: 'Common', year: 2025, versions: 'Standard, Poké Ball and Master Ball pattern', note: 'In all four Collect 151 releases', img: r2('Collect%20151/Cards/0081.webp') },
-  { era: 'sv', set: "Collect 151", zhSet: "收集啦151", code: '151C', no: '082/151', en: "Magneton", zh: "三合一磁怪", rarity: 'Uncommon', year: 2025, versions: 'Standard, Poké Ball and Master Ball pattern', note: 'In all four Collect 151 releases', img: r2('Collect%20151/Cards/0082.webp') },
+  { era: 'swsh', set: "Variety Treasure Box", zhSet: "收藏周边礼盒 百变宝盒", code: 'CSZC', no: '014/066', en: "Pumpkaboo", zh: "南瓜精", rarity: 'No rarity mark', year: 2024, img: thumb('cszc-014'), zoom: zoomImg('cszc-014-v2') },
+  { era: 'sv', set: "Collect 151", zhSet: "收集啦151", code: '151C', no: '081/151', en: "Magnemite", zh: "小磁怪", rarity: 'Common', year: 2025, versions: 'Standard, Poké Ball and Master Ball pattern', note: 'In all four Collect 151 releases', img: r2('Collect%20151/Cards/0081.webp'), zoom: zoomImg('151c-081-v1') },
+  { era: 'sv', set: "Collect 151", zhSet: "收集啦151", code: '151C', no: '082/151', en: "Magneton", zh: "三合一磁怪", rarity: 'Uncommon', year: 2025, versions: 'Standard, Poké Ball and Master Ball pattern', note: 'In all four Collect 151 releases', img: r2('Collect%20151/Cards/0082.webp'), zoom: zoomImg('151c-082-v1') },
   { era: 'sv', set: "Eternal Birth", zhSet: "补充包 亘古开来", code: 'CSV1C', no: '082/127', en: "Stonjourner", zh: "巨石丁", rarity: 'Common', year: 2025, versions: 'Standard, Poké Ball and Master Ball pattern', img: r2('Eternal%20Birth%20CSV1/Cards/0082.webp') },
   { era: 'sv', set: "Miracle Journey", zhSet: "补充包 奇迹启程", code: 'CSV2C', no: '066/128', en: "Sinistea", zh: "来悲茶", rarity: 'Common', year: 2025, versions: 'Standard, Poké Ball and Master Ball pattern', img: r2('Miracle%20Journey%20CSV2/Cards/0066.webp') },
   { era: 'sv', set: "Miracle Journey", zhSet: "补充包 奇迹启程", code: 'CSV2C', no: '102/128', en: "Starly", zh: "姆克儿", rarity: 'Common', year: 2025, versions: 'Standard, Poké Ball and Master Ball pattern', img: r2('Miracle%20Journey%20CSV2/Cards/0102.webp') },
@@ -134,9 +138,9 @@ const CARDS: MoriiCard[] = [
   { era: 'sv', set: "Mission Reward Pack Vol. 8", zhSet: "任务奖赏包 第八弹", code: 'SV-P', no: '247/SV-P', en: "Froakie", zh: "呱呱泡蛙", rarity: 'No rarity mark', year: 2026, img: thumb('sv-p-247') },
   { era: 'sv', set: "Chasing Glory", zhSet: "补充包 共逐荣光", code: 'CSV10C', no: '020/222', en: "Smoliv", zh: "迷你芙", rarity: 'Common', year: 2026, versions: 'Standard, Poké Ball and Master Ball pattern', img: r2('Chasing%20Glory/Cards/0020.webp') },
   { era: 'sv', set: "Happy Set: Dragonite, Mewtwo, Camerupt and Poltchageist", zhSet: "嗨皮组合 快龙&超梦&喷火驼&来悲粗茶", code: 'CSVH5eC', no: '006/049', en: "Karrablast", zh: "盖盖虫", rarity: 'No rarity mark', year: 2026, versions: 'Standard, Poké Ball and Master Ball pattern', img: thumb('csvh5ec-006') },
-  { era: 'sv', set: "30th Celebration", zhSet: "补充包 30周年庆典", code: '30thC', no: '101/103', en: "Ultra Ball", zh: "高级球", rarity: 'Common', year: 2026, img: r2('30th%20Celebration/Cards/0101.webp') },
-  { era: 'sv', set: "30th Celebration", zhSet: "补充包 30周年庆典", code: '30thC', no: '102/103', en: "Poké Pad", zh: "宝可平板", rarity: 'Common', year: 2026, img: r2('30th%20Celebration/Cards/0102.webp') },
-  { era: 'sv', set: "30th Celebration", zhSet: "补充包 30周年庆典", code: '30thC', no: '103/103', en: "Switch", zh: "宝可梦交替", rarity: 'Common', year: 2026, img: r2('30th%20Celebration/Cards/0103.webp') },
+  { era: 'sv', set: "30th Celebration", zhSet: "补充包 30周年庆典", code: '30thC', no: '101/103', en: "Ultra Ball", zh: "高级球", rarity: 'Common', year: 2026, img: r2('30th%20Celebration/Cards/0101.webp'), zoom: zoomImg('30thc-101-v1') },
+  { era: 'sv', set: "30th Celebration", zhSet: "补充包 30周年庆典", code: '30thC', no: '102/103', en: "Poké Pad", zh: "宝可平板", rarity: 'Common', year: 2026, img: r2('30th%20Celebration/Cards/0102.webp'), zoom: zoomImg('30thc-102-v1') },
+  { era: 'sv', set: "30th Celebration", zhSet: "补充包 30周年庆典", code: '30thC', no: '103/103', en: "Switch", zh: "宝可梦交替", rarity: 'Common', year: 2026, img: r2('30th%20Celebration/Cards/0103.webp'), zoom: zoomImg('30thc-103-v1') },
   { era: 'sv', set: "White Flare", zhSet: "补充包 白焰迸涌", code: 'CSV10.6C', no: '068/086', en: "Durant", zh: "铁蚁", rarity: 'Uncommon', year: 2026, versions: 'Standard, Poké Ball and Master Ball pattern', note: 'Also in the White Flare Coin Set', img: r2('White%20Flare/Cards/0068.webp') },
   { era: 'sv', set: "White Flare", zhSet: "补充包 白焰迸涌", code: 'CSV10.6C', no: '148/086', en: "Klinklang", zh: "齿轮怪", rarity: 'Art Rare', year: 2026, img: r2('White%20Flare/Cards/0148.webp') },
 ]
@@ -319,7 +323,7 @@ function CardTable({ era, id }: { era: Era; id: string }) {
                   {c.img && (
                     <CardZoom
                       thumb={c.img}
-                      full={c.img.replace('yuka-morii-thumb-', 'yuka-morii-zoom-')}
+                      full={c.zoom ?? c.img.replace('yuka-morii-thumb-', 'yuka-morii-zoom-')}
                       alt={`${c.en} ${c.no.split(' to ')[0]}, Simplified Chinese card`}
                       label={`${c.en} ${c.no.split(' to ')[0]}`}
                     />
