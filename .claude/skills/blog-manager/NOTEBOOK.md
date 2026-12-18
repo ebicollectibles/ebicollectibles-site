@@ -1231,3 +1231,7 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   links use the short link. Not posted by this role. Post still a draft at time of prep. Convention (from earlier PokéNews links): dn-pokenews-<post>.
 - 2026-12-18 Gem Vol 8 release news turned LIVE on the owner's direct instruction ("Gem 8 flip live"), blog_post_status row written 19:31Z.
 - 2026-12-18 Yuka Morii artist guide turned LIVE on the owner's direct instruction ("Yuka Morii flip live too").
+- PokéNews log, 2026-12-18 ~20:00 UTC: Gem Vol 8 posted by the Dev session on the owner's approval. Discord message id 1583575544723939429
+  (channel 1493282123035971716). Owner edits before posting: the 3 bullets became one sentence ("This set features a Chinese exclusive Flaaffy
+  full art, plus full arts of Togekiss, Meowth, Budew and Dreepy."), and an author label "CBB8C · Gem Pack Vol. 8" above the title.
+  Links: /links/dn-pokenews-gem-vol-8 (the /go/ path redirects there). Note the owner's preferred style: one summary sentence and a set-code author label.
