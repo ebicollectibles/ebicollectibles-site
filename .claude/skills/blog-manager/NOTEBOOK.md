@@ -1225,3 +1225,7 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   blurred pack-art wash, 0601 behind, pack, 0607 in front). Logo test passes.
 - No competitor coverage of Vol 8 yet (EN/ZH search, Dec 18). Pokémon China Weibo had no Gem 8 post at the time of checking.
 - tsc, vitest (283) and vite build pass (routeTree.gen.ts regenerated). Not rendered in a browser.
+
+- 2026-12-18 Gem Vol 8: short link dn-pokenews-gem-vol-8 -> /blog/gem-vol-8-release-news?ref=dn (utm discord/pokenews/gem-vol-8-release-news),
+  redirect tested (final URL carries ref=dn + utm), test click reset to 0. PokéNews embed payload prepared (scratchpad pokenews_gem8.json), card only,
+  links use the short link. Not posted by this role. Post still a draft at time of prep. Convention (from earlier PokéNews links): dn-pokenews-<post>.
