@@ -641,3 +641,5 @@
 @media (max-width: 700px) {
   .ebi-blog.has-backdrop .page-backdrop { display: none; }
 }
+/* The back link sits over the backdrop on desktop: give it a solid chip. */
+.ebi-blog.has-backdrop .back-link > span { background: var(--bg); padding: 4px 10px; border-radius: 999px; }
