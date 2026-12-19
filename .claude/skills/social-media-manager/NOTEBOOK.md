@@ -158,6 +158,16 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-19 · Daily review (IG views). Eeveelution experiment from 12/18
+  settled it: Sylveon (Gem 2) reveal 123 vs Eevee/Leafeon/Umbreon pick-one
+  12, same topic, same day. Reveals of one fan-favourite card win; "pick one"
+  votes lose (12, 12, 56 so far). Stop building pick-one decks unless the
+  owner asks. Skipped 18:00 again (owner has not answered the 2-a-day pitch).
+  Scheduled 12/20: Sprigatito reveal (Gem Pack Vol. 1 TR) 03:00 PT and
+  Ceruledge reveal (Gem Pack Vol. 3 TR) 09:00 PT, IG Reel + YT Short. Umbreon
+  ex news (12/19 03:00) and Espeon/Sylveon/Glaceon pick (12/19 09:00) not
+  synced yet; judge at 48h.
+
 - 2026-12-18 · Daily review (IG views). Distribution fell off: Mega Mawile
   reveal 1 view, 30th Pikachu pick 12, CM1C countdown 21, Shanghai birds 6
   (18h). Leafeon (156) is the only recent hit. Views by slot since 12/13
