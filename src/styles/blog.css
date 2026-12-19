@@ -636,3 +636,16 @@
   mask-image: linear-gradient(to bottom, #000 0, #000 40%, rgb(0 0 0 / .45) 65%, transparent 100%);
 }
 .ebi-blog.has-backdrop .hero { background: rgb(19 27 40 / .80); }
+
+/* Phones: the wide backdrop crops to an unreadable blur and leaves a seam under
+   the title band, so keep it inside the title band only. */
+@media (max-width: 700px) {
+  .ebi-blog.has-backdrop .page-backdrop { display: none; }
+  .ebi-blog.has-backdrop .hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: var(--backdrop) center 40% / cover no-repeat;
+    opacity: .45;
+  }
+  .ebi-blog.has-backdrop .hero { background: var(--hero); }
+  .ebi-blog.has-backdrop .hero::before { opacity: .32; }
+}

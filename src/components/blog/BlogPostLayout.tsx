@@ -52,7 +52,7 @@ export function BlogPostLayout({
     // the title, date and byline together with the text.
     <article
       className={`${wide ? 'ebi-blog is-wide' : 'ebi-blog'}${backdrop ? ' has-backdrop' : ''}`}
-      style={{ '--glow-1': post.glow1, '--glow-2': post.glow2 } as React.CSSProperties}
+      style={{ '--glow-1': post.glow1, '--glow-2': post.glow2, ...(backdrop ? { '--backdrop': `url(${backdrop})` } : {}) } as React.CSSProperties}
     >
       {backdrop && <div className="page-backdrop" aria-hidden="true" style={{ backgroundImage: `url(${backdrop})` }} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }} />
