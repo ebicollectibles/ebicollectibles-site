@@ -1235,3 +1235,23 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   (channel 1493282123035971716). Owner edits before posting: the 3 bullets became one sentence ("This set features a Chinese exclusive Flaaffy
   full art, plus full arts of Togekiss, Meowth, Budew and Dreepy."), and an author label "CBB8C · Gem Pack Vol. 8" above the title.
   Links: /links/dn-pokenews-gem-vol-8 (the /go/ path redirects there). Note the owner's preferred style: one summary sentence and a set-code author label.
+
+## Draft: pokemon-chinese-new-year-gift-box-2027-release-news (2026-12-19, coordinator: "Pokemon chinese new year box in jan 15 draft release info make a post draft"; draft only, not committed)
+- DRAFT (no blog_post_status row), tag 'New release', date 2026-12-19. Gift box series structure (Pikachu / Winning Partners): what it is,
+  key facts ("Release date"), TOC, contents table + ItemList JSON-LD, cover Pokémon table, Year of the Goat, Gem 8 packs, CM1C packs (odds
+  math), chase cards grid (Flaaffy 0607, Mega Dragonite ex 238 + 251, Mega Mawile ex 237), magnet and window clings, earlier New Year boxes,
+  name, not known, where to buy, FAQ 10 (+JSON-LD), Our take, email CTA (#release-alerts, source blog-pokemon-chinese-new-year-gift-box-2027,
+  slug minus -release-news like Spinda) + one mid-post anchor. CTA prop: not stocked (no product on the site; Dragon Boat box sold out).
+- Official source: pokemon.cn/tcg/product/25076.html (posted 2026-12-18, re-read 12-19): name 2027宝可梦新春礼盒, 2027-01-15 from 10:00,
+  contents (3 Pokémon宝石包 VOL.8 4-card, 2 超群划空 5-card, 1 宝可梦新春主题冰箱贴, 3 宝可梦新春主题窗花静电贴), cover Pokémon in Pokémon
+  China's own words (Pikachu, Mareep, Wooloo, Gimmighoul, Bulbasaur, Charmander, Squirtle; Rayquaza in the sky), 丁未 New Year, odds on the
+  official product pages. Price on the page left out. Holo counts: Gem 8 page (4 holos) and products archive (超群划空 5-card = 1 holo).
+- Not on any official page yet: sales channels for this box (archive does not list it; post states channels only for the other Jan 15
+  products), purchase limits, quantities, Pokémon on the magnet/clings, sizes, Gem 8 odds. No Weibo post on the box as of Dec 18 20:00.
+- Earlier boxes paragraph uses only facts already in our posts (2026 box: 5 Blade Awakening packs + seasonal extras; Collect 151 New Year
+  box contents from the Journey post). Retailer extras for 2026 (stamp, 6 red envelopes) left out. CNY 2027 = Feb 6 stated as calendar fact.
+- Images: box-v1 (900 w), magnet-v1 (600 w, captioned neutrally as "one of Pokémon China's official images" because the page does not
+  label it), clings-v1 (400 w); all transparent cut-outs from the official PNGs (2396 to 4891 px, sharp). Packs and chase cards reuse
+  existing gem-vol-8 and cm1c assets. Banner release-hero-v1 (+ -800, share JPG): jpban/banner.py, cfg scratchpad ny27/cfg.json; box front,
+  Gem 8 and CM1C packs mirrored behind (±8°). Logo test passes.
+- tsc, vitest (283) and vite build pass (routeTree.gen.ts regenerated). Not rendered in a browser.
