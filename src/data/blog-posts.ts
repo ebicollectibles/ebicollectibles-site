@@ -809,12 +809,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'pokemon-chinese-new-year-gift-box-2027-release-news',
     path: '/blog/pokemon-chinese-new-year-gift-box-2027-release-news',
-    title: 'Pokémon Chinese New Year Gift Box 2027: Pikachu, Rayquaza, Gem Vol 8 Packs and Everything Inside',
+    title: 'Pokémon Chinese New Year Gift Box 2027 for the Year of the Goat: Gem Vol 8 Packs and Everything Inside',
     excerpt:
-      'Pokémon China’s 2027 New Year gift box has Pikachu, Rayquaza and the Kanto starters on the cover, with 3 Gem Pack Vol. 8 packs, 2 Chinese Ascended Heroes (CM1C) packs, a fridge magnet and 3 window clings inside. Out January 15, 2027.',
-    seoTitle: 'Pokémon Chinese New Year Gift Box 2027: Contents & Release',
+      'Pokémon China’s 2027 New Year gift box is made for the Lunar New Year of the Goat, with sheep Pokémon Mareep and Wooloo beside Pikachu and Rayquaza on the cover, and 3 Gem Pack Vol. 8 packs, 2 Chinese Ascended Heroes (CM1C) packs, a fridge magnet and 3 window clings inside. Out January 15, 2027.',
+    seoTitle: 'Pokémon Chinese New Year Gift Box 2027: Year of the Goat',
     seoDescription:
-      'Pokémon China’s 2027 New Year gift box, out Jan 15: Pikachu and Rayquaza on the cover, 3 Gem Vol 8 packs, 2 Ascended Heroes packs, a magnet and clings.',
+      'Pokémon China’s 2027 Year of the Goat gift box, out Jan 15: Mareep, Wooloo, Pikachu and Rayquaza on the cover, 3 Gem Vol 8 packs, 2 Ascended Heroes packs.',
     tag: 'New release',
     date: '2026-12-19',
     heroImage: `${SITE_URL}/assets/blog/pokemon-chinese-new-year-gift-box-2027-release-hero-v2.webp`,
@@ -2087,10 +2087,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/gem-vol-8-release-news',
     title: 'Gem Vol 8 Is Coming January 15: Flaaffy Gets a Chinese Exclusive Full Art',
     excerpt:
-      'The eighth Simplified Chinese Gem Pack: Flaaffy on the pack and a brand-new Flaaffy full art, with Togekiss, Meowth, Budew and Dreepy among the full arts revealed so far. Every card is a holo.',
+      'The eighth Simplified Chinese Gem Pack, out just before the Lunar New Year of the Goat: Flaaffy, a sheep Pokémon, on the pack and a brand-new Flaaffy full art, with Togekiss, Meowth, Budew and Dreepy among the full arts revealed so far. Every card is a holo.',
     seoTitle: 'Pokémon Gem Pack Vol. 8 (Gem 8): Flaaffy & Release Date',
     seoDescription:
-      'Pokémon TCG Gem Pack Vol. 8 (Gem 8, CBB8C) arrives January 15, 2027: all-holo 4-card packs, a Chinese Exclusive Flaaffy full art, Togekiss, Meowth and Dreepy.',
+      'Pokémon TCG Gem Pack Vol. 8 (Gem 8, CBB8C), out Jan 15, 2027 for the Year of the Goat: all-holo packs and a Chinese Exclusive Flaaffy full art.',
     tag: 'New release',
     date: '2026-12-18',
     heroImage: `${SITE_URL}/assets/blog/gem-vol-8-release-hero-v1.webp`,

@@ -82,6 +82,10 @@ const FAQ = [
     a: 'Pokémon China names Pikachu, Mareep, Wooloo, Gimmighoul, Bulbasaur, Charmander and Squirtle on the cover, with the Legendary Pokémon Rayquaza in the night sky above them.',
   },
   {
+    q: 'Is the 2027 gift box for the Year of the Goat?',
+    a: 'Yes. Pokémon China says it celebrates the 丁未 year, the Year of the Goat (also called the Year of the Sheep), which starts with the Lunar New Year on February 6, 2027. Mareep and Wooloo, two sheep Pokémon, are on the cover, and the Gem Pack Vol. 8 packs inside have Flaaffy, another sheep Pokémon, on the front.',
+  },
+  {
     q: 'How many cards are in the gift box?',
     a: '22 cards: 3 Gem Pack Vol. 8 packs of 4 cards and 2 slim Chinese Ascended Heroes packs of 5 cards. Every Gem Pack card is a holo and each Chinese Ascended Heroes 5-card pack has 1 holo, so at least 14 of the 22 cards are holos.',
   },
@@ -182,7 +186,7 @@ function NewYearGiftBox2027Post() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Pikachu, Rayquaza, Bulbasaur, Charmander and Squirtle are on Pokémon China’s 2027 New Year gift box, with Mareep, Wooloo and Gimmighoul. Inside are 3 Gem Pack Vol. 8 packs, 2 Chinese Ascended Heroes (CM1C) packs, a fridge magnet and 3 window clings. It comes out on January 15, 2027."
+        lede="Pokémon China’s 2027 New Year gift box is made for the Lunar New Year of the Goat, with sheep Pokémon Mareep and Wooloo on the cover beside Pikachu, Rayquaza, Bulbasaur, Charmander, Squirtle and Gimmighoul. Inside are 3 Gem Pack Vol. 8 packs, 2 Chinese Ascended Heroes (CM1C) packs, a fridge magnet and 3 window clings. It comes out on January 15, 2027."
         cta={{
           heading: 'The New Year gift box is coming to EBI Collectibles',
           body: 'Coming soon to EBI Collectibles. See what else is new and coming up, or browse the Chinese Pokémon products in stock now.',
@@ -195,6 +199,7 @@ function NewYearGiftBox2027Post() {
         <h2 id="what-it-is">What is the 2027 Pokémon New Year gift box?</h2>
         <p>
           It is an official Simplified Chinese Pokémon TCG gift box from Pokémon China, made for the Chinese New Year, the Spring Festival.
+          The Lunar New Year falls on February 6, 2027 and starts the Year of the Goat, which is why sheep Pokémon are on the box.
           Its Chinese name is <Zh>2027宝可梦新春礼盒</Zh>, the 2027 Pokémon New Year gift box. Pokémon China announced it on December 18,
           2026 with the line <Zh>新春迎鸿运，好礼送吉祥</Zh>, roughly “welcome good fortune for the New Year with a lucky gift.” It goes on
           sale on January 15, 2027, from 10:00 China time.
@@ -218,6 +223,10 @@ function NewYearGiftBox2027Post() {
               </dd>
               <dt>Release date</dt>
               <dd>January 15, 2027, from 10:00 China time</dd>
+              <dt>Lunar New Year</dt>
+              <dd>
+                February 6, 2027, Year of the Goat (<Zh>丁未</Zh>)
+              </dd>
               <dt>On the cover</dt>
               <dd>Pikachu, Rayquaza, Bulbasaur, Charmander, Squirtle, Mareep, Wooloo, Gimmighoul</dd>
               <dt>Booster packs</dt>

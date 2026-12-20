@@ -51,6 +51,7 @@ const RARITY = [
 
 const TOC = [
   { id: 'flaaffy-full-art', label: 'Chinese Exclusive: Flaaffy full art' },
+  { id: 'year-of-the-goat', label: 'A sheep for the Year of the Goat' },
   { id: 'revealed-so-far', label: 'Cards revealed so far' },
   { id: 'how-the-set-works', label: 'How the set is built' },
   { id: 'flaaffy-versions', label: 'Flaaffy, six holo versions' },
@@ -84,6 +85,10 @@ const FAQ = [
   {
     q: 'Which Pokémon is on the Gem Vol 8 pack?',
     a: 'Flaaffy. It is also on the Vol. 8 binder, and it has the new full art in the set.',
+  },
+  {
+    q: 'Is Gem Vol 8 for the Year of the Goat?',
+    a: 'It comes out on January 15, 2027, three weeks before the Lunar New Year on February 6, which starts the Year of the Goat (丁未), also called the Year of the Sheep. Flaaffy, the sheep Pokémon on the pack, fits the year, and Pokémon China pitches the set with the line 新年将至，和茸茸羊一起蓄满电力, "the New Year is coming, so charge up with Flaaffy." Gem Pack Vol. 4 did the same for the Year of the Horse with Ponyta.',
   },
   {
     q: 'What is the Chinese Exclusive in Gem Vol 8?',
@@ -183,7 +188,7 @@ function GemVol8Post() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Flaaffy fronts the eighth Simplified Chinese Gem Pack, out January 15, 2027: every card a holo, Togekiss, Meowth, Budew and Dreepy among the full arts shown so far, and a Chinese Exclusive Flaaffy full art by miki kudo with a brand-new illustration."
+        lede="Flaaffy, a sheep Pokémon, fronts the eighth Simplified Chinese Gem Pack, out January 15, 2027, just before the Lunar New Year of the Goat: every card a holo, Togekiss, Meowth, Budew and Dreepy among the full arts shown so far, and a Chinese Exclusive Flaaffy full art by miki kudo with a brand-new illustration."
         cta={{
           heading: 'Gem Packs you can open now',
           body: 'Gem Vol 7 booster boxes, plus the full 196-card list with every version.',
@@ -198,6 +203,8 @@ function GemVol8Post() {
           cards printed in Simplified Chinese for mainland China, and they are built for collecting: small 4-card packs where every
           card is a holo, and a set structure that gives each Pokémon its own run of seven cards. Flaaffy is on the pack, and Pokémon
           China ties it to the New Year: <Zh>新年将至，和茸茸羊一起蓄满电力</Zh>, "the New Year is coming, so charge up with Flaaffy."
+          Flaaffy is a sheep Pokémon, and the Lunar New Year on February 6, 2027 starts the Year of the Goat (<Zh>丁未</Zh>), also
+          called the Year of the Sheep.
         </p>
 
         <aside className="fact-box" aria-label="Gem Pack Vol. 8 key facts">
@@ -253,6 +260,19 @@ function GemVol8Post() {
           costs a Lightning and a Colorless Energy and does 40 damage, and during your opponent's next turn they cannot play Item
           cards from their hand. Because the illustration debuts here, Gem Vol 8 is the only place to pull it. It sits in the 07 slot,
           the rarest in every run.
+        </p>
+
+        <h2 id="year-of-the-goat">A sheep for the Year of the Goat</h2>
+        <p>
+          Gem Vol 8 lands three weeks before the Lunar New Year. February 6, 2027 starts the <Zh>丁未</Zh> year, the Year of the Goat,
+          also called the Year of the Sheep, and Flaaffy, the Wool Pokémon, is a sheep. Pokémon China pitches the set the same way:
+          <Zh>新年将至，和茸茸羊一起蓄满电力</Zh>, "the New Year is coming, so charge up with Flaaffy."
+        </p>
+        <p>
+          The Gem line did this last year too. Gem Pack Vol. 4 came out for the Year of the Horse with Ponyta on the pack; our{' '}
+          <Link to="/blog/gem-vol-4-release-news">Gem Vol 4 release news</Link> covers it. For 2027, the{' '}
+          <Link to="/blog/pokemon-chinese-new-year-gift-box-2027-release-news">2027 New Year gift box</Link> carries the theme further, with
+          Mareep and Wooloo, two more sheep Pokémon, on the cover and 3 Gem Vol 8 packs inside.
         </p>
 
         <h2 id="revealed-so-far">Cards revealed so far</h2>
