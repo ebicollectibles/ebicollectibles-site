@@ -88,7 +88,7 @@ const FAQ = [
   },
   {
     q: 'Is Gem Vol 8 for the Year of the Goat?',
-    a: 'It comes out on January 15, 2027, three weeks before the Lunar New Year on February 6, which starts the Year of the Goat (丁未), also called the Year of the Sheep. Flaaffy, the sheep Pokémon on the pack, fits the year, and Pokémon China pitches the set with the line 新年将至，和茸茸羊一起蓄满电力, "the New Year is coming, so charge up with Flaaffy." Gem Pack Vol. 4 did the same for the Year of the Horse with Ponyta.',
+    a: 'Yes. 2027 is the Year of the Goat (丁未), also called the Year of the Sheep, and Gem Vol 8 comes out on January 15, 2027, ahead of the Lunar New Year on February 6. Flaaffy, the sheep Pokémon on the pack, fits the year, and Pokémon China pitches the set with the line 新年将至，和茸茸羊一起蓄满电力, "the New Year is coming, so charge up with Flaaffy." Gem Pack Vol. 4 did the same for the Year of the Horse with Ponyta.',
   },
   {
     q: 'What is the Chinese Exclusive in Gem Vol 8?',
@@ -264,8 +264,8 @@ function GemVol8Post() {
 
         <h2 id="year-of-the-goat">A sheep for the Year of the Goat</h2>
         <p>
-          Gem Vol 8 lands three weeks before the Lunar New Year. February 6, 2027 starts the <Zh>丁未</Zh> year, the Year of the Goat,
-          also called the Year of the Sheep, and Flaaffy, the Wool Pokémon, is a sheep. Pokémon China pitches the set the same way:
+          2027 is the Year of the Goat (<Zh>丁未</Zh>), also called the Year of the Sheep, and Flaaffy, the Wool Pokémon, is a sheep.
+          Gem Vol 8 lands on January 15, ahead of the Lunar New Year on February 6, and Pokémon China pitches the set the same way:
           <Zh>新年将至，和茸茸羊一起蓄满电力</Zh>, "the New Year is coming, so charge up with Flaaffy."
         </p>
         <p>
