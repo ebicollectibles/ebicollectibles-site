@@ -66,6 +66,7 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 12/21 | Caption first line only, same reveal video template: A Mimikyu 03:00 "Most Mimikyu fans have never seen this card. Watch till the end for why." vs B Fuecoco 09:00 describes the art ("Fuecoco went grocery shopping and ended up in the cart.") | IG views and skip at 48h | 12/23 review | |
 | 12/13 18:00 | Hook wording, same video: A "Most Pikachu fans have never seen this card." (main REEL) vs B "Pikachu in a captain's hat. You've never seen this one." (TRIAL_REEL, non-followers) | IG views and skip at 24h | 12/14 review | Also first "reveal" format: payoff held to the end, designed comment ("trade your best card? yes or no"). Eevee 12/14 03:00, Gholdengo 12/14 09:00 use it too. |
 | 12/13 | Chinese Exclusive Q&A series, same layout, new card each post (Umbreon, Gengar, Arcanine ex) vs Sylveon 92 | IG views and skip at 24h; does a repeated template hold up when the card is new? | 12/14 review | |
 | 12/12 | Q&A on a FRESH topic with a big hook frame first (no chat bubble on frame 1): Gold Pikachu 03:00 PT, Starbucks cards 09:00 PT, IG + YT | IG views and skip rate at 24h vs 6 to 7 for the repeat-topic Q&As and 28 to 141 for slideshows | 12/13 review | |
@@ -163,6 +164,15 @@ What it means for us (applied from 12/13):
 - Series candidate (SRS): "Ever seen this card?" (one card, curiosity, reveal).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-20 · Daily review (IG views, ~27 to 33h). Umbreon ex news
+  (12/19 03:00) 56, Espeon/Sylveon/Glaceon ex pick (12/19 09:00) 47, the best
+  pick-one yet but still under the reveal hits (Sylveon 126 at 48h, Leafeon
+  156). Eevee/Leafeon/Umbreon pick settled at 16. Lesson holds: single-card
+  reveals lead. 12/20 Sprigatito and Ceruledge not synced yet. Scheduled
+  12/21: Mimikyu (Gem Pack Vol. 3 TR 1307) 03:00 and Fuecoco shopping-cart
+  art (Gem Pack Vol. 1 TR 0308) 09:00, IG Reel + YT Short. Skip VMAX cards
+  (Sword & Shield mechanic) when picking Gem Pack Vol. 2 reveals.
 
 - 2026-12-19 · Daily review (IG views). Eeveelution experiment from 12/18
   settled it: Sylveon (Gem 2) reveal 123 vs Eevee/Leafeon/Umbreon pick-one
