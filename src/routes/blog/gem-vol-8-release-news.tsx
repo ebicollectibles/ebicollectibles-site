@@ -117,7 +117,7 @@ const FAQ = [
   },
   {
     q: 'Can I get Gem Vol 8 packs in a gift box?',
-    a: 'Yes. The 2027 Pokémon New Year gift box, also out January 15, holds 3 Gem Pack Vol. 8 packs and 2 Chinese Ascended Heroes (超群划空) packs, plus a New Year fridge magnet and 3 window clings.',
+    a: 'Yes. The 2027 Pokémon New Year gift box, also out January 15, holds 3 Gem Vol 8 packs and 2 Chinese Ascended Heroes (超群划空) packs, plus a New Year fridge magnet and 3 window clings.',
   },
 ]
 
@@ -434,7 +434,7 @@ function GemVol8Post() {
           Rayquaza in the sky, to welcome the Chinese New Year. Inside:
         </p>
         <ul>
-          <li>3 Gem Pack Vol. 8 packs (4 cards each)</li>
+          <li>3 Gem Vol 8 packs (4 cards each)</li>
           <li>
             2 <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">Chinese Ascended Heroes</Link> (<Zh>超群划空</Zh>) booster packs
             (5 cards each)

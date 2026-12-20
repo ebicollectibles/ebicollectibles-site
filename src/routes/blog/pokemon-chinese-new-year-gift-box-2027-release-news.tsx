@@ -57,7 +57,7 @@ const TOC = [
   { id: 'contents', label: 'What comes inside?' },
   { id: 'cover', label: 'The Pokémon on the box' },
   { id: 'year-of-the-goat', label: 'Sheep Pokémon for the Year of the Goat' },
-  { id: 'gem-packs', label: 'The 3 Gem Pack Vol. 8 packs' },
+  { id: 'gem-packs', label: 'The 3 Gem Vol 8 packs' },
   { id: 'cm1c-packs', label: 'The 2 Chinese Ascended Heroes packs' },
   { id: 'chase', label: 'The cards to chase' },
   { id: 'extras', label: 'The fridge magnet and window clings' },
@@ -71,7 +71,7 @@ const TOC = [
 const FAQ = [
   {
     q: 'What is the 2027 Pokémon New Year gift box?',
-    a: 'An official Simplified Chinese Pokémon TCG gift box from Pokémon China for the Chinese New Year (Spring Festival). Its Chinese name is 2027宝可梦新春礼盒. It holds 3 Gem Pack Vol. 8 packs, 2 Chinese Ascended Heroes (CM1C) booster packs, a Pokémon New Year fridge magnet and 3 Pokémon New Year window clings.',
+    a: 'An official Simplified Chinese Pokémon TCG gift box from Pokémon China for the Chinese New Year (Spring Festival). Its Chinese name is 2027宝可梦新春礼盒. It holds 3 Gem Vol 8 packs, 2 Chinese Ascended Heroes (CM1C) booster packs, a Pokémon New Year fridge magnet and 3 Pokémon New Year window clings.',
   },
   {
     q: 'When does the Chinese New Year gift box come out?',
@@ -83,11 +83,11 @@ const FAQ = [
   },
   {
     q: 'Is the 2027 gift box for the Year of the Goat?',
-    a: 'Yes. Pokémon China says it celebrates the 丁未 year, the Year of the Goat (also called the Year of the Sheep), which starts with the Lunar New Year on February 6, 2027. Mareep and Wooloo, two sheep Pokémon, are on the cover, and the Gem Pack Vol. 8 packs inside have Flaaffy, another sheep Pokémon, on the front.',
+    a: 'Yes. Pokémon China says it celebrates the 丁未 year, the Year of the Goat (also called the Year of the Sheep), which starts with the Lunar New Year on February 6, 2027. Mareep and Wooloo, two sheep Pokémon, are on the cover, and the Gem Vol 8 packs inside have Flaaffy, another sheep Pokémon, on the front.',
   },
   {
     q: 'How many cards are in the gift box?',
-    a: '22 cards: 3 Gem Pack Vol. 8 packs of 4 cards and 2 slim Chinese Ascended Heroes packs of 5 cards. Every Gem Pack card is a holo and each Chinese Ascended Heroes 5-card pack has 1 holo, so at least 14 of the 22 cards are holos.',
+    a: '22 cards: 3 Gem Vol 8 packs of 4 cards and 2 slim Chinese Ascended Heroes packs of 5 cards. Every Gem Pack card is a holo and each Chinese Ascended Heroes 5-card pack has 1 holo, so at least 14 of the 22 cards are holos.',
   },
   {
     q: 'Is there a promo card in the New Year gift box?',
@@ -99,7 +99,7 @@ const FAQ = [
   },
   {
     q: 'Can I get the Flaaffy full art from the gift box?',
-    a: 'Yes, it is possible. The box holds 3 Gem Pack Vol. 8 packs, and the Chinese Exclusive Flaaffy full art 0607/07 is in that set. Pokémon China has not published how often it turns up.',
+    a: 'Yes, it is possible. The box holds 3 Gem Vol 8 packs, and the Chinese Exclusive Flaaffy full art 0607/07 is in that set. Pokémon China has not published how often it turns up.',
   },
   {
     q: 'What is 新春礼盒 in English?',
@@ -111,7 +111,7 @@ const FAQ = [
   },
   {
     q: 'What language are the cards?',
-    a: 'Simplified Chinese. The Gem Pack Vol. 8 packs and the Chinese Ascended Heroes packs are both from the Simplified Chinese Pokémon TCG.',
+    a: 'Simplified Chinese. The Gem Vol 8 packs and the Chinese Ascended Heroes packs are both from the Simplified Chinese Pokémon TCG.',
   },
 ]
 
@@ -186,7 +186,7 @@ function NewYearGiftBox2027Post() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Pokémon China’s 2027 New Year gift box is made for the Lunar New Year of the Goat, with sheep Pokémon Mareep and Wooloo on the cover beside Pikachu, Rayquaza, Bulbasaur, Charmander, Squirtle and Gimmighoul. Inside are 3 Gem Pack Vol. 8 packs, 2 Chinese Ascended Heroes (CM1C) packs, a fridge magnet and 3 window clings. It comes out on January 15, 2027."
+        lede="Pokémon China’s 2027 New Year gift box is made for the Lunar New Year of the Goat, with sheep Pokémon Mareep and Wooloo on the cover beside Pikachu, Rayquaza, Bulbasaur, Charmander, Squirtle and Gimmighoul. Inside are 3 Gem Vol 8 packs, 2 Chinese Ascended Heroes (CM1C) packs, a fridge magnet and 3 window clings. It comes out on January 15, 2027."
         cta={{
           heading: 'The New Year gift box is coming to EBI Collectibles',
           body: 'Coming soon to EBI Collectibles. See what else is new and coming up, or browse the Chinese Pokémon products in stock now.',
@@ -340,7 +340,7 @@ function NewYearGiftBox2027Post() {
         <p>
           Pokémon China says the box celebrates the arrival of the <Zh>丁未</Zh> year. That is the Year of the Goat, also called the Year
           of the Sheep, and the Chinese New Year falls on February 6, 2027. Mareep and Wooloo, two sheep Pokémon, are on the cover, and
-          Flaaffy, Mareep’s evolution, is on the Gem Pack Vol. 8 packs inside. Pokémon China ties Gem Vol 8 to the holiday too, with
+          Flaaffy, Mareep’s evolution, is on the Gem Vol 8 packs inside. Pokémon China ties Gem Vol 8 to the holiday too, with
           the line <Zh>新年将至，和茸茸羊一起蓄满电力</Zh>, “the New Year is coming, so charge up with Flaaffy.”
         </p>
         <p>
@@ -348,7 +348,7 @@ function NewYearGiftBox2027Post() {
           Pokémon; our <Link to="/blog/gem-vol-4-release-news">Gem Vol 4 release news</Link> covers it.
         </p>
 
-        <h2 id="gem-packs">The 3 Gem Pack Vol. 8 packs</h2>
+        <h2 id="gem-packs">The 3 Gem Vol 8 packs</h2>
         <p>
           Gem Pack Vol. 8 (set code CBB8C) is the eighth Simplified Chinese Gem Pack, out the same day as the gift box. Gem Packs are small
           4-card packs where every card is a holo, so the 3 packs in this box give you 12 holos. Each Pokémon in the set has a run of seven
@@ -529,7 +529,7 @@ function NewYearGiftBox2027Post() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          This is a small box with a good mix. The Gem Pack Vol. 8 packs give you 12 holos and a shot at the Flaaffy full art, and the two
+          This is a small box with a good mix. The Gem Vol 8 packs give you 12 holos and a shot at the Flaaffy full art, and the two
           Chinese Ascended Heroes packs give you a small chance at a Mega Dragonite ex. The cover, with Pikachu, Rayquaza and the Kanto
           starters, is the part many collectors will keep. If you want a taste of both January sets plus something for the Chinese New
           Year, this is the box to look at.
