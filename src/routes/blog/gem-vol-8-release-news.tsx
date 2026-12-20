@@ -224,8 +224,8 @@ function GemVol8Post() {
               <dd>Not announced yet; 7 versions per Pokémon</dd>
               <dt>Chinese Exclusive</dt>
               <dd>Flaaffy full art 0607/07, by miki kudo</dd>
-              <dt>Also out</dt>
-              <dd>Flaaffy binder, 2027 New Year gift box</dd>
+              <dt>Also out Jan 15</dt>
+              <dd>Flaaffy binder, 2027 New Year gift box, Chinese Ascended Heroes (CM1C), Winning Partners accessory and gift boxes</dd>
             </dl>
           </div>
         </aside>

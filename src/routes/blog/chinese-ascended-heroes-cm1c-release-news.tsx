@@ -352,6 +352,8 @@ function ChineseAscendedHeroesReleasePost() {
               <dd>Mega Dragonite ex SAR and gold MUR, Mega Mawile ex SAR</dd>
               <dt>Chinese Exclusive</dt>
               <dd>Mega Mawile ex SAR 237/189</dd>
+              <dt>Also out Jan 15</dt>
+              <dd>Winning Partners accessory and gift boxes, Gem Vol 8, 2027 New Year gift box</dd>
             </dl>
           </div>
         </aside>

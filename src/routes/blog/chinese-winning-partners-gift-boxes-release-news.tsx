@@ -268,6 +268,8 @@ function WinningPartnersPost() {
               <dd>CMTC (theme pack cards, numbered out of 032), CM1C (booster packs)</dd>
               <dt>Top chase</dt>
               <dd>5 Special Art Rares, 4.0% per theme pack</dd>
+              <dt>Also out Jan 15</dt>
+              <dd>Chinese Ascended Heroes (CM1C), Gem Vol 8, 2027 New Year gift box</dd>
               <dt>Language</dt>
               <dd>Simplified Chinese</dd>
               <dt>Sold in</dt>

@@ -235,6 +235,8 @@ function NewYearGiftBox2027Post() {
               <dd>22, at least 14 of them holo</dd>
               <dt>Extras</dt>
               <dd>1 fridge magnet, 3 window clings</dd>
+              <dt>Also out Jan 15</dt>
+              <dd>Gem Vol 8 and its Flaaffy binder, Chinese Ascended Heroes (CM1C), Winning Partners accessory and gift boxes</dd>
               <dt>Language</dt>
               <dd>Simplified Chinese</dd>
               <dt>Sold in</dt>
