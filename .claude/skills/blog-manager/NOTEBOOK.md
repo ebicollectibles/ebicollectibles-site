@@ -1266,3 +1266,4 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - Written up in social-media-manager SKILL.md ("Highlight headline"). Use it sometimes, not every time. It could also suit a banner
   subtitle, but blog banners keep the fixed set look (CLAUDE.md) unless the owner asks.
 - Renderer: scratchpad hl/hl.py (outside the repo). Demo: hl/demo2.png (New Year box).
+- 2026-12-20 wording rule (owner, via ops 85fe8cf3): write "Gem Vol 8 pack(s)", never "Gem Pack Vol. 8 pack(s)" (pack ... packs is redundant). Same for other volumes.
