@@ -25,7 +25,7 @@ const asset = (file: string) => `${SITE_URL}/assets/blog/${file}`
 
 // Pokémon China's contents list, in its order.
 const CONTENTS = [
-  { item: 'Gem Pack Vol. 8 booster packs', zh: 'Pokémon宝石包 VOL.8', qty: '3', note: '4 cards each, all holo' },
+  { item: 'Gem Pack Vol. 8 booster packs', zh: 'Pokémon宝石包 VOL.8', qty: '3', note: '4 holo cards each' },
   { item: 'Chinese Ascended Heroes booster packs', zh: '超群划空 补充包', qty: '2', note: '5 cards each, 1 holo' },
   { item: 'Pokémon New Year fridge magnet', zh: '宝可梦新春主题冰箱贴', qty: '1', note: '' },
   { item: 'Pokémon New Year window clings', zh: '宝可梦新春主题窗花静电贴', qty: '3', note: 'Static clings' },
@@ -353,7 +353,7 @@ function NewYearGiftBox2027Post() {
                 style={{ aspectRatio: 'auto', background: 'transparent', boxShadow: 'none' }}
               />
               <figcaption>
-                <strong>Gem Pack Vol. 8</strong>4 cards, all holo
+                <strong>Gem Pack Vol. 8</strong>4 holo cards
               </figcaption>
             </figure>
           </li>
