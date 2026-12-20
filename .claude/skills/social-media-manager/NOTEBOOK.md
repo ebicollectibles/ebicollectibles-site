@@ -3,7 +3,13 @@
 Running memory for the social media specialist. Read this at the start of
 every session; update it and commit after every piece of work.
 
-## Status (2026-11-30, 02:40 PT): 3 POSTS A DAY
+## Status (2026-12-20): 2 REELS A DAY (owner approved: "Go 2 a day")
+
+- Slots: 03:00 PT (6am ET) and 09:00 PT (noon ET). No evening post. Lead
+  with single fan-favourite card reveals; no pick-one polls. Bluesky 2 to 3
+  a week. The 3-a-day notes below are history.
+
+## Old status (2026-11-30, 02:40 PT): 3 POSTS A DAY
 
 - Owner (Nov 30): "Up the cadence to posting 3x a day. Once at 6am est, one
   at noon est, one at your discression based on how the first two do."
