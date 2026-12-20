@@ -63,7 +63,6 @@ const TOC = [
   { id: 'extras', label: 'The fridge magnet and window clings' },
   { id: 'past-boxes', label: 'Earlier New Year gift boxes' },
   { id: 'names', label: 'What is it called?' },
-  { id: 'not-known', label: 'What Pokémon China has not said' },
   { id: 'where-to-buy', label: 'Where to find it' },
   { id: 'faq', label: 'FAQ' },
 ]
@@ -489,13 +488,6 @@ function NewYearGiftBox2027Post() {
           Pokémon China calls it <Zh>2027宝可梦新春礼盒</Zh>. <Zh>新春</Zh> is the Spring Festival, the Chinese New Year, and <Zh>礼盒</Zh>{' '}
           means gift box. There is no official English name. You will see it sold as the 2027 Pokémon New Year Gift Box, the Chinese New
           Year Gift Box, the Lunar New Year Gift Box or the Spring Festival Gift Box. They are all the same product.
-        </p>
-
-        <h2 id="not-known">What Pokémon China has not said</h2>
-        <p>
-          The announcement gives the release date, the contents and the Pokémon on the cover. It does not name the Pokémon on the fridge
-          magnet or the window clings, or give their sizes. It does not say how many boxes are being made or whether there is a purchase
-          limit. The Gem Pack Vol. 8 odds and full card list are also still to come.
         </p>
 
         <h2 id="where-to-buy">Where to find it</h2>
