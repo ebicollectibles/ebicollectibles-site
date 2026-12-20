@@ -97,6 +97,34 @@ tournament-legal, Simplified vs Traditional and guaranteed-hits posts);
 "This or that?" choice series ("Black Bolt or White Flare?", from the set
 guides); Chinese Exclusive of the day with a question hook.
 
+## Weekly research 2026-12-20
+
+What's working (research only, never named in posts): pack openings stay the
+core TCG format; daily numbered series ("day 12 of ...") are a common
+December hook that brings viewers back; TikTok photo slideshows and IG
+carousels still perform. No TCG-specific Reel trend this week worth copying.
+Upcoming for us: Chinese Ascended Heroes (CM1C) and the New Year Gift Box
+2027 (Year of the Goat: Mareep, Wooloo, Pikachu, Rayquaza; Gem Vol 8 packs
+and CM1C packs inside) both release Jan 15, 2027. Our blog covers both. Use
+the site's set name (Ascended Heroes), not other translations.
+Our scoreboard this week (IG views): reveals of one fan-favourite card lead
+(Leafeon 156, Sylveon 126, Gengar 121, Arcanine 124); pick-one polls trail
+(12, 16, 47, 56); Mega Mawile reveal got 1; Umbreon ex news 56.
+
+Retired (data says no): "pick one" 1/2/3 polls (four tries, best 56); the
+evening slot (owner approved 2 a day); reveals of cards that are not fan
+favourites (Mawile 1, Meowth 8).
+
+Pitched to the owner for next week (not rendered until approved):
+1. Numbered series: "Chinese Exclusive you've never seen, #1, #2 ...", our
+   winning reveal with a series number on the hook so viewers come back for
+   the next one. Same fan-favourite picks, one variable changed.
+2. CM1C countdown led by Mega Dragonite ex (the chase), "X days until it
+   comes out in China", 2 posts before Jan 15. Skip Mawile as the lead.
+3. New Year Gift Box 2027 "what's inside" reveal: box, then Gem Vol 8 and
+   CM1C packs, magnet and clings, one by one; Year of the Goat angle with
+   Mareep and Wooloo. Sells a product we stock.
+
 ## Weekly research 2026-12-13
 
 What's working (research only, never named in posts): short clips of one big
