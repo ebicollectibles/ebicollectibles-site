@@ -35,4 +35,11 @@ describe('companionProductIds', () => {
     expect(companionProductIds('pokemon-chinese-gem-volume-7-booster-box')).toEqual([])
     expect(companionProductIds('pokemon-chinese-gem-volume-7-psyduck-collector-binder')).toEqual([])
   })
+
+  it('pairs each Gem Pack box from Vol. 3 to 6 with the mini binders from the same volume', () => {
+    expect(companionProductIds('pokemon-chinese-gem-volume-4-booster-box')).toEqual(['pokemon-chinese-gem-pack-vol4-mini-folio-ponyta'])
+    expect(companionProductIds('pokemon-chinese-gem-pack-vol6-mini-folio-applin')).toEqual(['pokemon-chinese-gem-volume-6-booster-box'])
+    expect(companionProductIds('pokemon-chinese-gem-pack-vol3-mini-folio-gengar')[0]).toBe('pokemon-chinese-gem-volume-3-booster-box')
+    expect(companionProductIds('pokemon-chinese-gem-volume-5-booster-box')).toHaveLength(4)
+  })
 })

@@ -231,6 +231,22 @@ export function blogSetKeyForProduct(productId: string): string | null {
 const COMPANION_GROUPS: string[][] = [
   // The two Ditto blind boxes: HOLLYBOX squishy and Funism Happy Ditto.
   ['pokemon-chinese-hollybox-ditto-squishy-plush-blind-box', 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box'],
+  // Each Gem Pack booster box with the mini binders from the same volume.
+  [
+    'pokemon-chinese-gem-volume-3-booster-box',
+    'pokemon-chinese-gem-pack-vol3-mini-folio-gengar',
+    'pokemon-chinese-gem-pack-vol3-mini-folio-meowth',
+    'pokemon-chinese-gem-pack-vol3-mini-folio-cubone',
+  ],
+  ['pokemon-chinese-gem-volume-4-booster-box', 'pokemon-chinese-gem-pack-vol4-mini-folio-ponyta'],
+  [
+    'pokemon-chinese-gem-volume-5-booster-box',
+    'pokemon-chinese-gem-pack-vol5-mini-folio-pikachu',
+    'pokemon-chinese-gem-pack-vol5-mini-folio-floragato',
+    'pokemon-chinese-gem-pack-vol5-mini-folio-crocalor',
+    'pokemon-chinese-gem-pack-vol5-mini-binder-quaxwell',
+  ],
+  ['pokemon-chinese-gem-volume-6-booster-box', 'pokemon-chinese-gem-pack-vol6-mini-folio-applin'],
 ]
 
 /** Ids of the products that go with this one, for the top of its "You may also like" row. */
