@@ -123,7 +123,8 @@ Pitched to the owner for next week (not rendered until approved):
    comes out in China", 2 posts before Jan 15. Skip Mawile as the lead.
 3. New Year Gift Box 2027 "what's inside" reveal: box, then Gem Vol 8 and
    CM1C packs, magnet and clings, one by one; Year of the Goat angle with
-   Mareep and Wooloo. Sells a product we stock.
+   Mareep and Wooloo. Not a shop product yet (blog only): ask the owner if
+   they will stock it before building.
 
 ## Weekly research 2026-12-13
 
