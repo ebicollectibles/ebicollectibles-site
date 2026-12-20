@@ -817,7 +817,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'Pokémon China’s 2027 New Year gift box, out Jan 15: Pikachu and Rayquaza on the cover, 3 Gem Vol 8 packs, 2 Ascended Heroes packs, a magnet and clings.',
     tag: 'New release',
     date: '2026-12-19',
-    heroImage: `${SITE_URL}/assets/blog/pokemon-chinese-new-year-gift-box-2027-release-hero-v1.webp`,
+    heroImage: `${SITE_URL}/assets/blog/pokemon-chinese-new-year-gift-box-2027-release-hero-v2.webp`,
     heroAlt: 'Banner for the 2027 Pokémon New Year gift box, with Pokémon China’s official box image in front of a Gem Pack Vol. 8 pack and a Chinese Ascended Heroes pack',
     glow1: 'rgb(236 84 64 / .26)',
     glow2: 'rgb(240 190 80 / .20)',
