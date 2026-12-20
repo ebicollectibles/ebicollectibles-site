@@ -18,6 +18,7 @@ const asset = (file: string) => `${SITE_URL}/assets/blog/${file}`
 // - Pokémon China, pokemon.cn/tcg/product/25076.html, 2026-12-18: 新春迎鸿运，好礼送吉祥！2027宝可梦新春礼盒即将发售！
 //   Name 2027宝可梦新春礼盒, release 2027-01-15 from 10:00, the contents list, the Pokémon on the cover (Pokémon China's own
 //   description), the odds note (概率详见官网商品页面) and the official images. The price on the page is left out on purpose.
+// - Slim packs: the 25076 page lists 超群划空 补充包（5张） 2包.
 // - Pack sizes and holo counts: Gem Pack Vol. 8 page (pokemon.cn/tcg/product/25063.html, 4 holos a pack) and Pokémon China's
 //   products archive (超群划空 5-card pack, 1 holo). CM1C odds from Pokémon China's chart, as in our CM1C post.
 // - Printed text only (新春礼盒, HAPPY NEW YEAR, 超级进化) is read off the official box image. Nothing here is described from
@@ -26,7 +27,7 @@ const asset = (file: string) => `${SITE_URL}/assets/blog/${file}`
 // Pokémon China's contents list, in its order.
 const CONTENTS = [
   { item: 'Gem Pack Vol. 8 booster packs', zh: 'Pokémon宝石包 VOL.8', qty: '3', note: '4 holo cards each' },
-  { item: 'Chinese Ascended Heroes booster packs', zh: '超群划空 补充包', qty: '2', note: '5 cards each, 1 holo' },
+  { item: 'Chinese Ascended Heroes booster packs', zh: '超群划空 补充包', qty: '2', note: 'Slim packs, 5 cards each, 1 holo' },
   { item: 'Pokémon New Year fridge magnet', zh: '宝可梦新春主题冰箱贴', qty: '1', note: '' },
   { item: 'Pokémon New Year window clings', zh: '宝可梦新春主题窗花静电贴', qty: '3', note: 'Static clings' },
 ]
@@ -82,7 +83,7 @@ const FAQ = [
   },
   {
     q: 'How many cards are in the gift box?',
-    a: '22 cards: 3 Gem Pack Vol. 8 packs of 4 cards and 2 Chinese Ascended Heroes packs of 5 cards. Every Gem Pack card is a holo and each Chinese Ascended Heroes 5-card pack has 1 holo, so at least 14 of the 22 cards are holos.',
+    a: '22 cards: 3 Gem Pack Vol. 8 packs of 4 cards and 2 slim Chinese Ascended Heroes packs of 5 cards. Every Gem Pack card is a holo and each Chinese Ascended Heroes 5-card pack has 1 holo, so at least 14 of the 22 cards are holos.',
   },
   {
     q: 'Is there a promo card in the New Year gift box?',
@@ -201,7 +202,7 @@ function NewYearGiftBox2027Post() {
         <p>
           Official Pokémon cards have been printed in Simplified Chinese for mainland China since 2022, and this box brings two of the
           newest sets together. It holds 22 cards in all: 3 packs of <Link to="/blog/gem-vol-8-release-news">Gem Pack Vol. 8</Link>, where
-          every card is a holo, and 2 packs of <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">Chinese Ascended Heroes (CM1C)</Link>,
+          every card is a holo, and 2 slim packs of <Link to="/blog/chinese-ascended-heroes-cm1c-release-news">Chinese Ascended Heroes (CM1C)</Link>,
           the Simplified Chinese Mega Evolution set. A Pokémon New Year fridge magnet and 3 window clings fill out the box.
         </p>
 
@@ -370,7 +371,7 @@ function NewYearGiftBox2027Post() {
         <h2 id="cm1c-packs">The 2 Chinese Ascended Heroes packs</h2>
         <p>
           Chinese Ascended Heroes (CM1C, <Zh>超群划空</Zh>) is the Simplified Chinese Mega Evolution set, also out on January 15, 2027. The
-          gift box has 2 of its 5-card packs, each with 1 holo. Mega Dragonite ex is the face of the set, with Mega Charizard X ex, Mega
+          gift box has 2 slim packs, the 5-card size with 1 holo. The 20-card jumbo packs are sold separately. Mega Dragonite ex is the face of the set, with Mega Charizard X ex, Mega
           Gengar ex, Mega Lucario ex and Mega Gardevoir ex. It has 251 cards, including a gold Mega Dragonite ex and a Chinese Exclusive Mega
           Mawile ex Special Art Rare.
         </p>
@@ -386,7 +387,7 @@ function NewYearGiftBox2027Post() {
                 style={{ aspectRatio: 'auto', background: 'transparent', boxShadow: 'none' }}
               />
               <figcaption>
-                <strong>Chinese Ascended Heroes</strong>5 cards, 1 holo
+                <strong>Chinese Ascended Heroes</strong>Slim pack, 5 cards, 1 holo
               </figcaption>
             </figure>
           </li>
