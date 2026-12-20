@@ -42,6 +42,31 @@ plainly in the notebook.
 - Use sharp official card scans and the site's product cut-outs
   (public/assets/...). Never crop a card or product off the edge.
 
+### Highlight headline (keyword highlighting)
+
+A text style to use sometimes, not on every post. The owner saw it on a
+viral news-style carousel and asked to learn it. Names for it: keyword
+highlighting, selective colour emphasis, or a two-tone headline. It is
+common on news-style meme and news pages.
+
+- Type: heavy condensed sans in ALL CAPS, set tight (line height about 1.0).
+  Use Anton (free Google Font); Bebas Neue and Oswald Bold also work.
+- Colour: white text on a solid dark band below the image, never on top of
+  busy art. Key words go in ONE accent colour; the sample used hot pink
+  (#F26BC4).
+- What to highlight: the hook words only (who, what, the number, the date,
+  "Chinese Exclusive"). Aim for about a third of the words. Never highlight
+  filler (the, and, of). If more than half the text is coloured, nothing
+  stands out.
+- Extras: a small kicker tag above the headline (white box, dark text:
+  NEW RELEASE, TRENDING, CHINESE EXCLUSIVE) and the site name at the bottom
+  in small type.
+- Slide 1 is a short claim. Later slides can run 4 to 6 lines of fact.
+- The usual rules still apply: no prices, no hype words, the whole product
+  shown, official images only.
+- Renderer (kept outside the repo): scratchpad hl/hl.py with Anton-Regular.ttf.
+  Wrap key words in *stars* in the cfg text.
+
 ## Content pillars (the site is the source)
 
 Owner, Nov 30: "Use existing information as a pillar so theres consistency,

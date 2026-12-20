@@ -1260,3 +1260,9 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - Owner: EBI Collectibles will carry Chinese Ascended Heroes (CM1C), the Winning Partners boxes and the 2027 New Year gift box. Owner asked for a Radiant-box style upsell.
 - Each post now has: a bold line under the contents nav ("EBI Collectibles will carry ...", link to #where-to-buy), a "Where to find it/them" section with a stock BlogEmailSignup (sources blog-chinese-ascended-heroes-cm1c-stock, blog-chinese-winning-partners-stock, blog-chinese-new-year-gift-box-2027-stock), a CTA "... is coming to EBI Collectibles", and the FAQ "buy outside China" answers point to the signup. Import-shop/shopping-agent advice removed. Release-alerts signups kept.
 - When products go on sale, swap the signup for the product (shop prop) like the Pikachu post.
+
+## 2026-12-20: Highlight headline style learned (owner: "learn the skill")
+- Style from a news-page carousel: condensed ALL CAPS (Anton), white on a dark band, key words in one accent colour, plus a kicker tag.
+- Written up in social-media-manager SKILL.md ("Highlight headline"). Use it sometimes, not every time. It could also suit a banner
+  subtitle, but blog banners keep the fixed set look (CLAUDE.md) unless the owner asks.
+- Renderer: scratchpad hl/hl.py (outside the repo). Demo: hl/demo2.png (New Year box).
