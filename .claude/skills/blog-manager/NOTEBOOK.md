@@ -1255,3 +1255,8 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   existing gem-vol-8 and cm1c assets. Banner release-hero-v1 (+ -800, share JPG): jpban/banner.py, cfg scratchpad ny27/cfg.json; box front,
   Gem 8 and CM1C packs mirrored behind (±8°). Logo test passes.
 - tsc, vitest (283) and vite build pass (routeTree.gen.ts regenerated). Not rendered in a browser.
+
+## 2026-12-20: "EBI Collectibles will carry it" stock signups
+- Owner: EBI Collectibles will carry Chinese Ascended Heroes (CM1C), the Winning Partners boxes and the 2027 New Year gift box. Owner asked for a Radiant-box style upsell.
+- Each post now has: a bold line under the contents nav ("EBI Collectibles will carry ...", link to #where-to-buy), a "Where to find it/them" section with a stock BlogEmailSignup (sources blog-chinese-ascended-heroes-cm1c-stock, blog-chinese-winning-partners-stock, blog-chinese-new-year-gift-box-2027-stock), a CTA "... is coming to EBI Collectibles", and the FAQ "buy outside China" answers point to the signup. Import-shop/shopping-agent advice removed. Release-alerts signups kept.
+- When products go on sale, swap the signup for the product (shop prop) like the Pikachu post.

@@ -98,7 +98,7 @@ const TOC = [
   { id: 'theme-pack', label: 'The Winning Partners theme pack and its odds' },
   { id: 'chase', label: 'The Special Art Rares' },
   { id: 'packs', label: 'The Chinese Ascended Heroes booster packs' },
-  { id: 'where-to-buy', label: 'Where to buy them' },
+  { id: 'where-to-buy', label: 'Where to find them' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -145,7 +145,7 @@ const FAQ = [
   },
   {
     q: 'Can I buy the Winning Partners boxes outside China?',
-    a: 'Pokémon China sells them through the official online flagship store, its partner shops and the official card dojos in mainland China, and has not announced them anywhere else. Fans outside China usually buy through shops that import Simplified Chinese products, or order from the official flagship store through a shopping agent.',
+    a: 'Pokémon China sells them through the official online flagship store, its partner shops and the official card dojos in mainland China, and has not announced them anywhere else. EBI Collectibles will carry them. Leave your email in the Where to find them section of this post and we will email you when they are in stock.',
   },
 ]
 
@@ -222,8 +222,8 @@ function WinningPartnersPost() {
         post={post}
         lede="Pokémon China’s Winning Partners line brings card display frames, art sleeves and five gift boxes with metal magnets, built around 14 Trainer and partner pairs including Team Rocket’s Mewtwo, Iono’s Bellibolt, Cynthia’s Garchomp and Ethan’s Ho-Oh. Every box holds a new 2-card theme pack of Trainer’s Pokémon cards with a guaranteed holo. They come out on January 15, 2027, the same day as Chinese Ascended Heroes (CM1C)."
         cta={{
-          heading: 'Looking for Chinese Pokémon cards?',
-          body: 'The Winning Partners boxes are not in our shop. See what is coming next, or browse the Chinese Pokémon products we stock.',
+          heading: 'Winning Partners is coming to EBI Collectibles',
+          body: 'Coming soon to EBI Collectibles. See what else is new and coming up, or browse the Chinese Pokémon products in stock now.',
           links: [
             { to: '/new-and-upcoming', label: 'New and upcoming' },
             { to: '/shop', search: { category: 'Chinese Pokémon Products' }, label: 'All Chinese products', variant: 'ghost' },
@@ -286,6 +286,10 @@ function WinningPartnersPost() {
             ))}
           </ol>
         </nav>
+
+        <p>
+          <strong>EBI Collectibles will carry the Winning Partners boxes.</strong> <a href="#where-to-buy">Get an email when they’re in stock</a>.
+        </p>
 
         <h2 id="contents">The three boxes compared</h2>
         <p>Pokémon China lists these contents for each box:</p>
@@ -622,15 +626,22 @@ function WinningPartnersPost() {
           every card revealed so far.
         </p>
 
-        <h2 id="where-to-buy">Where to buy them</h2>
+        <h2 id="where-to-buy">Where to find them</h2>
+        <p>
+          EBI Collectibles will carry the Winning Partners boxes. Leave your email below and we will write to you when they are in stock.
+        </p>
+        <BlogEmailSignup
+          heading="Get an email when they’re in stock"
+          body="One email when the Winning Partners boxes are in stock at EBI Collectibles."
+          source="blog-chinese-winning-partners-stock"
+          doneText="You're on the list."
+        />
         <p>
           Pokémon China sells the Winning Partners boxes through the official online flagship store (<Zh>宝可梦官方旗舰店</Zh>), its partner
           shops and the official card dojos (<Zh>宝可梦官方卡牌道馆</Zh>) in mainland China, from January 15, 2027.
         </p>
         <p>
-          Outside China, the usual routes are shops that import Simplified Chinese products, or the official flagship store through a
-          shopping agent. Search for the full Chinese name, such as <Zh>宝可梦集换式卡牌游戏 超级进化 决胜拍档礼盒</Zh> for the gift box, and
-          check the version or the random design before you buy. For other Pokémon China boxes with a matching theme, see the{' '}
+          The full Chinese name of the gift box is <Zh>宝可梦集换式卡牌游戏 超级进化 决胜拍档礼盒</Zh>. For other Pokémon China boxes with a matching theme, see the{' '}
           <Link to="/blog/lillie-n-battle-box-release-news">Lillie and N battle set boxes</Link> and the{' '}
           <Link to="/blog/journey-gift-boxes-release-news">Journey gift boxes</Link>.
         </p>

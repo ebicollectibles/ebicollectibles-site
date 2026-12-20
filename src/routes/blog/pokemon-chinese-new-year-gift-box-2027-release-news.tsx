@@ -63,7 +63,7 @@ const TOC = [
   { id: 'past-boxes', label: 'Earlier New Year gift boxes' },
   { id: 'names', label: 'What is it called?' },
   { id: 'not-known', label: 'What Pokémon China has not said' },
-  { id: 'where-to-buy', label: 'Where to buy it' },
+  { id: 'where-to-buy', label: 'Where to find it' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -102,7 +102,7 @@ const FAQ = [
   },
   {
     q: 'Can I buy the New Year gift box outside China?',
-    a: 'Pokémon China has not announced it anywhere outside mainland China. Fans outside China usually buy through shops that import Simplified Chinese products.',
+    a: 'Yes. EBI Collectibles will carry the 2027 New Year gift box. Leave your email in the Where to find it section of this post and we will email you when it is in stock.',
   },
   {
     q: 'What language are the cards?',
@@ -183,8 +183,8 @@ function NewYearGiftBox2027Post() {
         post={post}
         lede="Pikachu, Rayquaza, Bulbasaur, Charmander and Squirtle are on Pokémon China’s 2027 New Year gift box, with Mareep, Wooloo and Gimmighoul. Inside are 3 Gem Pack Vol. 8 packs, 2 Chinese Ascended Heroes (CM1C) packs, a fridge magnet and 3 window clings. It comes out on January 15, 2027."
         cta={{
-          heading: 'Looking for Chinese Pokémon cards?',
-          body: 'The 2027 New Year gift box is not in our shop. See what is coming next, or browse the Chinese Pokémon products we stock.',
+          heading: 'The New Year gift box is coming to EBI Collectibles',
+          body: 'Coming soon to EBI Collectibles. See what else is new and coming up, or browse the Chinese Pokémon products in stock now.',
           links: [
             { to: '/new-and-upcoming', label: 'New and upcoming' },
             { to: '/shop', search: { category: 'Chinese Pokémon Products' }, label: 'All Chinese products', variant: 'ghost' },
@@ -243,6 +243,10 @@ function NewYearGiftBox2027Post() {
             ))}
           </ol>
         </nav>
+
+        <p>
+          <strong>EBI Collectibles will carry the 2027 New Year gift box.</strong> <a href="#where-to-buy">Get an email when it’s in stock</a>.
+        </p>
 
         <h2 id="contents">What comes inside?</h2>
         <p>Going by Pokémon China’s own contents list:</p>
@@ -482,12 +486,20 @@ function NewYearGiftBox2027Post() {
           limit. The Gem Pack Vol. 8 odds and full card list are also still to come.
         </p>
 
-        <h2 id="where-to-buy">Where to buy it</h2>
+        <h2 id="where-to-buy">Where to find it</h2>
         <p>
-          The announcement does not list sales channels for the gift box. Pokémon China sells its other January 15 card products, such as
-          Chinese Ascended Heroes and the <Link to="/blog/chinese-winning-partners-gift-boxes-release-news">Winning Partners boxes</Link>,
-          through its official online flagship store, partner shops and the official card dojos in mainland China. Fans outside China
-          usually buy Simplified Chinese products through shops that import them.
+          EBI Collectibles will carry the 2027 New Year gift box. Leave your email below and we will write to you when it is in stock.
+        </p>
+        <BlogEmailSignup
+          heading="Get an email when it’s in stock"
+          body="One email when the 2027 New Year gift box is in stock at EBI Collectibles."
+          source="blog-chinese-new-year-gift-box-2027-stock"
+          doneText="You're on the list."
+        />
+        <p>
+          In mainland China, Pokémon China sells its January 15 card products, such as Chinese Ascended Heroes and the{' '}
+          <Link to="/blog/chinese-winning-partners-gift-boxes-release-news">Winning Partners boxes</Link>, through its official online
+          flagship store, partner shops and the official card dojos.
         </p>
         <p>
           For more boxes like this one, see our posts on the <Link to="/blog/pikachu-gift-box-release-news">Radiant Crystal Pikachu gift box</Link>{' '}

@@ -189,6 +189,7 @@ const TOC = [
   { id: 'parallels', label: 'Poké Ball and Master Ball holos' },
   { id: 'japanese-sets', label: 'Which Japanese sets are in CM1C?' },
   { id: 'winning-partners', label: 'Winning Partners display frames, sleeves and gift boxes, out the same day' },
+  { id: 'where-to-buy', label: 'Where to find it' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -308,8 +309,8 @@ function ChineseAscendedHeroesReleasePost() {
         post={post}
         lede="Mega Dragonite ex is the face of Chinese Ascended Heroes (CM1C), the Simplified Chinese Mega Evolution set. Mega Charizard X ex, Mega Gengar ex, Mega Lucario ex and Mega Gardevoir ex come with it, along with a gold Mega Dragonite ex and a Chinese Exclusive Mega Mawile ex Special Art Rare. It lands on January 15, 2027."
         cta={{
-          heading: 'More new releases',
-          body: 'See what is new and what is coming up at EBI Collectibles.',
+          heading: 'Chinese Ascended Heroes is coming to EBI Collectibles',
+          body: 'Coming soon to EBI Collectibles. See what else is new and coming up, or browse the Chinese Pokémon products in stock now.',
           links: [
             { to: '/new-and-upcoming', label: 'See new and upcoming releases' },
             { to: '/blog', label: 'Read more release news', variant: 'ghost' },
@@ -365,6 +366,10 @@ function ChineseAscendedHeroesReleasePost() {
             ))}
           </ol>
         </nav>
+
+        <p>
+          <strong>EBI Collectibles will carry Chinese Ascended Heroes (CM1C).</strong> <a href="#where-to-buy">Get an email when it’s in stock</a>.
+        </p>
 
         <h2 id="ascended-heroes">Why it is called the Chinese Ascended Heroes</h2>
         <p>
@@ -690,6 +695,21 @@ function ChineseAscendedHeroesReleasePost() {
           box adds a new 2-card theme pack of Trainer’s Pokémon cards, with Special Art Rares of Team Rocket’s Mewtwo ex and Iono’s Bellibolt
           ex, plus display frames, sleeves or metal magnets from 14 Trainer and partner pairs. Our{' '}
           <Link to="/blog/chinese-winning-partners-gift-boxes-release-news">Winning Partners display frames, sleeves and gift boxes post</Link> covers all three.
+        </p>
+
+        <h2 id="where-to-buy">Where to find it</h2>
+        <p>
+          EBI Collectibles will carry Chinese Ascended Heroes (CM1C). Leave your email below and we will write to you when it is in stock.
+        </p>
+        <BlogEmailSignup
+          heading="Get an email when it’s in stock"
+          body="One email when Chinese Ascended Heroes (CM1C) is in stock at EBI Collectibles."
+          source="blog-chinese-ascended-heroes-cm1c-stock"
+          doneText="You're on the list."
+        />
+        <p>
+          In mainland China, Pokémon China sells CM1C through its official online flagship store (<Zh>宝可梦官方旗舰店</Zh>), partner shops
+          and the official card dojos from January 15, 2027.
         </p>
 
         <h2 id="faq">FAQ</h2>
