@@ -66,6 +66,7 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 12/22 | Repeat of the 12/21 caption test on a second pair (more data, same variable): A Typhlosion 03:00 standard "Most Typhlosion fans..." vs B Zorua 09:00 art line ("N's Zorua, snuggled up in his arms."). Both Gem Pack Vol. 7 TR (Gem 7 push) | IG views and skip at 48h | 12/24 review | |
 | 12/21 | Caption first line only, same reveal video template: A Mimikyu 03:00 "Most Mimikyu fans have never seen this card. Watch till the end for why." vs B Fuecoco 09:00 describes the art ("Fuecoco went grocery shopping and ended up in the cart.") | IG views and skip at 48h | 12/23 review | |
 | 12/13 18:00 | Hook wording, same video: A "Most Pikachu fans have never seen this card." (main REEL) vs B "Pikachu in a captain's hat. You've never seen this one." (TRIAL_REEL, non-followers) | IG views and skip at 24h | 12/14 review | Also first "reveal" format: payoff held to the end, designed comment ("trade your best card? yes or no"). Eevee 12/14 03:00, Gholdengo 12/14 09:00 use it too. |
 | 12/13 | Chinese Exclusive Q&A series, same layout, new card each post (Umbreon, Gengar, Arcanine ex) vs Sylveon 92 | IG views and skip at 24h; does a repeated template hold up when the card is new? | 12/14 review | |
@@ -193,6 +194,16 @@ What it means for us (applied from 12/13):
 - Series candidate (SRS): "Ever seen this card?" (one card, curiosity, reveal).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-21 · Daily review (IG views). Gem Pack reveals hold up:
+  Ceruledge 104 (27h, best skip 53.5%), Sprigatito 89 (33h). Umbreon ex news
+  settled at 64 (57h), Espeon/Sylveon/Glaceon ex pick 81 (51h): pick-one
+  with ex cards did better than earlier picks, but still under reveals, so it
+  stays retired. Lesson: lesser-known but well-liked Pokémon (Ceruledge,
+  Sprigatito) work as well as the big names, so the Gem Pack TR list is a
+  deep pool. Scheduled 12/22: Ethan's Typhlosion (Gem 7 0707) 03:00 and N's
+  Zorua (Gem 7 1907) 09:00, IG Reel + YT Short, to push Gem 7. Next Gem 7
+  candidates: Blaziken 1307, Misty's Lapras 0607.
 
 - 2026-12-20 · Daily review (IG views, ~27 to 33h). Umbreon ex news
   (12/19 03:00) 56, Espeon/Sylveon/Glaceon ex pick (12/19 09:00) 47, the best
