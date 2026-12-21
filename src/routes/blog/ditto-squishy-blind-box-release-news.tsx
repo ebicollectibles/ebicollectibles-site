@@ -65,7 +65,7 @@ const FAQ = [
   },
   {
     q: 'Does a display box have all five?',
-    a: 'A display box holds five blind boxes. HOLLY BOX has not said that a display box is guaranteed to hold one of each style, so treat it as five random boxes.',
+    a: 'A display box holds five blind boxes, each one random, so treat it as five random boxes rather than a full set.',
   },
   {
     q: 'Does the face change when you squeeze it?',
@@ -291,7 +291,7 @@ function DittoSquishyReleasePost() {
         <h2 id="single-or-display">One box or a display box?</h2>
         <p>
           HOLLY BOX also sells a whole display box (<Zh>端盒</Zh>), which holds five blind boxes. Five boxes and five styles is a neat
-          match, but HOLLY BOX has not said that a display box holds one of each, so do not count on it. Treat it as five random boxes.
+          match, but each box is still random, so treat a display box as five random boxes rather than a full set.
         </p>
         <ul className="card-grid cols-2">
           <li>

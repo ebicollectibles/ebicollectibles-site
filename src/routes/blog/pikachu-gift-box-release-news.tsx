@@ -47,7 +47,6 @@ const TOC = [
   { id: 'accessories', label: 'The sleeves, deck box and display frame' },
   { id: 'box', label: 'The box itself' },
   { id: 'names', label: 'What is it called?' },
-  { id: 'not-known', label: 'What Pokémon China has not said' },
   { id: 'pre-orders', label: 'Pre-orders at EBI Collectibles' },
   { id: 'faq', label: 'FAQ' },
 ]
@@ -415,12 +414,6 @@ function PikachuGiftBoxPost() {
         </p>
         <p>
           It is not the Radiant Energy Pikachu gift box from 2024, an older Simplified Chinese box with different packs and cards.
-        </p>
-
-        <h2 id="not-known">What Pokémon China has not said</h2>
-        <p>
-          The announcement gives the release date and the full contents. It does not say how many boxes are being made, and it does not
-          say which stores will sell it.
         </p>
 
         <h2 id="pre-orders">Pre-orders at EBI Collectibles</h2>

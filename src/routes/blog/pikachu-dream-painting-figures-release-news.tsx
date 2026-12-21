@@ -100,7 +100,7 @@ const FAQ = [
   },
   {
     q: 'Does a case have one of each figure?',
-    a: 'A case holds 12 boxes, the same as the number of regular designs, but Pokémon China has not said that a case holds one of each. Treat the boxes as random.',
+    a: 'A case holds 12 boxes, the same as the number of regular designs, but each box is random, so treat a case as 12 random boxes rather than a full set.',
   },
   {
     q: 'What does figure 18/30 mean?',
@@ -351,7 +351,7 @@ function PikachuDreamPaintingReleasePost() {
         <h2 id="collecting">Blind box, case or single figure?</h2>
         <p>
           It depends on whether you want the surprise, the whole set or one Pikachu. A case holds 12 boxes, the same as the number of
-          regular designs, but Pokémon China has not said that a case holds one of each, so treat the boxes as random. A single is a box
+          regular designs, but each box is random, so treat a case as 12 random boxes rather than a full set. A single is a box
           we opened only to confirm the figure. Its card, stand and sealed pack are still included.
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-options" tabIndex={0}>

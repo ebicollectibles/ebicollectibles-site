@@ -123,7 +123,7 @@ const FAQ = [
   },
   {
     q: 'Are the small Christmas Pikachu dolls a blind box?',
-    a: 'In Japan, yes: Pokémon Center Online lists five Christmas Pikachu dolls (ふわふわドール), one at random in each box, about 5 cm tall, and a box of five holding all five. Pokémon China has not said how it sells them.',
+    a: 'In Japan, yes: Pokémon Center Online lists five Christmas Pikachu dolls (ふわふわドール), one at random in each box, about 5 cm tall, and a box of five holding all five.',
   },
   {
     q: 'What does 崭新的启程 mean?',
@@ -132,10 +132,6 @@ const FAQ = [
   {
     q: 'Which starters are in scene figure blind box wave 2?',
     a: 'Three dioramas: Piplup, Turtwig and Chimchar (Sinnoh); Snivy, Tepig and Oshawott (Unova); and Chespin, Fennekin and Froakie (Kalos). In Japan each box holds one of the three at random, and a box of three holds all three.',
-  },
-  {
-    q: 'How many Pikachu 30th fridge magnets are there?',
-    a: 'Pokémon China has not said how many designs the Pikachu collection has, how big they are or whether they are sold singly or blind.',
   },
   {
     q: 'Where are the December 11 products sold?',
@@ -360,7 +356,6 @@ function PokemonChinaDec11Post() {
           max={640}
         />
         <p>
-          Pokémon China has not listed the magnets’ size or material, or said whether they are sold single or blind.
           For more Pikachu from the anniversary year in China, see the{' '}
           <Link to="/blog/pikachu-30th-plush-keychain-release-news">30th anniversary Pikachu plush keychains</Link>, all 30 styles,
           and the <Link to="/blog/pokemon-30th-shanghai-gold-pikachu-cards-news">gold Pikachu cards from the 30th Shanghai finale</Link>.
@@ -382,8 +377,7 @@ function PokemonChinaDec11Post() {
         <p>
           The showpiece of the December 11 wave: Pikachu and Clodsire (<Zh>土王</Zh>), with a sleigh. In Japan this is the
           プレゼントお届けチュウぬいぐるみ ピカチュウ ドオー, a present delivery plush; its Pokémon Center Online listing gives
-          17.5 × 41 × 16 cm and says Pikachu lifts out, so another plush can ride in the sleigh. Pokémon China has not published
-          its own size.
+          17.5 × 41 × 16 cm and says Pikachu lifts out, so another plush can ride in the sleigh.
         </p>
         <h3>Christmas Pikachu dolls</h3>
         <p>

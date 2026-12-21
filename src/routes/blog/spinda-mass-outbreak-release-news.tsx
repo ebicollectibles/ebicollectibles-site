@@ -53,23 +53,19 @@ const TOC = [
 const FAQ = [
   {
     q: 'Is the green Spinda a shiny?',
-    a: 'Pokémon Center China has not said. In the games a shiny Spinda has green spots, so that is how most fans read it, but no official post calls this one shiny, secret or rare, and no odds have been published.',
+    a: 'Most fans read it as one, because a shiny Spinda has green spots in the games. Officially it is the green-spotted Spinda from Pokémon China’s photo.',
   },
   {
     q: 'How many Spinda are in the series?',
-    a: 'Pokémon Center China has not given a number or listed every product, and Pokémon China says its post shows only part of the range. The one product named in official text so far is a plush charm fridge magnet blind box.',
+    a: 'Pokémon China says its post shows only part of the range. The one product named in official text so far is a plush charm fridge magnet blind box.',
   },
   {
     q: 'Is Spinda Mass Outbreak a blind box?',
     a: 'At least part of it is. Pokémon Center China’s poster names a plush charm fridge magnet blind box (毛绒挂件冰箱贴盲盒) with a magnet inside, so the Spinda sticks to a fridge or hangs as a charm.',
   },
   {
-    q: 'How big are the Spinda plush?',
-    a: 'Pokémon Center China has not published sizes.',
-  },
-  {
     q: 'Can I buy Spinda Mass Outbreak outside China?',
-    a: 'It is sold through Pokémon’s official stores in China, and Pokémon Center China has not announced it anywhere else. Fans outside China usually order from the official online flagship store through a shopping agent or parcel forwarder.',
+    a: 'It is sold through Pokémon’s official stores in China. Fans outside China usually order from the official online flagship store through a shopping agent or parcel forwarder.',
   },
   {
     q: 'Is it coming to Pokémon Center Japan or the US?',
@@ -221,7 +217,7 @@ function SpindaMassOutbreakPost() {
 
         <h2 id="lineup">What is in the series</h2>
         <p>
-          Pokémon China has not listed the products in the series or said how each one is sold. The one product named in official
+          The one product named in official
           text so far is the plush charm fridge magnet blind box, covered below. The products card shows some of the Spinda in the
           series, each with its own spot pattern.
         </p>
@@ -286,7 +282,7 @@ function SpindaMassOutbreakPost() {
         </p>
         <p>
           A blind box suits Spinda better than almost any other Pokémon, because the surprise is built into the species. You find out
-          which spots you got when you open it. Pokémon Center China has not said how many designs the blind box holds.
+          which spots you got when you open it.
         </p>
 
         <h2 id="green-spinda">The green Spinda</h2>
@@ -304,8 +300,7 @@ function SpindaMassOutbreakPost() {
           <figcaption>The green-spotted Spinda, cropped from Pokémon China’s official photo.</figcaption>
         </figure>
         <p>
-          In the games, a shiny Spinda has green spots, so most fans will look at this one and think shiny. Pokémon Center China has not
-          called it shiny or secret, has not said which item it belongs to, and has not published any odds. Until it does, the safe way
+          In the games, a shiny Spinda has green spots, so most fans will look at this one and think shiny. For now, the safe way
           to describe it is the green-spotted Spinda from the official photo.
         </p>
 
@@ -317,8 +312,7 @@ function SpindaMassOutbreakPost() {
         </p>
         <p>
           Outside China, the usual route is the official online flagship store through a shopping agent or parcel forwarder. Make sure
-          the listing is Pokémon’s own store. Pokémon Center
-          Japan sells Spinda goods of its own, but it has not listed this series.
+          the listing is Pokémon’s own store.
         </p>
 
         <h2 id="chengdu">Chengdu’s Spinda card dojo</h2>

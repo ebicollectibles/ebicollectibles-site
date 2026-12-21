@@ -95,11 +95,7 @@ const FAQ = [
   },
   {
     q: 'How many magnets are in each type?',
-    a: 'Pokémon China has not published a count for any batch. Each products card notes that it shows only part of the range.',
-  },
-  {
-    q: 'Will every Pokémon get a magnet?',
-    a: 'Pokémon China has not said how far the series will go or which batch comes next.',
+    a: 'Each products card notes that it shows only part of the range, so the full count per batch is not on the card.',
   },
   {
     q: 'Where are the 30th fridge magnets sold?',
@@ -107,7 +103,7 @@ const FAQ = [
   },
   {
     q: 'Can I buy the 30th fridge magnets outside China?',
-    a: 'Pokémon has not announced the series anywhere else. Fans outside China usually order from the official online flagship store through a shopping agent or parcel forwarder.',
+    a: 'Fans outside China usually order from the official online flagship store through a shopping agent or parcel forwarder.',
   },
   {
     q: 'What is the 30th sticker series?',
@@ -475,8 +471,7 @@ function FridgeMagnets30thPost() {
         </p>
         <p>
           Outside China, the usual route is the official online flagship store through a shopping agent or parcel forwarder. Make sure
-          the listing is Pokémon’s own store, and leave room for a long wait on pre-orders. Pokémon has not announced the series in any
-          other country.
+          the listing is Pokémon’s own store, and leave room for a long wait on pre-orders.
         </p>
         <p>
           For more of Pokémon China’s 30th anniversary merch, see the{' '}
