@@ -1267,3 +1267,4 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
   subtitle, but blog banners keep the fixed set look (CLAUDE.md) unless the owner asks.
 - Renderer: scratchpad hl/hl.py (outside the repo). Demo: hl/demo2.png (New Year box).
 - 2026-12-20 wording rule (owner, via ops 85fe8cf3): write "Gem Vol 8 pack(s)", never "Gem Pack Vol. 8 pack(s)" (pack ... packs is redundant). Same for other volumes.
+- 2026-12-21 writing rule (owner, via ops 81e3c911/b0b37b5d): no "What Pokémon China has not said" sections, no "has not said/listed/published/announced" lines, and no FAQ entries whose answer is only "not announced". State what is known. If something is unknown, leave it out.
