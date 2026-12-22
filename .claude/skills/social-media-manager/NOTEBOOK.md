@@ -195,6 +195,18 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-22 · Owner approved pitches 1 and 2 ("Build 1 and 2").
+  (1) Numbered series "Chinese Exclusives you've never seen #N": revealDeck
+  now takes a 7th arg (series tag). #1 Blaziken (Gem 7 1307) 12/23 03:00,
+  #2 Misty's Lapras (Gem 7 0607) 12/23 09:00. Keep numbering in the daily
+  reviews (#3 next). (2) Mega Dragonite countdown (decks
+  countdown-dragonite-7/-2, odds from our CM1C post: top hits about 1 in 5
+  jumbo, 1 in 27 slim): SAR 238 on Jan 8 03:00 PT ("7 days"), gold MUR 251
+  on Jan 13 03:00 PT ("2 days"), linked to the CM1C release news post. Early
+  read: Mimikyu 123 at 23h; Fuecoco art caption 9 at 17h (judge at 48h).
+  Pinterest is now connected in Metricool (account eastblueinternational);
+  nothing posted there yet, needs boards and the owner's go-ahead.
+
 - 2026-12-21 · Daily review (IG views). Gem Pack reveals hold up:
   Ceruledge 104 (27h, best skip 53.5%), Sprigatito 89 (33h). Umbreon ex news
   settled at 64 (57h), Espeon/Sylveon/Glaceon ex pick 81 (51h): pick-one
