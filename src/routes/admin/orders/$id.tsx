@@ -20,7 +20,7 @@ import { formatMoney } from '~/lib/products'
 import { CARRIERS, CARRIER_LABELS, UNTRACKED_LETTER, carrierTrackingUrl, shipmentTrackingError } from '~/lib/carriers'
 import { remainingQtyByItem } from '~/lib/shipments'
 import { STORE_CREDIT_REASONS } from '~/lib/store-credit'
-import { centsToDollarString, commissionAfterRefunds, computeRefundable, customerRefundReason, isCancellationRefund, parseRefundAmount, REFUND_REASON_MAX_LENGTH, validatePartialRefund } from '~/lib/refunds'
+import { centsToDollarString, commissionAfterRefunds, computeRefundable, customerRefundReason, isCancellationRefund, parseRefundAmount, REFUND_REASON_MAX_LENGTH, REFUND_REASON_PRESETS, validatePartialRefund } from '~/lib/refunds'
 
 export const Route = createFileRoute('/admin/orders/$id')({
   beforeLoad: () => requireAdmin(),
@@ -297,7 +297,15 @@ const refundStatusColor: Record<string, string> = {
 function RefundsPanel({ order }: { order: AdminOrder }) {
   const router = useRouter()
   const [amount, setAmount] = React.useState('')
-  const [reason, setReason] = React.useState('')
+  const [reasonKey, setReasonKey] = React.useState('')
+  const [otherReason, setOtherReason] = React.useState('')
+  const preset = REFUND_REASON_PRESETS.find((p) => p.key === reasonKey)
+  const reason = preset ? (preset.key === 'other' ? otherReason : preset.text) : ''
+  const pickReason = (key: string) => {
+    setReasonKey(key)
+    // Combined shipping refunds the whole shipping charge: fill it in.
+    if (key === 'combined_shipping' && !amount.trim() && order.shippingCost > 0) setAmount(order.shippingCost.toFixed(2))
+  }
   const [busy, setBusy] = React.useState(false)
   const [message, setMessage] = React.useState<{ ok: boolean; text: string } | null>(null)
   const [requested, setRequested] = React.useState<Array<{ squareRefundId: string | null; cents: number; at: Date }>>([])
@@ -317,6 +325,10 @@ function RefundsPanel({ order }: { order: AdminOrder }) {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setMessage(null)
+    if (!preset) {
+      setMessage({ ok: false, text: 'Pick a reason.' })
+      return
+    }
     const checked = validatePartialRefund({ amount, reason, remainingCents })
     if ('error' in checked) {
       setMessage({ ok: false, text: checked.error })
@@ -337,7 +349,8 @@ function RefundsPanel({ order }: { order: AdminOrder }) {
         text: `Square accepted a refund of ${centsToDollarString(res.amountCents)}${res.refundStatus ? ` (${res.refundStatus.toLowerCase()})` : ''}. It shows in the list below once Square confirms it, usually within a few seconds.`,
       })
       setAmount('')
-      setReason('')
+      setReasonKey('')
+      setOtherReason('')
       // Webhook usually lands within seconds; one delayed refresh picks it up.
       setTimeout(() => router.invalidate(), 4000)
     } catch (err) {
@@ -476,18 +489,32 @@ function RefundsPanel({ order }: { order: AdminOrder }) {
             />
           </label>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: '#131b28' }}>
-            Reason — the customer sees this on their order page and in the refund email
-            <textarea
-              value={reason}
-              onChange={(e) => setReason(e.target.value)}
-              maxLength={REFUND_REASON_MAX_LENGTH}
-              rows={2}
-              placeholder="e.g. One card arrived with a creased corner."
-              style={{ ...input, resize: 'vertical' }}
-            />
-            <span style={{ fontSize: 10.5, color: '#5a6875' }}>
-              {reason.trim().length}/{REFUND_REASON_MAX_LENGTH}. Doesn't cancel the order or change shipping. No email goes out until you send one below.
-            </span>
+            Reason — sets the refund email's wording and what the customer sees on their order page
+            <select value={reasonKey} onChange={(e) => pickReason(e.target.value)} style={{ ...input, maxWidth: 360, color: reasonKey ? '#131b28' : '#5a6875' }}>
+              <option value="">Select a reason…</option>
+              {REFUND_REASON_PRESETS.map((p) => (
+                <option key={p.key} value={p.key}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+            {preset && preset.key !== 'other' && <span style={{ fontSize: 11.5, color: '#5a6875' }}>Customer sees: {preset.text}</span>}
+            {preset?.key === 'other' && (
+              <>
+                <textarea
+                  value={otherReason}
+                  onChange={(e) => setOtherReason(e.target.value)}
+                  maxLength={REFUND_REASON_MAX_LENGTH}
+                  rows={2}
+                  placeholder="e.g. One card arrived with a creased corner."
+                  style={{ ...input, resize: 'vertical' }}
+                />
+                <span style={{ fontSize: 10.5, color: '#5a6875' }}>
+                  {otherReason.trim().length}/{REFUND_REASON_MAX_LENGTH}
+                </span>
+              </>
+            )}
+            <span style={{ fontSize: 10.5, color: '#5a6875' }}>Doesn't cancel the order or change shipping. No email goes out until you send one below.</span>
           </label>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             <button type="submit" disabled={busy} style={smallButton(busy, 'danger')}>

@@ -64,6 +64,27 @@ export function validatePartialRefund(input: { amount: string; reason: string; r
   return { cents: parsed.cents, reason }
 }
 
+// Reasons the admin picks from in the partial refund form. `text` is what
+// goes to Square as the refund's reason and what the customer reads on their
+// order page and in the refund email. "Other" has no text: the admin types it.
+export const REFUND_REASON_PRESETS = [
+  { key: 'combined_shipping', label: 'Shipping combined with another order', text: 'Your orders shipped together in one package, so this shipping charge was refunded.' },
+  { key: 'shipping_overcharge', label: 'Shipping cost less than charged', text: 'Shipping cost less than what was charged at checkout, so the difference was refunded.' },
+  { key: 'out_of_stock', label: 'Item out of stock', text: 'An item in this order is out of stock, so it was refunded.' },
+  { key: 'damaged', label: 'Item arrived damaged', text: 'An item arrived damaged, so it was refunded.' },
+  { key: 'price_adjustment', label: 'Price adjustment', text: 'Price adjustment.' },
+  { key: 'other', label: 'Other (type a reason)', text: '' },
+] as const
+
+export type RefundReasonKey = (typeof REFUND_REASON_PRESETS)[number]['key']
+
+/** Which preset a stored reason came from, or null for a typed or Square-dashboard reason. */
+export function refundReasonKey(reason: string | null | undefined): RefundReasonKey | null {
+  const trimmed = reason?.trim()
+  if (!trimmed) return null
+  return REFUND_REASON_PRESETS.find((p) => p.text && p.text === trimmed)?.key ?? null
+}
+
 /** True when a refund is exactly the order's shipping charge, so the email can say the shipping was refunded. */
 export function isShippingRefund(refundAmount: number, shippingCost: number): boolean {
   return shippingCost > 0 && toCents(refundAmount) === toCents(shippingCost)

@@ -3,6 +3,7 @@
 
 import { carrierTrackingUrl } from '~/lib/carriers'
 import { formatMoney } from '~/lib/products'
+import type { RefundReasonKey } from '~/lib/refunds'
 import { orderViewUrl } from './order-link'
 
 // Shared visual language for every email — same palette as the site itself
@@ -631,6 +632,13 @@ export interface PartialRefundEmailData {
   // lib/refunds.ts). Null for a refund made in Square's dashboard with no
   // reason: the email then just leaves the reason out.
   reason: string | null
+  // Set when the reason is one of the admin form's presets
+  // (refundReasonKey in lib/refunds.ts): the email is then written around
+  // that reason instead of quoting it.
+  reasonKey?: RefundReasonKey | null
+  // For a combined shipping refund: the other order numbers that shipped in
+  // the same package, so the email can name them.
+  combinedOrderNos?: number[]
   paymentMethodSummary: string | null
   items: OrderEmailItem[]
 }
@@ -645,17 +653,71 @@ export async function sendPartialRefundEmail(data: PartialRefundEmailData): Prom
   const orderUrl = await orderViewUrl(data.orderId)
   const amount = formatMoney(data.amount)
   const payTo = data.paymentMethodSummary ? 'card' : 'original payment method'
-  const what = data.shippingRefund ? `the ${amount} shipping on order #EBI-${data.orderNo}` : `part of order #EBI-${data.orderNo}`
-  const heading = data.shippingRefund ? "We've refunded your shipping" : `We've refunded ${amount}`
+  const order = `order #EBI-${data.orderNo}`
+  const others = (data.combinedOrderNos ?? []).filter((n) => n !== data.orderNo)
+  const together = others.length ? `Order #EBI-${data.orderNo} shipped together with ${others.map((n) => `#EBI-${n}`).join(' and ')} in one package` : 'Your orders shipped together in one package'
+  // One plain sentence that carries the reason, so the email never needs a
+  // bare "Reason:" line for a preset.
+  const story: { heading: string; badge: string; subject: string; lead: string } = (() => {
+    switch (data.reasonKey) {
+      case 'combined_shipping':
+        return {
+          heading: 'We refunded your shipping',
+          badge: 'Shipping refund',
+          subject: `Shipping refunded, your orders shipped together: #EBI-${data.orderNo}`,
+          lead: `${together}, so you only paid for shipping once. We refunded the ${amount} shipping on ${order} to your ${payTo}.`,
+        }
+      case 'shipping_overcharge':
+        return {
+          heading: `We refunded ${amount} in shipping`,
+          badge: 'Shipping refund',
+          subject: `Shipping refund: #EBI-${data.orderNo}`,
+          lead: `Shipping on ${order} cost less than what you paid at checkout, so we refunded the ${amount} difference to your ${payTo}.`,
+        }
+      case 'out_of_stock':
+        return {
+          heading: `We refunded ${amount}`,
+          badge: 'Partial refund',
+          subject: `Refund for an out of stock item: #EBI-${data.orderNo}`,
+          lead: `An item in ${order} is out of stock, so we refunded ${amount} to your ${payTo}. Everything else in your order is unchanged.`,
+        }
+      case 'damaged':
+        return {
+          heading: `We refunded ${amount}`,
+          badge: 'Partial refund',
+          subject: `Refund for a damaged item: #EBI-${data.orderNo}`,
+          lead: `We're sorry an item in ${order} arrived damaged. We refunded ${amount} to your ${payTo}.`,
+        }
+      case 'price_adjustment':
+        return {
+          heading: `We refunded ${amount}`,
+          badge: 'Price adjustment',
+          subject: `Price adjustment refund: #EBI-${data.orderNo}`,
+          lead: `We adjusted the price on ${order} and refunded the ${amount} difference to your ${payTo}.`,
+        }
+      default:
+        return {
+          heading: data.shippingRefund ? 'We refunded your shipping' : `We refunded ${amount}`,
+          badge: data.shippingRefund ? 'Shipping refund' : 'Partial refund',
+          subject: data.shippingRefund ? `Shipping refunded: #EBI-${data.orderNo}` : `Partial refund: #EBI-${data.orderNo}`,
+          lead: data.shippingRefund ? `We refunded the ${amount} shipping on ${order} to your ${payTo}.` : `We refunded ${amount} on ${order} to your ${payTo}.`,
+        }
+    }
+  })()
+  const heading = story.heading
+  // A typed reason (or one from Square's dashboard) is shown as its own
+  // short paragraph under the opening line, not behind a "Reason:" label.
+  const typedReason = !data.reasonKey && data.reason ? data.reason : null
   const statementNote = 'It usually shows on your statement in 2–10 business days, depending on your bank.'
 
   const leadHtml = `
-    ${data.reason ? section(`${monoLabel('Reason')}${section(paragraph(escapeHtml(data.reason).replace(/\n/g, '<br>'), { size: 14.5, color: INK }), 6)}`, 22) : ''}
+    ${typedReason ? section(paragraph(escapeHtml(typedReason).replace(/\n/g, '<br>'), { size: 14.5, color: INK }), 22) : ''}
     ${section(
       detailsBoxHtml([
         ...(data.paymentMethodSummary ? [{ label: 'Refunded to', valueHtml: escapeHtml(data.paymentMethodSummary) }] : []),
         { label: 'Amount', valueHtml: `<strong>${amount}</strong>` },
         { label: 'Order', valueHtml: `#EBI-${data.orderNo}` },
+        ...(data.reasonKey === 'combined_shipping' && others.length ? [{ label: 'Shipped together', valueHtml: [data.orderNo, ...others].sort((a, b) => a - b).map((n) => `#EBI-${n}`).join(', ') }] : []),
       ]),
       22,
     )}
@@ -667,10 +729,10 @@ export async function sendPartialRefundEmail(data: PartialRefundEmailData): Prom
   `
 
   const html = emailShell({
-    badgeLabel: data.shippingRefund ? 'Shipping refund' : 'Partial refund',
+    badgeLabel: story.badge,
     badgeColor: GREEN,
     heading,
-    intro: `${data.firstName ? `Hi ${escapeHtml(data.firstName)}, w` : 'W'}e've refunded ${what} to your ${payTo}.`,
+    intro: `${data.firstName ? `Hi ${escapeHtml(data.firstName)}, ` : ''}${escapeHtml(data.firstName ? story.lead.charAt(0).toLowerCase() + story.lead.slice(1) : story.lead)}`,
     leadHtml,
     primaryButton: { label: 'View your order', url: orderUrl },
     bodyHtml,
@@ -678,12 +740,14 @@ export async function sendPartialRefundEmail(data: PartialRefundEmailData): Prom
 
   const text = [
     heading,
-    `${data.firstName ? `Hi ${data.firstName}, w` : 'W'}e've refunded ${what} to your ${payTo}.`,
+    `${data.firstName ? `Hi ${data.firstName}, ` : ''}${data.firstName ? story.lead.charAt(0).toLowerCase() + story.lead.slice(1) : story.lead}`,
     '',
-    data.reason ? `Reason: ${data.reason}` : null,
+    typedReason,
+    typedReason ? '' : null,
     data.paymentMethodSummary ? `Refunded to: ${data.paymentMethodSummary}` : null,
     `Amount: ${amount}`,
     `Order: #EBI-${data.orderNo}`,
+    data.reasonKey === 'combined_shipping' && others.length ? `Shipped together: ${[data.orderNo, ...others].sort((a, b) => a - b).map((n) => `#EBI-${n}`).join(', ')}` : null,
     '',
     statementNote,
     '',
@@ -705,7 +769,7 @@ export async function sendPartialRefundEmail(data: PartialRefundEmailData): Prom
     body: JSON.stringify({
       from,
       to: data.email,
-      subject: data.shippingRefund ? `Shipping refunded: #EBI-${data.orderNo}` : `Partial refund — #EBI-${data.orderNo}`,
+      subject: story.subject,
       html,
       text,
     }),

@@ -35,7 +35,7 @@ import {
 import { CARRIERS, UNTRACKED_LETTER, shipmentTrackingError } from '~/lib/carriers'
 import { PRODUCT_CATEGORIES, SUBCATEGORIES_BY_CATEGORY, ALL_SUBCATEGORIES, isValidGtin13, GOOGLE_CONDITIONS } from '~/lib/products'
 import { buildShipmentsByOrder, computeFulfillmentStatus, groupBy, remainingQtyByItem } from '~/lib/shipments'
-import { computeRefundable, customerRefundReason, isCancellationRefund, isShippingRefund, REFUND_REASON_MAX_LENGTH, validatePartialRefund } from '~/lib/refunds'
+import { computeRefundable, customerRefundReason, isCancellationRefund, isShippingRefund, REFUND_REASON_MAX_LENGTH, refundReasonKey, validatePartialRefund } from '~/lib/refunds'
 import { assertAdmin } from './admin-auth'
 import { buildAffiliateDashboard } from './affiliate-dashboard'
 import { adjustCommission, completedRefundTotals } from './affiliate-refunds'
@@ -892,6 +892,18 @@ async function loadPartialRefundEmail(db: ReturnType<typeof getDb>, orderId: str
   if (refund.status !== 'COMPLETED' || refund.amount == null) throw new Error("This refund hasn't completed in Square yet.")
   if (isCancellationRefund(refund.reason)) throw new Error('This refund came from Cancel & refund, which already sends the cancellation email.')
   const items = await db.select().from(orderItems).where(eq(orderItems.orderId, orderId))
+  const reasonKey = refundReasonKey(refund.reason)
+  // For a combined shipping refund, name the orders that went in the same
+  // package: the order this one was combined into, and any combined into it.
+  let combinedOrderNos: number[] = []
+  if (reasonKey === 'combined_shipping') {
+    const anchorId = order.combineWithOrderId ?? order.id
+    const group = await db
+      .select({ orderNo: orders.orderNo })
+      .from(orders)
+      .where(and(or(eq(orders.id, anchorId), eq(orders.combineWithOrderId, anchorId)), ne(orders.fulfillmentStatus, 'cancelled')))
+    combinedOrderNos = group.map((g) => g.orderNo).sort((a, b) => a - b)
+  }
   return {
     order,
     refund,
@@ -902,6 +914,8 @@ async function loadPartialRefundEmail(db: ReturnType<typeof getDb>, orderId: str
       amount: refund.amount,
       shippingRefund: isShippingRefund(refund.amount, order.shippingCost),
       reason: customerRefundReason(refund.reason),
+      reasonKey,
+      combinedOrderNos,
       paymentMethodSummary: order.paymentMethodSummary,
       items: items.map((i) => ({ productName: i.productName, qty: i.qty, unitPrice: i.unitPrice, img: i.img })),
     },
