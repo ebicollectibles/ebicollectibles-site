@@ -730,6 +730,20 @@ What it means for us (applied from 12/13):
 
 ## Pinterest (plan 2026-11-29, owner asked for a Pinterest strategy)
 
+- 2026-12-22 · Owner: "Start Pinterest". Connected in Metricool as
+  eastblueinternational, but the account has NO boards, and Metricool
+  cannot create one, so nothing is scheduled. Asked the owner to create 3
+  boards: "Chinese Pokémon Card Art", "Chinese Pokémon Card Guides",
+  "New Chinese Pokémon Releases". First 5 pins are rendered
+  (build/render-pins.js, 1000x1500, cards near native size) and on Drive:
+  chinese-exclusives 1V0rYo9i45bUpnkXi8Ed1YshiosqYV8TQ (to chinese-exclusive
+  post), mega-dragonite 1S2BoJrfZamzagcEIhuHBPj6olOO8OVQk (CM1C post),
+  eeveelutions-gem2 1lONPFMao1Tb9yLUaT7I7_-ZYvp6Ty60q (gem-vol-2-set-guide),
+  paldea-starters-gem1 1sqASwrE-Pj-0pjDLeh9zJOnQDpplA8ja (gem-vol-1-set-guide),
+  trainers-pokemon-gem7 12lCIS7yOfbBElqCU1KKBFOdUJlJXERvc (gem-vol-7-set-guide).
+  UTM utm_source=pinterest&utm_campaign=<pin name>. Plan: 1 a day at 17:00
+  PT once boards exist.
+
 - Not connected to Metricool yet; needs a Pinterest business account.
 - Why it fits: Pinterest is a visual search engine (most searches are
   unbranded) and every pin links out, so it is the best channel for clicks
