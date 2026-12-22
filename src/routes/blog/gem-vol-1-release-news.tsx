@@ -67,6 +67,7 @@ const TOC = [
   { id: 'pikachu', label: 'Captain Pikachu and Pikachu' },
   { id: 'trainers-energy', label: 'Trainers and Energy' },
   { id: 'gem-pack-timeline', label: 'Where Vol. 1 fits in the Gem Pack line' },
+  { id: 'binders', label: 'The four binders' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -420,6 +421,12 @@ function GemVol1Post() {
           For every full art and shiny-style card in one place, the full roster and how to read each version, see our{' '}
           <Link to="/blog/gem-vol-1-set-guide">Gem Vol 1 set guide</Link>. To see which English card each illustration comes from, read
           our <Link to="/blog/gem-vol-1-card-origins">Gem Vol 1 card origins guide</Link>.
+        </p>
+
+        <h2 id="binders">Four binders to go with it</h2>
+        <p>
+          Pokémon China followed the packs with a Gem Pack Vol. 1 binder on February 14, 2025, in four cover designs: Pikachu,
+          Sprigatito, Fuecoco and Quaxly. Each page holds nine cards, 54 in all, so one page fits all nine Sprigatito cards.
         </p>
 
         <h2 id="faq">FAQ</h2>

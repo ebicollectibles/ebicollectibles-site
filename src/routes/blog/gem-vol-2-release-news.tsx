@@ -393,7 +393,7 @@ function GemVol2Post() {
 
         <h2 id="binders">Four binders to go with it</h2>
         <p>
-          Pokémon China also released a Gem Pack Vol. 2 binder the same day, in four stained-glass cover designs: Eevee, Umbreon,
+          Pokémon China also released a Gem Pack Vol. 2 binder the same day, in four cover designs: Eevee, Umbreon,
           Leafeon and Sylveon. Unlike later Gem binders, each page holds nine cards, 54 in all, so there is room for a full Eeveelution
           page of V or VMAX cards.
         </p>
