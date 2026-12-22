@@ -816,7 +816,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     seoDescription:
       'Pokémon China’s 2027 Year of the Goat gift box, out Jan 15: Mareep, Wooloo, Pikachu and Rayquaza on the cover, 3 Gem Vol 8 packs, 2 Ascended Heroes packs.',
     tag: 'New release',
-    date: '2026-12-20',
+    date: '2026-12-22',
     heroImage: `${SITE_URL}/assets/blog/pokemon-chinese-new-year-gift-box-2027-release-hero-v2.webp`,
     heroAlt: 'Banner for the 2027 Pokémon New Year gift box, with Pokémon China’s official box image in front of a Gem Vol 8 pack and a Chinese Ascended Heroes pack',
     glow1: 'rgb(236 84 64 / .26)',
