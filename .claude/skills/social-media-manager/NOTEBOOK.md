@@ -195,6 +195,15 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-22 · OWNER CORRECTION: "top chase not gold bozo, people chase
+  the chinese exclusive". In Chinese sets the chase is the Chinese
+  Exclusive (CM1C: Mega Mawile ex SAR 237/189), never the gold card. Never
+  call a gold MUR "the top card" or "the chase". Fixed: Jan 13 countdown is
+  now countdown-mawile-2 (Mawile, "The chase of the set" + Chinese
+  Exclusive beat; Drive 1D3zpLpOgsce4Fw_YDxuQYfMLByGpa2D4); the Dragonite pin
+  is replaced by pin-mega-mawile (Drive 1aqwqLhTwOKgVt9G-vpydgHI2zpoHcq4O).
+  Jan 8 Dragonite SAR post stays ("Is it the chase?" "One of them.").
+
 - 2026-12-22 · Owner approved pitches 1 and 2 ("Build 1 and 2").
   (1) Numbered series "Chinese Exclusives you've never seen #N": revealDeck
   now takes a 7th arg (series tag). #1 Blaziken (Gem 7 1307) 12/23 03:00,
@@ -737,7 +746,7 @@ What it means for us (applied from 12/13):
   "New Chinese Pokémon Releases". First 5 pins are rendered
   (build/render-pins.js, 1000x1500, cards near native size) and on Drive:
   chinese-exclusives 1V0rYo9i45bUpnkXi8Ed1YshiosqYV8TQ (to chinese-exclusive
-  post), mega-dragonite 1S2BoJrfZamzagcEIhuHBPj6olOO8OVQk (CM1C post),
+  post), mega-mawile 1aqwqLhTwOKgVt9G-vpydgHI2zpoHcq4O (CM1C post; replaces the gold Dragonite pin),
   eeveelutions-gem2 1lONPFMao1Tb9yLUaT7I7_-ZYvp6Ty60q (gem-vol-2-set-guide),
   paldea-starters-gem1 1sqASwrE-Pj-0pjDLeh9zJOnQDpplA8ja (gem-vol-1-set-guide),
   trainers-pokemon-gem7 12lCIS7yOfbBElqCU1KKBFOdUJlJXERvc (gem-vol-7-set-guide).
