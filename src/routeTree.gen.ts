@@ -222,7 +222,6 @@ import { Route as BlogShinjiKandaChinesePokemonCardsRouteImport } from './routes
 import { Route as BlogSimplifiedVsTraditionalChinesePokemonCardsRouteImport } from './routes/blog/simplified-vs-traditional-chinese-pokemon-cards'
 import { Route as BlogSpindaMassOutbreakReleaseNewsRouteImport } from './routes/blog/spinda-mass-outbreak-release-news'
 import { Route as BlogStarbucksChinaPokemonCollabRouteImport } from './routes/blog/starbucks-china-pokemon-collab'
-import { Route as BlogStarbucksChinaPokemonCollaborationMerchRouteImport } from './routes/blog/starbucks-china-pokemon-collaboration-merch'
 import { Route as BlogStarbucksChinaPokemonLenticularCardsRouteImport } from './routes/blog/starbucks-china-pokemon-lenticular-cards'
 import { Route as BlogStellarCrystalCardOriginsRouteImport } from './routes/blog/stellar-crystal-card-origins'
 import { Route as BlogStellarCrystalReleaseNewsRouteImport } from './routes/blog/stellar-crystal-release-news'
@@ -1543,12 +1542,6 @@ const BlogStarbucksChinaPokemonCollabRoute =
     path: '/blog/starbucks-china-pokemon-collab',
     getParentRoute: () => rootRouteImport,
   } as any)
-const BlogStarbucksChinaPokemonCollaborationMerchRoute =
-  BlogStarbucksChinaPokemonCollaborationMerchRouteImport.update({
-    id: '/blog/starbucks-china-pokemon-collaboration-merch',
-    path: '/blog/starbucks-china-pokemon-collaboration-merch',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const BlogStarbucksChinaPokemonLenticularCardsRoute =
   BlogStarbucksChinaPokemonLenticularCardsRouteImport.update({
     id: '/blog/starbucks-china-pokemon-lenticular-cards',
@@ -2360,7 +2353,6 @@ export interface FileRoutesByFullPath {
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collab': typeof BlogStarbucksChinaPokemonCollabRoute
-  '/blog/starbucks-china-pokemon-collaboration-merch': typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
   '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -2681,7 +2673,6 @@ export interface FileRoutesByTo {
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collab': typeof BlogStarbucksChinaPokemonCollabRoute
-  '/blog/starbucks-china-pokemon-collaboration-merch': typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
   '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -3003,7 +2994,6 @@ export interface FileRoutesById {
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collab': typeof BlogStarbucksChinaPokemonCollabRoute
-  '/blog/starbucks-china-pokemon-collaboration-merch': typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
   '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -3326,7 +3316,6 @@ export interface FileRouteTypes {
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collab'
-    | '/blog/starbucks-china-pokemon-collaboration-merch'
     | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -3647,7 +3636,6 @@ export interface FileRouteTypes {
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collab'
-    | '/blog/starbucks-china-pokemon-collaboration-merch'
     | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -3968,7 +3956,6 @@ export interface FileRouteTypes {
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collab'
-    | '/blog/starbucks-china-pokemon-collaboration-merch'
     | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -4290,7 +4277,6 @@ export interface RootRouteChildren {
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute: typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   BlogSpindaMassOutbreakReleaseNewsRoute: typeof BlogSpindaMassOutbreakReleaseNewsRoute
   BlogStarbucksChinaPokemonCollabRoute: typeof BlogStarbucksChinaPokemonCollabRoute
-  BlogStarbucksChinaPokemonCollaborationMerchRoute: typeof BlogStarbucksChinaPokemonCollaborationMerchRoute
   BlogStarbucksChinaPokemonLenticularCardsRoute: typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   BlogStellarCrystalCardOriginsRoute: typeof BlogStellarCrystalCardOriginsRoute
   BlogStellarCrystalReleaseNewsRoute: typeof BlogStellarCrystalReleaseNewsRoute
@@ -5894,13 +5880,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogStarbucksChinaPokemonCollabRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/starbucks-china-pokemon-collaboration-merch': {
-      id: '/blog/starbucks-china-pokemon-collaboration-merch'
-      path: '/blog/starbucks-china-pokemon-collaboration-merch'
-      fullPath: '/blog/starbucks-china-pokemon-collaboration-merch'
-      preLoaderRoute: typeof BlogStarbucksChinaPokemonCollaborationMerchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/blog/starbucks-china-pokemon-lenticular-cards': {
       id: '/blog/starbucks-china-pokemon-lenticular-cards'
       path: '/blog/starbucks-china-pokemon-lenticular-cards'
@@ -6921,8 +6900,6 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSpindaMassOutbreakReleaseNewsRoute:
     BlogSpindaMassOutbreakReleaseNewsRoute,
   BlogStarbucksChinaPokemonCollabRoute: BlogStarbucksChinaPokemonCollabRoute,
-  BlogStarbucksChinaPokemonCollaborationMerchRoute:
-    BlogStarbucksChinaPokemonCollaborationMerchRoute,
   BlogStarbucksChinaPokemonLenticularCardsRoute:
     BlogStarbucksChinaPokemonLenticularCardsRoute,
   BlogStellarCrystalCardOriginsRoute: BlogStellarCrystalCardOriginsRoute,
