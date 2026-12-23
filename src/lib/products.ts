@@ -246,15 +246,20 @@ export function rankProducts(products: Product[], rankField: 'bestSellingRank' |
   return [...ranked, ...unranked]
 }
 
-/** A pre-order or coming-soon product: it belongs under "Upcoming", not "New". */
+/**
+ * "Upcoming" is for what is not in hand yet: pre-orders, and coming-soon
+ * products whose price is still to be announced. A coming-soon product that
+ * already shows its price is in hand and waiting to go on sale, so it
+ * belongs under "New".
+ */
 export function isUpcomingProduct(p: Product): boolean {
-  return !!(p.preorder || p.comingSoon)
+  return !!(p.preorder || (p.comingSoon && p.hidePrice))
 }
 
 /**
  * The admin's New & Upcoming list (one ranked list in /admin) split into the
  * two shelves customers see: "New" for what is here, "Upcoming" for
- * pre-orders and coming-soon products. Only ranked products appear; an empty
+ * pre-orders and price-to-be-announced products (see isUpcomingProduct). Only ranked products appear; an empty
  * shelf is simply not shown.
  */
 export function splitNewAndUpcoming(products: Product[]): { fresh: Product[]; upcoming: Product[] } {

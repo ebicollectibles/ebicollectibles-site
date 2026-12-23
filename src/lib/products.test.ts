@@ -57,16 +57,17 @@ describe('rankProducts', () => {
 })
 
 describe('splitNewAndUpcoming', () => {
-  it('puts ranked pre-orders and coming-soon products under upcoming, the rest under new', () => {
+  it('puts pre-orders and price-TBA coming-soon products under upcoming, priced coming-soon products under new', () => {
     const products = [
       product({ id: 'bag', newAndUpcomingRank: 0 }),
-      product({ id: 'preorder', newAndUpcomingRank: 1, preorder: true }),
-      product({ id: 'soon', newAndUpcomingRank: 2, comingSoon: true }),
+      product({ id: 'in-hand-soon', newAndUpcomingRank: 1, comingSoon: true }),
+      product({ id: 'preorder', newAndUpcomingRank: 2, preorder: true }),
+      product({ id: 'tba', newAndUpcomingRank: 3, comingSoon: true, hidePrice: true }),
       product({ id: 'unranked' }),
     ]
     const { fresh, upcoming } = splitNewAndUpcoming(products)
-    expect(fresh.map((p) => p.id)).toEqual(['bag'])
-    expect(upcoming.map((p) => p.id)).toEqual(['preorder', 'soon'])
+    expect(fresh.map((p) => p.id)).toEqual(['bag', 'in-hand-soon'])
+    expect(upcoming.map((p) => p.id)).toEqual(['preorder', 'tba'])
   })
 
   it('leaves upcoming empty when nothing ranked is a pre-order or coming soon', () => {
