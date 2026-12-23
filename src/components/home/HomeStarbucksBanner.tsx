@@ -13,7 +13,7 @@ export const STARBUCKS_SHOP_QUERY = 'Pokemon x Starbucks'
 const PHOTOS = [
   { file: 'starbucks-snorlax-tumbler', alt: 'Pikachu and Snorlax travel tumbler with a blue lid' },
   { file: 'starbucks-pikachu-bottle', alt: 'Yellow Pikachu bottle tumbler with a charm' },
-  { file: 'starbucks-first-partners-bottle', alt: 'First Partners insulated bottle with a character strap' },
+  { file: 'starbucks-lenticular-cards', alt: 'Gengar, Eevee and Pikachu lenticular promo cards' },
   { file: 'starbucks-tote-bags', alt: 'Psyduck, Snorlax, Gengar and Slowpoke storage tote bags' },
 ]
 
