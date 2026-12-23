@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { flatShippingRateFor as _flatShip, formatMoney, getHubDisplayRange, hasStarbucksRange, isOnSale, isValidGtin13, rankProducts, splitNewAndUpcoming, type Product } from './products'
+import { flatShippingRateFor as _flatShip, formatMoney, getHubDisplayRange, hasStarbucksRange, isOnSale, isValidGtin13, rankProducts, splitNewAndUpcoming, starbucksRelatedProducts, type Product } from './products'
 
 function product(overrides: Partial<Product> & { id: string }): Product {
   return {
@@ -74,6 +74,40 @@ describe('splitNewAndUpcoming', () => {
     const { fresh, upcoming } = splitNewAndUpcoming([product({ id: 'a', newAndUpcomingRank: 0 }), product({ id: 'b', newAndUpcomingRank: 1 })])
     expect(fresh.map((p) => p.id)).toEqual(['a', 'b'])
     expect(upcoming).toEqual([])
+  })
+})
+
+describe('starbucksRelatedProducts', () => {
+  const range = [
+    product({ id: 'pokemon-chinese-starbucks-lenticular-cards' }),
+    product({ id: 'pokemon-chinese-starbucks-lenticular-cards-eevee', hideFromShopGrid: true }),
+    product({ id: 'pokemon-chinese-starbucks-tote-bags', newAndUpcomingRank: 0 }),
+    product({ id: 'pokemon-chinese-starbucks-snorlax-travel-tumbler', newAndUpcomingRank: 1 }),
+    product({ id: 'pokemon-chinese-starbucks-eevee-straw-tumbler', newAndUpcomingRank: 2 }),
+    product({ id: 'pokemon-chinese-starbucks-psyduck-slowpoke-tumbler', newAndUpcomingRank: 3 }),
+    product({ id: 'pokemon-chinese-starbucks-perpetual-calendar', newAndUpcomingRank: 4 }),
+    product({ id: 'some-booster-box' }),
+  ]
+
+  it('suggests lenticular cards, tote bags, then the next cups for a cup', () => {
+    const cup = range[4]
+    expect(starbucksRelatedProducts(cup, range)!.map((p) => p.id)).toEqual([
+      'pokemon-chinese-starbucks-lenticular-cards',
+      'pokemon-chinese-starbucks-tote-bags',
+      'pokemon-chinese-starbucks-psyduck-slowpoke-tumbler',
+      'pokemon-chinese-starbucks-snorlax-travel-tumbler',
+    ])
+  })
+
+  it('leaves the tote bags out of their own page and fills with cups', () => {
+    const ids = starbucksRelatedProducts(range[2], range)!.map((p) => p.id)
+    expect(ids[0]).toBe('pokemon-chinese-starbucks-lenticular-cards')
+    expect(ids).not.toContain('pokemon-chinese-starbucks-tote-bags')
+    expect(ids).toHaveLength(4)
+  })
+
+  it('returns null for products outside the range', () => {
+    expect(starbucksRelatedProducts(range[7], range)).toBeNull()
   })
 })
 

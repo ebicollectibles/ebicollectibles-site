@@ -241,6 +241,37 @@ export function hasStarbucksRange(products: Pick<Product, 'id' | 'hideFromShopGr
   return products.some((p) => p.id.startsWith(STARBUCKS_RANGE_ID_PREFIX) && !p.hideFromShopGrid)
 }
 
+const STARBUCKS_LENTICULAR_HUB_ID = 'pokemon-chinese-starbucks-lenticular-cards'
+const STARBUCKS_TOTE_HUB_ID = 'pokemon-chinese-starbucks-tote-bags'
+
+function isStarbucksCup(p: Pick<Product, 'id'>): boolean {
+  return (
+    p.id.startsWith(STARBUCKS_RANGE_ID_PREFIX) &&
+    !p.id.startsWith(STARBUCKS_LENTICULAR_HUB_ID) &&
+    !p.id.startsWith('pokemon-chinese-starbucks-tote-bag') &&
+    !p.id.includes('fridge-magnet') &&
+    !p.id.includes('calendar')
+  )
+}
+
+/**
+ * "You may also like" for a Pokemon x Starbucks listing: the lenticular
+ * cards, the tote bags, then more cups. Cups follow the one being viewed in
+ * the owner's New & Upcoming order (wrapping round), so each cup's page
+ * shows different neighbours. Returns null for any other product, which
+ * keeps the default suggestions.
+ */
+export function starbucksRelatedProducts(product: Product, products: Product[], limit = 4): Product[] | null {
+  if (!product.id.startsWith(STARBUCKS_RANGE_ID_PREFIX)) return null
+  const visible = products.filter((p) => p.id !== product.id && !p.hideFromShopGrid && !(product.variantGroupId && p.variantGroupId === product.variantGroupId))
+  const hubs = [STARBUCKS_LENTICULAR_HUB_ID, STARBUCKS_TOTE_HUB_ID].flatMap((id) => visible.filter((p) => p.id === id))
+  const byRank = (a: Product, b: Product) => (a.newAndUpcomingRank ?? 999) - (b.newAndUpcomingRank ?? 999) || a.id.localeCompare(b.id)
+  const cups = visible.filter(isStarbucksCup).sort(byRank)
+  const after = cups.filter((p) => byRank(p, product) > 0)
+  const before = cups.filter((p) => byRank(p, product) <= 0)
+  return [...hubs, ...after, ...before].slice(0, limit)
+}
+
 const HIDE_FIELD = {
   bestSellingRank: 'hideFromBestSelling',
   newAndUpcomingRank: 'hideFromNewAndUpcoming',

@@ -9,7 +9,7 @@ import { ResponsiveImage, thumbSrcSet } from '~/components/ResponsiveImage'
 import { trackEvent } from '~/lib/analytics'
 import { useCart } from '~/lib/cart-context'
 import { promoForBuyProduct, promoForGiftProduct } from '~/lib/promotions'
-import { FLAT_SHIPPING_RATE, formatMoney, getHubDisplayRange, getHubSale, getHubVariants, type Product } from '~/lib/products'
+import { FLAT_SHIPPING_RATE, formatMoney, getHubDisplayRange, getHubSale, getHubVariants, starbucksRelatedProducts, type Product } from '~/lib/products'
 import { RETURN_POLICY_CATEGORY_URL, SHIPPING_HANDLING_MAX_DAYS, SHIPPING_HANDLING_MIN_DAYS, SHIPS_TO_COUNTRY } from '~/lib/policy'
 import { getProduct } from '~/server/products'
 import shareProductIds from '~/data/share-products.json'
@@ -316,6 +316,9 @@ function ProductDetailPage() {
 
   const related = React.useMemo(() => {
     if (!product) return []
+    // A Pokemon x Starbucks listing suggests the rest of that range.
+    const starbucks = starbucksRelatedProducts(product, products)
+    if (starbucks && starbucks.length > 0) return starbucks
     // Companions first (a set's booster box and its binder), then the same
     // kind of product, then everything else.
     const companionIds = companionProductIds(product.id)
