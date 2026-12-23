@@ -25,7 +25,6 @@ const UPDATED = '2026-12-23T12:00:00.000Z'
  */
 
 const SB = (file: string) => `${SITE_URL}/assets/blog/starbucks-china/${file}.webp`
-const PRODUCT = (file: string) => `${SITE_URL}/assets/products/${file}.webp`
 
 const GLANCE = [
   { num: '13', label: 'Mugs, cups and tumblers' },
@@ -184,12 +183,12 @@ function StarbucksCollabPost() {
           the outside. The trick is inside: a Pikachu is printed low on the inside wall, so it comes into view as you finish your drink.
         </p>
         <Photo
-          src={PRODUCT('pokemon-chinese-starbucks-mug-with-poke-ball-coaster-01-badged')}
-          w={1500}
-          h={1500}
-          max={460}
-          alt="The Starbucks China Pokémon 405 ml mug on its Poké Ball coaster"
-          caption="The 405 ml mug and Poké Ball coaster."
+          src={SB('collab-hidden-pikachu-mug-v1')}
+          w={920}
+          h={1200}
+          max={440}
+          alt="Starbucks China poster for the 405 ml Pokémon mug on its Poké Ball coaster"
+          caption="The 405 ml mug and Poké Ball coaster. Image: Starbucks China."
         />
 
         <h3>The light-up Pikachu mug</h3>
