@@ -1270,3 +1270,9 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - 2026-12-21 writing rule (owner, via ops 81e3c911/b0b37b5d): no "What Pokémon China has not said" sections, no "has not said/listed/published/announced" lines, and no FAQ entries whose answer is only "not announced". State what is known. If something is unknown, leave it out.
 - 2026-12-22: pokemon-chinese-new-year-gift-box-2027-release-news flipped LIVE on owner's say-so ("make blog live on site not post on dn news"). Dated Dec 22. No PokéNews post.
 - 2026-12-22: Dev/ops session posted the New Year gift box to PokéNews after the owner approved it there (msg id 1585048063976677567, channel 1493282123035971716). Short link dn-pokenews-new-year-gift-box-2027 -> /blog/pokemon-chinese-new-year-gift-box-2027-release-news?ref=dn. Not posted by this session.
+
+## 2026-12-23: Draft starbucks-china-pokemon-collab (owner: one post for cards, cups, bags, calendar, magnets; "look cool stuff", minimal logistics, explain with a pic)
+- Short highlights post, News tag, dated Dec 23. Sections: cards (11-card grid, links the live card post), cups (hidden Pikachu mug, light-up mug, Poké Ball sleeves), bags (4 storage totes, 13.5 L, 20,000; Pikachu/Psyduck paper bags with the 三十分钟可达「鸭」 pun), calendar, magnets, "How fans got them" (one line + Starbucks China lineup image), EBI section, release-alerts signup, FAQ.
+- Images: Starbucks China campaign images (sleeves, lineup, paper bag, light-up mug) saved as starbucks-china/collab-*-v1.webp; our own product photos cropped for bags, calendar, magnets. The magnets "both" product photo was NOT used: it shows a person's photo in a frame.
+- Banner v1: Pikachu card front, Gengar/Eevee mirrored (cfg scratchpad sbcollab/cfg.json).
+- Overlaps the older draft starbucks-china-pokemon-collaboration-merch (not linked from the new post). Ask the owner whether to retire it.
