@@ -24,6 +24,10 @@ export function HomeStarbucksBanner({ products }: { products: Product[] }) {
       <div className="hp2-wrap">
         <div className="hp2-sbx-panel">
           <div className="hp2-sbx-copy">
+            {/* The official co-brand lockup, cropped from a campaign picture on its own flat background. */}
+            <span className="hp2-sbx-lockup">
+              <img src="/assets/home/starbucks-pokemon-lockup.webp" alt="Starbucks and Pokémon collaboration logos" width={609} height={95} decoding="async" />
+            </span>
             <div className="hp2-sbx-eyebrow">Starbucks China collaboration</div>
             <h2 id="hp2-sbx-h" aria-label="Pokemon x Starbucks">
               Pokemon <span className="hp2-sbx-x">×</span> Starbucks
