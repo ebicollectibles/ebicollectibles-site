@@ -21,13 +21,16 @@ export function RankedProductPage({ title, rankField }: { title: string; rankFie
   // splitNewAndUpcoming); the Upcoming one is left out while it is empty.
   // /best-selling keeps the full ranked list.
   const split = rankField === 'newAndUpcomingRank' ? splitNewAndUpcoming(products) : null
-  const ranked = split ? split.fresh : rankProducts(products, rankField)
-  const upcoming = split ? split.upcoming : []
+  // When nothing is "New" the page leads with the Upcoming list instead of
+  // an empty grid under a "New" heading.
+  const onlyUpcoming = !!split && split.fresh.length === 0 && split.upcoming.length > 0
+  const ranked = split ? (onlyUpcoming ? split.upcoming : split.fresh) : rankProducts(products, rankField)
+  const upcoming = split && !onlyUpcoming ? split.upcoming : []
 
   return (
     <section style={{ maxWidth: 1240, margin: '0 auto', padding: '40px 20px 80px' }}>
       <div style={monoLabel}>Shop</div>
-      <h1 style={{ fontSize: 38, letterSpacing: '-0.025em', fontWeight: 700, margin: '10px 0 0' }}>{title}</h1>
+      <h1 style={{ fontSize: 38, letterSpacing: '-0.025em', fontWeight: 700, margin: '10px 0 0' }}>{onlyUpcoming ? 'Upcoming' : title}</h1>
       <h2 className="sr-only">Products</h2>
       <div className="ebi-shop-grid" style={{ background: '#e3e6ea', border: '1px solid #e3e6ea', marginTop: 24 }}>
         {ranked.map((p, i) => (
