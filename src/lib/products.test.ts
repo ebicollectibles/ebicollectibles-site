@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { flatShippingRateFor as _flatShip, formatMoney, isValidGtin13, rankProducts, type Product } from './products'
+import { flatShippingRateFor as _flatShip, formatMoney, isValidGtin13, rankProducts, splitNewAndUpcoming, type Product } from './products'
 
 function product(overrides: Partial<Product> & { id: string }): Product {
   return {
@@ -53,6 +53,26 @@ describe('rankProducts', () => {
     const products = [product({ id: 'p', bestSellingRank: 1, hideFromNewAndUpcoming: true })]
     expect(rankProducts(products, 'bestSellingRank').map((p) => p.id)).toEqual(['p'])
     expect(rankProducts(products, 'newAndUpcomingRank').map((p) => p.id)).toEqual([])
+  })
+})
+
+describe('splitNewAndUpcoming', () => {
+  it('puts ranked pre-orders and coming-soon products under upcoming, the rest under new', () => {
+    const products = [
+      product({ id: 'bag', newAndUpcomingRank: 0 }),
+      product({ id: 'preorder', newAndUpcomingRank: 1, preorder: true }),
+      product({ id: 'soon', newAndUpcomingRank: 2, comingSoon: true }),
+      product({ id: 'unranked' }),
+    ]
+    const { fresh, upcoming } = splitNewAndUpcoming(products)
+    expect(fresh.map((p) => p.id)).toEqual(['bag'])
+    expect(upcoming.map((p) => p.id)).toEqual(['preorder', 'soon'])
+  })
+
+  it('leaves upcoming empty when nothing ranked is a pre-order or coming soon', () => {
+    const { fresh, upcoming } = splitNewAndUpcoming([product({ id: 'a', newAndUpcomingRank: 0 }), product({ id: 'b', newAndUpcomingRank: 1 })])
+    expect(fresh.map((p) => p.id)).toEqual(['a', 'b'])
+    expect(upcoming).toEqual([])
   })
 })
 

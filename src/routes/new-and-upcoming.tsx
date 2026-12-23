@@ -34,7 +34,7 @@ function NewAndUpcoming() {
   const { live } = Route.useLoaderData()
   return (
     <>
-      <RankedProductPage title="New & Upcoming" rankField="newAndUpcomingRank" />
+      <RankedProductPage title="New" rankField="newAndUpcomingRank" />
       <HomeGuides live={live} tags={['New release', 'News']} copy={NEWS_COPY} starter={false} />
     </>
   )

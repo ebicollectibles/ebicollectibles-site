@@ -316,7 +316,7 @@ function ShopPage() {
               to="/new-and-upcoming"
               style={{ background: '#131b28', color: '#ffffff', borderRadius: 2, padding: '11px 20px', fontSize: 12.5, fontWeight: 600, textDecoration: 'none' }}
             >
-              New &amp; upcoming
+              New
             </Link>
             <Link
               to="/shop"

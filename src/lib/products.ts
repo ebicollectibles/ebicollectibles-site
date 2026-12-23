@@ -245,3 +245,19 @@ export function rankProducts(products: Product[], rankField: 'bestSellingRank' |
   const unranked = eligible.filter((p) => p[rankField] == null).slice().reverse()
   return [...ranked, ...unranked]
 }
+
+/** A pre-order or coming-soon product: it belongs under "Upcoming", not "New". */
+export function isUpcomingProduct(p: Product): boolean {
+  return !!(p.preorder || p.comingSoon)
+}
+
+/**
+ * The admin's New & Upcoming list (one ranked list in /admin) split into the
+ * two shelves customers see: "New" for what is here, "Upcoming" for
+ * pre-orders and coming-soon products. Only ranked products appear; an empty
+ * shelf is simply not shown.
+ */
+export function splitNewAndUpcoming(products: Product[]): { fresh: Product[]; upcoming: Product[] } {
+  const ranked = rankProducts(products, 'newAndUpcomingRank').filter((p) => p.newAndUpcomingRank != null)
+  return { fresh: ranked.filter((p) => !isUpcomingProduct(p)), upcoming: ranked.filter(isUpcomingProduct) }
+}

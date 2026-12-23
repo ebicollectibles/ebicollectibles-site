@@ -1,7 +1,7 @@
 import type * as React from 'react'
 import { ProductCard } from '~/components/ProductCard'
 import { useCart } from '~/lib/cart-context'
-import { rankProducts } from '~/lib/products'
+import { rankProducts, splitNewAndUpcoming } from '~/lib/products'
 
 const monoLabel: React.CSSProperties = {
   fontFamily: "'IBM Plex Mono', monospace",
@@ -17,7 +17,12 @@ const monoLabel: React.CSSProperties = {
 // /new-and-upcoming since they're otherwise identical.
 export function RankedProductPage({ title, rankField }: { title: string; rankField: 'bestSellingRank' | 'newAndUpcomingRank' }) {
   const { products } = useCart()
-  const ranked = rankProducts(products, rankField)
+  // /new-and-upcoming shows two curated lists, "New" and "Upcoming" (see
+  // splitNewAndUpcoming); the Upcoming one is left out while it is empty.
+  // /best-selling keeps the full ranked list.
+  const split = rankField === 'newAndUpcomingRank' ? splitNewAndUpcoming(products) : null
+  const ranked = split ? split.fresh : rankProducts(products, rankField)
+  const upcoming = split ? split.upcoming : []
 
   return (
     <section style={{ maxWidth: 1240, margin: '0 auto', padding: '40px 20px 80px' }}>
@@ -29,6 +34,16 @@ export function RankedProductPage({ title, rankField }: { title: string; rankFie
           <ProductCard key={p.id} product={p} variant="full" priority={i < 4} />
         ))}
       </div>
+      {upcoming.length > 0 && (
+        <>
+          <h2 style={{ fontSize: 30, letterSpacing: '-0.02em', fontWeight: 700, margin: '48px 0 0' }}>Upcoming</h2>
+          <div className="ebi-shop-grid" style={{ background: '#e3e6ea', border: '1px solid #e3e6ea', marginTop: 24 }}>
+            {upcoming.map((p) => (
+              <ProductCard key={p.id} product={p} variant="full" />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   )
 }
