@@ -142,9 +142,29 @@ product photos, real numbers, and a clear point per slide.
 - Show the owner previews (images) of every slideshow before it goes to
   Metricool.
 
-## Chinese Exclusive claims (2026-12-23, after a fact error)
+## Chinese Exclusive and chase claims: hard gate (2026-12-23)
 
-Never assume a Chinese card is a Chinese Exclusive because of its rarity.
-Most Gem Pack art is reprinted from English sets. Before saying "Chinese
-Exclusive", confirm it in the set's card-origins blog post (the
-exclusives FAQ). If no origins post covers the card, do not make the claim.
+Six posts went out calling reprinted English art "Chinese Exclusive"
+because rarity was taken as proof. This gate is mandatory, every time.
+
+1. **Source of truth:** `src/data/chinese-exclusives.ts` (the site's
+   verified list, backed by each set's card-origins post). A card not on it
+   is NOT a Chinese Exclusive, whatever its rarity. Sets with no data yet
+   (e.g. CM1C) need the blog post that confirms it, added to `EXTRA` in
+   `exclusive-guard.cjs` with that citation.
+2. **Renderer hook:** any render script must call
+   `require('/home/user/ebicollectibles-site/.claude/skills/social-media-manager/exclusive-guard.cjs').check(deck.name, slides)`
+   before screenshots. It stops the render when a slide says "Chinese
+   Exclusive", "Only released in China", "the chase of", "the top one" or
+   "the top card" next to a card that is not verified. If the renderer is
+   rebuilt (the scratchpad is wiped), put this line back first.
+3. **Caption check before scheduling:** run
+   `node .claude/skills/social-media-manager/exclusive-guard.cjs --caption "<caption>" <card file>`
+   for every caption. Only schedule on "OK caption".
+4. **The chase** in a Chinese set is its Chinese Exclusive, never the gold
+   card (owner, 2026-12-22). Other cards can be "one of" the chase at most.
+5. **Every other fact** on a slide or caption (set, number, rarity, odds,
+   release date, artist) comes from our own blog post for that set. If our
+   post does not say it, do not say it. Never infer a fact from a pattern.
+6. If the guard fails or a fact cannot be confirmed: do not post, pick
+   another card. Never edit the guard or the data file to make a post pass.

@@ -195,6 +195,15 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-23 · Owner: "Make sure something like this never happens again".
+  Built a hard gate: exclusive-guard.cjs (in this skill folder) reads
+  src/data/chinese-exclusives.ts and stops any render or caption that calls
+  an unverified card a Chinese Exclusive or THE chase. Hooked into
+  render-hype.js. Audited every deck ever built: it flags exactly the six
+  bad posts plus the old 12/17 CM1C countdown ("The chase: a gold Mega
+  Dragonite ex", wrong per the owner's chase rule). Everything else passes.
+  Scheduled Jan 8 and Jan 13 captions pass. See SKILL.md "hard gate".
+
 - 2026-12-23 · FACT ERROR, OWNER CAUGHT IT ("its from destined isnt
   it"). I assumed every Gem Pack Triple Rare is a Chinese Exclusive. Most
   are reprinted English art. Six live posts (IG + YT) wrongly say "Chinese
