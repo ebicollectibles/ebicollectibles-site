@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { flatShippingRateFor as _flatShip, formatMoney, getHubDisplayRange, hasStarbucksRange, isOnSale, isValidGtin13, rankProducts, splitNewAndUpcoming, starbucksRelatedProducts, type Product } from './products'
+import { ENVELOPE_TO_BOX_SHIPPING_TOP_UP, addOnShippingFor, envelopeTopUpNote, flatShippingRateFor as _flatShip, formatMoney, getHubDisplayRange, hasStarbucksRange, isOnSale, isValidGtin13, rankProducts, splitNewAndUpcoming, starbucksRelatedProducts, type Product } from './products'
 
 function product(overrides: Partial<Product> & { id: string }): Product {
   return {
@@ -185,5 +185,76 @@ describe('hasStarbucksRange', () => {
   it('is false with no Starbucks listing, or only hidden option rows', () => {
     expect(hasStarbucksRange([product({ id: 'x' })])).toBe(false)
     expect(hasStarbucksRange([product({ id: 'pokemon-chinese-starbucks-tote-bag-gengar', hideFromShopGrid: true })])).toBe(false)
+  })
+})
+
+describe('addOnShippingFor', () => {
+  const card = 'pokemon-chinese-starbucks-lenticular-cards-gengar'
+  const cardSet = 'pokemon-chinese-starbucks-lenticular-cards-sealed-delivery-pack'
+  const tumbler = 'pokemon-chinese-starbucks-tumbler'
+  const cardOrder = { shippingCost: 1.99, productIds: [card, cardSet] }
+  const boxedOrder = { shippingCost: 10, productIds: [tumbler] }
+
+  it('charges the top-up for a boxed cart added onto a card-only order', () => {
+    expect(ENVELOPE_TO_BOX_SHIPPING_TOP_UP).toBe(8)
+    expect(addOnShippingFor([tumbler], [cardOrder])).toBe(8)
+    expect(addOnShippingFor([card, tumbler], [cardOrder])).toBe(8)
+  })
+
+  it('keeps a card-only cart added onto a card-only order free', () => {
+    expect(addOnShippingFor([card], [cardOrder])).toBe(0)
+  })
+
+  it('keeps a boxed cart added onto a boxed order free', () => {
+    expect(addOnShippingFor([tumbler], [boxedOrder])).toBe(0)
+    expect(addOnShippingFor([card], [boxedOrder])).toBe(0)
+  })
+
+  it('stays free when one of two pending orders is boxed', () => {
+    expect(addOnShippingFor([tumbler], [cardOrder, boxedOrder])).toBe(0)
+    expect(addOnShippingFor([tumbler], [boxedOrder, cardOrder])).toBe(0)
+  })
+
+  it('stays free when a pending order holds a boxed item, whatever it paid', () => {
+    expect(addOnShippingFor([tumbler], [{ shippingCost: 0, productIds: [card, tumbler] }])).toBe(0)
+  })
+
+  it('stays free when a pending order already paid the top-up or more', () => {
+    expect(addOnShippingFor([tumbler], [{ shippingCost: 8, productIds: [card] }])).toBe(0)
+    expect(addOnShippingFor([tumbler], [{ shippingCost: 10, productIds: [card] }])).toBe(0)
+    // The earlier card order, then the add-on that paid the top-up.
+    expect(addOnShippingFor([tumbler], [cardOrder, { shippingCost: 8, productIds: [tumbler] }])).toBe(0)
+  })
+
+  it('charges the top-up once when every pending order is card-only', () => {
+    expect(addOnShippingFor([tumbler], [cardOrder, { shippingCost: 0, productIds: [card] }])).toBe(8)
+  })
+
+  it('treats a pending order with no items on record as boxed', () => {
+    expect(addOnShippingFor([tumbler], [{ shippingCost: 1.99, productIds: [] }])).toBe(0)
+  })
+
+  it('gives no override without a pending order, so the normal rate applies', () => {
+    expect(addOnShippingFor([tumbler], [])).toBeUndefined()
+    expect(addOnShippingFor([card], [])).toBeUndefined()
+  })
+
+  it('leaves a pre-order cart unchanged', () => {
+    expect(addOnShippingFor([tumbler], [cardOrder], true)).toBeUndefined()
+    expect(addOnShippingFor([tumbler], [boxedOrder], true)).toBeUndefined()
+  })
+})
+
+describe('envelopeTopUpNote', () => {
+  it('names the order and both amounts', () => {
+    expect(envelopeTopUpNote(123, 1.99)).toBe(
+      'Your order #EBI-123 was set to ship in an envelope for $1.99. These items need a box, so shipping on this order is $8.00 and both orders ship together.',
+    )
+  })
+
+  it('leaves the envelope amount out when that order paid no shipping', () => {
+    expect(envelopeTopUpNote(124, 0)).toBe(
+      'Your order #EBI-124 was set to ship in an envelope. These items need a box, so shipping on this order is $8.00 and both orders ship together.',
+    )
   })
 })

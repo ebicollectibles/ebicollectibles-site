@@ -144,7 +144,9 @@ export function OrderDetail({ order, view, banner }: { order: OrderDetailView | 
           }}
         >
           <p style={{ fontSize: 13, lineHeight: 1.6, color: '#131b28', margin: 0 }}>
-            You chose free shipping on this order by waiting for it to ship together with order{' '}
+            {order.shippingCost > 0
+              ? 'This order is set to ship together with order'
+              : 'You chose free shipping on this order by waiting for it to ship together with order'}{' '}
             {order.combineWithOrderId ? (
               <Link to="/account/orders/$id" params={{ id: order.combineWithOrderId }} style={{ color: '#131b28', fontWeight: 600 }}>
                 #EBI-{order.combineWithOrderNo}
@@ -152,7 +154,7 @@ export function OrderDetail({ order, view, banner }: { order: OrderDetailView | 
             ) : (
               <b>#EBI-{order.combineWithOrderNo}</b>
             )}
-            . It'll ship once that one does.
+            {order.shippingCost > 0 ? '.' : ". It'll ship once that one does."}
           </p>
         </div>
       )}

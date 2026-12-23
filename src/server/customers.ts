@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { customerRefundList } from '~/lib/refunds'
 import { buildShipmentsByOrder } from '~/lib/shipments'
+import { ENVELOPE_TO_BOX_SHIPPING_TOP_UP, addOnShippingFor } from '~/lib/products'
 import { getCurrentUserId } from './customer-auth'
 import type { getDb } from '~/lib/db/client'
 
@@ -116,14 +117,16 @@ export const getMyOrders = createServerFn({ method: 'GET' }).handler(async () =>
 // and not understand why a mismatched one didn't also get it. Both checks
 // share one round trip rather than two separate calls.
 export const hasPendingOrder = createServerFn({ method: 'GET' })
-  .validator(z.object({ hasPreorder: z.boolean() }))
+  .validator(z.object({ hasPreorder: z.boolean(), cartProductIds: z.array(z.string().max(200)).max(200).optional() }))
   .handler(async ({ data }) => {
     const userId = await getCurrentUserId()
-    if (!userId) return { waived: false, mismatchedPending: false, combineCandidate: null }
+    if (!userId) return { waived: false, mismatchedPending: false, combineCandidate: null, addOnShipping: null, envelopeOrder: null }
 
     const { getCustomerScopedRows } = await import('~/lib/db/client')
     const [matchingRows, mismatchedRows] = await getCustomerScopedRows(userId, (sql) => [
-      sql`select id from orders where user_id = ${userId} and fulfillment_status = 'pending' and has_preorder = ${data.hasPreorder} limit 1`,
+      // Every matching order with its items, newest first, not just "is there
+      // one": addOnShippingFor needs what each holds and paid for shipping.
+      sql`select o.id, o.order_no, o.shipping_cost, oi.product_id from orders o left join order_items oi on oi.order_id = o.id where o.user_id = ${userId} and o.fulfillment_status = 'pending' and o.has_preorder = ${data.hasPreorder} order by o.created_at desc`,
       // Ordered — an account with more than one pending pre-order (rare but
       // real: a customer can place a second one before the first ships)
       // would otherwise get whichever row an unordered `limit 1` happened
@@ -150,7 +153,24 @@ export const hasPendingOrder = createServerFn({ method: 'GET' })
     // ALLOW_ADDING_ONTO_PENDING_ORDERS in server/orders.ts); placeOrder
     // recomputes this server-side, so this is only the preview.
     const waived = !data.hasPreorder && matchingRows.length > 0
-    return { waived, mismatchedPending: !waived && !!mismatched, combineCandidate }
+    // What the add-on order pays: 0, or the envelope-to-box top-up when the
+    // cart needs a box and every unshipped order is promo cards in an
+    // envelope (addOnShippingFor in lib/products.ts, the same rule
+    // placeOrder charges by). null when no add-on rule applies. envelopeOrder
+    // is the newest unshipped order, the one placeOrder links this order to
+    // (resolveAutoCombineLink), named in the note that explains the charge.
+    const pendingById = new Map<string, { orderNo: number; shippingCost: number; productIds: string[] }>()
+    for (const row of matchingRows as Array<{ id: string; orderNo: number; shippingCost: number; productId: string | null }>) {
+      const pending = pendingById.get(row.id) ?? { orderNo: row.orderNo, shippingCost: row.shippingCost, productIds: [] }
+      if (row.productId != null) pending.productIds.push(row.productId)
+      pendingById.set(row.id, pending)
+    }
+    const pendingOrders = [...pendingById.values()]
+    const addOnShipping = waived ? (addOnShippingFor(data.cartProductIds ?? [], pendingOrders, data.hasPreorder) ?? null) : null
+    const newest = pendingOrders[0]
+    const envelopeOrder =
+      addOnShipping === ENVELOPE_TO_BOX_SHIPPING_TOP_UP && newest ? { orderNo: newest.orderNo, shippingCost: newest.shippingCost } : null
+    return { waived, mismatchedPending: !waived && !!mismatched, combineCandidate, addOnShipping, envelopeOrder }
   })
 
 // Same check as hasPendingOrder, but by typed email instead of a signed-in

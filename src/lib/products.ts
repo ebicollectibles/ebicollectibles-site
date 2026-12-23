@@ -152,6 +152,52 @@ export function flatShippingRateFor(productIds: string[]): number {
   return productIds.length > 0 && productIds.every(isStarbucksPromo) ? STARBUCKS_PROMO_SHIPPING_RATE : FLAT_SHIPPING_RATE
 }
 
+// What an add-on order pays when the order it joins was only ever charged for
+// an envelope but the new items need a box (owner's call, Dec 2026). Without
+// it, a card-only order at the envelope rate followed by a boxed add-on at no
+// shipping got a box shipped for the envelope rate.
+export const ENVELOPE_TO_BOX_SHIPPING_TOP_UP = 8
+
+// One of the account's unshipped in-stock orders, as far as shipping goes.
+export interface PendingOrderShipping {
+  shippingCost: number
+  productIds: string[]
+}
+
+// Shipping for an in-stock order placed by a signed-in customer who may have
+// unshipped in-stock orders it can ship with. The one place this is decided:
+// placeOrder (server/orders.ts) charges it and hasPendingOrder
+// (server/customers.ts) previews it.
+//   undefined  no add-on rule applies: the cart pays its normal rate
+//   0          ships with a pending order at no extra shipping
+//   top-up     the cart needs a box and nothing pending has paid for one
+// pendingOrders must already be limited to the account's orders with
+// fulfillment_status 'pending' and has_preorder false. A pre-order cart never
+// adds onto anything.
+export function addOnShippingFor(
+  cartProductIds: string[],
+  pendingOrders: PendingOrderShipping[],
+  cartHasPreorder = false,
+): number | undefined {
+  if (cartHasPreorder || pendingOrders.length === 0) return undefined
+  const cartNeedsBox = flatShippingRateFor(cartProductIds) === FLAT_SHIPPING_RATE
+  if (!cartNeedsBox) return 0
+  // A box is already paid for when any pending order holds something other
+  // than promo cards, or paid at least the top-up in shipping. An order with
+  // no items on record counts as boxed, so a gap in the data never charges.
+  const boxAlreadyPaid = pendingOrders.some(
+    (o) => o.shippingCost >= ENVELOPE_TO_BOX_SHIPPING_TOP_UP || o.productIds.length === 0 || !o.productIds.every(isStarbucksPromo),
+  )
+  return boxAlreadyPaid ? 0 : ENVELOPE_TO_BOX_SHIPPING_TOP_UP
+}
+
+// The checkout note that goes with the top-up. envelopeOrderShipping is what
+// that earlier order paid for shipping.
+export function envelopeTopUpNote(envelopeOrderNo: number, envelopeOrderShipping: number): string {
+  const paid = envelopeOrderShipping > 0 ? ` for ${formatMoney(envelopeOrderShipping)}` : ''
+  return `Your order #EBI-${envelopeOrderNo} was set to ship in an envelope${paid}. These items need a box, so shipping on this order is ${formatMoney(ENVELOPE_TO_BOX_SHIPPING_TOP_UP)} and both orders ship together.`
+}
+
 export function formatMoney(n: number): string {
   return '$' + n.toFixed(2)
 }

@@ -312,6 +312,10 @@ interface OrderEmailData {
   // checkout, which reads like a pricing mistake rather than the free
   // shipping they just picked.
   combineWithOrderNo?: number
+  // Set with combineWithOrderNo when this order paid the envelope-to-box
+  // top-up (see addOnShippingFor in lib/products.ts) rather than shipping
+  // free, so the note below explains the charge instead of calling it free.
+  envelopeTopUp?: boolean
   // Whether the order is on a customer account (signed in, or a guest email
   // that matches one). Only then can a later in-stock order be set to ship
   // with this pre-order, so the add-on prompt below only offers that here.
@@ -384,7 +388,9 @@ export async function sendOrderConfirmationEmail(order: OrderEmailData): Promise
       order.combineWithOrderNo != null
         ? section(
             noticeHtml(
-              `You chose free shipping on this order by waiting for it to ship together with order <strong>#EBI-${order.combineWithOrderNo}</strong>. It'll ship once that one does.`,
+              order.envelopeTopUp
+                ? `This order ships together with order <strong>#EBI-${order.combineWithOrderNo}</strong>. That order was set to ship in an envelope and these items need a box, so shipping on this order is ${formatMoney(order.shippingCost)}.`
+                : `You chose free shipping on this order by waiting for it to ship together with order <strong>#EBI-${order.combineWithOrderNo}</strong>. It'll ship once that one does.`,
               NOTICE_GREEN,
             ),
             20,
@@ -434,7 +440,9 @@ export async function sendOrderConfirmationEmail(order: OrderEmailData): Promise
     `Total: ${formatMoney(order.total)}`,
     '',
     order.combineWithOrderNo != null
-      ? `You chose free shipping on this order by waiting for it to ship together with order #EBI-${order.combineWithOrderNo}. It'll ship once that one does.\n`
+      ? order.envelopeTopUp
+        ? `This order ships together with order #EBI-${order.combineWithOrderNo}. That order was set to ship in an envelope and these items need a box, so shipping on this order is ${formatMoney(order.shippingCost)}.\n`
+        : `You chose free shipping on this order by waiting for it to ship together with order #EBI-${order.combineWithOrderNo}. It'll ship once that one does.\n`
       : null,
     address ? `Ship to:\n${address.replace(/<br>/g, '\n')}` : null,
     order.paymentMethodSummary ? `Payment method: ${order.paymentMethodSummary}` : null,

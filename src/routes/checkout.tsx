@@ -22,7 +22,7 @@ import {
   MIXED_PREORDER_ERROR,
 } from '~/lib/order-math'
 import { BLOCK_HI_AK_CHECKOUT } from '~/lib/feature-flags'
-import { STARBUCKS_PROMO_SHIPPING_RATE, formatMoney } from '~/lib/products'
+import { STARBUCKS_PROMO_SHIPPING_RATE, envelopeTopUpNote, formatMoney } from '~/lib/products'
 import { US_STATES } from '~/lib/us-states'
 import { useAuth } from '@clerk/tanstack-react-start'
 import { useSignIn } from '@clerk/tanstack-react-start/legacy'
@@ -411,20 +411,24 @@ function CheckoutPage() {
   // useCombineShippingChoice.
   const {
     pendingOrderWaivesShipping,
+    addOnShipping,
+    envelopeOrder,
     mismatchedPendingOrder,
     combineCandidate,
     shipTogetherChoice,
     setShipTogetherChoice,
     shipChoiceMissing,
     setShipChoiceMissing,
-  } = useCombineShippingChoice(cartHasPreorder, account?.id)
+  } = useCombineShippingChoice(cartHasPreorder, cart.lines.map((l) => l.id), account?.id)
 
   // Only offered against the flat rate — never in the AK/HI live-rate
   // branch, same reasoning as the server-side guard in orders.ts.
   const combineOfferable = !hiAkShippingCost && combineCandidate !== null
   const shipTogether = combineOfferable && shipTogetherChoice === true
   const shipChoicePending = combineOfferable && shipTogetherChoice === null
-  const shippingCost = hiAkShippingCost ?? (pendingOrderWaivesShipping || shipTogether ? 0 : cart.shippingCost)
+  // addOnShipping is 0 except when the earlier order ships in an envelope and
+  // this cart needs a box (see addOnShippingFor in lib/products.ts).
+  const shippingCost = hiAkShippingCost ?? (pendingOrderWaivesShipping ? addOnShipping : shipTogether ? 0 : cart.shippingCost)
   const shippingLabel = cart.cartEmpty ? '—' : formatMoney(shippingCost)
   const total = Math.round((cart.subtotal - referralDiscount + shippingCost + tax) * 100) / 100
 
@@ -1225,9 +1229,14 @@ function CheckoutPage() {
                 May ship in a plain envelope without tracking.
               </div>
             )}
-            {pendingOrderWaivesShipping && !hiAkShippingCost && (
+            {pendingOrderWaivesShipping && !hiAkShippingCost && addOnShipping === 0 && (
               <div style={{ fontSize: 11.5, color: '#3f7a63', marginTop: -4 }}>
                 Free. You have an order that hasn't shipped yet, so this one ships together with it.
+              </div>
+            )}
+            {pendingOrderWaivesShipping && !hiAkShippingCost && !cart.cartEmpty && addOnShipping > 0 && envelopeOrder && (
+              <div style={{ fontSize: 11.5, color: '#a85b2c', marginTop: -4, lineHeight: 1.5 }}>
+                {envelopeTopUpNote(envelopeOrder.orderNo, envelopeOrder.shippingCost)}
               </div>
             )}
             {!pendingOrderWaivesShipping && combineOfferable && combineCandidate && (

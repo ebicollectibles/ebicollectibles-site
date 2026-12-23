@@ -19,7 +19,7 @@ import {
 } from '~/lib/db/schema'
 import { computeOrderTotals, findUnorderableLine, isHiOrAk, referralDiscountFor } from '~/lib/order-math'
 import { lookupReferralCode } from './referral-codes'
-import { FLAT_SHIPPING_RATE, flatShippingRateFor } from '~/lib/products'
+import { ENVELOPE_TO_BOX_SHIPPING_TOP_UP, FLAT_SHIPPING_RATE, addOnShippingFor, flatShippingRateFor } from '~/lib/products'
 import { US_STATE_CODES } from '~/lib/us-states'
 import { BLOCK_HI_AK_CHECKOUT, REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
 import { chargeSquarePayment, createSquareOrder, getSquareCatalogPrices, getSquareInventoryCounts, recordSquareInventorySale } from './square'
@@ -102,17 +102,28 @@ const placeOrderSchema = z.object({
 // signed-in customer with an in-stock order that hasn't shipped pays no
 // shipping on the next in-stock order, and the two are linked to ship in one
 // box. Pre-orders still stay out of it (see above).
+// Not always free (owner's call, Dec 2026): when every unshipped order is
+// promo cards going out in an envelope and this cart needs a box, this order
+// pays ENVELOPE_TO_BOX_SHIPPING_TOP_UP instead of nothing. The rule itself is
+// addOnShippingFor in lib/products.ts; this only loads what it needs, from
+// the database and the validated cart lines, never from the client.
 const ALLOW_ADDING_ONTO_PENDING_ORDERS = true
-async function resolveFreeShippingOverride(sessionUserId: string | null, hasPreorder: boolean): Promise<number | undefined> {
+async function resolveFreeShippingOverride(sessionUserId: string | null, hasPreorder: boolean, cartProductIds: string[]): Promise<number | undefined> {
   if (!ALLOW_ADDING_ONTO_PENDING_ORDERS) return undefined
   if (!sessionUserId || hasPreorder) return undefined
   const db = getDb()
-  const [pending] = await db
-    .select({ id: orders.id })
+  const rows = await db
+    .select({ id: orders.id, shippingCost: orders.shippingCost, productId: orderItems.productId })
     .from(orders)
-    .where(and(eq(orders.userId, sessionUserId), eq(orders.fulfillmentStatus, 'pending'), eq(orders.hasPreorder, hasPreorder)))
-    .limit(1)
-  return pending ? 0 : undefined
+    .leftJoin(orderItems, eq(orderItems.orderId, orders.id))
+    .where(and(eq(orders.userId, sessionUserId), eq(orders.fulfillmentStatus, 'pending'), eq(orders.hasPreorder, false)))
+  const pendingById = new Map<string, { shippingCost: number; productIds: string[] }>()
+  for (const row of rows) {
+    const pending = pendingById.get(row.id) ?? { shippingCost: row.shippingCost, productIds: [] }
+    if (row.productId != null) pending.productIds.push(row.productId)
+    pendingById.set(row.id, pending)
+  }
+  return addOnShippingFor(cartProductIds, [...pendingById.values()], hasPreorder)
 }
 
 // The explicit, customer-chosen counterpart to resolveFreeShippingOverride
@@ -276,7 +287,7 @@ export const placeOrder = createServerFn({ method: 'POST' })
               zip: data.contact.zip,
             },
           }).then((rate) => rate ?? undefined)
-        : resolveFreeShippingOverride(sessionUserId, hasPreorder),
+        : resolveFreeShippingOverride(sessionUserId, hasPreorder, data.lines.map((l) => l.productId)),
       hasPreorder || isHiAk ? Promise.resolve(undefined) : resolveMismatchedTypeShippingWaiver(sessionUserId, data.combineWithOrderId),
       resolveAutoCombineLink(sessionUserId, hasPreorder),
     ])
@@ -291,6 +302,9 @@ export const placeOrder = createServerFn({ method: 'POST' })
     // comment for why that's deliberate.
     // A Starbucks-promo-only cart pays the envelope rate instead of the flat
     // rate (see flatShippingRateFor); any waiver above still wins.
+    // The add-on rule above can also come back as the envelope-to-box top-up
+    // rather than 0, only ever for a cart that needs a box, so it never meets
+    // the envelope rate below.
     const lowFlatRate = flatShippingRateFor(data.lines.map((l) => l.productId))
     const effectiveShippingOverride =
       shippingCostOverride ?? (mismatchedTypeWaiverAnchorId ? 0 : undefined) ?? (lowFlatRate !== FLAT_SHIPPING_RATE ? lowFlatRate : undefined)
@@ -764,6 +778,9 @@ export const placeOrder = createServerFn({ method: 'POST' })
         items: result.lineDetails.map((l) => ({ productName: l.name, qty: l.qty, unitPrice: l.unitPrice, img: l.img })),
         hasPreorder,
         combineWithOrderNo,
+        // Never in the AK/HI branch, where shippingCostOverride is a live
+        // rate that could happen to equal the top-up.
+        envelopeTopUp: !isHiAk && shippingCostOverride === ENVELOPE_TO_BOX_SHIPPING_TOP_UP,
         hasAccount: !!userId,
       })
       await db.insert(emailEvents).values({

@@ -20,6 +20,7 @@ export function ExpressApplePayButton({
   blockedMessage,
   preorderAcknowledged,
   pendingOrderWaivesShipping,
+  addOnShipping,
   combineCandidate,
   shipTogether,
   onOrderPlaced,
@@ -46,6 +47,10 @@ export function ExpressApplePayButton({
   // button's Apple Pay sheet and the ShipTogetherChoice card the cart page
   // renders above it.
   pendingOrderWaivesShipping: boolean
+  // What this order pays for shipping while pendingOrderWaivesShipping is
+  // true: 0, or the envelope-to-box top-up (see addOnShippingFor in
+  // lib/products.ts). The cart page shows the note that explains it.
+  addOnShipping: number
   // The pending pre-order the shopper chose to wait for (see
   // combineWithOrderId in schema.ts), and whether they actually picked
   // that option — both null/false unless the cart page's ShipTogetherChoice
@@ -108,7 +113,7 @@ export function ExpressApplePayButton({
       try {
         const payments = window.Square.payments(SQUARE_APP_ID, SQUARE_LOCATION_ID)
 
-        const effectiveShippingCost = pendingOrderWaivesShipping || shipTogether ? 0 : cart.shippingCost
+        const effectiveShippingCost = pendingOrderWaivesShipping ? addOnShipping : shipTogether ? 0 : cart.shippingCost
         // Referral code (cart-context): off the subtotal only, tax on what's
         // left, same as computeOrderTotals in placeOrder.
         const discount = cart.referralDiscount
@@ -153,9 +158,11 @@ export function ExpressApplePayButton({
             {
               id: 'flat',
               label:
-                pendingOrderWaivesShipping || shipTogether
+                effectiveShippingCost === 0 && (pendingOrderWaivesShipping || shipTogether)
                   ? 'Standard Shipping (free — combined order)'
-                  : 'Standard Shipping',
+                  : pendingOrderWaivesShipping
+                    ? 'Standard Shipping (combined order)'
+                    : 'Standard Shipping',
               amount: effectiveShippingCost.toFixed(2),
             },
           ],
@@ -229,7 +236,7 @@ export function ExpressApplePayButton({
       cancelled = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cart.cartEmpty, cart.subtotal, cart.shippingCost, cart.referralDiscount, cart.referral?.code, creditBalance, pendingOrderWaivesShipping, shipTogether])
+  }, [cart.cartEmpty, cart.subtotal, cart.shippingCost, cart.referralDiscount, cart.referral?.code, creditBalance, pendingOrderWaivesShipping, addOnShipping, shipTogether])
 
   const handleClick = async () => {
     if (blockedMessage) {
