@@ -67,7 +67,7 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
 | 12/22 | Repeat of the 12/21 caption test on a second pair (more data, same variable): A Typhlosion 03:00 standard "Most Typhlosion fans..." vs B Zorua 09:00 art line ("N's Zorua, snuggled up in his arms."). Both Gem Pack Vol. 7 TR (Gem 7 push) | IG views and skip at 48h | 12/24 review | |
-| 12/21 | Caption first line only, same reveal video template: A Mimikyu 03:00 "Most Mimikyu fans have never seen this card. Watch till the end for why." vs B Fuecoco 09:00 describes the art ("Fuecoco went grocery shopping and ended up in the cart.") | IG views and skip at 48h | 12/23 review | |
+| 12/21 | Caption first line only, same reveal video template: A Mimikyu 03:00 "Most Mimikyu fans have never seen this card. Watch till the end for why." vs B Fuecoco 09:00 describes the art ("Fuecoco went grocery shopping and ended up in the cart.") | IG views and skip at 48h | 12/23 review || Early read 12/22: A Mimikyu 123 views (47h) vs B Fuecoco 9 (41h). Standard "Most X fans have never seen this card" caption wins big; B also had the noon slot, but Ceruledge got 104 at noon with A. Confirm with 12/22 pair. |
 | 12/13 18:00 | Hook wording, same video: A "Most Pikachu fans have never seen this card." (main REEL) vs B "Pikachu in a captain's hat. You've never seen this one." (TRIAL_REEL, non-followers) | IG views and skip at 24h | 12/14 review | Also first "reveal" format: payoff held to the end, designed comment ("trade your best card? yes or no"). Eevee 12/14 03:00, Gholdengo 12/14 09:00 use it too. |
 | 12/13 | Chinese Exclusive Q&A series, same layout, new card each post (Umbreon, Gengar, Arcanine ex) vs Sylveon 92 | IG views and skip at 24h; does a repeated template hold up when the card is new? | 12/14 review | |
 | 12/12 | Q&A on a FRESH topic with a big hook frame first (no chat bubble on frame 1): Gold Pikachu 03:00 PT, Starbucks cards 09:00 PT, IG + YT | IG views and skip rate at 24h vs 6 to 7 for the repeat-topic Q&As and 28 to 141 for slideshows | 12/13 review | |
@@ -194,6 +194,14 @@ What it means for us (applied from 12/13):
 - Series candidate (SRS): "Ever seen this card?" (one card, curiosity, reveal).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-22 · Daily review (IG views at ~41 to 47h). Sprigatito 119,
+  Ceruledge 104, Mimikyu 123: the standard Gem Pack reveal now reliably
+  lands 100 to 125. Fuecoco 9 with the art-description caption first line
+  is the outlier, so the "Most X fans have never seen this card" first
+  line stays unless the 12/22 pair (Typhlosion A vs Zorua B) says
+  otherwise. 12/23 slots already filled (series #1 Blaziken, #2 Lapras).
+  Pinterest still has no boards (Metricool lists none).
 
 - 2026-12-22 · OWNER CORRECTION: "top chase not gold bozo, people chase
   the chinese exclusive". In Chinese sets the chase is the Chinese
