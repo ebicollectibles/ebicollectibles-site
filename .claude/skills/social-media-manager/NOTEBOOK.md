@@ -747,6 +747,11 @@ What it means for us (applied from 12/13):
 
 ## Pinterest (plan 2026-11-29, owner asked for a Pinterest strategy)
 
+- 2026-12-23 · PARKED. Owner won't make boards ("board not mad ei aint
+  doin allat"), and Metricool can't create them, so Pinterest can't post.
+  Don't ask again. The 5 pins stay on Drive; if a board ever appears, the
+  probe error lists it, then schedule 1 a day.
+
 - 2026-12-22 · Owner: "Start Pinterest". Connected in Metricool as
   eastblueinternational, but the account has NO boards, and Metricool
   cannot create one, so nothing is scheduled. Asked the owner to create 3
