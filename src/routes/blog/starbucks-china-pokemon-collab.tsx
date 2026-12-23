@@ -244,10 +244,10 @@ function StarbucksCollabPost() {
           folds away into its own drawstring pouch. Starbucks China made 20,000.
         </p>
         <Photo
-          src={PRODUCT('pokemon-chinese-starbucks-tote-bags-four-designs-v2-badged')}
-          w={1500}
-          h={1500}
-          max={520}
+          src={SB('collab-storage-bags-v1')}
+          w={1259}
+          h={642}
+          max={620}
           alt="The four Starbucks China Pokémon storage bags: Psyduck, Slowpoke, Snorlax and Gengar"
           caption="The four storage bags."
         />
@@ -271,9 +271,9 @@ function StarbucksCollabPost() {
           all magnets, so you move them around each month and use it again every year. It arrived on December 8.
         </p>
         <Photo
-          src={PRODUCT('pokemon-chinese-starbucks-perpetual-calendar-02-v2-badged')}
-          w={1500}
-          h={1500}
+          src={SB('collab-calendar-v1')}
+          w={1000}
+          h={1000}
           max={480}
           alt="The Starbucks China Pokémon magnetic house calendar"
           caption="The magnetic Starbucks house calendar."
@@ -285,13 +285,11 @@ function StarbucksCollabPost() {
           Celebration Moment (<Zh>欢聚时刻款</Zh>) has Pikachu with Bulbasaur, Charmander and Squirtle. Each came in a gift set with a
           Starbucks China card.
         </p>
-        <Photo
-          src={PRODUCT('pokemon-chinese-starbucks-fridge-magnets-both-v2-badged')}
-          w={1500}
-          h={1500}
-          max={480}
-          alt="The two Starbucks China Pokémon spinning fridge magnets"
-          caption="Halo Spin and Celebration Moment."
+        <PhotoPair
+          items={[
+            { src: SB('collab-magnet-halo-v1'), w: 1000, h: 1000, alt: 'The Starbucks China Pokémon Halo Spin fridge magnet', caption: 'Halo Spin.' },
+            { src: SB('collab-magnet-partners-v1'), w: 1000, h: 1000, alt: 'The Starbucks China Pokémon Celebration Moment fridge magnet', caption: 'Celebration Moment.' },
+          ]}
         />
 
         <h2 id="how-fans-got-them">How fans got them</h2>
