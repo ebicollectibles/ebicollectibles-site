@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { customerRefundList } from '~/lib/refunds'
 import { buildShipmentsByOrder } from '~/lib/shipments'
-import { ENVELOPE_TO_BOX_SHIPPING_TOP_UP, addOnShippingFor } from '~/lib/products'
+import { ENVELOPE_TO_BOX_SHIPPING_TOP_UP, addOnShippingFor, shipTogetherChoiceOffered } from '~/lib/products'
 import { getCurrentUserId } from './customer-auth'
 import type { getDb } from '~/lib/db/client'
 
@@ -148,11 +148,16 @@ export const hasPendingOrder = createServerFn({ method: 'GET' })
     // resolveFreeShippingOverride in server/orders.ts).
     // Exception, switched back on: an in-stock cart may wait for an unshipped
     // pre-order (see ALLOW_JOINING_PENDING_PREORDER in server/orders.ts).
-    const combineCandidate = !data.hasPreorder && mismatched ? { id: mismatched.id, orderNo: mismatched.orderNo } : null
     // Adding onto an earlier order is back on (see
     // ALLOW_ADDING_ONTO_PENDING_ORDERS in server/orders.ts); placeOrder
     // recomputes this server-side, so this is only the preview.
     const waived = !data.hasPreorder && matchingRows.length > 0
+    // Not offered when the add-on rule already applies (see
+    // shipTogetherChoiceOffered): placeOrder lets that rule win anyway.
+    const combineCandidate =
+      mismatched && shipTogetherChoiceOffered({ cartHasPreorder: data.hasPreorder, hasPendingPreorder: true, addOnRuleApplies: waived })
+        ? { id: mismatched.id, orderNo: mismatched.orderNo }
+        : null
     // What the add-on order pays: 0, or the envelope-to-box top-up when the
     // cart needs a box and every unshipped order is promo cards in an
     // envelope (addOnShippingFor in lib/products.ts, the same rule

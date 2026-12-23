@@ -191,6 +191,16 @@ export function addOnShippingFor(
   return boxAlreadyPaid ? 0 : ENVELOPE_TO_BOX_SHIPPING_TOP_UP
 }
 
+// Whether checkout asks "ship now, or wait and ship with your pre-order".
+// Only for an in-stock cart on an account with an unshipped pre-order, and
+// not when the add-on rule above already decides this order's shipping (an
+// unshipped in-stock order exists): that order ships with the in-stock one,
+// so there is nothing to choose. Asking anyway left checkout waiting on a
+// choice card that the pages hide in that case, so nothing could be ordered.
+export function shipTogetherChoiceOffered(opts: { cartHasPreorder: boolean; hasPendingPreorder: boolean; addOnRuleApplies: boolean }): boolean {
+  return !opts.cartHasPreorder && opts.hasPendingPreorder && !opts.addOnRuleApplies
+}
+
 // The checkout note that goes with the top-up. envelopeOrderShipping is what
 // that earlier order paid for shipping.
 export function envelopeTopUpNote(envelopeOrderNo: number, envelopeOrderShipping: number): string {

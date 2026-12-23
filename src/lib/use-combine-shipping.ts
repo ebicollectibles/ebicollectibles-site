@@ -55,7 +55,9 @@ export function useCombineShippingChoice(cartHasPreorder: boolean, cartProductId
         setAddOnShipping(result.addOnShipping ?? 0)
         setEnvelopeOrder(result.envelopeOrder)
         setMismatchedPendingOrder(result.mismatchedPending)
-        setCombineCandidate(result.combineCandidate)
+        // Never a choice to make when the add-on rule applies (see
+        // shipTogetherChoiceOffered in lib/products.ts).
+        setCombineCandidate(result.waived ? null : result.combineCandidate)
         if (lastChoiceScope.current !== choiceScope) {
           lastChoiceScope.current = choiceScope
           setShipTogetherChoice(null)

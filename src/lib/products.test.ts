@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ENVELOPE_TO_BOX_SHIPPING_TOP_UP, addOnShippingFor, envelopeTopUpNote, flatShippingRateFor as _flatShip, formatMoney, getHubDisplayRange, hasStarbucksRange, isOnSale, isValidGtin13, rankProducts, splitNewAndUpcoming, starbucksRelatedProducts, type Product } from './products'
+import { shipTogetherChoiceOffered, ENVELOPE_TO_BOX_SHIPPING_TOP_UP, addOnShippingFor, envelopeTopUpNote, flatShippingRateFor as _flatShip, formatMoney, getHubDisplayRange, hasStarbucksRange, isOnSale, isValidGtin13, rankProducts, splitNewAndUpcoming, starbucksRelatedProducts, type Product } from './products'
 
 function product(overrides: Partial<Product> & { id: string }): Product {
   return {
@@ -256,5 +256,24 @@ describe('envelopeTopUpNote', () => {
     expect(envelopeTopUpNote(124, 0)).toBe(
       'Your order #EBI-124 was set to ship in an envelope. These items need a box, so shipping on this order is $8.00 and both orders ship together.',
     )
+  })
+})
+
+describe('shipTogetherChoiceOffered', () => {
+  it('asks an in-stock cart with only an unshipped pre-order', () => {
+    expect(shipTogetherChoiceOffered({ cartHasPreorder: false, hasPendingPreorder: true, addOnRuleApplies: false })).toBe(true)
+  })
+
+  it('does not ask when an unshipped in-stock order already sets the shipping', () => {
+    expect(shipTogetherChoiceOffered({ cartHasPreorder: false, hasPendingPreorder: true, addOnRuleApplies: true })).toBe(false)
+  })
+
+  it('does not ask without an unshipped pre-order', () => {
+    expect(shipTogetherChoiceOffered({ cartHasPreorder: false, hasPendingPreorder: false, addOnRuleApplies: false })).toBe(false)
+    expect(shipTogetherChoiceOffered({ cartHasPreorder: false, hasPendingPreorder: false, addOnRuleApplies: true })).toBe(false)
+  })
+
+  it('never asks a pre-order cart', () => {
+    expect(shipTogetherChoiceOffered({ cartHasPreorder: true, hasPendingPreorder: true, addOnRuleApplies: false })).toBe(false)
   })
 })
