@@ -6,9 +6,10 @@ import { isOnSale, rankProducts, splitNewAndUpcoming, type Product } from '~/lib
 import { HomeRail, availability, percentOff, sortForRail } from './HomeRail'
 import { HomeGuides } from './HomeGuides'
 import { HomeContest } from './HomeContest'
+import { HomeStarbucksBanner } from './HomeStarbucksBanner'
 
 // Homepage body (routes/index.tsx). Order, top to bottom: the promotion
-// (while live), the shop-by row, best sellers, new & upcoming, the non-card
+// (while live), the shop-by row, the Starbucks range banner, best sellers, new & upcoming, the non-card
 // categories, the biggest markdowns, the blog, and the restock email band
 // (in the route).
 // Everything product-related is worked out from the live catalog.
@@ -147,6 +148,7 @@ export function HomeV2({ products, live }: { products: Product[]; live: Record<s
           best sellers, what's new, the other categories and the markdowns. */}
       <HomeContest />
       <ShopBy eligible={data.eligible} all={products} />
+      <HomeStarbucksBanner products={products} />
       <HomeRail
         id="best"
         eyebrow="What collectors buy"

@@ -9,7 +9,7 @@ import { ResponsiveImage, thumbSrcSet } from '~/components/ResponsiveImage'
 import { trackEvent } from '~/lib/analytics'
 import { useCart } from '~/lib/cart-context'
 import { promoForBuyProduct, promoForGiftProduct } from '~/lib/promotions'
-import { FLAT_SHIPPING_RATE, formatMoney, getHubPriceRange, getHubSale, getHubVariants, type Product } from '~/lib/products'
+import { FLAT_SHIPPING_RATE, formatMoney, getHubDisplayRange, getHubSale, getHubVariants, type Product } from '~/lib/products'
 import { RETURN_POLICY_CATEGORY_URL, SHIPPING_HANDLING_MAX_DAYS, SHIPPING_HANDLING_MIN_DAYS, SHIPS_TO_COUNTRY } from '~/lib/policy'
 import { getProduct } from '~/server/products'
 import shareProductIds from '~/data/share-products.json'
@@ -358,11 +358,13 @@ function ProductDetailPage() {
   // A notSellable hub has no price of its own (product.price is always 0)
   // — when it's also comingSoon, the top price area and each dropdown
   // option below show the real price pulled from its variants instead,
-  // as a range if they differ. The hub's own hidePrice still blanket-hides
-  // all of it; a variant's own hidePrice excludes just that one variant,
-  // same as it does for its own dropdown option label.
-  const hubPriceRange = notSellable ? getHubPriceRange(variants) : null
-  const hubSale = notSellable && !comingSoon && !product.hidePrice ? getHubSale(variants) : { onSale: false, wasPrice: null }
+  // as a range if they differ. The hub's own hidePrice hides all of it
+  // while the hub is coming soon; once live, the range shows whenever an
+  // option has a visible price (getHubDisplayRange). A variant's own
+  // hidePrice excludes just that one variant, same as it does for its own
+  // dropdown option label.
+  const hubPriceRange = notSellable ? getHubDisplayRange(product, variants) : null
+  const hubSale = notSellable && !comingSoon ? getHubSale(variants) : { onSale: false, wasPrice: null }
   const badge = unavailable ? 'Unavailable' : comingSoon ? (product.preorder ? 'Pre-order' : 'Coming soon') : product.preorder ? 'Pre-order' : soldOut ? 'Sold out' : onSale || hubSale.onSale ? 'Sale' : null
   const badgeBg = product.preorder && (comingSoon || !soldOut) ? '#3f7a63' : comingSoon || soldOut ? '#5a6875' : '#a85b2c'
   const stockLabel = unavailable ? 'Unavailable' : comingSoon ? (product.preorder ? 'Pre-orders open soon' : 'Coming soon') : soldOut ? 'Out of stock' : product.preorder ? 'Ships after release' : `${product.stock} in stock`
@@ -535,7 +537,6 @@ function ProductDetailPage() {
               </div>
             ) : (
               // Before a pick: the range across the options, like the shop card.
-              !product.hidePrice &&
               hubPriceRange && (
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 18, flexWrap: 'wrap' }}>
                   {hubSale.wasPrice != null && (
@@ -549,7 +550,7 @@ function ProductDetailPage() {
             )
           ) : notSellable && comingSoon ? (
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 18, flexWrap: 'wrap' }}>
-              {product.hidePrice || hubPriceRange == null ? (
+              {hubPriceRange == null ? (
                 <span style={{ fontSize: 18, fontWeight: 500, color: '#5a6875' }}>Price to be announced</span>
               ) : hubPriceRange.min === hubPriceRange.max ? (
                 <span style={{ fontSize: 26, fontWeight: 700, color: '#5a6875' }}>{formatMoney(hubPriceRange.min)}</span>

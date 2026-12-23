@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Link } from '@tanstack/react-router'
-import { formatMoney, getHubPriceRange, getHubSale, getHubVariants, getInStockVariant, type Product } from '~/lib/products'
+import { formatMoney, getHubDisplayRange, getHubPriceRange, getHubSale, getHubVariants, getInStockVariant, type Product } from '~/lib/products'
 import { ResponsiveImage } from '~/components/ResponsiveImage'
 import { AddToCartControl } from '~/components/AddToCartControl'
 import { useCart } from '~/lib/cart-context'
@@ -48,8 +48,10 @@ export function ProductCard({
   // page. Pulls the full catalog from CartProvider rather than a prop,
   // since every page that renders a ProductCard already sits inside it.
   const hubVariants = notSellable ? getHubVariants(product, allProducts) : []
-  const hubPriceRange = notSellable ? getHubPriceRange(hubVariants) : null
-  const hubSale = notSellable && !comingSoon && !product.hidePrice ? getHubSale(hubVariants) : { onSale: false, wasPrice: null }
+  // getHubDisplayRange: null while a coming-soon hub's price is hidden; a
+  // live hub shows its options' range whether or not hidePrice is ticked.
+  const hubPriceRange = notSellable ? getHubDisplayRange(product, hubVariants) : null
+  const hubSale = notSellable && !comingSoon ? getHubSale(hubVariants) : { onSale: false, wasPrice: null }
   const badge = product.unavailable && !notSellable ? 'Unavailable' : comingSoon ? (product.preorder ? 'Pre-order' : 'Coming soon') : product.preorder ? 'Pre-order' : soldOut ? 'Sold out' : onSale || hubSale.onSale ? 'Sale' : null
   const badgeBg = product.preorder && !soldOut ? '#3f7a63' : comingSoon || soldOut ? '#5a6875' : '#a85b2c'
 
@@ -172,7 +174,7 @@ export function ProductCard({
           visibility:hidden keeps the same layout height without showing
           anything. */}
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 10, visibility: notSellable && !comingSoon && hubPriceRange == null ? 'hidden' : 'visible' }}>
-        {notSellable && !comingSoon && (product.hidePrice || hubPriceRange == null) ? (
+        {notSellable && !comingSoon && hubPriceRange == null ? (
           <span style={{ fontSize: priceFontSize, fontWeight: 600 }}>&nbsp;</span>
         ) : notSellable && !comingSoon && hubPriceRange ? (
           <>
@@ -184,7 +186,7 @@ export function ProductCard({
           </span>
           </>
         ) : notSellable ? (
-          product.hidePrice || hubPriceRange == null ? (
+          hubPriceRange == null ? (
             <span style={{ fontSize: priceFontSize, fontWeight: 600, color: '#5a6875', whiteSpace: 'nowrap' }}>
               Price TBA
             </span>

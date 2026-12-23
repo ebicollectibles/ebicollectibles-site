@@ -206,7 +206,7 @@ export function getHubSale(variants: Product[]): { onSale: boolean; wasPrice: nu
 export function isOnSale(p: Product, allProducts: Product[]): boolean {
   const own = (x: Product) => x.price > 0 && !x.hidePrice && x.compareAtPrice != null && x.compareAtPrice > x.price
   if (p.comingSoon) return false
-  if (p.notSellable) return !p.hidePrice && getHubSale(getHubVariants(p, allProducts)).onSale
+  if (p.notSellable) return getHubSale(getHubVariants(p, allProducts)).onSale
   if (own(p)) return true
   const alt = p.stock <= 0 ? getInStockVariant(p, allProducts) : undefined
   return !!alt && own(alt)
@@ -219,6 +219,26 @@ export function getHubPriceRange(variants: Product[]): { min: number; max: numbe
   const prices = variants.filter((v) => v.price > 0 && !v.hidePrice).map((v) => v.price)
   if (prices.length === 0) return null
   return { min: Math.min(...prices), max: Math.max(...prices) }
+}
+
+// The price range a hub's card and page show, or null for none. The hub's
+// own hidePrice means "price to be announced", so it only applies while the
+// hub is still coming soon. Once the hub is live its options are on sale
+// with their prices in the Options list, so the range shows whenever any
+// option has a visible price; a flag left ticked from before launch no
+// longer blanks the card. An option's own hidePrice still leaves that one
+// option out (getHubPriceRange).
+export function getHubDisplayRange(hub: Pick<Product, 'comingSoon' | 'hidePrice'>, variants: Product[]): { min: number; max: number } | null {
+  if (hub.comingSoon && hub.hidePrice) return null
+  return getHubPriceRange(variants)
+}
+
+/** Every listing in the Pokemon x Starbucks range shares this id prefix. */
+export const STARBUCKS_RANGE_ID_PREFIX = 'pokemon-chinese-starbucks-'
+
+/** True when the catalog has a Pokemon x Starbucks listing with its own shop tile. */
+export function hasStarbucksRange(products: Pick<Product, 'id' | 'hideFromShopGrid'>[]): boolean {
+  return products.some((p) => p.id.startsWith(STARBUCKS_RANGE_ID_PREFIX) && !p.hideFromShopGrid)
 }
 
 const HIDE_FIELD = {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { flatShippingRateFor as _flatShip, formatMoney, isValidGtin13, rankProducts, splitNewAndUpcoming, type Product } from './products'
+import { flatShippingRateFor as _flatShip, formatMoney, getHubDisplayRange, hasStarbucksRange, isOnSale, isValidGtin13, rankProducts, splitNewAndUpcoming, type Product } from './products'
 
 function product(overrides: Partial<Product> & { id: string }): Product {
   return {
@@ -106,5 +106,50 @@ describe('flatShippingRateFor', () => {
     expect(_flatShip(['pokemon-chinese-starbucks-lenticular-cards-eevee', 'pokemon-chinese-gem-volume-7-booster-box'])).toBe(10)
     expect(_flatShip(['pokemon-chinese-gem-volume-7-booster-box'])).toBe(10)
     expect(_flatShip([])).toBe(10)
+  })
+})
+
+describe('getHubDisplayRange', () => {
+  const options = [
+    product({ id: 'a', price: 6.99 }),
+    product({ id: 'b', price: 34.99 }),
+    // Variable price in Square: no price of its own, and hidden.
+    product({ id: 'c', price: 0, hidePrice: true }),
+    product({ id: 'sold-out', price: 12.99, stock: 0 }),
+  ]
+
+  it('shows a live hub its options range even when the hub has hidePrice ticked', () => {
+    expect(getHubDisplayRange({ comingSoon: false, hidePrice: true }, options)).toEqual({ min: 6.99, max: 34.99 })
+    expect(getHubDisplayRange({ comingSoon: false, hidePrice: false }, options)).toEqual({ min: 6.99, max: 34.99 })
+  })
+
+  it('keeps the price hidden for a coming-soon hub with hidePrice ticked', () => {
+    expect(getHubDisplayRange({ comingSoon: true, hidePrice: true }, options)).toBeNull()
+    expect(getHubDisplayRange({ comingSoon: true, hidePrice: false }, options)).toEqual({ min: 6.99, max: 34.99 })
+  })
+
+  it('is null when no option has a visible price', () => {
+    expect(getHubDisplayRange({ comingSoon: false, hidePrice: false }, [options[2]])).toBeNull()
+    expect(getHubDisplayRange({ comingSoon: false, hidePrice: false }, [])).toBeNull()
+  })
+})
+
+describe('isOnSale for a live hub', () => {
+  it('counts a marked-down option whether or not the hub has hidePrice ticked', () => {
+    const hub = product({ id: 'hub', price: 0, stock: 0, notSellable: true, hidePrice: true, variantGroupId: 'g' })
+    const option = product({ id: 'opt', price: 8, compareAtPrice: 10, variantGroupId: 'g', variantLabel: 'One' })
+    expect(isOnSale(hub, [hub, option])).toBe(true)
+    expect(isOnSale({ ...hub, comingSoon: true }, [hub, option])).toBe(false)
+  })
+})
+
+describe('hasStarbucksRange', () => {
+  it('is true when a Starbucks listing has its own shop tile', () => {
+    expect(hasStarbucksRange([product({ id: 'x' }), product({ id: 'pokemon-chinese-starbucks-tote-bags' })])).toBe(true)
+  })
+
+  it('is false with no Starbucks listing, or only hidden option rows', () => {
+    expect(hasStarbucksRange([product({ id: 'x' })])).toBe(false)
+    expect(hasStarbucksRange([product({ id: 'pokemon-chinese-starbucks-tote-bag-gengar', hideFromShopGrid: true })])).toBe(false)
   })
 })

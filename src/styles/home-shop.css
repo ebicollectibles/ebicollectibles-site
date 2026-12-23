@@ -250,3 +250,40 @@
   .hp2-bf-prize-img { aspect-ratio: 16 / 9; }
   .hp2-bf-steps { grid-template-columns: 1fr; }
 }
+
+/* Pokemon x Starbucks range banner (components/home/HomeStarbucksBanner.tsx) */
+.hp2-sbx { padding-top: 28px; }
+.hp2-sbx-panel {
+  display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.55fr); gap: 36px; align-items: center;
+  background: linear-gradient(100deg, #fff4d2 0%, #ffe9a8 100%); border: 1px solid #f0d98c; border-radius: 6px;
+  padding: 30px 36px; overflow: hidden;
+}
+.hp2-sbx-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a4a22; }
+.hp2-sbx-copy h2 { margin: 8px 0 0; font-size: 36px; letter-spacing: -0.025em; font-weight: 700; line-height: 1.05; color: var(--hp2-ink); }
+.hp2-sbx-x { font-weight: 400; color: #8a4a22; }
+.hp2-sbx-copy p { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: #3d4756; max-width: 34em; text-wrap: pretty; }
+.hp2-sbx-cta {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 13px 22px; border-radius: 2px;
+  background: var(--hp2-ink); border: 1px solid var(--hp2-ink); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.hp2-sbx-cta:hover { background: #2a3546; }
+.hp2-sbx-cta:focus-visible { outline: 2px solid var(--hp2-ink); outline-offset: 3px; }
+.hp2-sbx-photos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.hp2-sbx-photos li { border-radius: 6px; overflow: hidden; background: #fff; box-shadow: 0 6px 18px rgba(92, 62, 8, 0.16); }
+.hp2-sbx-photos li:nth-child(odd) { transform: translateY(8px); }
+.hp2-sbx-photos li:nth-child(even) { transform: translateY(-8px); }
+.hp2-sbx-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 1000px) {
+  .hp2-sbx-panel { grid-template-columns: 1fr; gap: 26px; padding: 26px 24px 30px; }
+}
+@media (max-width: 700px) {
+  .hp2-sbx { padding-top: 20px; }
+  .hp2-sbx-panel { padding: 22px 16px 24px; gap: 22px; }
+  .hp2-sbx-copy h2 { font-size: 28px; }
+  .hp2-sbx-copy p { font-size: 14px; }
+  .hp2-sbx-cta { margin-top: 16px; width: 100%; justify-content: center; }
+  .hp2-sbx-photos { gap: 8px; }
+  .hp2-sbx-photos li { border-radius: 4px; box-shadow: 0 3px 10px rgba(92, 62, 8, 0.16); }
+  .hp2-sbx-photos li:nth-child(odd) { transform: translateY(5px); }
+  .hp2-sbx-photos li:nth-child(even) { transform: translateY(-5px); }
+}
