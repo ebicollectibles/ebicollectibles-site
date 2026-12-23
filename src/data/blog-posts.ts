@@ -744,17 +744,17 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'starbucks-china-pokemon-collab',
     path: '/blog/starbucks-china-pokemon-collab',
-    title: 'Starbucks China x Pokémon: Lenticular Cards, Cups, Bags, a Calendar and Spinning Magnets',
+    title: 'Starbucks China x Pokémon Mugs: The Hidden Pikachu Mug, a Light-Up Lid and More',
     excerpt:
-      'Everything cool in the Starbucks China Pokémon collab: 11 lenticular cards, a hidden Pikachu mug, Poké Ball sleeves, Psyduck and Snorlax storage bags, a magnetic Starbucks house calendar and spinning fridge magnets.',
-    seoTitle: 'Starbucks China Pokémon Collab: Cards, Cups, Bags & Magnets',
+      'The best of the Starbucks China Pokémon collab: a mug with a hidden Pikachu, a light-up Pikachu mug, titanium cups, Poké Ball sleeves, storage bags, a magnetic calendar and spinning magnets.',
+    seoTitle: 'Starbucks China Pokémon Mugs & Cups: Hidden Pikachu Mug and More',
     seoDescription:
-      'The Starbucks China x Pokémon collab: 11 lenticular cards, the hidden Pikachu mug, Poké Ball sleeves, storage bags, a magnetic calendar and spinning magnets.',
+      'Starbucks China x Pokémon mugs and cups: the hidden Pikachu mug, the light-up Pikachu mug, titanium cups, Poké Ball sleeves, bags, a calendar and magnets.',
     tag: 'News',
     date: '2026-12-23',
-    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-collab-hero-v1.webp`,
+    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-collab-hero-v2.webp`,
     heroAlt:
-      'Headline Starbucks China x Pokémon beside a fanned hand of Starbucks China lenticular cards: Pikachu in front, with Gengar and Eevee',
+      'Headline Starbucks China x Pokémon beside the Kanto starters mug, with the Pikachu mini tumbler and the Pikachu milk-bottle tumbler',
     glow1: 'rgb(242 196 72 / .24)',
     glow2: 'rgb(110 207 151 / .18)',
   },

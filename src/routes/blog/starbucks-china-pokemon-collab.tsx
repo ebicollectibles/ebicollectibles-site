@@ -28,14 +28,12 @@ const SB = (file: string) => `${SITE_URL}/assets/blog/starbucks-china/${file}.we
 const PRODUCT = (file: string) => `${SITE_URL}/assets/products/${file}.webp`
 
 const GLANCE = [
-  { num: '11', label: 'Lenticular cards' },
+  { num: '13', label: 'Mugs, cups and tumblers' },
   { num: '14', label: 'Poké Ball sleeve designs' },
   { num: '4', label: 'Storage bags' },
   { num: '2', label: 'Spinning fridge magnets' },
   { num: '1', label: 'Magnetic Starbucks house calendar' },
 ]
-
-const CARDS = ['Pikachu', 'Charmander', 'Eevee', 'Jigglypuff', 'Psyduck', 'Primarina', 'Meowth', 'Mew', 'Ditto', 'Mimikyu', 'Gengar']
 
 function Photo({ src, w, h, alt, caption, max = 560 }: { src: string; w: number; h: number; alt: string; caption: string; max?: number }) {
   return (
@@ -65,25 +63,26 @@ function PhotoPair({ items }: { items: { src: string; w: number; h: number; alt:
 
 const FAQ = [
   {
-    q: 'What is in the Starbucks China Pokémon collab?',
-    a: 'Eleven lenticular Pokémon cards, Pokémon cups and tumblers, Poké Ball cup sleeves with 14 hidden designs, Pikachu and Psyduck paper bags, four Pokémon storage bags, a magnetic Starbucks house calendar and two spinning fridge magnets. It launched in mainland China on December 1, 2026.',
+    q: 'What is the hidden Pikachu mug?',
+    a: 'The 405 ml Starbucks China mug with a Poké Ball coaster. A Pikachu is printed low on the inside wall, so it comes into view as you finish your drink.',
   },
   {
-    q: 'Which Pokémon are in the Starbucks China collab?',
-    a: 'Pikachu leads, with Eevee, Bulbasaur, Charmander and Squirtle across the cups, magnets and calendar. Psyduck, Slowpoke, Snorlax, Gengar and Meowth show up on the bags and cups, and the 11 cards add Jigglypuff, Primarina, Mew, Ditto and Mimikyu.',
+    q: 'Which Starbucks China Pokémon mug lights up?',
+    a: 'The 400 ml Pikachu mug. Its white cloud lid holds a magnetic lightning bolt that lights up, and the mug has a raised Pikachu and a star-shaped handle.',
+  },
+  {
+    q: 'What is in the Starbucks China Pokémon collab?',
+    a: 'Pokémon mugs, cups and tumblers, Poké Ball cup sleeves with 14 hidden designs, Pikachu and Psyduck paper bags, four Pokémon storage bags, a magnetic Starbucks house calendar, two spinning fridge magnets and 11 lenticular cards. It launched in mainland China on December 1, 2026.',
   },
   {
     q: 'Is the Starbucks China Pokémon collab the same as Starbucks Japan’s?',
-    a: 'No. Starbucks Japan ran its own Pokémon range from September 30, 2026. The China range is a different lineup, and the lenticular cards, storage bags, calendar and spinning magnets are from Starbucks China.',
+    a: 'No. Starbucks Japan ran its own Pokémon range from September 30, 2026. The China range is a different lineup made by Starbucks China.',
   },
   {
-    q: 'Can I buy the Starbucks China Pokémon items outside China?',
-    a: 'Not from Starbucks. Starbucks released the range in mainland China only. EBI Collectibles carries the lenticular cards, the storage bags, the magnetic calendar, the spinning magnet gift sets and the cups.',
+    q: 'Can I buy the Starbucks China Pokémon mugs outside China?',
+    a: 'Not from Starbucks. Starbucks released the range in mainland China only. EBI Collectibles carries the mugs and tumblers, the storage bags, the magnetic calendar, the spinning magnet gift sets and the lenticular cards.',
   },
-  {
-    q: 'What is the hidden Pikachu mug?',
-    a: 'The 405 ml mug with a Poké Ball coaster. A Pikachu is printed low on the inside wall, so it comes into view as you finish your drink.',
-  },
+
 ]
 
 export const Route = createFileRoute('/blog/starbucks-china-pokemon-collab')({
@@ -148,20 +147,20 @@ function StarbucksCollabPost() {
         updated={UPDATED}
         wide
         post={post}
-        lede="Pokémon and Starbucks China launched a collab in mainland China with 11 lenticular cards, a mug with a hidden Pikachu, a light-up Pikachu mug, Poké Ball cup sleeves, Psyduck and Snorlax storage bags, a magnetic Starbucks house calendar and spinning fridge magnets. Starbucks released it in mainland China only, and EBI Collectibles carries the pieces collectors want most."
+        lede="Starbucks China and Pokémon made a mug with a Pikachu hidden inside, a Pikachu mug with a lid that lights up, titanium Pikachu cups and Poké Ball cup sleeves with 14 Pokémon to collect. Storage bags, a magnetic Starbucks house calendar and spinning fridge magnets round out the range. It is a mainland China release, and EBI Collectibles carries it."
         cta={{
-          heading: 'Get the Starbucks China Pokémon collab',
-          body: 'The cards, bags, calendar, magnets and cups from Starbucks China, a range Starbucks released only in mainland China.',
+          heading: 'Get the Starbucks China Pokémon mugs',
+          body: 'The mugs, tumblers, bags, calendar and magnets from Starbucks China, a range Starbucks released only in mainland China.',
           links: [
-            { to: '/products/$id', params: { id: 'pokemon-chinese-starbucks-lenticular-cards' }, label: 'Shop the Starbucks cards' },
+            { to: '/products/$id', params: { id: 'pokemon-chinese-starbucks-mug-with-poke-ball-coaster' }, label: 'Shop the hidden Pikachu mug' },
             { to: '/products/$id', params: { id: 'pokemon-chinese-starbucks-tote-bags' }, label: 'Shop the storage bags', variant: 'ghost' },
           ],
         }}
       >
         <p>
           <strong>CHINA, December 23, 2026:</strong> Starbucks China and Pokémon (<Zh>星巴克 x 宝可梦</Zh>) launched their collab across
-          mainland China on December 1, 2026. Pikachu is on the cups, the bags, the calendar and the magnets, with Eevee and the Kanto starters
-          Bulbasaur, Charmander and Squirtle close behind, plus Psyduck, Slowpoke, Snorlax and Gengar. Below is every piece worth knowing about.
+          mainland China on December 1, 2026. The mugs and cups are the stars: Pikachu everywhere, with Eevee, Bulbasaur, Charmander, Squirtle,
+          Snorlax, Psyduck and Slowpoke along for the ride. Below are the best pieces.
         </p>
         <p>
           <strong>
@@ -178,62 +177,86 @@ function StarbucksCollabPost() {
           ))}
         </ul>
 
-        <h2 id="cards">The lenticular cards</h2>
+        <h2 id="cups">The mugs and cups</h2>
+        <h3>The hidden Pikachu mug</h3>
         <p>
-          The piece collectors chase most is a set of eleven lenticular Pokémon cards (<Zh>宝可梦光栅卡</Zh>), each with one Pokémon and a short Chinese
-          slogan. There are no rare or secret versions. Six came in gold store packs and five in purple delivery packs.
+          The 405 ml mug sits on a Poké Ball coaster and looks like a simple Kanto starters mug, with Charmander, Bulbasaur and Pikachu on
+          the outside. The trick is inside: a Pikachu is printed low on the inside wall, so it comes into view as you finish your drink.
         </p>
-        <ul className="card-grid cols-4">
-          {CARDS.map((name) => (
-            <li key={name}>
-              <figure>
-                <img src={SB(`card-${name.toLowerCase()}-v3`)} alt={`Starbucks China Pokémon lenticular card: ${name}`} loading="lazy" width={214} height={300} />
-                <figcaption>
-                  <strong>{name}</strong>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-        <p>
-          Every card with its slogan translated is in our{' '}
-          <Link to="/blog/starbucks-china-pokemon-lenticular-cards">Starbucks China lenticular cards post</Link>.
-        </p>
+        <Photo
+          src={PRODUCT('pokemon-chinese-starbucks-mug-with-poke-ball-coaster-01-badged')}
+          w={1500}
+          h={1500}
+          max={460}
+          alt="The Starbucks China Pokémon 405 ml mug on its Poké Ball coaster"
+          caption="The 405 ml mug and Poké Ball coaster."
+        />
 
-        <h2 id="cups">The cups</h2>
+        <h3>The light-up Pikachu mug</h3>
         <p>
-          Two mugs hide a trick. The 405 ml mug sits on a Poké Ball coaster and has a Pikachu printed low on the inside wall, so it comes
-          into view as you finish your drink. The 400 ml Pikachu mug has a star-shaped handle and a cloud lid with a magnetic lightning bolt
-          that lights up.
+          A yellow 400 ml mug with a raised Pikachu and a star-shaped handle. The white cloud lid carries a magnetic lightning bolt that
+          lights up.
+        </p>
+        <Photo
+          src={SB('collab-light-up-mug-v1')}
+          w={900}
+          h={1200}
+          max={440}
+          alt="Starbucks China poster for the 400 ml Pikachu mug with the light-up lightning bolt lid"
+          caption="The 400 ml light-up Pikachu mug. Image: Starbucks China."
+        />
+
+        <h3>The titanium cups</h3>
+        <p>
+          The 740 ml straw cup has a champagne gold titanium body with Pikachu and Eevee, and it stands in a yellow base fitted with metal
+          Bulbasaur, Charmander and Squirtle pins. The small 335 ml cup has gold flecks through the titanium and Pikachu all over, plus a
+          titanium Pikachu charm that works as a bag charm or a bracelet.
         </p>
         <PhotoPair
           items={[
-            {
-              src: PRODUCT('pokemon-chinese-starbucks-mug-with-poke-ball-coaster-01-badged'),
-              w: 1500,
-              h: 1500,
-              alt: 'The Starbucks China Pokémon 405 ml mug on its Poké Ball coaster',
-              caption: 'The 405 ml mug and Poké Ball coaster.',
-            },
-            {
-              src: SB('collab-light-up-mug-v1'),
-              w: 900,
-              h: 1200,
-              alt: 'Starbucks China poster for the 400 ml Pikachu mug with the light-up lightning bolt lid',
-              caption: 'The 400 ml light-up Pikachu mug. Image: Starbucks China.',
-            },
+            { src: SB('merch-titanium-straw-cup-740ml-v1'), w: 1080, h: 970, alt: 'Starbucks China poster for the 740 ml titanium Pokémon straw cup in its yellow base', caption: 'The 740 ml titanium straw cup. Image: Starbucks China.' },
+            { src: SB('merch-titanium-cup-335ml-v1'), w: 1080, h: 972, alt: 'Starbucks China poster for the 335 ml titanium Pikachu cup and its charm', caption: 'The 335 ml titanium cup. Image: Starbucks China.' },
           ]}
         />
+
+        <h3>Tumblers with extras</h3>
         <p>
-          The rest of the drinkware runs from a 300 ml Pikachu mini tumbler to a 740 ml titanium straw cup, plus a Snorlax travel tumbler, an
-          Eevee and Pikachu straw tumbler and a Psyduck and Slowpoke tumbler. Even the paper cups join in: the Poké Ball sleeve opens to
-          one of 14 Pokémon at random.
+          Almost every tumbler comes with something extra. The 370 ml milk-bottle tumbler has five Pikachu poses in gold line and a star
+          charm where the Pikachu piece turns. The 620 ml straw cup comes with a plush pouch that flips between Charmander, Squirtle and
+          Bulbasaur. The 470 ml bottle carries a matching mini bottle as a charm, the 510 ml desk tumbler has a light-up mirror charm where
+          Eevee appears, and the 300 ml Pikachu mini tumbler has a lightning-tail topper that swings side to side.
+        </p>
+        <PhotoPair
+          items={[
+            { src: SB('merch-pikachu-milk-bottle-370ml-v1'), w: 1206, h: 1542, alt: 'Starbucks China poster for the 370 ml Pikachu milk-bottle tumbler and its star charm', caption: 'The 370 ml milk-bottle tumbler. Image: Starbucks China.' },
+            { src: SB('merch-kanto-straw-cup-pouch-620ml-v1'), w: 1080, h: 1350, alt: 'Starbucks China poster for the 620 ml straw cup and its Kanto starters plush pouch', caption: 'The 620 ml straw cup and plush pouch. Image: Starbucks China.' },
+          ]}
+        />
+
+        <h3>The Cup Buddies</h3>
+        <p>
+          A later group, the Cup Buddies (<Zh>杯杯好朋友</Zh>), brings in the Pokémon the first wave left out: a Snorlax bottle, an Eevee and
+          Pikachu straw tumbler, a Psyduck and Slowpoke tumbler and a Kanto starters mug.
+        </p>
+        <Photo
+          src={SB('merch-cup-buddies-lineup-v1')}
+          w={1206}
+          h={1177}
+          max={560}
+          alt="Starbucks China image of the Cup Buddies group of Pokémon cups"
+          caption="The Cup Buddies. Image: Starbucks China."
+        />
+
+        <h3>Poké Ball cup sleeves</h3>
+        <p>
+          Even the paper cups join in. A large hot drink from the cheese latte series comes in a Poké Ball sleeve that opens to one of 14
+          Pokémon at random, so every coffee is a little blind box.
         </p>
         <Photo
           src={SB('collab-poke-ball-sleeves-v1')}
           w={900}
           h={1200}
-          max={440}
+          max={420}
           alt="Starbucks China image of Pokémon paper cups in Poké Ball sleeves stacked in a pyramid"
           caption="The Poké Ball sleeves, 14 designs to collect. Image: Starbucks China."
         />
@@ -310,13 +333,23 @@ function StarbucksCollabPost() {
           China.
         </p>
 
+        <h2 id="lenticular-cards">Also in the collab: lenticular cards</h2>
+        <p>
+          Starbucks China also gave away 11 Pokémon lenticular cards with drinks, including Pikachu, Gengar, Mew and Eevee. Every design is
+          in our <Link to="/blog/starbucks-china-pokemon-lenticular-cards">Starbucks China lenticular cards post</Link>, and you can{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-lenticular-cards' }}>
+            shop the cards here
+          </Link>
+          .
+        </p>
+
         <h2 id="at-ebi">The Starbucks collab at EBI Collectibles</h2>
         <p>
           We carry the{' '}
-          <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-lenticular-cards' }}>
-            lenticular cards
-          </Link>
-          , the{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-mug-with-poke-ball-coaster' }}>
+            hidden Pikachu mug
+          </Link>{' '}
+          and more of the tumblers, the{' '}
           <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-tote-bags' }}>
             storage bags
           </Link>
@@ -327,10 +360,6 @@ function StarbucksCollabPost() {
           , the{' '}
           <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-fridge-magnet-gift-sets' }}>
             spinning magnet gift sets
-          </Link>{' '}
-          and the{' '}
-          <Link to="/products/$id" params={{ id: 'pokemon-chinese-starbucks-mug-with-poke-ball-coaster' }}>
-            hidden Pikachu mug
           </Link>
           , shipped from the US.
         </p>
