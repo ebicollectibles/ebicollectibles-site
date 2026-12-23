@@ -66,7 +66,8 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
-| 12/22 | Repeat of the 12/21 caption test on a second pair (more data, same variable): A Typhlosion 03:00 standard "Most Typhlosion fans..." vs B Zorua 09:00 art line ("N's Zorua, snuggled up in his arms."). Both Gem Pack Vol. 7 TR (Gem 7 push) | IG views and skip at 48h | 12/24 review | |
+| 12/24 | Card truth: two verified Chinese Exclusives (Quaxly Gem 1 0509 at 03:00, Chandelure Gem 3 1107 at 09:00), same template and caption as the winners | IG views and skip at 48h vs the Gem 7 reprints (Typhlosion 33, Zorua 15, skip 87 to 93%) | 12/26 review | |
+| 12/22 | Repeat of the 12/21 caption test on a second pair (more data, same variable): A Typhlosion 03:00 standard "Most Typhlosion fans..." vs B Zorua 09:00 art line ("N's Zorua, snuggled up in his arms."). Both Gem Pack Vol. 7 TR (Gem 7 push) | IG views and skip at 48h | 12/24 review || 12/23 read: A Typhlosion 33 (skip 87%), B Zorua 15 (skip 93%). A beats B again, but both are far under the 100+ reveals: these cards are reprints (wrongly labelled exclusive), so the low numbers likely reflect cards people have seen. Caption verdict: keep the standard first line. |
 | 12/21 | Caption first line only, same reveal video template: A Mimikyu 03:00 "Most Mimikyu fans have never seen this card. Watch till the end for why." vs B Fuecoco 09:00 describes the art ("Fuecoco went grocery shopping and ended up in the cart.") | IG views and skip at 48h | 12/23 review || Early read 12/22: A Mimikyu 123 views (47h) vs B Fuecoco 9 (41h). Standard "Most X fans have never seen this card" caption wins big; B also had the noon slot, but Ceruledge got 104 at noon with A. Confirm with 12/22 pair. |
 | 12/13 18:00 | Hook wording, same video: A "Most Pikachu fans have never seen this card." (main REEL) vs B "Pikachu in a captain's hat. You've never seen this one." (TRIAL_REEL, non-followers) | IG views and skip at 24h | 12/14 review | Also first "reveal" format: payoff held to the end, designed comment ("trade your best card? yes or no"). Eevee 12/14 03:00, Gholdengo 12/14 09:00 use it too. |
 | 12/13 | Chinese Exclusive Q&A series, same layout, new card each post (Umbreon, Gengar, Arcanine ex) vs Sylveon 92 | IG views and skip at 24h; does a repeated template hold up when the card is new? | 12/14 review | |
@@ -194,6 +195,15 @@ What it means for us (applied from 12/13):
 - Series candidate (SRS): "Ever seen this card?" (one card, curiosity, reveal).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-23 · Daily review (IG views). Typhlosion 33 and Zorua 15 at
+  ~27 to 33h with 87 to 93% skip, versus 104 to 123 for real exclusives
+  (Ceruledge, Sprigatito, Mimikyu was the exception at 123 despite being a
+  reprint). The reprints people already know get swiped. Lesson: a true
+  "never seen" card is the product; the hook only works when it is true.
+  Scheduled 12/24: Quaxly (Gem 1 0509) 03:00 and Chandelure (Gem 3 1107)
+  09:00, both verified by exclusive-guard (render + caption OK). Series
+  numbering is paused until the owner deletes the bad #1 and #2.
 
 - 2026-12-23 · Owner: "Make sure something like this never happens again".
   Built a hard gate: exclusive-guard.cjs (in this skill folder) reads
