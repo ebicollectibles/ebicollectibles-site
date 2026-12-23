@@ -195,6 +195,24 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-23 · FACT ERROR, OWNER CAUGHT IT ("its from destined isnt
+  it"). I assumed every Gem Pack Triple Rare is a Chinese Exclusive. Most
+  are reprinted English art. Six live posts (IG + YT) wrongly say "Chinese
+  Exclusive": Fuecoco 0308 (Paldea Evolved 201/193; the exclusive is 0309),
+  Mimikyu Gem 3 1307, Ethan's Typhlosion Gem 7 0707 (Destined Rivals
+  190/182), N's Zorua Gem 7 1907 (SVP 189), Blaziken Gem 7 1307 (Destined
+  Rivals 192/182), Misty's Lapras Gem 7 0607 (Destined Rivals 194/182).
+  Also wrong: the Pinterest "Chinese Exclusives" pin (Mimikyu, parked).
+  RULE: before any "Chinese Exclusive" claim, check the set's card-origins
+  blog post (src/routes/blog/gem-vol-N-card-origins.tsx, the exclusives FAQ).
+  Real Gem exclusives: Vol 1 Sprigatito 0109, Fuecoco 0309, Quaxly 0509,
+  Captain Pikachu 0709; Vol 2 Eevee 0115, Umbreon 0615, Leafeon 0715,
+  Sylveon 0915; Vol 3 Meowth 0207, Gengar 0307, Cubone 0407, Chandelure 1107,
+  Ceruledge 1507; Vol 4 Ponyta 0107; Vol 5 Captain Pikachu 0107, Floragato
+  2207, Crocalor 2307, Quaxwell 2407; Vol 7 Misty's Psyduck 0307 (only one).
+  Correct earlier posts: Sprigatito, Ceruledge, Leafeon, Sylveon, Eevee,
+  Gengar, Cubone, Meowth, Captain Pikachu, Mega Mawile.
+
 - 2026-12-22 · Daily review (IG views at ~41 to 47h). Sprigatito 119,
   Ceruledge 104, Mimikyu 123: the standard Gem Pack reveal now reliably
   lands 100 to 125. Fuecoco 9 with the art-description caption first line

@@ -141,3 +141,10 @@ product photos, real numbers, and a clear point per slide.
 - Never post to the PokéNews Discord channel or any Discord.
 - Show the owner previews (images) of every slideshow before it goes to
   Metricool.
+
+## Chinese Exclusive claims (2026-12-23, after a fact error)
+
+Never assume a Chinese card is a Chinese Exclusive because of its rarity.
+Most Gem Pack art is reprinted from English sets. Before saying "Chinese
+Exclusive", confirm it in the set's card-origins blog post (the
+exclusives FAQ). If no origins post covers the card, do not make the claim.
