@@ -10,10 +10,15 @@ every session; update it and commit after every piece of work.
 - Facts come ONLY from the product descriptions in the products table
   (Neon project long-dust-95129733) and the two Starbucks blog posts. Link
   each Reel to its product page with UTM.
-- Stock 12/23: totes Gengar 11, Psyduck 10, Snorlax 9, Slowpoke 9; Pikachu
-  bottle tumbler 8, mug with Poke Ball coaster 8, First Partners mug 7,
-  Pikachu mini tumbler 4, other cups 1 to 3. ALL lenticular cards are 0 in
-  stock: asked the owner before promoting them (no posts for sold-out items).
+- STOCK: the products table stock column is NOT live for Square-linked
+  products (dev session, 12/23). Live stock is Square's, shown on the
+  product page; confirm there (or ask the dev session) before posting.
+  Square 12/23 PT: lenticular sealed in-store packs about 45, sealed
+  delivery packs about 8, singles Ditto 5, Meowth 5, Mimikyu 4, Mew 3,
+  Gengar 2, all $16.99; sealed delivery sets 0. Prices: totes $19.99,
+  Pikachu Bottle Tumbler $69.99. Names start "Pokemon x Starbucks China".
+  Lenticulars are in stock, so they are back in the rotation (lead with the
+  sealed in-store packs, the deepest stock).
 - Do not call Starbucks merch a "Chinese Exclusive" (the guard blocks it;
   the lenticular product page says "No other country's Starbucks has them",
   use that wording only for the lenticulars).
