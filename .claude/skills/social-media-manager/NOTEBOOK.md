@@ -27,6 +27,10 @@ every session; update it and commit after every piece of work.
   1owdUJQsWGsjQVm4Wgdz36zGBDVNsgSsp). They replaced the Quaxly and Chandelure
   reveals, which stay on Drive (1Awf8HlW3kPUddsUuBuN4Ww_48UC2EDey,
   1gTw3c2VzwQhjrfIloBGHzn_4qZDHzF5X) for later.
+- Owner (12/24): "mugs leaning". Product photos stay straight, never
+  tilted (ph() helper has no rotation). Cards can tilt; products cannot.
+  Both 12/24 Reels re-rendered straight (Drive 1z0XoUK8GhKel9-ERdFPjTGH-DSqllMUs,
+  1kJpDcPGLEMaJrtCmZVVQyifygXZYCB1N).
 - Note: Starbucks merch got 29 to 33 views on 12/12; the owner chose the
   pivot anyway. Judge the new Reels at 48h and report honestly.
 
