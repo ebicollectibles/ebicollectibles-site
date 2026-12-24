@@ -752,9 +752,9 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'Starbucks China x Pokémon mugs and cups: the hidden Pikachu mug, titanium Pikachu cups, tumblers, Poké Ball sleeves, bags, a calendar and magnets.',
     tag: 'News',
     date: '2026-12-23',
-    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-collab-hero-v4.webp`,
+    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-collab-hero-v5.webp`,
     heroAlt:
-      'Headline Starbucks China x Pokémon beside the 405 ml mug on its Poké Ball coaster, between the titanium Pikachu cup and the Pikachu milk-bottle tumbler',
+      'Headline Starbucks China x Pokémon beside the 405 ml mug on its Poké Ball coaster, between the Eevee and Pikachu straw tumbler and the Pikachu milk-bottle tumbler',
     glow1: 'rgb(242 196 72 / .24)',
     glow2: 'rgb(110 207 151 / .18)',
   },
