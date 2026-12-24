@@ -3,7 +3,29 @@
 Running memory for the social media specialist. Read this at the start of
 every session; update it and commit after every piece of work.
 
-## Status (2026-12-20): 2 REELS A DAY (owner approved: "Go 2 a day")
+## Status (2026-12-23): PIVOT TO STARBUCKS (owner: "Pivot socials rn to starbucks cups bags lenticular")
+
+- Content focus is now the Pokemon x Starbucks China range: cups/tumblers,
+  tote bags, lenticular cards. Still 2 Reels a day (03:00 and 09:00 PT).
+- Facts come ONLY from the product descriptions in the products table
+  (Neon project long-dust-95129733) and the two Starbucks blog posts. Link
+  each Reel to its product page with UTM.
+- Stock 12/23: totes Gengar 11, Psyduck 10, Snorlax 9, Slowpoke 9; Pikachu
+  bottle tumbler 8, mug with Poke Ball coaster 8, First Partners mug 7,
+  Pikachu mini tumbler 4, other cups 1 to 3. ALL lenticular cards are 0 in
+  stock: asked the owner before promoting them (no posts for sold-out items).
+- Do not call Starbucks merch a "Chinese Exclusive" (the guard blocks it;
+  the lenticular product page says "No other country's Starbucks has them",
+  use that wording only for the lenticulars).
+- Built: sb-totes (12/24 03:00, Drive 1YN0Q1lEJMCuqbpx9nctg7lKzBdJZ43s8) and
+  sb-cups Pikachu bottle tumbler (12/24 09:00, Drive
+  1owdUJQsWGsjQVm4Wgdz36zGBDVNsgSsp). They replaced the Quaxly and Chandelure
+  reveals, which stay on Drive (1Awf8HlW3kPUddsUuBuN4Ww_48UC2EDey,
+  1gTw3c2VzwQhjrfIloBGHzn_4qZDHzF5X) for later.
+- Note: Starbucks merch got 29 to 33 views on 12/12; the owner chose the
+  pivot anyway. Judge the new Reels at 48h and report honestly.
+
+## Earlier status (2026-12-20): 2 REELS A DAY (owner approved: "Go 2 a day")
 
 - Slots: 03:00 PT (6am ET) and 09:00 PT (noon ET). No evening post. Lead
   with single fan-favourite card reveals; no pick-one polls. Bluesky 2 to 3
