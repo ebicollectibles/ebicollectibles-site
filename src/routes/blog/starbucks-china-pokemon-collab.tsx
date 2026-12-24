@@ -16,7 +16,7 @@ const UPDATED = '2026-12-23T12:00:00.000Z'
 /*
  * Research only, never named in the post:
  * - Starbucks China's own campaign images (© 2026 Starbucks Coffee Company), reposted in launch coverage: the Poké Ball
- *   sleeve stack, the lineup, the Pikachu paper bag ("来星巴克把咖啡打包「袋」走") and the 400 ml light-up mug poster.
+ *   sleeve stack, the lineup, the Pikachu paper bag ("来星巴克把咖啡打包「袋」走") (light-up mug left out: not stocked, owner).
  * - Starbucks China campaign details as quoted in launch coverage: 14 sleeve designs; in-store bag Pikachu, delivery
  *   bag Psyduck with the line 三十分钟可达「鸭」; 4 storage bags from Dec 4 (Psyduck, Slowpoke, Gengar, Snorlax),
  *   20,000 in all; magnetic calendar from Dec 8; spinning magnets in the Dec 1 gift packs.
@@ -64,10 +64,6 @@ const FAQ = [
   {
     q: 'What is the hidden Pikachu mug?',
     a: 'The 405 ml Starbucks China mug with a Poké Ball coaster. A Pikachu is printed low on the inside wall, so it comes into view as you finish your drink.',
-  },
-  {
-    q: 'Which Starbucks China Pokémon mug lights up?',
-    a: 'The 400 ml Pikachu mug. Its white cloud lid holds a magnetic lightning bolt that lights up, and the mug has a raised Pikachu and a star-shaped handle.',
   },
   {
     q: 'What is in the Starbucks China Pokémon collab?',
@@ -146,7 +142,7 @@ function StarbucksCollabPost() {
         updated={UPDATED}
         wide
         post={post}
-        lede="Starbucks China and Pokémon made a mug with a Pikachu hidden inside, a Pikachu mug with a lid that lights up, titanium Pikachu cups and Poké Ball cup sleeves with 14 Pokémon to collect. Storage bags, a magnetic Starbucks house calendar and spinning fridge magnets round out the range. It is a mainland China release, and EBI Collectibles carries it."
+        lede="Starbucks China and Pokémon made a mug with a Pikachu hidden inside, titanium Pikachu cups, tumblers with charms and Poké Ball cup sleeves with 14 Pokémon to collect. Storage bags, a magnetic Starbucks house calendar and spinning fridge magnets round out the range. It is a mainland China release, and EBI Collectibles carries it."
         cta={{
           heading: 'Get the Starbucks China Pokémon mugs',
           body: 'The mugs, tumblers, bags, calendar and magnets from Starbucks China, a range Starbucks released only in mainland China.',
@@ -191,20 +187,6 @@ function StarbucksCollabPost() {
           caption="The 405 ml mug and Poké Ball coaster. Image: Starbucks China."
         />
 
-        <h3>The light-up Pikachu mug</h3>
-        <p>
-          A yellow 400 ml mug with a raised Pikachu and a star-shaped handle. The white cloud lid carries a magnetic lightning bolt that
-          lights up.
-        </p>
-        <Photo
-          src={SB('collab-light-up-mug-v1')}
-          w={900}
-          h={1200}
-          max={440}
-          alt="Starbucks China poster for the 400 ml Pikachu mug with the light-up lightning bolt lid"
-          caption="The 400 ml light-up Pikachu mug. Image: Starbucks China."
-        />
-
         <h3>The titanium cups</h3>
         <p>
           The 740 ml straw cup has a champagne gold titanium body with Pikachu and Eevee, and it stands in a yellow base fitted with metal
@@ -222,8 +204,7 @@ function StarbucksCollabPost() {
         <p>
           Almost every tumbler comes with something extra. The 370 ml milk-bottle tumbler has five Pikachu poses in gold line and a star
           charm where the Pikachu piece turns. The 620 ml straw cup comes with a plush pouch that flips between Charmander, Squirtle and
-          Bulbasaur. The 470 ml bottle carries a matching mini bottle as a charm, the 510 ml desk tumbler has a light-up mirror charm where
-          Eevee appears, and the 300 ml Pikachu mini tumbler has a lightning-tail topper that swings side to side.
+          Bulbasaur. The 470 ml bottle carries a matching mini bottle as a charm, and the 300 ml Pikachu mini tumbler has a lightning-tail topper that swings side to side.
         </p>
         <PhotoPair
           items={[
