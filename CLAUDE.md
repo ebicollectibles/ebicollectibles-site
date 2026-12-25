@@ -135,6 +135,23 @@ a big release if it is getting close.
   rarities in those files change.
 - Do not name or link SCNTCG anywhere on the EBI Collectibles site.
 
+## Square stock changes
+
+- Never stamp a Square stock count with a time in the future. Run `date -u`
+  right before the call and use a time a few seconds before it. Never round up
+  to the next minute and never guess the time.
+- Square orders its stock history by the stamped time, not by when the change
+  arrived. A count stamped later than a sale erases that sale, and the item
+  then oversells. This oversold a Gengar lenticular card on 12/23/2026.
+- When adding newly arrived units to an item that is already in stock, use an
+  adjustment that adds the number received, not a new total count. An
+  adjustment cannot wipe out a sale that lands at the same moment.
+- After every stock change, read the count back and look at the item's stock
+  history for a sale in the minutes around the change. If there is one, check
+  the count reflects it before moving on.
+- After changing stock on several items, compare each one with the Inventory
+  tab of the accounting sheet and tell the owner about any that differ.
+
 ## Shippo
 
 - "Shippo the orders" (or "shippo" an order) means: find the labels the owner
