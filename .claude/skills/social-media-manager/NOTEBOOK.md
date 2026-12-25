@@ -97,6 +97,7 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 12/26 | Starbucks hook type: A fact/size hook (Gengar lenticular "bigger than a Pokémon card", 03:00) vs B hidden-detail hook (mug "There's a Pikachu hiding in this mug", 09:00) | IG views and skip at 48h, vs totes 68 / tumbler 17 | 12/28 review | |
 | 12/24 | Card truth: two verified Chinese Exclusives (Quaxly Gem 1 0509 at 03:00, Chandelure Gem 3 1107 at 09:00), same template and caption as the winners | IG views and skip at 48h vs the Gem 7 reprints (Typhlosion 33, Zorua 15, skip 87 to 93%) | 12/26 review | |
 | 12/22 | Repeat of the 12/21 caption test on a second pair (more data, same variable): A Typhlosion 03:00 standard "Most Typhlosion fans..." vs B Zorua 09:00 art line ("N's Zorua, snuggled up in his arms."). Both Gem Pack Vol. 7 TR (Gem 7 push) | IG views and skip at 48h | 12/24 review || 12/23 read: A Typhlosion 33 (skip 87%), B Zorua 15 (skip 93%). A beats B again, but both are far under the 100+ reveals: these cards are reprints (wrongly labelled exclusive), so the low numbers likely reflect cards people have seen. Caption verdict: keep the standard first line. |
 | 12/21 | Caption first line only, same reveal video template: A Mimikyu 03:00 "Most Mimikyu fans have never seen this card. Watch till the end for why." vs B Fuecoco 09:00 describes the art ("Fuecoco went grocery shopping and ended up in the cart.") | IG views and skip at 48h | 12/23 review || Early read 12/22: A Mimikyu 123 views (47h) vs B Fuecoco 9 (41h). Standard "Most X fans have never seen this card" caption wins big; B also had the noon slot, but Ceruledge got 104 at noon with A. Confirm with 12/22 pair. |
@@ -226,6 +227,19 @@ What it means for us (applied from 12/13):
 - Series candidate (SRS): "Ever seen this card?" (one card, curiosity, reveal).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-25 · Daily review (IG views, early). First Starbucks pivot
+  Reels: totes 68 views at ~25h (skip 71%), Pikachu bottle tumbler 17 at
+  ~19h (skip 76.5%). Totes beat the Gem 7 reprints (33, 15) and the 12/12
+  Starbucks posts (29 to 33); the "didn't sell these" angle may be why.
+  12/25 lenticular in-store pack Reel not synced yet. The 12/25 09:00 Gengar
+  size Reel was never scheduled (approval interrupted by a restart), so it
+  moved to 12/26 03:00; mug with Poké Ball coaster (hidden Pikachu) at 09:00.
+  Live Square stock from the dev session 12/24: sold out Snorlax travel
+  tumbler and new Pikachu titanium tumbler; low (1 to 2) Psyduck/Slowpoke,
+  First Partners bottle and straw tumbler, Eevee straw tumbler, titanium
+  straw cup; good: Poké Ball coaster mug 8, Pikachu bottle 8, First Partners
+  mug 7, mini tumbler 4; totes Gengar 10, Psyduck 9, Slowpoke 9, Snorlax 9.
 
 - 2026-12-23 · Daily review (IG views). Typhlosion 33 and Zorua 15 at
   ~27 to 33h with 87 to 93% skip, versus 104 to 123 for real exclusives
