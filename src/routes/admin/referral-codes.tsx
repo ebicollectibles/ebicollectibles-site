@@ -128,7 +128,8 @@ function AdminReferralCodesPage() {
 
       <h2 style={h2}>Welcome code</h2>
       <p style={{ fontSize: 13, color: '#5a6875', margin: '6px 0 0', lineHeight: 1.5 }}>
-        A code for one new customer: 5% off their subtotal, not shipping. It only works with the email you enter, on a first order, once, and it expires.
+        A code for one new customer: 5% off their subtotal, not shipping. It only works when they are signed in to an account under the email you enter
+        (guest checkout can't use it), on a first order, once, and it expires.
       </p>
       <form onSubmit={createWelcome} style={{ marginTop: 14, padding: 18, border: '1px solid #e3e6ea', borderRadius: 2, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}>
         <div>

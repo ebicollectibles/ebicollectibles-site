@@ -887,7 +887,7 @@ export async function sendWelcomeCodeEmail(data: WelcomeCodeEmailData): Promise<
 
   const percent = `${Number(data.percentOff)}%`
   const goodUntil = data.expiresAt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Los_Angeles' })
-  const how = `Enter it in the code box on the cart or checkout page. It takes ${percent} off the items in your order, not shipping, and works once, on a first order placed with this email address.`
+  const how = `Sign in or create an account with this email address, then enter the code in the code box on the cart or checkout page. It takes ${percent} off the items in your order, not shipping, and works once, on a first order.`
 
   const leadHtml = `
     ${section(

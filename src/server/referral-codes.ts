@@ -2,10 +2,11 @@ import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { and, desc, eq, inArray, isNotNull, sql } from 'drizzle-orm'
 import { getDb } from '~/lib/db/client'
-import { orders, referralCodes } from '~/lib/db/schema'
+import { orders, referralCodes, users } from '~/lib/db/schema'
 import { normalizeReferralCode } from '~/lib/order-math'
-import { codeRuleError, welcomeCodeFrom } from '~/lib/code-rules'
+import { codeRuleError, shopperEmail, welcomeCodeFrom } from '~/lib/code-rules'
 import { assertAdmin } from './admin-auth'
+import { getCurrentUserId } from './customer-auth'
 import { sendWelcomeCodeEmail } from './email'
 import { REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
 
@@ -27,7 +28,7 @@ export type ReferralLookup = { ok: true; code: string; percentOff: number; kind:
 
 const COUNTED = ['paid', 'test']
 
-export async function lookupReferralCode(rawCode: string, email?: string | null): Promise<ReferralLookup> {
+export async function lookupReferralCode(rawCode: string, email?: string | null, opts: { placing?: boolean } = {}): Promise<ReferralLookup> {
   if (!REFERRAL_CODES_ENABLED) return { ok: false, error: "Codes aren't available right now." }
   const code = normalizeReferralCode(rawCode)
   if (!code) return { ok: false, error: 'Enter a code.' }
@@ -35,6 +36,16 @@ export async function lookupReferralCode(rawCode: string, email?: string | null)
   const [row] = await db.select().from(referralCodes).where(eq(referralCodes.code, code)).limit(1)
   if (!row || !row.active) return { ok: false, error: "That code isn't valid." }
   const cleanEmail = email && email.trim() ? email.trim().toLowerCase() : null
+  // The signed-in account's email, only looked up for a code that needs one.
+  let accountEmail: string | null = null
+  if (row.requireAccount) {
+    const userId = await getCurrentUserId()
+    if (userId) {
+      const [user] = await db.select({ email: users.email }).from(users).where(eq(users.id, userId)).limit(1)
+      accountEmail = user?.email?.trim().toLowerCase() || null
+    }
+  }
+  const shopper = shopperEmail(row, { email: cleanEmail, accountEmail })
   let uses = 0
   if (row.maxUses != null) {
     const [used] = await db
@@ -44,15 +55,15 @@ export async function lookupReferralCode(rawCode: string, email?: string | null)
     uses = used?.n ?? 0
   }
   let hasPaidOrder = false
-  if (row.firstOrderOnly && cleanEmail) {
+  if (row.firstOrderOnly && shopper) {
     const [prior] = await db
       .select({ id: orders.id })
       .from(orders)
-      .where(and(sql`lower(${orders.email}) = ${cleanEmail}`, eq(orders.paymentStatus, 'paid')))
+      .where(and(sql`lower(${orders.email}) = ${shopper}`, eq(orders.paymentStatus, 'paid')))
       .limit(1)
     hasPaidOrder = !!prior
   }
-  const error = codeRuleError(row, { email: cleanEmail, uses, hasPaidOrder, now: new Date() })
+  const error = codeRuleError(row, { email: cleanEmail, accountEmail, placing: !!opts.placing, uses, hasPaidOrder, now: new Date() })
   if (error) return { ok: false, error }
   return { ok: true, code: row.code, percentOff: row.percentOff, kind: row.kind }
 }
@@ -83,6 +94,7 @@ export const adminListReferralCodes = createServerFn({ method: 'GET' }).handler(
       maxUses: referralCodes.maxUses,
       firstOrderOnly: referralCodes.firstOrderOnly,
       expiresAt: referralCodes.expiresAt,
+      requireAccount: referralCodes.requireAccount,
       uses: sql<number>`(select count(*)::int from ${orders} where ${orders.discountCode} = ${referralCodes.code} and ${orders.paymentStatus} in ('paid','test'))`,
       discountGiven: sql<number>`(select coalesce(sum(${orders.discountAmount}), 0)::float from ${orders} where ${orders.discountCode} = ${referralCodes.code} and ${orders.paymentStatus} in ('paid','test'))`,
     })
@@ -117,8 +129,9 @@ export const adminListCodeUses = createServerFn({ method: 'GET' }).handler(async
   return rows.map((r) => ({ ...r, createdAt: r.createdAt.toISOString() }))
 })
 
-// A welcome code for one person: only their email, one order, a first order,
-// and it expires. Optionally emails it to them.
+// A welcome code for one person: only their account (signed in under the
+// email it was issued to), one order, a first order, and it expires.
+// Optionally emails it to them.
 export const adminCreateWelcomeCode = createServerFn({ method: 'POST' })
   .validator(
     z.object({
@@ -170,6 +183,7 @@ export const adminCreateWelcomeCode = createServerFn({ method: 'POST' })
       maxUses: 1,
       firstOrderOnly: true,
       expiresAt,
+      requireAccount: true,
     })
 
     let emailStatus: 'sent' | 'failed' | 'skipped' | 'not_requested' = 'not_requested'

@@ -65,6 +65,19 @@ async function readTrafficSource(): Promise<TrafficSource | null> {
   }
 }
 
+// The "Email me about new products and offers" box on the create-account
+// form (routes/account/signup.tsx). Called once the new account is signed
+// in, so it subscribes the account's own verified email and nothing else.
+export const subscribeCurrentCustomer = createServerFn({ method: 'POST' }).handler(async () => {
+  const { getCurrentCustomer } = await import('./customer-auth')
+  const customer = await getCurrentCustomer()
+  if (!customer) return { ok: false }
+  const { getDb } = await import('~/lib/db/client')
+  const firstName = customer.name?.trim().split(/\s+/)[0] || null
+  await upsertSubscriber(getDb(), customer.email.trim().toLowerCase(), 'signup', firstName, await readTrafficSource())
+  return { ok: true }
+})
+
 export const subscribeToNewsletter = createServerFn({ method: 'POST' })
   // `source` says which form the signup came from. Only the home page and
   // blog post forms ("blog-<name>") are accepted, so the field can't be

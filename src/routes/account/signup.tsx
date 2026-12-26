@@ -3,6 +3,7 @@ import { createFileRoute, Link, useNavigate, useRouter } from '@tanstack/react-r
 import { z } from 'zod'
 import { useSignUp } from '@clerk/tanstack-react-start/legacy'
 import { syncClerkUser } from '~/server/customer-auth'
+import { finishSignup, rememberSignupSubscribe } from '~/lib/signup-followup'
 import { clerkErrorMessage } from '~/lib/clerk-error'
 import { PasswordInput } from '~/components/PasswordInput'
 import { DiscordIcon } from '~/components/DiscordIcon'
@@ -91,6 +92,7 @@ function SignupPage() {
   const [name, setName] = React.useState('')
   const [email, setEmail] = React.useState(search.email ?? '')
   const [password, setPassword] = React.useState('')
+  const [subscribe, setSubscribe] = React.useState(true)
   const [error, setError] = React.useState<string | null>(null)
   const [submitting, setSubmitting] = React.useState(false)
   const [googleBusy, setGoogleBusy] = React.useState(false)
@@ -118,12 +120,14 @@ function SignupPage() {
     setError(null)
     setSubmitting(true)
     try {
+      rememberSignupSubscribe(subscribe)
       const result = await signUp.create({ emailAddress: email, password, firstName: name || undefined })
       if (result.status === 'complete') {
         await setActive({ session: result.createdSessionId })
         await syncClerkUser()
+        const next = await finishSignup()
         await router.invalidate()
-        navigate({ to: '/account/orders' })
+        navigate({ to: next })
         return
       }
       // Almost always 'missing_requirements' here — Clerk wants the email
@@ -238,6 +242,10 @@ function SignupPage() {
           style={field}
         />
         <p style={{ fontSize: 11, color: '#5a6875', marginTop: 6 }}>At least 8 characters.</p>
+        <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 12.5, color: '#131b28', marginTop: 12, lineHeight: 1.4 }}>
+          <input type="checkbox" checked={subscribe} onChange={(e) => setSubscribe(e.target.checked)} style={{ marginTop: 2 }} />
+          <span>Email me about new products and offers. Unsubscribe any time.</span>
+        </label>
         {error && <p style={{ fontSize: 12.5, color: '#a85b2c', marginTop: 8 }}>{error}</p>}
         <button type="submit" disabled={submitting || !isLoaded} style={{ ...submitBtn, marginTop: 16, opacity: submitting ? 0.6 : 1 }}>
           {submitting ? 'Creating account…' : 'Create account'}

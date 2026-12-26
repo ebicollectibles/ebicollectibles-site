@@ -218,7 +218,7 @@ export const placeOrder = createServerFn({ method: 'POST' })
 
     let referral: { code: string; percentOff: number; kind: string } | null = null
     if (REFERRAL_CODES_ENABLED && data.referralCode && data.referralCode.trim()) {
-      const lookup = await lookupReferralCode(data.referralCode, data.contact.email)
+      const lookup = await lookupReferralCode(data.referralCode, data.contact.email, { placing: true })
       if (!lookup.ok) throw new Error(`${lookup.error} Remove the code or try another, then place your order again.`)
       referral = { code: lookup.code, percentOff: lookup.percentOff, kind: lookup.kind }
     }

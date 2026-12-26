@@ -883,6 +883,9 @@ export const referralCodes = pgTable('referral_codes', {
   // Only for an email with no earlier paid order.
   firstOrderOnly: boolean('first_order_only').notNull().default(false),
   expiresAt: timestamp('expires_at', { withTimezone: true }),
+  // Only for a shopper signed in to an account (under restrictedEmail when
+  // that is set). Guest checkout can't use the code.
+  requireAccount: boolean('require_account').notNull().default(false),
 }, (table) => [uniqueIndex('referral_codes_code_idx').on(table.code)])
 
 // Branded /links/{slug} redirects for posting clean, trackable links outside
