@@ -22,6 +22,7 @@ import { lookupReferralCode } from './referral-codes'
 import { ENVELOPE_TO_BOX_SHIPPING_TOP_UP, FLAT_SHIPPING_RATE, addOnShippingFor, flatShippingRateFor } from '~/lib/products'
 import { US_STATE_CODES } from '~/lib/us-states'
 import { BLOCK_HI_AK_CHECKOUT, REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
+import { clearProductsCache } from './products'
 import { chargeSquarePayment, createSquareOrder, getSquareCatalogPrices, getSquareInventoryCounts, recordSquareInventorySale } from './square'
 import { sendOrderConfirmationEmail } from './email'
 import { getCurrentUserId } from './customer-auth'
@@ -413,6 +414,9 @@ export const placeOrder = createServerFn({ method: 'POST' })
           .set({ stock: sql`${productsTable.stock} - ${line.qty}`, updatedAt: new Date() })
           .where(sql`${productsTable.id} = ${line.productId} AND ${productsTable.stock} >= ${line.qty}`)
           .returning()
+        // Stock kept on the site (no Square link) just changed, and the
+        // cached catalog would keep showing the old number.
+        if (updated) await clearProductsCache()
 
         if (!updated) {
           throw new Error(`Not enough stock for "${product.name}" — refresh your cart and try again.`)

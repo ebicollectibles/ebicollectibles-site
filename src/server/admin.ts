@@ -37,6 +37,7 @@ import { PRODUCT_CATEGORIES, SUBCATEGORIES_BY_CATEGORY, ALL_SUBCATEGORIES, isVal
 import { buildShipmentsByOrder, computeFulfillmentStatus, groupBy, remainingQtyByItem } from '~/lib/shipments'
 import { computeRefundable, customerRefundReason, isCancellationRefund, isShippingRefund, REFUND_REASON_MAX_LENGTH, refundReasonKey, validatePartialRefund } from '~/lib/refunds'
 import { assertAdmin } from './admin-auth'
+import { clearProductsCache } from './products'
 import { buildAffiliateDashboard } from './affiliate-dashboard'
 import { adjustCommission, completedRefundTotals } from './affiliate-refunds'
 import {
@@ -182,6 +183,7 @@ export const adminSetProductRanks = createServerFn({ method: 'POST' })
         .set({ [data.field]: i + 1, updatedAt: new Date() })
         .where(eq(productsTable.id, data.orderedIds[i]))
     }
+    await clearProductsCache()
     return { ok: true }
   })
 
@@ -278,6 +280,7 @@ export const adminBulkAssignVariants = createServerFn({ method: 'POST' })
         results.push({ id: row.id, ok: false, error: err?.message ?? 'Unknown error' })
       }
     }
+    await clearProductsCache()
     return { results }
   })
 
@@ -310,6 +313,7 @@ export const adminCreateProduct = createServerFn({ method: 'POST' })
       }
       throw err
     }
+    await clearProductsCache()
     // A brand-new product can launch already in stock and opted in — same
     // claim-based gating as a restock (see claimDropnotifyAlert in
     // discord-webhook.ts), just against a row that was only just inserted.
@@ -346,6 +350,7 @@ export const adminUpdateProduct = createServerFn({ method: 'POST' })
       }
       throw err
     }
+    await clearProductsCache()
 
     if (before) {
       const edits = TRACKED_EDIT_FIELDS.filter((field) => before[field] !== rest[field]).map((field) => ({
@@ -389,6 +394,7 @@ export const adminDeleteProduct = createServerFn({ method: 'POST' })
     await assertAdmin()
     const db = getDb()
     await db.delete(productsTable).where(eq(productsTable.id, data.id))
+    await clearProductsCache()
     return { ok: true }
   })
 
