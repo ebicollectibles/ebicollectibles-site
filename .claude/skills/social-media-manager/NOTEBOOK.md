@@ -97,6 +97,7 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 12/27 | Tote focus: one design (Gengar tote, 03:00) vs the all-four totes Reel (70 views on 12/24), same "gave away" angle | IG views and skip at 48h | 12/29 review | |
 | 12/26 | Starbucks hook type: A fact/size hook (Gengar lenticular "bigger than a Pokémon card", 03:00) vs B hidden-detail hook (mug "There's a Pikachu hiding in this mug", 09:00) | IG views and skip at 48h, vs totes 68 / tumbler 17 | 12/28 review | |
 | 12/24 | Card truth: two verified Chinese Exclusives (Quaxly Gem 1 0509 at 03:00, Chandelure Gem 3 1107 at 09:00), same template and caption as the winners | IG views and skip at 48h vs the Gem 7 reprints (Typhlosion 33, Zorua 15, skip 87 to 93%) | 12/26 review | |
 | 12/22 | Repeat of the 12/21 caption test on a second pair (more data, same variable): A Typhlosion 03:00 standard "Most Typhlosion fans..." vs B Zorua 09:00 art line ("N's Zorua, snuggled up in his arms."). Both Gem Pack Vol. 7 TR (Gem 7 push) | IG views and skip at 48h | 12/24 review || 12/23 read: A Typhlosion 33 (skip 87%), B Zorua 15 (skip 93%). A beats B again, but both are far under the 100+ reveals: these cards are reprints (wrongly labelled exclusive), so the low numbers likely reflect cards people have seen. Caption verdict: keep the standard first line. |
@@ -227,6 +228,16 @@ What it means for us (applied from 12/13):
 - Series candidate (SRS): "Ever seen this card?" (one card, curiosity, reveal).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-26 · Daily review (IG views). Totes settled at 70 (skip 73%),
+  the best Starbucks Reel so far. Lenticular in-store pack 27 at ~33h (skip
+  80%), Pikachu bottle tumbler 20 (skip 80%). The free-gift story (totes
+  "didn't sell these") beats product spec Reels. 12/26 Gengar size and mug
+  not synced yet. Stock now checked straight from Square (inventory
+  batchGetcounts, read only, variation ids from products.square_variation_id):
+  Gengar tote 10, First Partners mug 7, Poké Ball mug 8, mini tumbler 4,
+  in-store packs 46. Scheduled 12/27: Gengar tote ("gave this Gengar bag
+  away") 03:00 and First Partners mug with magnets 09:00.
 
 - 2026-12-25 · Daily review (IG views, early). First Starbucks pivot
   Reels: totes 68 views at ~25h (skip 71%), Pikachu bottle tumbler 17 at
