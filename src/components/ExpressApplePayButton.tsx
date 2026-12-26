@@ -117,7 +117,7 @@ export function ExpressApplePayButton({
         // Referral code (cart-context): off the subtotal only, tax on what's
         // left, same as computeOrderTotals in placeOrder.
         const discount = cart.referralDiscount
-        const discountItems = discount > 0 ? [{ label: `Referral code ${cart.referral?.code ?? ''}`.trim(), amount: (-discount).toFixed(2) }] : []
+        const discountItems = discount > 0 ? [{ label: `Code ${cart.referral?.code ?? ''}`.trim(), amount: (-discount).toFixed(2) }] : []
         const initialTotal = Math.round((cart.subtotal - discount + effectiveShippingCost) * 100) / 100
         const initialCreditApplied = Math.min(creditBalance, initialTotal)
         const initialAmountDue = Math.max(0, Math.round((initialTotal - initialCreditApplied) * 100) / 100)

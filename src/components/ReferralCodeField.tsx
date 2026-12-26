@@ -4,7 +4,8 @@ import { formatMoney } from '~/lib/products'
 import { checkReferralCode } from '~/server/referral-codes'
 import { REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
 
-// "Have a referral code?" box on the cart and checkout pages. Applying a code
+// "Have a code?" box on the cart and checkout pages, for referral and
+// welcome codes. Applying a code
 // stores it on the cart (cart-context), so it carries from the cart page to
 // checkout and into both Apple Pay buttons. The server checks it again when
 // the order is placed.
@@ -89,7 +90,7 @@ function ReferralCodeFieldInner({ email }: { email?: string }) {
         onClick={() => setOpen(true)}
         style={{ background: 'none', border: 'none', padding: 0, marginTop: 10, fontSize: 12.5, color: '#131b28', textDecoration: 'underline', cursor: 'pointer' }}
       >
-        Have a referral code?
+        Have a code?
       </button>
     )
   }
@@ -100,8 +101,8 @@ function ReferralCodeFieldInner({ email }: { email?: string }) {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Referral code"
-          aria-label="Referral code"
+          placeholder="Code"
+          aria-label="Discount code"
           autoCapitalize="characters"
           autoComplete="off"
           style={{ flex: 1, minWidth: 0, padding: '9px 10px', border: '1px solid #c9ced4', borderRadius: 2, fontSize: 13, textTransform: 'uppercase' }}

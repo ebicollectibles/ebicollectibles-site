@@ -216,11 +216,11 @@ export const placeOrder = createServerFn({ method: 'POST' })
     const checkoutMode: 'guest' | 'account' = sessionUserId ? 'account' : 'guest'
     const db = getDb()
 
-    let referral: { code: string; percentOff: number } | null = null
+    let referral: { code: string; percentOff: number; kind: string } | null = null
     if (REFERRAL_CODES_ENABLED && data.referralCode && data.referralCode.trim()) {
       const lookup = await lookupReferralCode(data.referralCode, data.contact.email)
       if (!lookup.ok) throw new Error(`${lookup.error} Remove the code or try another, then place your order again.`)
-      referral = { code: lookup.code, percentOff: lookup.percentOff }
+      referral = { code: lookup.code, percentOff: lookup.percentOff, kind: lookup.kind }
     }
 
     const affiliateAttribution = await resolveAffiliateAttribution(getCookie(AFFILIATE_REF_COOKIE), data.contact.email)
@@ -535,7 +535,7 @@ export const placeOrder = createServerFn({ method: 'POST' })
         shippingCost,
         tax,
         creditApplied,
-        discount: discountAmount > 0 && referral ? { name: `Referral code ${referral.code}`, amount: discountAmount } : undefined,
+        discount: discountAmount > 0 && referral ? { name: `${referral.kind === 'welcome' ? 'Welcome' : 'Referral'} code ${referral.code}`, amount: discountAmount } : undefined,
         recipient: {
           name: `${data.contact.firstName} ${data.contact.lastName}`,
           phone: data.contact.phone || null,

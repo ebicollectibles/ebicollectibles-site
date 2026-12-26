@@ -575,6 +575,13 @@
       "when": 1797216706036,
       "tag": "0081_referral_codes",
       "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1798314375386,
+      "tag": "0082_discount_code_limits",
+      "breakpoints": true
     }
   ]
 }

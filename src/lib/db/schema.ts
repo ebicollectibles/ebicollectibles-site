@@ -872,6 +872,17 @@ export const referralCodes = pgTable('referral_codes', {
   active: boolean('active').notNull().default(true),
   note: text('note'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  // 'referral' (shared by a customer with friends) or 'welcome' (issued to
+  // one person). The limits below are only set on welcome codes; null or
+  // false means no limit. They are checked in lib/code-rules.ts.
+  kind: text('kind').notNull().default('referral'),
+  // Only this email may use the code.
+  restrictedEmail: text('restricted_email'),
+  // How many paid orders may use the code in total.
+  maxUses: integer('max_uses'),
+  // Only for an email with no earlier paid order.
+  firstOrderOnly: boolean('first_order_only').notNull().default(false),
+  expiresAt: timestamp('expires_at', { withTimezone: true }),
 }, (table) => [uniqueIndex('referral_codes_code_idx').on(table.code)])
 
 // Branded /links/{slug} redirects for posting clean, trackable links outside

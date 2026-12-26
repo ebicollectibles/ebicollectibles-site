@@ -1088,7 +1088,7 @@ function CheckoutPage() {
                               amount={amountDue}
                               lineItems={[
                                 { label: 'Subtotal', amount: cart.subtotal },
-                                ...(referralDiscount > 0 ? [{ label: `Referral code ${cart.referral?.code ?? ''}`.trim(), amount: -referralDiscount }] : []),
+                                ...(referralDiscount > 0 ? [{ label: `Code ${cart.referral?.code ?? ''}`.trim(), amount: -referralDiscount }] : []),
                                 { label: 'Shipping', amount: shippingCost },
                                 ...(contact.state === 'WA' ? [{ label: 'Tax', amount: tax }] : []),
                                 ...(creditApplied > 0 ? [{ label: 'Store credit', amount: -creditApplied }] : []),
@@ -1212,7 +1212,7 @@ function CheckoutPage() {
             </div>
             {referralDiscount > 0 && (
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#3f7a63' }}>Referral code {cart.referral?.code}</span>
+                <span style={{ color: '#3f7a63' }}>Code {cart.referral?.code}</span>
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace", color: '#3f7a63' }}>-{formatMoney(referralDiscount)}</span>
               </div>
             )}

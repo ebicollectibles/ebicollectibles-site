@@ -376,7 +376,7 @@ export async function sendOrderConfirmationEmail(order: OrderEmailData): Promise
       totalsHtml([
         { label: 'Subtotal', value: formatMoney(order.subtotal) },
         order.discountAmount && order.discountAmount > 0
-          ? { label: order.discountCode ? `Referral code ${escapeHtml(order.discountCode)}` : 'Referral discount', value: `-${formatMoney(order.discountAmount)}` }
+          ? { label: order.discountCode ? `Code ${escapeHtml(order.discountCode)}` : 'Discount', value: `-${formatMoney(order.discountAmount)}` }
           : null,
         { label: 'Shipping', value: formatMoney(order.shippingCost) },
         order.tax > 0 ? { label: 'Tax', value: formatMoney(order.tax) } : null,
@@ -433,7 +433,7 @@ export async function sendOrderConfirmationEmail(order: OrderEmailData): Promise
     '',
     `Subtotal: ${formatMoney(order.subtotal)}`,
     order.discountAmount && order.discountAmount > 0
-      ? `${order.discountCode ? `Referral code ${order.discountCode}` : 'Referral discount'}: -${formatMoney(order.discountAmount)}`
+      ? `${order.discountCode ? `Code ${order.discountCode}` : 'Discount'}: -${formatMoney(order.discountAmount)}`
       : null,
     `Shipping: ${formatMoney(order.shippingCost)}`,
     order.tax > 0 ? `Tax: ${formatMoney(order.tax)}` : null,
@@ -535,7 +535,7 @@ export async function sendOrderCancellationEmail(order: OrderCancellationEmailDa
       totalsHtml([
         { label: 'Subtotal', value: formatMoney(order.subtotal) },
         order.discountAmount && order.discountAmount > 0
-          ? { label: order.discountCode ? `Referral code ${escapeHtml(order.discountCode)}` : 'Referral discount', value: `-${formatMoney(order.discountAmount)}` }
+          ? { label: order.discountCode ? `Code ${escapeHtml(order.discountCode)}` : 'Discount', value: `-${formatMoney(order.discountAmount)}` }
           : null,
         { label: 'Shipping', value: formatMoney(order.shippingCost) },
         order.tax > 0 ? { label: 'Tax', value: formatMoney(order.tax) } : null,
@@ -584,7 +584,7 @@ export async function sendOrderCancellationEmail(order: OrderCancellationEmailDa
     '',
     `Subtotal: ${formatMoney(order.subtotal)}`,
     order.discountAmount && order.discountAmount > 0
-      ? `${order.discountCode ? `Referral code ${order.discountCode}` : 'Referral discount'}: -${formatMoney(order.discountAmount)}`
+      ? `${order.discountCode ? `Code ${order.discountCode}` : 'Discount'}: -${formatMoney(order.discountAmount)}`
       : null,
     `Shipping: ${formatMoney(order.shippingCost)}`,
     order.tax > 0 ? `Tax: ${formatMoney(order.tax)}` : null,
@@ -862,6 +862,75 @@ export async function sendStoreCreditEmail(data: StoreCreditEmailData): Promise<
     const json = await res.json().catch(() => null)
     const error = json?.message || `HTTP ${res.status}`
     console.error('Failed to send store credit email:', error)
+    return { status: 'failed', error }
+  }
+
+  const sentJson = await res.json().catch(() => null)
+  return { status: 'sent', resendId: sentJson?.id }
+}
+
+// A welcome code the owner issues to one person from /admin/referral-codes
+// (see adminCreateWelcomeCode in server/referral-codes.ts). Same best-effort
+// contract as the sends above.
+interface WelcomeCodeEmailData {
+  email: string
+  firstName: string | null
+  code: string
+  percentOff: number
+  expiresAt: Date
+}
+
+export async function sendWelcomeCodeEmail(data: WelcomeCodeEmailData): Promise<EmailSendResult> {
+  const apiKey = process.env.RESEND_API_KEY
+  const from = process.env.ORDER_FROM_EMAIL
+  if (!apiKey || !from) return { status: 'skipped' }
+
+  const percent = `${Number(data.percentOff)}%`
+  const goodUntil = data.expiresAt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Los_Angeles' })
+  const how = `Enter it in the code box on the cart or checkout page. It takes ${percent} off the items in your order, not shipping, and works once, on a first order placed with this email address.`
+
+  const leadHtml = `
+    ${section(
+      detailsBoxHtml([
+        { label: 'Your code', valueHtml: escapeHtml(data.code), large: true },
+        { label: 'Good until', valueHtml: escapeHtml(goodUntil) },
+      ]),
+      24,
+    )}
+    ${section(paragraph(escapeHtml(how), { size: 13.5 }), 14)}
+  `
+
+  const heading = data.firstName ? `Welcome, ${data.firstName}` : 'Welcome to EBI Collectibles'
+  const html = emailShell({
+    badgeLabel: 'Welcome code',
+    badgeColor: GREEN,
+    heading: escapeHtml(heading),
+    intro: `Here is ${percent} off your first order at EBI Collectibles.`,
+    leadHtml,
+    primaryButton: { label: 'Shop EBI Collectibles', url: SITE_URL },
+  })
+
+  const text = [heading, `Here is ${percent} off your first order at EBI Collectibles.`, '', `Your code: ${data.code}`, `Good until: ${goodUntil}`, '', how, '', `Shop: ${SITE_URL}`].join('\n')
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from,
+      to: data.email,
+      subject: `Your ${percent} welcome code from EBI Collectibles`,
+      html,
+      text,
+    }),
+  })
+
+  if (!res.ok) {
+    const json = await res.json().catch(() => null)
+    const error = json?.message || `HTTP ${res.status}`
+    console.error('Failed to send welcome code email:', error)
     return { status: 'failed', error }
   }
 

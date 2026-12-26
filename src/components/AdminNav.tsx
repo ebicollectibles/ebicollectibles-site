@@ -74,7 +74,7 @@ export function AdminNav() {
       </Link>
       {REFERRAL_CODES_ENABLED && (
         <Link to="/admin/referral-codes" style={navLinkStyle}>
-          Referral codes
+          Discount codes
         </Link>
       )}
       <Link to="/admin/notify-me" style={navLinkStyle}>

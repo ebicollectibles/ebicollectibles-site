@@ -230,7 +230,7 @@ export function OrderDetail({ order, view, banner }: { order: OrderDetailView | 
         </div>
         {order.discountAmount != null && order.discountAmount > 0 && (
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#3f7a63' }}>
-            <span>Referral code{order.discountCode ? ` ${order.discountCode}` : ''}</span>
+            <span>Discount code{order.discountCode ? ` ${order.discountCode}` : ''}</span>
             <span>-{formatMoney(order.discountAmount)}</span>
           </div>
         )}
