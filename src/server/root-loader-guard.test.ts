@@ -19,7 +19,7 @@ const ALLOWED = [
 ]
 
 describe('root loader', () => {
-  const source = readFileSync(new URL('./__root.tsx', import.meta.url), 'utf8')
+  const source = readFileSync(new URL('../routes/__root.tsx', import.meta.url), 'utf8')
   const start = source.indexOf('loader: async () => {')
   const end = source.indexOf('\n  },', start)
   const loader = source.slice(start, end)
@@ -35,7 +35,7 @@ describe('root loader', () => {
   })
 
   it('keeps the catalog behind the cache', () => {
-    const products = readFileSync(new URL('../server/products.ts', import.meta.url), 'utf8')
+    const products = readFileSync(new URL('./products.ts', import.meta.url), 'utf8')
     const getProducts = products.slice(products.indexOf('export const getProducts'), products.indexOf('export const getProduct ='))
     expect(getProducts).toContain('loadPublishedProducts()')
     expect(getProducts).not.toContain('getDb(')

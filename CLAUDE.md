@@ -66,6 +66,35 @@ Worker requests (Cloudflare GraphQL, `workersInvocationsAdaptive`) and tell
 them if any day has passed 50,000, and recommend Workers Paid ($5/month) before
 a big release if it is getting close.
 
+## Database usage (Neon)
+
+On 12/26/2026 the store nearly went down: every page view read the whole
+products table (about 200 KB) from the database, which used 24.7 GB of the
+25 GB monthly data transfer on the free plan. The owner moved to the Neon
+Launch plan that day and does not want this to happen again.
+
+- Nothing that runs on every page view may read from the database for an
+  anonymous visitor. Data every page needs (the catalog, the live blog list)
+  goes through `src/server/edge-cache.ts`, which keeps a copy and only
+  downloads again when a fingerprint of the data changes.
+- `src/server/root-loader-guard.test.ts` fails when something new is called
+  from the root loader. Do not add a name to its list without checking that
+  the call makes no database read per request. Do not loosen the test.
+- Never `select()` a whole table to use a few columns or rows of it on a
+  public page. Select the columns needed, or read from the cached catalog.
+- When working with the owner, check Neon's usage along with the traffic
+  check: `get_project_consumption` (org `org-holy-silence-75593793`, project
+  `long-dust-95129733`, metric `public_network_transfer_bytes`, daily). Tell
+  them if a day passes 500 MB or the month is on course for more than 15 GB.
+  Also look in Gmail for unread "Neon Alerts" emails; the 12/23 warning sat
+  unread for three days.
+- Neon has a $30 a month spending notification (email only). Never turn on
+  suspension for it: that would take the store down when it is reached.
+- `/api/cache-status` shows the cache counters of the server that answered.
+  After a change to caching, `loads` should stay near zero while `memoHits`,
+  `edgeHits` and `revalidated` grow.
+- Edits made straight in the database appear on the site within 5 minutes.
+
 ## Blog writing
 
 - Before writing or upgrading any blog post, research the competition first:
