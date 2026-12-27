@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
-import { asc, eq } from 'drizzle-orm'
+import { asc, eq, sql } from 'drizzle-orm'
 import { getDb } from '~/lib/db/client'
 import { products as productsTable } from '~/lib/db/schema'
 import { overlaySquareData } from './square'
@@ -9,23 +9,36 @@ import type { Product } from '~/lib/products'
 
 // The published catalog as stored in the database, before live Square prices
 // and stock are laid over it. Every page load needs it (routes/__root.tsx)
-// and the whole table is about 200 KB, so it is kept for PRODUCTS_TTL_MS
-// (see edge-cache.ts) and not read from the database on each request.
-// Product edits made in admin clear it (clearProductsCache); an edit made
-// straight in the database, or seen from another Cloudflare location, shows
-// up within the TTL. Prices and stock are not affected: they come from
+// and the whole table is about 200 KB, so it is kept (see edge-cache.ts) and
+// not read from the database on each request. Every PRODUCTS_CHECK_MS the
+// kept copy is checked against a fingerprint of the table, and downloaded
+// again only if a product changed. Product edits made in admin clear it
+// straight away (clearProductsCache); an edit made straight in the
+// database, or seen from another Cloudflare location, shows up within
+// PRODUCTS_CHECK_MS. Prices and stock are not affected: they come from
 // Square through overlaySquareData, which has its own short cache.
-const PRODUCTS_TTL_MS = 10 * 60 * 1000
-const PRODUCTS_CACHE_KEY = 'products-published-v1'
+const PRODUCTS_CHECK_MS = 5 * 60 * 1000
+const PRODUCTS_CACHE_KEY = 'products-published-v2'
 
 export function loadPublishedProducts(): Promise<Product[]> {
-  return cached(PRODUCTS_CACHE_KEY, PRODUCTS_TTL_MS, async () => {
-    const rows = await getDb()
-      .select()
-      .from(productsTable)
-      .where(eq(productsTable.published, true))
-      .orderBy(asc(productsTable.createdAt))
-    return rows.map(toProduct)
+  return cached(PRODUCTS_CACHE_KEY, {
+    checkEveryMs: PRODUCTS_CHECK_MS,
+    // One short hash over every published row: any edit to any column changes it.
+    version: async () => {
+      const [row] = await getDb()
+        .select({ v: sql<string>`md5(coalesce(string_agg(md5(${productsTable}::text), '' order by ${productsTable.id}), ''))` })
+        .from(productsTable)
+        .where(eq(productsTable.published, true))
+      return row?.v ?? ''
+    },
+    load: async () => {
+      const rows = await getDb()
+        .select()
+        .from(productsTable)
+        .where(eq(productsTable.published, true))
+        .orderBy(asc(productsTable.createdAt))
+      return rows.map(toProduct)
+    },
   })
 }
 

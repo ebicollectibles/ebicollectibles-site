@@ -130,6 +130,12 @@ const entry: ServerEntry = {
     }
     // Enumerates live published products from the DB — a static public/
     // file would go stale the moment a product is added or unpublished.
+    // How the catalog cache is doing in the isolate that answered: counts
+    // only, nothing private. See server/edge-cache.ts.
+    if (request.method === 'GET' && url.pathname === '/api/cache-status') {
+      const { cacheStats } = await import('~/server/edge-cache')
+      return new Response(JSON.stringify(cacheStats()), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
+    }
     if (request.method === 'GET' && url.pathname === '/sitemap.xml') {
       return handleSitemapRequest()
     }

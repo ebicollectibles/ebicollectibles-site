@@ -9,26 +9,36 @@ import { assertAdmin, isAdminAuthenticated } from './admin-auth'
 export type BlogLiveMap = Record<string, string> // slug -> liveAt (ISO)
 
 // The home page, the blog and every set and product page ask for this, so it
-// is kept for a few minutes (see edge-cache.ts) and not read from the
-// database on each request. Putting a post live or back to draft in admin
-// clears it; a change made straight in the database shows up within the TTL.
-const LIVE_MAP_TTL_MS = 10 * 60 * 1000
-const LIVE_MAP_CACHE_KEY = 'blog-live-map-v1'
+// is kept (see edge-cache.ts) and not read from the database on each
+// request. Putting a post live or back to draft in admin clears it; a change
+// made straight in the database shows up within LIVE_MAP_CHECK_MS.
+const LIVE_MAP_CHECK_MS = 5 * 60 * 1000
+const LIVE_MAP_CACHE_KEY = 'blog-live-map-v2'
 
 export async function readLiveMap(): Promise<BlogLiveMap> {
   try {
     const { cached } = await import('./edge-cache')
-    return await cached(LIVE_MAP_CACHE_KEY, LIVE_MAP_TTL_MS, async () => {
-      const { getDb } = await import('~/lib/db/client')
-      const { blogPostStatus } = await import('~/lib/db/schema')
-      const { eq } = await import('drizzle-orm')
-      const rows = await getDb()
-        .select({ slug: blogPostStatus.slug, liveAt: blogPostStatus.liveAt })
-        .from(blogPostStatus)
-        .where(eq(blogPostStatus.live, true))
-      const map: BlogLiveMap = {}
-      for (const r of rows) map[r.slug] = (r.liveAt ?? new Date()).toISOString()
-      return map
+    const { getDb } = await import('~/lib/db/client')
+    const { blogPostStatus } = await import('~/lib/db/schema')
+    const { eq, sql } = await import('drizzle-orm')
+    return await cached(LIVE_MAP_CACHE_KEY, {
+      checkEveryMs: LIVE_MAP_CHECK_MS,
+      version: async () => {
+        const [row] = await getDb()
+          .select({ v: sql<string>`md5(coalesce(string_agg(${blogPostStatus.slug} || '@' || coalesce(${blogPostStatus.liveAt}::text, ''), ',' order by ${blogPostStatus.slug}), ''))` })
+          .from(blogPostStatus)
+          .where(eq(blogPostStatus.live, true))
+        return row?.v ?? ''
+      },
+      load: async () => {
+        const rows = await getDb()
+          .select({ slug: blogPostStatus.slug, liveAt: blogPostStatus.liveAt })
+          .from(blogPostStatus)
+          .where(eq(blogPostStatus.live, true))
+        const map: BlogLiveMap = {}
+        for (const r of rows) map[r.slug] = (r.liveAt ?? new Date()).toISOString()
+        return map
+      },
     })
   } catch (err) {
     console.error('[blog-status] could not read blog_post_status', err)
