@@ -88,7 +88,7 @@ Launch plan that day and does not want this to happen again.
   them if a day passes 500 MB or the month is on course for more than 15 GB.
   Also look in Gmail for unread "Neon Alerts" emails; the 12/23 warning sat
   unread for three days.
-- Neon has a $30 a month spending notification (email only). Never turn on
+- Neon has a $20 a month spending notification (email only). Never turn on
   suspension for it: that would take the store down when it is reached.
 - `/api/cache-status` shows the cache counters of the server that answered.
   After a change to caching, `loads` should stay near zero while `memoHits`,
