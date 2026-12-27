@@ -26,9 +26,9 @@ const memo = new Map<string, Entry<unknown>>()
 const KEEP_SECONDS = 24 * 60 * 60
 
 // Counts since this isolate started, for /api/cache-status.
-const stats = { isolate: Math.random().toString(36).slice(2, 8), startedAt: Date.now(), memoHits: 0, edgeHits: 0, revalidated: 0, loads: 0, staleServed: 0, edgeErrors: 0 }
+const stats = { isolate: Math.random().toString(36).slice(2, 8), memoHits: 0, edgeHits: 0, revalidated: 0, loads: 0, staleServed: 0, edgeErrors: 0 }
 export function cacheStats() {
-  return { ...stats, ageSeconds: Math.round((Date.now() - stats.startedAt) / 1000), hasEdgeCache: !!edge(), keys: [...memo.keys()] }
+  return { ...stats, hasEdgeCache: !!edge(), keys: [...memo.keys()] }
 }
 
 const edge = () => (globalThis as { caches?: { default?: Cache } }).caches?.default
