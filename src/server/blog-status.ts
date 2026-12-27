@@ -8,18 +8,28 @@ import { assertAdmin, isAdminAuthenticated } from './admin-auth'
 
 export type BlogLiveMap = Record<string, string> // slug -> liveAt (ISO)
 
+// The home page, the blog and every set and product page ask for this, so it
+// is kept for a few minutes (see edge-cache.ts) and not read from the
+// database on each request. Putting a post live or back to draft in admin
+// clears it; a change made straight in the database shows up within the TTL.
+const LIVE_MAP_TTL_MS = 10 * 60 * 1000
+const LIVE_MAP_CACHE_KEY = 'blog-live-map-v1'
+
 export async function readLiveMap(): Promise<BlogLiveMap> {
   try {
-    const { getDb } = await import('~/lib/db/client')
-    const { blogPostStatus } = await import('~/lib/db/schema')
-    const { eq } = await import('drizzle-orm')
-    const rows = await getDb()
-      .select({ slug: blogPostStatus.slug, liveAt: blogPostStatus.liveAt })
-      .from(blogPostStatus)
-      .where(eq(blogPostStatus.live, true))
-    const map: BlogLiveMap = {}
-    for (const r of rows) map[r.slug] = (r.liveAt ?? new Date()).toISOString()
-    return map
+    const { cached } = await import('./edge-cache')
+    return await cached(LIVE_MAP_CACHE_KEY, LIVE_MAP_TTL_MS, async () => {
+      const { getDb } = await import('~/lib/db/client')
+      const { blogPostStatus } = await import('~/lib/db/schema')
+      const { eq } = await import('drizzle-orm')
+      const rows = await getDb()
+        .select({ slug: blogPostStatus.slug, liveAt: blogPostStatus.liveAt })
+        .from(blogPostStatus)
+        .where(eq(blogPostStatus.live, true))
+      const map: BlogLiveMap = {}
+      for (const r of rows) map[r.slug] = (r.liveAt ?? new Date()).toISOString()
+      return map
+    })
   } catch (err) {
     console.error('[blog-status] could not read blog_post_status', err)
     return {}
@@ -51,28 +61,25 @@ async function readShopProducts(slug: string): Promise<BlogShopProduct[]> {
     const { blogShopProductIds } = await import('~/data/blog-shop')
     const ids = blogShopProductIds(slug)
     if (ids.length === 0) return []
-    const { getDb } = await import('~/lib/db/client')
-    const { products } = await import('~/lib/db/schema')
-    const { inArray } = await import('drizzle-orm')
+    // From the cached catalog (published products only), not a database read.
+    const { loadPublishedProducts } = await import('./products')
     const { overlaySquareData } = await import('./square')
-    const rows = await getDb().select().from(products).where(inArray(products.id, ids))
+    const rows = (await loadPublishedProducts()).filter((p) => ids.includes(p.id))
     const live = await overlaySquareData(
-      rows
-        .filter((r) => r.published)
-        .map((r) => ({
-          id: r.id,
-          name: r.name,
-          price: r.price,
-          stock: r.stock,
-          squareVariationId: r.squareVariationId,
-          preorder: r.preorder,
-          comingSoon: r.comingSoon,
-          hidePrice: r.hidePrice,
-          img: r.img,
-          imgAlt: r.imgAlt,
-          variantLabel: r.variantLabel,
-          restockNote: r.restockNote,
-        })),
+      rows.map((r) => ({
+        id: r.id,
+        name: r.name,
+        price: r.price,
+        stock: r.stock,
+        squareVariationId: r.squareVariationId ?? null,
+        preorder: !!r.preorder,
+        comingSoon: !!r.comingSoon,
+        hidePrice: !!r.hidePrice,
+        img: r.img ?? null,
+        imgAlt: r.imgAlt ?? null,
+        variantLabel: r.variantLabel ?? null,
+        restockNote: r.restockNote ?? null,
+      })),
     )
     return ids
       .map((id) => live.find((p) => p.id === id))
@@ -115,6 +122,8 @@ export const adminSetBlogPostLive = createServerFn({ method: 'POST' })
         target: blogPostStatus.slug,
         set: { live: data.live, liveAt: data.live ? now : null, updatedAt: now },
       })
+    const { clearCached } = await import('./edge-cache')
+    await clearCached(LIVE_MAP_CACHE_KEY)
     return { ok: true }
   })
 
