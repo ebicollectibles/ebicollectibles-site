@@ -97,6 +97,7 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 12/28 | Size hook repeat: Pikachu lenticular "bigger than a Pokémon card" (03:00) vs Gengar version (103) | IG views and skip at 48h: does the size hook replicate? | 12/30 review | |
 | 12/27 | Tote focus: one design (Gengar tote, 03:00) vs the all-four totes Reel (70 views on 12/24), same "gave away" angle | IG views and skip at 48h | 12/29 review | |
 | 12/26 | Starbucks hook type: A fact/size hook (Gengar lenticular "bigger than a Pokémon card", 03:00) vs B hidden-detail hook (mug "There's a Pikachu hiding in this mug", 09:00) | IG views and skip at 48h, vs totes 68 / tumbler 17 | 12/28 review | |
 | 12/24 | Card truth: two verified Chinese Exclusives (Quaxly Gem 1 0509 at 03:00, Chandelure Gem 3 1107 at 09:00), same template and caption as the winners | IG views and skip at 48h vs the Gem 7 reprints (Typhlosion 33, Zorua 15, skip 87 to 93%) | 12/26 review | |
@@ -131,6 +132,33 @@ Pitched for next week (awaiting owner): "3 more myths" (sourced from the
 tournament-legal, Simplified vs Traditional and guaranteed-hits posts);
 "This or that?" choice series ("Black Bolt or White Flare?", from the set
 guides); Chinese Exclusive of the day with a question hook.
+
+## Weekly research 2026-12-27
+
+Outside (research only, never named in posts): Starbucks x Pokémon has
+separate Japan and China collections; Japan's sold out fast with long online
+queues. Little English coverage of the China lenticular cards, so the
+lenticulars are a gap we can own. No US/UK release found (do not claim one
+either way beyond the product page wording).
+Our Starbucks scoreboard (IG views): Gengar lenticular "bigger than a
+Pokémon card" 103 (skip 45%, best skip ever); totes "didn't sell these" 71;
+lenticular in-store pack 27; Pikachu bottle tumbler 20; hidden-Pikachu mug
+9. Size comparison against a familiar Pokémon card and the free-gift story
+win; spec lists and "hidden detail" hooks lose.
+
+Retired (data says no): product-spec Reels (tumbler 20); "hidden detail"
+hooks (mug 9); Gem 7 reprint reveals (33, 15).
+
+Pitched to the owner for next week (not built until approved):
+1. "Size check" series: each lenticular next to a standard Pokémon card
+   (Mimikyu, Meowth, Mew, Ditto, Eevee...), the format behind our best
+   Reel. Numbered so people come back.
+2. "You can't get this at your Starbucks": $16.99 lenticular single or
+   in-store pack, using the product page line "No other country's
+   Starbucks has them". Price shown on screen for the first time.
+3. Real footage (needs the owner, about 30 seconds): open one sealed
+   in-store pack on camera and react to the pull. Real hands beat every
+   slideshow; we edit and post it.
 
 ## Weekly research 2026-12-20
 
@@ -228,6 +256,14 @@ What it means for us (applied from 12/13):
 - Series candidate (SRS): "Ever seen this card?" (one card, curiosity, reveal).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-27 · Daily review (IG views). Gengar lenticular size comparison
+  103 at ~33h with 45% skip, the best retention we have recorded. Poké Ball
+  mug "hidden Pikachu" 9. Lesson: compare the product to something viewers
+  already know (a standard Pokémon card). Scheduled 12/28: Pikachu size
+  comparison (03:00, built with a real 63 × 88 Collect 151 Pikachu scan next
+  to the 68 × 95 lenticular at true scale) and Psyduck tote (09:00). Stock
+  confirmed in Square: in-store packs 46, Psyduck tote 9.
 
 - 2026-12-26 · Daily review (IG views). Totes settled at 70 (skip 73%),
   the best Starbucks Reel so far. Lenticular in-store pack 27 at ~33h (skip
