@@ -222,6 +222,7 @@ import { Route as BlogShinjiKandaChinesePokemonCardsRouteImport } from './routes
 import { Route as BlogSimplifiedVsTraditionalChinesePokemonCardsRouteImport } from './routes/blog/simplified-vs-traditional-chinese-pokemon-cards'
 import { Route as BlogSpindaMassOutbreakReleaseNewsRouteImport } from './routes/blog/spinda-mass-outbreak-release-news'
 import { Route as BlogStarbucksChinaPokemonCollabRouteImport } from './routes/blog/starbucks-china-pokemon-collab'
+import { Route as BlogStarbucksChinaPokemonEeveelutionNewYearRouteImport } from './routes/blog/starbucks-china-pokemon-eeveelution-new-year'
 import { Route as BlogStarbucksChinaPokemonLenticularCardsRouteImport } from './routes/blog/starbucks-china-pokemon-lenticular-cards'
 import { Route as BlogStellarCrystalCardOriginsRouteImport } from './routes/blog/stellar-crystal-card-origins'
 import { Route as BlogStellarCrystalReleaseNewsRouteImport } from './routes/blog/stellar-crystal-release-news'
@@ -1542,6 +1543,12 @@ const BlogStarbucksChinaPokemonCollabRoute =
     path: '/blog/starbucks-china-pokemon-collab',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogStarbucksChinaPokemonEeveelutionNewYearRoute =
+  BlogStarbucksChinaPokemonEeveelutionNewYearRouteImport.update({
+    id: '/blog/starbucks-china-pokemon-eeveelution-new-year',
+    path: '/blog/starbucks-china-pokemon-eeveelution-new-year',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogStarbucksChinaPokemonLenticularCardsRoute =
   BlogStarbucksChinaPokemonLenticularCardsRouteImport.update({
     id: '/blog/starbucks-china-pokemon-lenticular-cards',
@@ -2353,6 +2360,7 @@ export interface FileRoutesByFullPath {
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collab': typeof BlogStarbucksChinaPokemonCollabRoute
+  '/blog/starbucks-china-pokemon-eeveelution-new-year': typeof BlogStarbucksChinaPokemonEeveelutionNewYearRoute
   '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -2673,6 +2681,7 @@ export interface FileRoutesByTo {
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collab': typeof BlogStarbucksChinaPokemonCollabRoute
+  '/blog/starbucks-china-pokemon-eeveelution-new-year': typeof BlogStarbucksChinaPokemonEeveelutionNewYearRoute
   '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -2994,6 +3003,7 @@ export interface FileRoutesById {
   '/blog/simplified-vs-traditional-chinese-pokemon-cards': typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   '/blog/spinda-mass-outbreak-release-news': typeof BlogSpindaMassOutbreakReleaseNewsRoute
   '/blog/starbucks-china-pokemon-collab': typeof BlogStarbucksChinaPokemonCollabRoute
+  '/blog/starbucks-china-pokemon-eeveelution-new-year': typeof BlogStarbucksChinaPokemonEeveelutionNewYearRoute
   '/blog/starbucks-china-pokemon-lenticular-cards': typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   '/blog/stellar-crystal-card-origins': typeof BlogStellarCrystalCardOriginsRoute
   '/blog/stellar-crystal-release-news': typeof BlogStellarCrystalReleaseNewsRoute
@@ -3316,6 +3326,7 @@ export interface FileRouteTypes {
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collab'
+    | '/blog/starbucks-china-pokemon-eeveelution-new-year'
     | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -3636,6 +3647,7 @@ export interface FileRouteTypes {
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collab'
+    | '/blog/starbucks-china-pokemon-eeveelution-new-year'
     | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -3956,6 +3968,7 @@ export interface FileRouteTypes {
     | '/blog/simplified-vs-traditional-chinese-pokemon-cards'
     | '/blog/spinda-mass-outbreak-release-news'
     | '/blog/starbucks-china-pokemon-collab'
+    | '/blog/starbucks-china-pokemon-eeveelution-new-year'
     | '/blog/starbucks-china-pokemon-lenticular-cards'
     | '/blog/stellar-crystal-card-origins'
     | '/blog/stellar-crystal-release-news'
@@ -4277,6 +4290,7 @@ export interface RootRouteChildren {
   BlogSimplifiedVsTraditionalChinesePokemonCardsRoute: typeof BlogSimplifiedVsTraditionalChinesePokemonCardsRoute
   BlogSpindaMassOutbreakReleaseNewsRoute: typeof BlogSpindaMassOutbreakReleaseNewsRoute
   BlogStarbucksChinaPokemonCollabRoute: typeof BlogStarbucksChinaPokemonCollabRoute
+  BlogStarbucksChinaPokemonEeveelutionNewYearRoute: typeof BlogStarbucksChinaPokemonEeveelutionNewYearRoute
   BlogStarbucksChinaPokemonLenticularCardsRoute: typeof BlogStarbucksChinaPokemonLenticularCardsRoute
   BlogStellarCrystalCardOriginsRoute: typeof BlogStellarCrystalCardOriginsRoute
   BlogStellarCrystalReleaseNewsRoute: typeof BlogStellarCrystalReleaseNewsRoute
@@ -5880,6 +5894,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogStarbucksChinaPokemonCollabRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/starbucks-china-pokemon-eeveelution-new-year': {
+      id: '/blog/starbucks-china-pokemon-eeveelution-new-year'
+      path: '/blog/starbucks-china-pokemon-eeveelution-new-year'
+      fullPath: '/blog/starbucks-china-pokemon-eeveelution-new-year'
+      preLoaderRoute: typeof BlogStarbucksChinaPokemonEeveelutionNewYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/starbucks-china-pokemon-lenticular-cards': {
       id: '/blog/starbucks-china-pokemon-lenticular-cards'
       path: '/blog/starbucks-china-pokemon-lenticular-cards'
@@ -6900,6 +6921,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSpindaMassOutbreakReleaseNewsRoute:
     BlogSpindaMassOutbreakReleaseNewsRoute,
   BlogStarbucksChinaPokemonCollabRoute: BlogStarbucksChinaPokemonCollabRoute,
+  BlogStarbucksChinaPokemonEeveelutionNewYearRoute:
+    BlogStarbucksChinaPokemonEeveelutionNewYearRoute,
   BlogStarbucksChinaPokemonLenticularCardsRoute:
     BlogStarbucksChinaPokemonLenticularCardsRoute,
   BlogStellarCrystalCardOriginsRoute: BlogStellarCrystalCardOriginsRoute,
