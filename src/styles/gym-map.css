@@ -32,14 +32,14 @@
   .gym-marker:focus { outline: none; }
   .gym-marker:focus-visible .gym-dot { stroke: #fff; stroke-width: 3px; }
   .gym-pulse { animation: gym-pulse 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-  /* Ambient motion, in the spirit of a mission-control map: slow, quiet and continuous. */
-  .gym-ping { opacity: 0; animation: gym-ping 4.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-  .gym-sweep { animation: gym-sweep 11s linear infinite; transform-origin: 0 0; }
-  .gym-scanline { animation: gym-scan 9s linear infinite; }
-  .gym-trace { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gym-trace 3.4s ease-in-out forwards; }
-  .gym-reticle { animation: gym-reticle 3.4s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+  /* Ambient motion, passive like a game's deploy screen: slow, faint and easy to ignore. */
+  .gym-ping { opacity: 0; animation: gym-ping 8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .gym-glow { animation: gym-glow 9s ease-in-out infinite; }
+  .gym-scanline { animation: gym-scan 26s linear infinite; }
+  .gym-trace { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gym-trace 6.6s ease-in-out forwards; }
+  .gym-reticle { animation: gym-reticle 6.6s ease-out forwards; transform-box: fill-box; transform-origin: center; }
   .gym-feed { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
-  .gym-feed i { width: 7px; height: 7px; border-radius: 50%; background: #5fd08f; box-shadow: 0 0 0 0 rgb(95 208 143 / .6); animation: gym-live 2.4s ease-out infinite; flex: none; }
+  .gym-feed i { width: 7px; height: 7px; border-radius: 50%; background: #5fd08f; box-shadow: 0 0 0 0 rgb(95 208 143 / .6); animation: gym-live 4s ease-out infinite; flex: none; }
   .gym-ticker { color: var(--hero-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: gym-ticker .5s ease-out; }
 
   .gym-timeline {
@@ -130,17 +130,17 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .gym-pulse { animation: none; opacity: .6; }
-    .gym-ping, .gym-sweep, .gym-scanline, .gym-trace, .gym-reticle, .gym-feed i, .gym-ticker { animation: none; }
-    .gym-sweep, .gym-scanline { display: none; }
+    .gym-ping, .gym-glow, .gym-scanline, .gym-trace, .gym-reticle, .gym-feed i, .gym-ticker { animation: none; }
+    .gym-scanline { display: none; }
   }
 }
 
 /* Keyframes cannot be nested inside a style rule, so this one sits at the top level. */
 @keyframes gym-pulse { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.3); } }
-@keyframes gym-ping { 0% { opacity: .55; transform: scale(.4); } 70%, 100% { opacity: 0; transform: scale(1.15); } }
-@keyframes gym-sweep { to { transform: rotate(360deg); } }
+@keyframes gym-ping { 0% { opacity: .3; transform: scale(.45); } 45%, 100% { opacity: 0; transform: scale(1.1); } }
+@keyframes gym-glow { 0%, 100% { stroke-opacity: .25; } 50% { stroke-opacity: .5; } }
 @keyframes gym-scan { 0% { transform: translateY(0); opacity: 0; } 8%, 92% { opacity: 1; } 100% { transform: translateY(var(--gym-h)); opacity: 0; } }
-@keyframes gym-trace { 0% { stroke-dashoffset: 1; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes gym-reticle { 0% { opacity: 0; transform: scale(1.9); } 25% { opacity: 1; transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(1); } }
+@keyframes gym-trace { 0% { stroke-dashoffset: 1; opacity: 1; } 45% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes gym-reticle { 0% { opacity: 0; transform: scale(1.35); } 22% { opacity: 1; transform: scale(1); } 78% { opacity: 1; } 100% { opacity: 0; transform: scale(1); } }
 @keyframes gym-live { 0% { box-shadow: 0 0 0 0 rgb(95 208 143 / .6); } 100% { box-shadow: 0 0 0 9px rgb(95 208 143 / 0); } }
 @keyframes gym-ticker { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }

@@ -120,12 +120,6 @@ function clusterGyms(gyms: ChinaGym[], reach: number): Cluster[] {
   return clusters
 }
 
-/** A pie slice from the origin, between two angles in degrees. */
-function sector(radius: number, a0: number, a1: number): string {
-  const p = (a: number) => `${(radius * Math.cos((a * Math.PI) / 180)).toFixed(2)} ${(radius * Math.sin((a * Math.PI) / 180)).toFixed(2)}`
-  return `M0 0L${p(a0)}A${radius} ${radius} 0 0 1 ${p(a1)}Z`
-}
-
 /** Faint lines of longitude and latitude every five degrees. */
 const GRATICULE: string[] = (() => {
   const lines: string[] = []
@@ -245,7 +239,7 @@ function ChinaGymMapPage() {
         i = (i + 7) % TOTAL
         return { at: i, from: prev?.at ?? (i + TOTAL - 7) % TOTAL }
       })
-    }, 3600)
+    }, 7000)
     return () => window.clearInterval(id)
   }, [])
   const scanGym = scan && CHINA_GYMS[scan.at].order <= openCount ? CHINA_GYMS[scan.at] : null
@@ -541,7 +535,7 @@ function ChinaGymMapPage() {
                 <path d={GYM_MAP_NEIGHBOUR_PATH} fill="#1a2536" stroke="#2a384f" strokeWidth="1" vectorEffect="non-scaling-stroke" />
 
                 {/* The region: a soft glow, the land, province lines, then a crisp outline. */}
-                <path d={GYM_MAP_REGION_PATH} fill="none" stroke="#3a6ea5" strokeOpacity="0.35" strokeWidth="9" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                <path className="gym-glow" d={GYM_MAP_REGION_PATH} fill="none" stroke="#3a6ea5" strokeOpacity="0.35" strokeWidth="9" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                 <path d={GYM_MAP_REGION_PATH} fill="url(#gym-land)" />
                 <path d={GYM_MAP_PROVINCE_PATH} fill="none" stroke="#4d638a" strokeWidth="0.8" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
                 <path d={GYM_MAP_REGION_PATH} fill="none" stroke="#a9bbd6" strokeWidth="1.4" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
@@ -554,20 +548,12 @@ function ChinaGymMapPage() {
                   </g>
                 )}
 
-                {/* Ambient layer: a graticule, a slow radar sweep, a scan line, and the trace and reticle of the current scan. */}
+                {/* Ambient layer, kept passive: a graticule, a very faint drifting line, and the trace and reticle of the current scan. */}
                 <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
                   {GRATICULE.map((d, i) => (
                     <path key={i} d={d} fill="none" stroke="#8fa6c9" strokeOpacity="0.09" strokeWidth="1" vectorEffect="non-scaling-stroke" />
                   ))}
-                  <g transform={`translate(${view.x + view.w / 2} ${view.y + view.h / 2})`}>
-                    <g className="gym-sweep">
-                      {[0, 1, 2, 3, 4, 5, 6].map((k) => (
-                        <path key={k} d={sector(view.w * 0.78, -k * 7 - 7, -k * 7)} fill="#7fb0e6" fillOpacity={0.085 - k * 0.011} />
-                      ))}
-                      <line x1="0" y1="0" x2={view.w * 0.78} y2="0" stroke="#bcd6f5" strokeOpacity="0.5" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-                    </g>
-                  </g>
-                  <rect className="gym-scanline" x={view.x} y={view.y} width={view.w} height={Math.max(1.4 * unit, 0.02)} fill="#bcd6f5" fillOpacity="0.28" />
+                  <rect className="gym-scanline" x={view.x} y={view.y} width={view.w} height={Math.max(1.4 * unit, 0.02)} fill="#bcd6f5" fillOpacity="0.07" />
                   {scanGym &&
                     scanFrom &&
                     (() => {
@@ -579,8 +565,8 @@ function ChinaGymMapPage() {
                       const t = 6 * unit
                       return (
                         <g key={scanGym.id}>
-                          <path className="gym-trace" d={`M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`} pathLength={1} fill="none" stroke="#e59a63" strokeOpacity="0.75" strokeWidth="1.4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-                          <g className="gym-reticle" stroke="#e59a63" strokeWidth="1.6" fill="none" vectorEffect="non-scaling-stroke">
+                          <path className="gym-trace" d={`M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`} pathLength={1} fill="none" stroke="#e59a63" strokeOpacity="0.4" strokeWidth="1" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                          <g className="gym-reticle" stroke="#e59a63" strokeOpacity="0.8" strokeWidth="1.3" fill="none" vectorEffect="non-scaling-stroke">
                             <path d={`M${x2 - b} ${y2 - b + t}V${y2 - b}H${x2 - b + t}M${x2 + b - t} ${y2 - b}H${x2 + b}V${y2 - b + t}M${x2 + b} ${y2 + b - t}V${y2 + b}H${x2 + b - t}M${x2 - b + t} ${y2 + b}H${x2 - b}V${y2 + b - t}`} vectorEffect="non-scaling-stroke" />
                           </g>
                         </g>
