@@ -168,3 +168,12 @@ because rarity was taken as proof. This gate is mandatory, every time.
    post does not say it, do not say it. Never infer a fact from a pattern.
 6. If the guard fails or a fact cannot be confirmed: do not post, pick
    another card. Never edit the guard or the data file to make a post pass.
+
+## Reel renderer (in the repo since 2026-12-29)
+
+Use `.claude/skills/social-media-manager/reels/`: write a deck JSON (hook +
+Q/A beats, images relative to public/assets), run
+`node reels/render.cjs <deck.json> <scratch frames dir>` then
+`bash reels/make.sh <frames dir> <scratch out.mp4>`; upload the `-sm.mp4`.
+The exclusive guard runs inside render.cjs. Never keep the only copy of a
+render tool in the scratchpad: it gets wiped.

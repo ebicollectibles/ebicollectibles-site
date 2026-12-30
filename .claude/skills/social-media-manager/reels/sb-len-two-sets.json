@@ -1,0 +1,12 @@
+{
+  "name": "sb-len-two-sets",
+  "theme": { "acc": "#b48cff", "acc2": "#dccbff" },
+  "hook": { "html": "Starbucks China made <span class=\"acc\">two sets</span> of these Pokémon cards.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-in-store-vs-delivery-badged.webp", "w": 860, "size": 96 },
+  "beats": [
+    { "q": "What's the difference?", "a": "Yellow backs in store. Purple backs for delivery.", "small": "60,000 in-store and 50,000 for delivery.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-in-store-vs-delivery-badged.webp", "w": 760 },
+    { "q": "What's in the in-store pack?", "a": "1 random card of 6.", "small": "Pikachu, Charmander, Eevee, Jigglypuff, Psyduck, Primarina.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-sealed-in-store-pack-v3-product-photo-badged.webp", "w": 400 },
+    { "q": "And the delivery pack?", "a": "1 random card of 5.", "small": "Meowth, Mew, Ditto, Mimikyu, Gengar.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-sealed-delivery-pack-v3-product-photo-badged.webp", "w": 400 },
+    { "q": "Anywhere else?", "a": "No other country's Starbucks has them.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-in-store-vs-delivery-badged.webp", "w": 760 },
+    { "q": "Yellow or purple?", "a": "Comment your pick.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-in-store-vs-delivery-badged.webp", "w": 760 }
+  ]
+}

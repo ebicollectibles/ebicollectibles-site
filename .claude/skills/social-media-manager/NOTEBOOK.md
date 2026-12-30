@@ -97,6 +97,7 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 12/30 | Explainer hook: "Starbucks China made two sets of these Pokémon cards" (in-store vs delivery, 09:00) vs the size hook (Gengar 106, Pikachu 13) | IG views and skip at 48h | 1/1 review | |
 | 12/28 | Size hook repeat: Pikachu lenticular "bigger than a Pokémon card" (03:00) vs Gengar version (103) | IG views and skip at 48h: does the size hook replicate? | 12/30 review | |
 | 12/27 | Tote focus: one design (Gengar tote, 03:00) vs the all-four totes Reel (70 views on 12/24), same "gave away" angle | IG views and skip at 48h | 12/29 review | |
 | 12/26 | Starbucks hook type: A fact/size hook (Gengar lenticular "bigger than a Pokémon card", 03:00) vs B hidden-detail hook (mug "There's a Pikachu hiding in this mug", 09:00) | IG views and skip at 48h, vs totes 68 / tumbler 17 | 12/28 review | |
@@ -256,6 +257,23 @@ What it means for us (applied from 12/13):
 - Series candidate (SRS): "Ever seen this card?" (one card, curiosity, reveal).
 
 ## Lessons learned (newest first; read before building anything)
+
+- 2026-12-29 · Daily review (IG views). Gengar tote 81 (skip 75%), First
+  Partners magnet mug 44, Gengar size 106 final. But 12/28 Pikachu size
+  comparison only 13 (skip 58%) and Psyduck tote 5 at ~31h: the size hook did
+  not replicate, and repeating the tote template three days running faded
+  fast (81, then 5). Lesson: a winning format still needs a new angle each
+  day; do not run the same template two days in a row. Gengar lenticular
+  singles sold out (0 in Square) after its Reel.
+  INCIDENT: the scratchpad was wiped and render-hype.js, fonts and images
+  were lost. Rebuilt a lean renderer IN THE REPO so it cannot be lost again:
+  .claude/skills/social-media-manager/reels/ (render.cjs takes a deck JSON,
+  trims product photos, runs exclusive-guard, word-timed durations; make.sh
+  builds the mp4 + a <3 MB -sm copy with an original ffmpeg synth pad;
+  logo-white.png). Example deck: reels/sb-len-two-sets.json.
+  The 12/29 09:00 Snorlax tote never got scheduled (restart cut the
+  approval); it moved to 12/30 03:00. 12/30 09:00: "two sets" explainer.
+  The 12/29 03:00 Mimikyu size Reel did go out.
 
 - 2026-12-27 · Daily review (IG views). Gengar lenticular size comparison
   103 at ~33h with 45% skip, the best retention we have recorded. Poké Ball
