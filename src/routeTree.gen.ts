@@ -14,6 +14,7 @@ import { Route as BestSellingRouteImport } from './routes/best-selling'
 import { Route as BlackFridayRouteImport } from './routes/black-friday'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ChinaPokemonCardGymsRouteImport } from './routes/china-pokemon-card-gyms'
 import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as EmailPreferencesRouteImport } from './routes/email-preferences'
 import { Route as HomePreviewRouteImport } from './routes/home-preview'
@@ -352,6 +353,11 @@ const CartRoute = CartRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChinaPokemonCardGymsRoute = ChinaPokemonCardGymsRouteImport.update({
+  id: '/china-pokemon-card-gyms',
+  path: '/china-pokemon-card-gyms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CookiePolicyRoute = CookiePolicyRouteImport.update({
@@ -2155,6 +2161,7 @@ export interface FileRoutesByFullPath {
   '/black-friday': typeof BlackFridayRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/china-pokemon-card-gyms': typeof ChinaPokemonCardGymsRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/email-preferences': typeof EmailPreferencesRoute
   '/home-preview': typeof HomePreviewRoute
@@ -2476,6 +2483,7 @@ export interface FileRoutesByTo {
   '/black-friday': typeof BlackFridayRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/china-pokemon-card-gyms': typeof ChinaPokemonCardGymsRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/email-preferences': typeof EmailPreferencesRoute
   '/home-preview': typeof HomePreviewRoute
@@ -2798,6 +2806,7 @@ export interface FileRoutesById {
   '/black-friday': typeof BlackFridayRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
+  '/china-pokemon-card-gyms': typeof ChinaPokemonCardGymsRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/email-preferences': typeof EmailPreferencesRoute
   '/home-preview': typeof HomePreviewRoute
@@ -3121,6 +3130,7 @@ export interface FileRouteTypes {
     | '/black-friday'
     | '/cart'
     | '/checkout'
+    | '/china-pokemon-card-gyms'
     | '/cookie-policy'
     | '/email-preferences'
     | '/home-preview'
@@ -3442,6 +3452,7 @@ export interface FileRouteTypes {
     | '/black-friday'
     | '/cart'
     | '/checkout'
+    | '/china-pokemon-card-gyms'
     | '/cookie-policy'
     | '/email-preferences'
     | '/home-preview'
@@ -3763,6 +3774,7 @@ export interface FileRouteTypes {
     | '/black-friday'
     | '/cart'
     | '/checkout'
+    | '/china-pokemon-card-gyms'
     | '/cookie-policy'
     | '/email-preferences'
     | '/home-preview'
@@ -4085,6 +4097,7 @@ export interface RootRouteChildren {
   BlackFridayRoute: typeof BlackFridayRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
+  ChinaPokemonCardGymsRoute: typeof ChinaPokemonCardGymsRoute
   CookiePolicyRoute: typeof CookiePolicyRoute
   EmailPreferencesRoute: typeof EmailPreferencesRoute
   HomePreviewRoute: typeof HomePreviewRoute
@@ -4436,6 +4449,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/china-pokemon-card-gyms': {
+      id: '/china-pokemon-card-gyms'
+      path: '/china-pokemon-card-gyms'
+      fullPath: '/china-pokemon-card-gyms'
+      preLoaderRoute: typeof ChinaPokemonCardGymsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cookie-policy': {
@@ -6645,6 +6665,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlackFridayRoute: BlackFridayRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
+  ChinaPokemonCardGymsRoute: ChinaPokemonCardGymsRoute,
   CookiePolicyRoute: CookiePolicyRoute,
   EmailPreferencesRoute: EmailPreferencesRoute,
   HomePreviewRoute: HomePreviewRoute,
