@@ -6,7 +6,7 @@
 set -e
 D=$1; OUT=$2; T=0.25
 HERE="$(cd "$(dirname "$0")" && pwd)"
-AUD="$HERE/pad.wav"
+AUD="$(dirname "$OUT")/pad.wav"  # generated outside the repo
 if [ ! -f "$AUD" ]; then
   # Original soft chord pad (Cmaj7 then Am7), 45 s, quiet.
   ffmpeg -y -loglevel error \
