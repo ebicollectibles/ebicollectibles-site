@@ -196,6 +196,7 @@ import { Route as BlogPikachuGiftBoxReleaseNewsRouteImport } from './routes/blog
 import { Route as BlogPokemon30thAnniversaryFridgeMagnetsChinaRouteImport } from './routes/blog/pokemon-30th-anniversary-fridge-magnets-china'
 import { Route as BlogPokemon30thShanghaiGoldPikachuCardsNewsRouteImport } from './routes/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
 import { Route as BlogPokemonChinaCardDojoOpenings2026RouteImport } from './routes/blog/pokemon-china-card-dojo-openings-2026'
+import { Route as BlogPokemonChinaCardGymPromosGuideRouteImport } from './routes/blog/pokemon-china-card-gym-promos-guide'
 import { Route as BlogPokemonChinaNewMerchDecember112026RouteImport } from './routes/blog/pokemon-china-new-merch-december-11-2026'
 import { Route as BlogPokemonChineseNewYearGiftBox2027ReleaseNewsRouteImport } from './routes/blog/pokemon-chinese-new-year-gift-box-2027-release-news'
 import { Route as BlogPrimordialArtsOvergrowCardOriginsRouteImport } from './routes/blog/primordial-arts-overgrow-card-origins'
@@ -1389,6 +1390,12 @@ const BlogPokemonChinaCardDojoOpenings2026Route =
     path: '/blog/pokemon-china-card-dojo-openings-2026',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogPokemonChinaCardGymPromosGuideRoute =
+  BlogPokemonChinaCardGymPromosGuideRouteImport.update({
+    id: '/blog/pokemon-china-card-gym-promos-guide',
+    path: '/blog/pokemon-china-card-gym-promos-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogPokemonChinaNewMerchDecember112026Route =
   BlogPokemonChinaNewMerchDecember112026RouteImport.update({
     id: '/blog/pokemon-china-new-merch-december-11-2026',
@@ -2347,6 +2354,7 @@ export interface FileRoutesByFullPath {
   '/blog/pokemon-30th-anniversary-fridge-magnets-china': typeof BlogPokemon30thAnniversaryFridgeMagnetsChinaRoute
   '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news': typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
   '/blog/pokemon-china-card-dojo-openings-2026': typeof BlogPokemonChinaCardDojoOpenings2026Route
+  '/blog/pokemon-china-card-gym-promos-guide': typeof BlogPokemonChinaCardGymPromosGuideRoute
   '/blog/pokemon-china-new-merch-december-11-2026': typeof BlogPokemonChinaNewMerchDecember112026Route
   '/blog/pokemon-chinese-new-year-gift-box-2027-release-news': typeof BlogPokemonChineseNewYearGiftBox2027ReleaseNewsRoute
   '/blog/primordial-arts-overgrow-card-origins': typeof BlogPrimordialArtsOvergrowCardOriginsRoute
@@ -2670,6 +2678,7 @@ export interface FileRoutesByTo {
   '/blog/pokemon-30th-anniversary-fridge-magnets-china': typeof BlogPokemon30thAnniversaryFridgeMagnetsChinaRoute
   '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news': typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
   '/blog/pokemon-china-card-dojo-openings-2026': typeof BlogPokemonChinaCardDojoOpenings2026Route
+  '/blog/pokemon-china-card-gym-promos-guide': typeof BlogPokemonChinaCardGymPromosGuideRoute
   '/blog/pokemon-china-new-merch-december-11-2026': typeof BlogPokemonChinaNewMerchDecember112026Route
   '/blog/pokemon-chinese-new-year-gift-box-2027-release-news': typeof BlogPokemonChineseNewYearGiftBox2027ReleaseNewsRoute
   '/blog/primordial-arts-overgrow-card-origins': typeof BlogPrimordialArtsOvergrowCardOriginsRoute
@@ -2994,6 +3003,7 @@ export interface FileRoutesById {
   '/blog/pokemon-30th-anniversary-fridge-magnets-china': typeof BlogPokemon30thAnniversaryFridgeMagnetsChinaRoute
   '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news': typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
   '/blog/pokemon-china-card-dojo-openings-2026': typeof BlogPokemonChinaCardDojoOpenings2026Route
+  '/blog/pokemon-china-card-gym-promos-guide': typeof BlogPokemonChinaCardGymPromosGuideRoute
   '/blog/pokemon-china-new-merch-december-11-2026': typeof BlogPokemonChinaNewMerchDecember112026Route
   '/blog/pokemon-chinese-new-year-gift-box-2027-release-news': typeof BlogPokemonChineseNewYearGiftBox2027ReleaseNewsRoute
   '/blog/primordial-arts-overgrow-card-origins': typeof BlogPrimordialArtsOvergrowCardOriginsRoute
@@ -3319,6 +3329,7 @@ export interface FileRouteTypes {
     | '/blog/pokemon-30th-anniversary-fridge-magnets-china'
     | '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
     | '/blog/pokemon-china-card-dojo-openings-2026'
+    | '/blog/pokemon-china-card-gym-promos-guide'
     | '/blog/pokemon-china-new-merch-december-11-2026'
     | '/blog/pokemon-chinese-new-year-gift-box-2027-release-news'
     | '/blog/primordial-arts-overgrow-card-origins'
@@ -3642,6 +3653,7 @@ export interface FileRouteTypes {
     | '/blog/pokemon-30th-anniversary-fridge-magnets-china'
     | '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
     | '/blog/pokemon-china-card-dojo-openings-2026'
+    | '/blog/pokemon-china-card-gym-promos-guide'
     | '/blog/pokemon-china-new-merch-december-11-2026'
     | '/blog/pokemon-chinese-new-year-gift-box-2027-release-news'
     | '/blog/primordial-arts-overgrow-card-origins'
@@ -3965,6 +3977,7 @@ export interface FileRouteTypes {
     | '/blog/pokemon-30th-anniversary-fridge-magnets-china'
     | '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news'
     | '/blog/pokemon-china-card-dojo-openings-2026'
+    | '/blog/pokemon-china-card-gym-promos-guide'
     | '/blog/pokemon-china-new-merch-december-11-2026'
     | '/blog/pokemon-chinese-new-year-gift-box-2027-release-news'
     | '/blog/primordial-arts-overgrow-card-origins'
@@ -4289,6 +4302,7 @@ export interface RootRouteChildren {
   BlogPokemon30thAnniversaryFridgeMagnetsChinaRoute: typeof BlogPokemon30thAnniversaryFridgeMagnetsChinaRoute
   BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute: typeof BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute
   BlogPokemonChinaCardDojoOpenings2026Route: typeof BlogPokemonChinaCardDojoOpenings2026Route
+  BlogPokemonChinaCardGymPromosGuideRoute: typeof BlogPokemonChinaCardGymPromosGuideRoute
   BlogPokemonChinaNewMerchDecember112026Route: typeof BlogPokemonChinaNewMerchDecember112026Route
   BlogPokemonChineseNewYearGiftBox2027ReleaseNewsRoute: typeof BlogPokemonChineseNewYearGiftBox2027ReleaseNewsRoute
   BlogPrimordialArtsOvergrowCardOriginsRoute: typeof BlogPrimordialArtsOvergrowCardOriginsRoute
@@ -5739,6 +5753,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogPokemonChinaCardDojoOpenings2026RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/pokemon-china-card-gym-promos-guide': {
+      id: '/blog/pokemon-china-card-gym-promos-guide'
+      path: '/blog/pokemon-china-card-gym-promos-guide'
+      fullPath: '/blog/pokemon-china-card-gym-promos-guide'
+      preLoaderRoute: typeof BlogPokemonChinaCardGymPromosGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/pokemon-china-new-merch-december-11-2026': {
       id: '/blog/pokemon-china-new-merch-december-11-2026'
       path: '/blog/pokemon-china-new-merch-december-11-2026'
@@ -6919,6 +6940,8 @@ const rootRouteChildren: RootRouteChildren = {
     BlogPokemon30thShanghaiGoldPikachuCardsNewsRoute,
   BlogPokemonChinaCardDojoOpenings2026Route:
     BlogPokemonChinaCardDojoOpenings2026Route,
+  BlogPokemonChinaCardGymPromosGuideRoute:
+    BlogPokemonChinaCardGymPromosGuideRoute,
   BlogPokemonChinaNewMerchDecember112026Route:
     BlogPokemonChinaNewMerchDecember112026Route,
   BlogPokemonChineseNewYearGiftBox2027ReleaseNewsRoute:

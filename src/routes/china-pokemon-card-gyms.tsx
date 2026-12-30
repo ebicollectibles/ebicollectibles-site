@@ -3,6 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import gemSetCssUrl from '~/styles/gem-set.css?url'
 import gymMapCssUrl from '~/styles/gym-map.css?url'
 import { CHINA_GYMS, gymLabel, gymsByCity, type ChinaGym } from '~/data/china-gyms'
+import { getBlogPostStatus } from '~/server/blog-status'
 import {
   GYM_MAP_BOUNDS,
   GYM_MAP_HEIGHT,
@@ -24,10 +25,19 @@ const TOTAL = CHINA_GYMS.length
 const TITLE = `Pokémon China Card Gym Map: All ${TOTAL} Official Gyms`
 const DESCRIPTION = `An interactive map of every official Pokémon card gym in mainland China: ${TOTAL} gyms, their mascot Pokémon, opening dates, addresses and opening promo cards.`
 
+// The written guide that pairs with this map. Its link only shows once the owner has turned the post live.
+const GUIDE_SLUG = 'pokemon-china-card-gym-promos-guide'
+
 export const Route = createFileRoute('/china-pokemon-card-gyms')({
+  loader: () =>
+    getBlogPostStatus({ data: GUIDE_SLUG })
+      .then((s) => ({ guideLive: s.live }))
+      .catch(() => ({ guideLive: false })),
   head: () => ({
     meta: [
       { title: `${TITLE} — EBI Collectibles` },
+      // Not public yet: the owner has not turned this page live. Remove this line (and add the path to the sitemap) when they do.
+      { name: 'robots', content: 'noindex, nofollow' },
       { name: 'description', content: DESCRIPTION },
       { property: 'og:title', content: TITLE },
       { property: 'og:description', content: DESCRIPTION },
@@ -110,6 +120,26 @@ function clusterGyms(gyms: ChinaGym[], reach: number): Cluster[] {
   return clusters
 }
 
+/** A pie slice from the origin, between two angles in degrees. */
+function sector(radius: number, a0: number, a1: number): string {
+  const p = (a: number) => `${(radius * Math.cos((a * Math.PI) / 180)).toFixed(2)} ${(radius * Math.sin((a * Math.PI) / 180)).toFixed(2)}`
+  return `M0 0L${p(a0)}A${radius} ${radius} 0 0 1 ${p(a1)}Z`
+}
+
+/** Faint lines of longitude and latitude every five degrees. */
+const GRATICULE: string[] = (() => {
+  const lines: string[] = []
+  for (let lon = 75; lon <= 135; lon += 5) {
+    const [x] = project(lon, 0)
+    lines.push(`M${x.toFixed(1)} 0V${GYM_MAP_HEIGHT}`)
+  }
+  for (let lat = 20; lat <= 50; lat += 5) {
+    const [, y] = project(GYM_MAP_BOUNDS.lon0, lat)
+    lines.push(`M0 ${y.toFixed(1)}H${GYM_MAP_WIDTH}`)
+  }
+  return lines
+})()
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 function formatDate(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number)
@@ -135,6 +165,7 @@ const PROMO_COUNT = CHINA_GYMS.filter((g) => g.promoNumber).length
 const CITY_COUNT = gymsByCity().length
 
 function ChinaGymMapPage() {
+  const { guideLive } = Route.useLoaderData()
   const [query, setQuery] = React.useState('')
   const [area, setArea] = React.useState<string | null>(null)
   const [promoOnly, setPromoOnly] = React.useState(false)
@@ -201,6 +232,24 @@ function ChinaGymMapPage() {
   const selected = CHINA_GYMS.find((g) => g.id === selectedId) ?? CHINA_GYMS[0]
   const latest = CHINA_GYMS[openCount - 1]
   const showNames = view.w <= LABEL_LEVEL_WIDTH
+
+  // Ambient motion: every few seconds the map "scans" the next gym, drawing a reticle on it and a trace
+  // from the one before. It is decoration only and never changes the selected gym.
+  const [scan, setScan] = React.useState<{ at: number; from: number } | null>(null)
+  React.useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let i = 0
+    const id = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return
+      setScan((prev) => {
+        i = (i + 7) % TOTAL
+        return { at: i, from: prev?.at ?? (i + TOTAL - 7) % TOTAL }
+      })
+    }, 3600)
+    return () => window.clearInterval(id)
+  }, [])
+  const scanGym = scan && CHINA_GYMS[scan.at].order <= openCount ? CHINA_GYMS[scan.at] : null
+  const scanFrom = scan ? CHINA_GYMS[scan.from] : null
 
   const flyTo = React.useCallback((target: View) => {
     if (tween.current != null) cancelAnimationFrame(tween.current)
@@ -300,6 +349,7 @@ function ChinaGymMapPage() {
         <title>{label}</title>
         {/* A larger invisible target, so a marker is easy to hit on a phone. */}
         <circle cx={x} cy={y} r={Math.max(r, 16 * unit)} fill="transparent" />
+        <circle cx={x} cy={y} r={r * 2.6} fill="none" stroke="#f3f5f8" strokeWidth={1.1 * unit} className="gym-ping" style={{ animationDelay: `${-((x * 7 + y * 13) % 46) / 10}s`, pointerEvents: 'none' }} />
         {opts.pulse && <circle cx={x} cy={y} r={r * 2.4} fill="none" stroke="#f3f5f8" strokeWidth={1.6 * unit} className="gym-pulse" />}
         {opts.active && <circle cx={x} cy={y} r={r + 5 * unit} fill="none" stroke="#e59a63" strokeWidth={1.8 * unit} />}
         <circle className="gym-dot" cx={x} cy={y} r={r} fill={opts.active ? '#e59a63' : '#f3f5f8'} stroke="#131b28" strokeWidth={1.6 * unit} />
@@ -395,6 +445,12 @@ function ChinaGymMapPage() {
                 Explore the map
               </a>
             </div>
+            {guideLive && (
+              <p className="hero-guides">
+                <span>Read our guide:</span>
+                <Link to="/blog/pokemon-china-card-gym-promos-guide">Every gym promo card</Link>
+              </p>
+            )}
           </div>
           {/* A quiet outline of the same map, where the set tracker fans its cards. */}
           <div className="gym-hero-map" aria-hidden="true">
@@ -458,12 +514,18 @@ function ChinaGymMapPage() {
           <div>
             <div className="gym-map">
               <div className="gym-map-head">
-                <span>Mainland China</span>
+                <span className="gym-feed">
+                  <i aria-hidden="true" />
+                  Mainland China
+                  <span className="gym-ticker" aria-hidden="true" key={scanGym?.id ?? 'idle'}>
+                    {scanGym ? `· ${gymLabel(scanGym).replace(' · ', ' ')} · ${scanGym.lat.toFixed(2)}°N ${scanGym.lon.toFixed(2)}°E` : ''}
+                  </span>
+                </span>
                 <span aria-live="polite">
                   Open <b>{openCount}</b> / {TOTAL}
                 </span>
               </div>
-              <svg ref={svgRef} viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} role="group" aria-label={`Map of mainland China showing ${onMap.length} official Pokémon card gyms`}>
+              <svg ref={svgRef} viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} style={{ '--gym-h': `${view.h}px` } as React.CSSProperties} role="group" aria-label={`Map of mainland China showing ${onMap.length} official Pokémon card gyms`}>
                 <defs>
                   <pattern id="gym-grid" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform={`scale(${unit})`}>
                     <circle cx="1.5" cy="1.5" r="1" fill="#1f2b40" />
@@ -491,6 +553,40 @@ function ChinaGymMapPage() {
                     <text x="672" y="684">South China Sea</text>
                   </g>
                 )}
+
+                {/* Ambient layer: a graticule, a slow radar sweep, a scan line, and the trace and reticle of the current scan. */}
+                <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
+                  {GRATICULE.map((d, i) => (
+                    <path key={i} d={d} fill="none" stroke="#8fa6c9" strokeOpacity="0.09" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+                  ))}
+                  <g transform={`translate(${view.x + view.w / 2} ${view.y + view.h / 2})`}>
+                    <g className="gym-sweep">
+                      {[0, 1, 2, 3, 4, 5, 6].map((k) => (
+                        <path key={k} d={sector(view.w * 0.78, -k * 7 - 7, -k * 7)} fill="#7fb0e6" fillOpacity={0.085 - k * 0.011} />
+                      ))}
+                      <line x1="0" y1="0" x2={view.w * 0.78} y2="0" stroke="#bcd6f5" strokeOpacity="0.5" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+                    </g>
+                  </g>
+                  <rect className="gym-scanline" x={view.x} y={view.y} width={view.w} height={Math.max(1.4 * unit, 0.02)} fill="#bcd6f5" fillOpacity="0.28" />
+                  {scanGym &&
+                    scanFrom &&
+                    (() => {
+                      const [x1, y1] = project(scanFrom.lon, scanFrom.lat)
+                      const [x2, y2] = project(scanGym.lon, scanGym.lat)
+                      const mx = (x1 + x2) / 2
+                      const my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * 0.22
+                      const b = 15 * unit
+                      const t = 6 * unit
+                      return (
+                        <g key={scanGym.id}>
+                          <path className="gym-trace" d={`M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`} pathLength={1} fill="none" stroke="#e59a63" strokeOpacity="0.75" strokeWidth="1.4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                          <g className="gym-reticle" stroke="#e59a63" strokeWidth="1.6" fill="none" vectorEffect="non-scaling-stroke">
+                            <path d={`M${x2 - b} ${y2 - b + t}V${y2 - b}H${x2 - b + t}M${x2 + b - t} ${y2 - b}H${x2 + b}V${y2 - b + t}M${x2 + b} ${y2 + b - t}V${y2 + b}H${x2 + b - t}M${x2 - b + t} ${y2 + b}H${x2 - b}V${y2 + b - t}`} vectorEffect="non-scaling-stroke" />
+                          </g>
+                        </g>
+                      )
+                    })()}
+                </g>
 
                 {/* Gyms that would overlap share one numbered marker and split apart as the map zooms in. */}
                 {clusters.map((c) => {

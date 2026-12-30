@@ -71,7 +71,6 @@ export const CHINA_GYMS: ChinaGym[] = [
   { id: "wuxi", order: 40, city: "Wuxi", province: "Jiangsu", nameZh: "宝可梦官方卡牌道馆-无锡", mascot: "Swanna", mascotZh: "舞天鹅", opened: "2026-12-26", promoNumber: "493/SV-P", otherGifts: [], addressZh: "江苏省无锡市经开区金石路88号无锡万象城B1层B136N", lat: 31.49, lon: 120.31 },
   { id: "changsha-yanghu", order: 41, city: "Changsha", area: "Yanghu", province: "Hunan", nameZh: "宝可梦官方卡牌道馆-长沙 洋湖", mascot: "Darumaka", mascotZh: "火红不倒翁", opened: "2026-12-26", promoNumber: "490/SV-P", otherGifts: [], addressZh: "湖南省长沙市岳麓区洋湖路253号长沙荟聚L2层", lat: 28.134, lon: 112.925 },
   { id: "hangzhou-binkang", order: 42, city: "Hangzhou", area: "Binkang", province: "Zhejiang", nameZh: "宝可梦官方卡牌道馆-杭州 滨康", mascot: "Lotad", mascotZh: "莲叶童子", opened: "2026-12-26", promoNumber: "432/SV-P", otherGifts: [], addressZh: "浙江省杭州市滨安路33号 龙湖杭州滨康天街B1层", lat: 30.18, lon: 120.228 },
-  { id: "beijing-dongzhimen", order: 43, city: "Beijing", area: "Dongzhimen", province: "Beijing", nameZh: "宝可梦官方卡牌道馆-北京 东直门", mascot: "Bastiodon", mascotZh: "护城龙", opened: "2026-12-31", otherGifts: ["Phone stand"], addressZh: "北京市东城区东外39Mall南区B1层", lat: 39.942, lon: 116.441 },
 ]
 
 /** Display name: "Beijing · Xihongmen" or just "Shenyang". */
