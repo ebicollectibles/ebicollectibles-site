@@ -41,8 +41,13 @@ export const Route = createFileRoute('/china-pokemon-card-gyms')({
       { name: 'description', content: DESCRIPTION },
       { property: 'og:title', content: TITLE },
       { property: 'og:description', content: DESCRIPTION },
+      { property: 'og:image', content: `${SITE_URL}/assets/share/china-card-gyms-v1.jpg` },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: 'A map of mainland China marking every official Pokémon card gym, with the Articuno, Togekiss and Volcarona gym promo cards, beside the words China Card Gym Map' },
       { property: 'og:url', content: `${SITE_URL}${PAGE_PATH}` },
       { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [
       { rel: 'stylesheet', href: gemSetCssUrl },
