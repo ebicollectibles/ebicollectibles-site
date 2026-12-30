@@ -20,7 +20,7 @@ import { safeJsonLd } from '~/lib/gem-sets/head'
 import blogCssUrl from '~/styles/blog.css?url'
 
 /** The date these posts describe: what is running or about to start on this day. */
-export const DOJO_AS_OF = '2026-12-17'
+export const DOJO_AS_OF = '2026-12-30'
 
 export interface DojoFaq {
   q: string

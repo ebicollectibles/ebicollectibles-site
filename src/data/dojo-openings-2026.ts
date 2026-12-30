@@ -65,6 +65,7 @@ export const DOJO_OPENINGS_2026: DojoOpening[] = [
   { key: 'cottonee', dojo: 'Nantong', zh: '宝可梦官方卡牌道馆-南通', city: 'Nantong', province: 'Jiangsu', region: 'East', from: '2026-12-18', until: '2027-02-17', kind: 'card', item: 'Cottonee', itemZh: '木棉球', number: '497/SV-P', illustrator: 'Kyoko Umemoto', regulation: 'H', quantity: '30,000', address: '江苏省南通市崇川区永和路南、北大街西 南通万象城L2', source: 25168, post: 'nantong-card-dojo-cottonee-promo-release-news' },
   { key: 'xiamen', dojo: 'Xiamen', zh: '宝可梦官方卡牌道馆-厦门', city: 'Xiamen', province: 'Fujian', region: 'East', from: '2026-12-19', until: '2027-02-18', kind: 'gift', item: 'Brionne acrylic keyring', itemZh: '“花漾海狮”亚克力钥匙扣', quantity: '12,000', address: '福建省厦门市思明区金山路1号厦门宝龙一城B1层', source: 25043, post: 'xiamen-card-dojo-brionne-keyring-release-news' },
   { key: 'steenee', dojo: 'Guangzhou Liwan (Steenee)', zh: '宝可梦官方卡牌道馆-广州 荔湾（甜舞妮）', city: 'Guangzhou', province: 'Guangdong', region: 'South', from: '2026-12-19', until: '2027-02-18', kind: 'card', item: 'Steenee', itemZh: '甜舞妮', number: '435/SV-P', illustrator: 'Kariya', regulation: 'G', quantity: '30,000', address: '广州市荔湾区黄沙大道路8号广州荔湾领展广场 L1层', source: 25125, post: 'guangzhou-liwan-card-dojo-steenee-promo-release-news' },
+  { key: 'bastiodon', dojo: 'Beijing Dongzhimen (Bastiodon)', zh: '宝可梦官方卡牌道馆-北京 东直门（护城龙）', city: 'Beijing', province: 'Beijing', region: 'North', from: '2026-12-31', until: '2027-02-28', kind: 'gift', item: 'Bastiodon phone stand', itemZh: '“护城龙”手机支架', quantity: '15,000', address: '北京市东城区东外39Mall南区B1层', source: 25319, post: 'beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news' },
 ]
 
 /** Opening events that began in December 2025 and ran into 2026 (pokemon.cn campaign 19670 and 19958). */
@@ -74,9 +75,9 @@ export const DOJO_OPENINGS_CARRIED_INTO_2026 = [
   { dojo: 'Shenyang', item: 'Eiscue', itemZh: '冰砌鹅', number: '121/SV-P', from: '2025-12-19', until: '2026-02-19' },
 ]
 
-/** Announced on 2026-11-08 (campaign 24665) with no opening date or promo announced as of 2026-12-17. */
+/** Announced on 2026-11-08 (campaign 24665) with no opening date or promo announced as of 2026-12-30.
+ * Beijing (护城龙, Bastiodon) from that list opened 2026-12-31 (tcg/25319). */
 export const DOJOS_ANNOUNCED_NO_PROMO = [
-  { dojo: 'Beijing (Tyrantrum)', zh: '宝可梦官方卡牌道馆-北京（护城龙）' },
   { dojo: 'Wuxi', zh: '宝可梦官方卡牌道馆-无锡' },
   { dojo: 'Changsha (Darmanitan)', zh: '宝可梦官方卡牌道馆-长沙（火红不倒翁）' },
   { dojo: 'Guangzhou (Lurantis)', zh: '宝可梦官方卡牌道馆-广州（兰螳花）' },

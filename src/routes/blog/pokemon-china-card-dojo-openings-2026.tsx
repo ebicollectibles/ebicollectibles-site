@@ -53,7 +53,7 @@ const EVENT_PROMOS = [
 const FAQ: DojoFaq[] = [
   {
     q: 'How many Pokémon card dojos opened in China in 2026?',
-    a: 'Pokémon China opened 28 new official card dojos in 2026, counting Nantong (December 18) and Xiamen and Guangzhou Liwan (December 19), and reopened its Shanghai Zhongshan Park dojo after a refit in January.',
+    a: 'Pokémon China opened 29 new official card dojos in 2026, counting Nantong (December 18), Xiamen and Guangzhou Liwan (December 19) and Beijing Dongzhimen (December 31), and reopened its Shanghai Zhongshan Park dojo after a refit in January.',
   },
   {
     q: 'What promo card does each dojo give?',
@@ -73,15 +73,15 @@ const FAQ: DojoFaq[] = [
   },
   {
     q: 'Which dojo promos can I still get?',
-    a: 'As of December 17, 2026: Blitzle in Shenzhen Futian (to January 7, 2027), Mienfoo in Foshan (to January 13), Palafin in Zhuhai and Magmar in Nanchang (to February 4), Cottonee in Nantong (from December 18), and Steenee in Guangzhou Liwan and the Brionne keyring in Xiamen (from December 19).',
+    a: 'As of December 30, 2026: Blitzle in Shenzhen Futian (to January 7, 2027), Mienfoo in Foshan (to January 13), Palafin in Zhuhai and Magmar in Nanchang (to February 4), Cottonee in Nantong (to February 17), Steenee in Guangzhou Liwan and the Brionne keyring in Xiamen (to February 18), and the Bastiodon phone stand in Beijing Dongzhimen (December 31 to February 28).',
   },
   {
     q: 'Which Pokémon card dojos are opening next?',
-    a: 'Pokémon China has listed a Beijing dojo named after Tyrantrum, a Wuxi dojo, a Changsha dojo named after Darmanitan and a Guangzhou dojo named after Lurantis, with no opening dates or promos announced yet.',
+    a: 'Pokémon China has listed a Wuxi dojo, a Changsha dojo named after Darmanitan and a Guangzhou dojo named after Lurantis, with no opening dates or promos announced yet. The Beijing dojo from the same list, named after Bastiodon, opens in Dongzhimen on December 31, 2026.',
   },
   {
     q: 'Why are some dojos named after a Pokémon?',
-    a: 'In cities with more than one dojo, Pokémon China adds a Pokémon to each dojo’s name, such as 深圳 福田（斑斑马）, the Shenzhen Futian Blitzle dojo. Every dojo named after a Pokémon in 2026 gave out that Pokémon’s card when it opened.',
+    a: 'In cities with more than one dojo, Pokémon China adds a Pokémon to each dojo’s name, such as 深圳 福田（斑斑马）, the Shenzhen Futian Blitzle dojo. Every dojo named after a Pokémon in 2026 gave out something with that Pokémon on it when it opened: its card, or for Beijing Dongzhimen, a Bastiodon phone stand.',
   },
   {
     q: 'What is a Pokémon official card dojo?',
@@ -155,7 +155,7 @@ function DojoOpenings2026Post() {
             <p className="fact-box-title">Key facts</p>
             <dl>
               <dt>New dojos in 2026</dt>
-              <dd>{NEW_OPENINGS.length}, three of them opening on December 18 and 19</dd>
+              <dd>{NEW_OPENINGS.length}, four of them opening from December 18 to 31</dd>
               <dt>Reopened</dt>
               <dd>Shanghai Zhongshan Park (Cramorant), January 25</dd>
               <dt>Opening promo cards</dt>
@@ -301,7 +301,7 @@ function DojoOpenings2026Post() {
         <h2 id="named-dojos">Dojos named after a Pokémon</h2>
         <p>
           When a city has more than one dojo, Pokémon China adds a Pokémon to each one’s name, such as <Zh>北京 中关村（幼基拉斯）</Zh>,
-          the Beijing Zhongguancun Larvitar dojo. Every dojo named after a Pokémon that opened in 2026 gave out that Pokémon’s card:
+          the Beijing Zhongguancun Larvitar dojo. Every dojo named after a Pokémon that opened in 2026 gave out that Pokémon, almost always on its card:
         </p>
         <ul>
           {DOJO_OPENINGS_2026.filter((d) => d.dojo.includes('(')).map((d) => (
@@ -317,7 +317,7 @@ function DojoOpenings2026Post() {
         </p>
 
         <h2 id="gifts">Dojos with a gift instead of a card</h2>
-        <p>Three 2026 openings gave something other than a promo card:</p>
+        <p>Four 2026 openings gave something other than a promo card:</p>
         <ul>
           {GIFTS.map((d) => (
             <li key={d.key}>

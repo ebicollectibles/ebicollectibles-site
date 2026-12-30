@@ -61,6 +61,7 @@ import { Route as BlogAreChinesePokemonCardsRealRouteImport } from './routes/blo
 import { Route as BlogAreChinesePokemonCardsTournamentLegalRouteImport } from './routes/blog/are-chinese-pokemon-cards-tournament-legal'
 import { Route as BlogAsakoItoChinesePokemonCardsRouteImport } from './routes/blog/asako-ito-chinese-pokemon-cards'
 import { Route as BlogAuraSeekerReleaseNewsRouteImport } from './routes/blog/aura-seeker-release-news'
+import { Route as BlogBeijingDongzhimenCardDojoBastiodonPhoneStandReleaseNewsRouteImport } from './routes/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news'
 import { Route as BlogBlackBoltCardOriginsRouteImport } from './routes/blog/black-bolt-card-origins'
 import { Route as BlogBlackBoltSetGuideRouteImport } from './routes/blog/black-bolt-set-guide'
 import { Route as BlogBlackBoltWhiteFlareReleaseNewsRouteImport } from './routes/blog/black-bolt-white-flare-release-news'
@@ -598,6 +599,14 @@ const BlogAuraSeekerReleaseNewsRoute =
     path: '/blog/aura-seeker-release-news',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogBeijingDongzhimenCardDojoBastiodonPhoneStandReleaseNewsRoute =
+  BlogBeijingDongzhimenCardDojoBastiodonPhoneStandReleaseNewsRouteImport.update(
+    {
+      id: '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news',
+      path: '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const BlogBlackBoltCardOriginsRoute =
   BlogBlackBoltCardOriginsRouteImport.update({
     id: '/blog/black-bolt-card-origins',
@@ -2205,6 +2214,7 @@ export interface FileRoutesByFullPath {
   '/blog/are-chinese-pokemon-cards-tournament-legal': typeof BlogAreChinesePokemonCardsTournamentLegalRoute
   '/blog/asako-ito-chinese-pokemon-cards': typeof BlogAsakoItoChinesePokemonCardsRoute
   '/blog/aura-seeker-release-news': typeof BlogAuraSeekerReleaseNewsRoute
+  '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news': typeof BlogBeijingDongzhimenCardDojoBastiodonPhoneStandReleaseNewsRoute
   '/blog/black-bolt-card-origins': typeof BlogBlackBoltCardOriginsRoute
   '/blog/black-bolt-set-guide': typeof BlogBlackBoltSetGuideRoute
   '/blog/black-bolt-white-flare-release-news': typeof BlogBlackBoltWhiteFlareReleaseNewsRoute
@@ -2527,6 +2537,7 @@ export interface FileRoutesByTo {
   '/blog/are-chinese-pokemon-cards-tournament-legal': typeof BlogAreChinesePokemonCardsTournamentLegalRoute
   '/blog/asako-ito-chinese-pokemon-cards': typeof BlogAsakoItoChinesePokemonCardsRoute
   '/blog/aura-seeker-release-news': typeof BlogAuraSeekerReleaseNewsRoute
+  '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news': typeof BlogBeijingDongzhimenCardDojoBastiodonPhoneStandReleaseNewsRoute
   '/blog/black-bolt-card-origins': typeof BlogBlackBoltCardOriginsRoute
   '/blog/black-bolt-set-guide': typeof BlogBlackBoltSetGuideRoute
   '/blog/black-bolt-white-flare-release-news': typeof BlogBlackBoltWhiteFlareReleaseNewsRoute
@@ -2850,6 +2861,7 @@ export interface FileRoutesById {
   '/blog/are-chinese-pokemon-cards-tournament-legal': typeof BlogAreChinesePokemonCardsTournamentLegalRoute
   '/blog/asako-ito-chinese-pokemon-cards': typeof BlogAsakoItoChinesePokemonCardsRoute
   '/blog/aura-seeker-release-news': typeof BlogAuraSeekerReleaseNewsRoute
+  '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news': typeof BlogBeijingDongzhimenCardDojoBastiodonPhoneStandReleaseNewsRoute
   '/blog/black-bolt-card-origins': typeof BlogBlackBoltCardOriginsRoute
   '/blog/black-bolt-set-guide': typeof BlogBlackBoltSetGuideRoute
   '/blog/black-bolt-white-flare-release-news': typeof BlogBlackBoltWhiteFlareReleaseNewsRoute
@@ -3174,6 +3186,7 @@ export interface FileRouteTypes {
     | '/blog/are-chinese-pokemon-cards-tournament-legal'
     | '/blog/asako-ito-chinese-pokemon-cards'
     | '/blog/aura-seeker-release-news'
+    | '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news'
     | '/blog/black-bolt-card-origins'
     | '/blog/black-bolt-set-guide'
     | '/blog/black-bolt-white-flare-release-news'
@@ -3496,6 +3509,7 @@ export interface FileRouteTypes {
     | '/blog/are-chinese-pokemon-cards-tournament-legal'
     | '/blog/asako-ito-chinese-pokemon-cards'
     | '/blog/aura-seeker-release-news'
+    | '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news'
     | '/blog/black-bolt-card-origins'
     | '/blog/black-bolt-set-guide'
     | '/blog/black-bolt-white-flare-release-news'
@@ -3818,6 +3832,7 @@ export interface FileRouteTypes {
     | '/blog/are-chinese-pokemon-cards-tournament-legal'
     | '/blog/asako-ito-chinese-pokemon-cards'
     | '/blog/aura-seeker-release-news'
+    | '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news'
     | '/blog/black-bolt-card-origins'
     | '/blog/black-bolt-set-guide'
     | '/blog/black-bolt-white-flare-release-news'
@@ -4141,6 +4156,7 @@ export interface RootRouteChildren {
   BlogAreChinesePokemonCardsTournamentLegalRoute: typeof BlogAreChinesePokemonCardsTournamentLegalRoute
   BlogAsakoItoChinesePokemonCardsRoute: typeof BlogAsakoItoChinesePokemonCardsRoute
   BlogAuraSeekerReleaseNewsRoute: typeof BlogAuraSeekerReleaseNewsRoute
+  BlogBeijingDongzhimenCardDojoBastiodonPhoneStandReleaseNewsRoute: typeof BlogBeijingDongzhimenCardDojoBastiodonPhoneStandReleaseNewsRoute
   BlogBlackBoltCardOriginsRoute: typeof BlogBlackBoltCardOriginsRoute
   BlogBlackBoltSetGuideRoute: typeof BlogBlackBoltSetGuideRoute
   BlogBlackBoltWhiteFlareReleaseNewsRoute: typeof BlogBlackBoltWhiteFlareReleaseNewsRoute
@@ -4778,6 +4794,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/aura-seeker-release-news'
       fullPath: '/blog/aura-seeker-release-news'
       preLoaderRoute: typeof BlogAuraSeekerReleaseNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news': {
+      id: '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news'
+      path: '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news'
+      fullPath: '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news'
+      preLoaderRoute: typeof BlogBeijingDongzhimenCardDojoBastiodonPhoneStandReleaseNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/black-bolt-card-origins': {
@@ -6711,6 +6734,8 @@ const rootRouteChildren: RootRouteChildren = {
     BlogAreChinesePokemonCardsTournamentLegalRoute,
   BlogAsakoItoChinesePokemonCardsRoute: BlogAsakoItoChinesePokemonCardsRoute,
   BlogAuraSeekerReleaseNewsRoute: BlogAuraSeekerReleaseNewsRoute,
+  BlogBeijingDongzhimenCardDojoBastiodonPhoneStandReleaseNewsRoute:
+    BlogBeijingDongzhimenCardDojoBastiodonPhoneStandReleaseNewsRoute,
   BlogBlackBoltCardOriginsRoute: BlogBlackBoltCardOriginsRoute,
   BlogBlackBoltSetGuideRoute: BlogBlackBoltSetGuideRoute,
   BlogBlackBoltWhiteFlareReleaseNewsRoute:
