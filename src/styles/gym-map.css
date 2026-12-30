@@ -32,7 +32,6 @@
   .gym-marker:focus { outline: none; }
   .gym-marker:focus-visible .gym-dot { stroke: #fff; stroke-width: 3px; }
   .gym-pulse { animation: gym-pulse 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-  @keyframes gym-pulse { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.3); } }
 
   .gym-timeline {
     margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 14px 16px;
@@ -123,3 +122,6 @@
     .gym-pulse { animation: none; opacity: .6; }
   }
 }
+
+/* Keyframes cannot be nested inside a style rule, so this one sits at the top level. */
+@keyframes gym-pulse { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.3); } }
