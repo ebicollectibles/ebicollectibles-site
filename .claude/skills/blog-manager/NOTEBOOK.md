@@ -1289,3 +1289,27 @@ Posts: how-to-read, rarities, slim-vs-jumbo, Chinese Exclusives, English equival
 - Data: added key 'bastiodon' (kind gift) to DOJO_OPENINGS_2026, removed Beijing from DOJOS_ANNOUNCED_NO_PROMO, DOJO_AS_OF -> 2026-12-30. Hub: 29 new dojos, four gift openings, FAQ text updated, named-dojo lines no longer say "always its card".
 - **Scratchpad was wiped on the 12/30 session restart** (old banner.py, fonts, rembg, cut-outs gone). Rebuilt as scratchpad banner2.py (Archivo variable [wght,wdth] 800/92, Inter 600, IBM Plex Mono 400/500 from google/fonts via jsDelivr; logo strokes copied from the Xiamen hero). rembg + isnet model reinstalled (pip rembg; model from danielgatis/rembg releases into ~/.u2net). Needs reinstalling after any restart.
 - 2026-12-30: owner: new blog category **PokéNews** (one word, matches the Discord channel); Beijing dojo post moved to tag 'PokéNews' (HomeGuides label + /new-and-upcoming tag list include it). Owner: the gift 'looks more like a popsocket' -> renamed to 'Bastiodon phone grip' (no brand name), noting Pokémon China calls it 手机支架 phone stand. Slug now beijing-dongzhimen-card-dojo-bastiodon-phone-grip-release-news.
+
+## Draft: pokemon-china-card-gym-promos-guide + the gym map page (2026-12-30, owner request, from the store session)
+- Owner: "build a blog pairing to synergize with this page", then "That blog post doesnt fit all its only for 2026. Dont use" (about the
+  2026 dojo hub) and "Dont live post or page". So this is a new all-years post, and neither the post nor the map is public.
+- DRAFT (no blog_post_status row), tag 'Collecting guide', date 2026-12-30. Companion to the interactive map at /china-pokemon-card-gyms
+  (src/routes/china-pokemon-card-gyms.tsx). Both read one list, `src/data/china-gyms.ts` (43 gyms, opening order, mascot, opening date,
+  SV-P number or gift, Chinese address). The map is noindex and out of the sitemap until the owner turns it live; it shows a
+  "Read our guide" link to this post only once the post is live.
+- Wording: the owner says "gym", and listings and searches say "gym promo", so this post and the map say "card gym". The 2026 hub and the
+  opening posts say "card dojo". Not reconciled: ask the owner before changing the older drafts.
+- Structure: lede, key facts, TOC, what a gym is, map link, table of every gym, 26 official card images (reused hub thumbnails), how the
+  cards are handed out (no spend amount), by part of China, cities with more than one gym, gyms with a gift, outside China, FAQ 8
+  (+JSON-LD via DojoJsonLd), Our take, email CTA (source blog-pokemon-china-card-gym-promos-guide).
+- Fact check (2026-12-30, pokemon.cn tcg/campaign pages re-read): opening date and mascot card confirmed on the official page for
+  Hangzhou West Lake, Chongqing Daping, Shenzhen Longhua, Changsha Tianxin, Shenyang, every 2026 opening in dojo-openings-2026.ts, and the
+  four newest (Guangzhou Panyu 25203, Wuxi 25221, Changsha Yanghu 25231, Hangzhou Binkang 25239). Changsha Yanghu's mascot is Darumaka
+  (火红不倒翁), not Darmanitan. Gym names match the official store list (pokemon.cn shop sitemap).
+- NOT yet confirmed on an official page (taken from a fan reference list, to verify before go-live): opening dates of Shanghai Zhongshan
+  Park (2023-12-06), Shenzhen Qianhai (2024-12-27), Guangzhou Tianhe (2025-08-25) and Shanghai Wujiaochang (2025-10-30); the SV-P numbers
+  of Lilligant 422, Veluza 115, Lurantis 495, Swanna 493, Darumaka 490 and Lotad 432; Qianhai's bookmark and Guangzhou's scented card.
+- Banner: `pokemon-china-card-gym-promos-guide-hero-v1.webp` (+ -800, share JPG). New banner type: the gym map as the artwork (vector,
+  sharp), logo and left column per CLAUDE.md, logo test passes. Built from an HTML page rendered with Playwright; files in the scratchpad
+  (gymbanner/), which does not survive a new container.
+- tsc, vitest (347) and vite build pass. Rendered check done on the live draft URL at desktop width; phone width not checked for the post.
