@@ -111,6 +111,17 @@ function ChinaGymMapPage() {
   const [view, setView] = React.useState<View>(FULL_VIEW)
   const [playing, setPlaying] = React.useState(false)
   const [copied, setCopied] = React.useState(false)
+  const svgRef = React.useRef<SVGSVGElement>(null)
+  const [mapPx, setMapPx] = React.useState(GYM_MAP_WIDTH)
+  React.useEffect(() => {
+    const el = svgRef.current
+    if (!el) return
+    const update = () => setMapPx(Math.max(280, el.clientWidth || GYM_MAP_WIDTH))
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
   const viewRef = React.useRef(view)
   viewRef.current = view
   const tween = React.useRef<number | null>(null)
@@ -119,7 +130,8 @@ function ChinaGymMapPage() {
   const selected = CHINA_GYMS.find((g) => g.id === selectedId) ?? CHINA_GYMS[0]
   const latest = openGyms[openGyms.length - 1]
   const showNames = view.w <= LABEL_LEVEL_WIDTH
-  const unit = view.w / GYM_MAP_WIDTH
+  // Map units per screen pixel, so markers and textures keep their size on a phone.
+  const unit = view.w / mapPx
 
   const flyTo = React.useCallback((target: View) => {
     if (tween.current != null) cancelAnimationFrame(tween.current)
@@ -280,6 +292,7 @@ function ChinaGymMapPage() {
               </span>
             </div>
             <svg
+              ref={svgRef}
               viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
               role="group"
               aria-label={`Map of mainland China showing ${openCount} official Pokémon card gyms`}
