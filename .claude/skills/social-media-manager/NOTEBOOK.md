@@ -258,6 +258,18 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-30 · Owner approved pitches 1 and 2 ("Build 1 and 2").
+  (1) "Size check #N": each lenticular single next to a standard card at
+  true scale (renderer deck img {"compare": [stdCardURL, productPhoto]};
+  standard card = Collect 151 Pikachu 170 scan from our R2). #1 Ditto on
+  12/31 03:00. Next: #2 Meowth (4 left), #3 Mew (3), #4 Mimikyu (5), then
+  in-store cards via the pack. (2) "You can't get this at your Starbucks":
+  price on screen ($16.99, confirmed in Square catalog), product page
+  wording "No other country's Starbucks has them". In-store pack on 12/31
+  09:00. Rule from 12/29: never the same template two days running, so
+  alternate: size check and can't-get never both on consecutive days in the
+  same slot; mix in totes/cups between. Decks saved in reels/*.json.
+
 - 2026-12-29 · Daily review (IG views). Gengar tote 81 (skip 75%), First
   Partners magnet mug 44, Gengar size 106 final. But 12/28 Pikachu size
   comparison only 13 (skip 58%) and Psyduck tote 5 at ~31h: the size hook did

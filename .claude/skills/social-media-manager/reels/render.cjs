@@ -26,6 +26,12 @@ const guard = require(path.join(__dirname, '..', 'exclusive-guard.cjs'))
 const u = (p) => 'file://' + p
 
 function prepImage(rel, cacheDir) {
+  if (/^https:\/\//.test(rel)) {
+    // Card scans from our own R2 CDN (as listed in src/data/*.json and chinese-exclusives.ts).
+    const out = path.join(cacheDir, rel.replace(/[^a-z0-9.]+/gi, '_'))
+    if (!fs.existsSync(out)) execFileSync('curl', ['-sf', '-o', out, rel])
+    return out
+  }
   const src = path.join(ASSETS, rel)
   if (!fs.existsSync(src)) throw new Error('Missing image ' + src)
   if (!rel.startsWith('products/')) return src
@@ -71,7 +77,19 @@ const aDur = (s) => Math.max(3.0, words(s) / 3.5 + 1.4)
   const deck = JSON.parse(fs.readFileSync(deckPath, 'utf8'))
   fs.mkdirSync(outDir, { recursive: true })
   const cache = path.join(outDir, '_img'); fs.mkdirSync(cache, { recursive: true })
-  const img = (rel, w) => `<img class="ph" src="${u(prepImage(rel, cache))}" style="width:${w}px">`
+  // img may be a path/URL, or { "compare": [standardCard, starbucksCard] } for a true-scale
+  // size comparison (63 x 88 mm vs 68 x 95 mm; w is the standard card width in px).
+  const img = (rel, w) => {
+    if (rel && rel.compare) {
+      const [std, sb] = rel.compare
+      const k = w / 315
+      const lab = (t, accent) => `<div style="font-family:Archivo;font-weight:700;font-size:${Math.round(32 * k)}px;margin-top:16px;text-align:center;${accent ? 'color:var(--acc)' : 'opacity:.85'}">${t}</div>`
+      return `<div style="display:flex;gap:${Math.round(36 * k)}px;align-items:flex-end;justify-content:center">
+        <div><img class="ph" src="${u(prepImage(std, cache))}" style="width:${Math.round(315 * k)}px;border-radius:12px">${lab('Pokémon card<br>63 × 88 mm')}</div>
+        <div><img class="ph" src="${u(prepImage(sb, cache))}" style="width:${Math.round(340 * k)}px;border-radius:14px">${lab('Starbucks China<br>68 × 95 mm', true)}</div></div>`
+    }
+    return `<img class="ph" src="${u(prepImage(rel, cache))}" style="width:${w}px">`
+  }
 
   const slides = []
   const durs = []
