@@ -249,7 +249,19 @@ const COMPANION_GROUPS: string[][] = [
   ['pokemon-chinese-gem-volume-6-booster-box', 'pokemon-chinese-gem-pack-vol6-mini-folio-applin'],
 ]
 
+// One-way suggestions: the listing on the left leads its row with the
+// products on the right, in this order, without appearing on theirs.
+const DITTO_BLIND_BOXES = ['pokemon-chinese-hollybox-ditto-squishy-plush-blind-box', 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box']
+const COMPANION_LEADS: Record<string, string[]> = {
+  // The HOLLYBOX Ditto sticker sheets point at the two Ditto blind boxes.
+  'pokemon-chinese-hollybox-ditto-crystal-sticker-sheets': DITTO_BLIND_BOXES,
+  'pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-ditto': DITTO_BLIND_BOXES,
+  'pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-bad-at-transforming': DITTO_BLIND_BOXES,
+}
+
 /** Ids of the products that go with this one, for the top of its "You may also like" row. */
 export function companionProductIds(productId: string): string[] {
+  const leads = COMPANION_LEADS[productId]
+  if (leads) return leads
   return COMPANION_GROUPS.filter((g) => g.includes(productId)).flatMap((g) => g.filter((id) => id !== productId))
 }

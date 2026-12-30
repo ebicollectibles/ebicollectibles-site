@@ -42,4 +42,12 @@ describe('companionProductIds', () => {
     expect(companionProductIds('pokemon-chinese-gem-pack-vol3-mini-folio-gengar')[0]).toBe('pokemon-chinese-gem-volume-3-booster-box')
     expect(companionProductIds('pokemon-chinese-gem-volume-5-booster-box')).toHaveLength(4)
   })
+
+  it('leads the Ditto sticker sheets with the HOLLYBOX squishy, then the Funism blind box, one way only', () => {
+    const boxes = ['pokemon-chinese-hollybox-ditto-squishy-plush-blind-box', 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box']
+    expect(companionProductIds('pokemon-chinese-hollybox-ditto-crystal-sticker-sheets')).toEqual(boxes)
+    expect(companionProductIds('pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-ditto')).toEqual(boxes)
+    expect(companionProductIds('pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-bad-at-transforming')).toEqual(boxes)
+    expect(companionProductIds(boxes[0])).toEqual([boxes[1]])
+  })
 })
