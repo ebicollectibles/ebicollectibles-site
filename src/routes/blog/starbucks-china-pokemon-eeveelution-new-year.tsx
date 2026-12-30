@@ -15,6 +15,7 @@ const UPDATED = '2026-12-29T12:00:00.000Z'
 
 /*
  * Research only, never named in the post:
+ * - Owner, 2026-12-30: the cards are a Starbucks Reserve China (星巴克臻选) promo. Not found online yet.
  * - The owner's photos of the boxed notebook and of the packs (front and two backs). Everything stated about the
  *   products is the text printed on them, plus the owner's word that the box holds a notebook. No official Starbucks
  *   China or Pokémon China announcement was found as of 2026-12-29: release date, card count and how to get them are
@@ -71,7 +72,7 @@ function PhotoPair({ items }: { items: { src: string; w: number; h: number; alt:
 const FAQ = [
   {
     q: 'What are the Starbucks China Eeveelution cards?',
-    a: 'Tasting cards (品鉴卡) from Starbucks China and Pokémon’s New Year wave. The packs show Eevee and all eight of its evolutions, and each pack names a coffee style, such as classic pour-over (经典手冲) or espresso (意式浓缩).',
+    a: 'Tasting cards (品鉴卡) from Starbucks Reserve China (星巴克臻选), part of Starbucks China and Pokémon’s New Year wave. The packs show Eevee and all eight of its evolutions, and each pack names a coffee style, such as classic pour-over (经典手冲) or espresso (意式浓缩).',
   },
   {
     q: 'Which Pokémon are in the Starbucks China New Year wave?',
@@ -149,7 +150,7 @@ function StarbucksEeveelutionPost() {
         updated={UPDATED}
         wide
         post={post}
-        lede="Starbucks China and Pokémon follow their December collab with a New Year wave built around Eevee and all eight of its evolutions: Eeveelution tasting cards in gold packs and a boxed Eevee notebook. It is a mainland China release."
+        lede="Starbucks China and Pokémon follow their December collab with a New Year wave built around Eevee and all eight of its evolutions: Eeveelution tasting cards from Starbucks Reserve in gold packs, and a boxed Eevee notebook. It is a mainland China release."
         cta={{
           heading: 'Starbucks China Pokémon at EBI Collectibles',
           body: 'We carry pieces from Starbucks China’s Pokémon collab, a range Starbucks released only in mainland China.',
@@ -162,7 +163,7 @@ function StarbucksEeveelutionPost() {
         <p>
           <strong>CHINA, December 29, 2026:</strong> Starbucks China and Pokémon (<Zh>星巴克 x 宝可梦</Zh>) have a new wave for the New
           Year, and this time it is all about Eevee. The packs and the box show Eevee with Vaporeon, Jolteon, Flareon, Espeon, Umbreon,
-          Leafeon, Glaceon and Sylveon. The two pieces are Eeveelution tasting cards and an Eevee notebook.
+          Leafeon, Glaceon and Sylveon. The two pieces are Eeveelution tasting cards from Starbucks Reserve (<Zh>星巴克臻选</Zh>), Starbucks’ premium coffee line, and an Eevee notebook.
         </p>
         <p>
           <strong>
@@ -194,7 +195,7 @@ function StarbucksEeveelutionPost() {
         />
         <p>
           The back reads <Zh>伙伴集结!! 解锁无限风味</Zh>, &ldquo;partners, assemble! Unlock endless flavours&rdquo;, and names the card
-          inside. Each one is a tasting card (<Zh>品鉴卡</Zh>) for a coffee style. The two we have seen are classic pour-over
+          inside. Each one is a Starbucks Reserve tasting card (<Zh>品鉴卡</Zh>) for a coffee style. The two we have seen are classic pour-over
           (<Zh>经典手冲</Zh>) and espresso (<Zh>意式浓缩</Zh>).
         </p>
         <PhotoPair

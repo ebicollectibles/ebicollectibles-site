@@ -746,10 +746,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/starbucks-china-pokemon-eeveelution-new-year',
     title: 'Starbucks China x Pokémon Eeveelution New Year Cards and Eevee Notebook',
     excerpt:
-      'Starbucks China and Pokémon’s New Year wave is all Eevee: Eeveelution tasting cards in gold packs with all eight evolutions, and a boxed Eevee notebook.',
+      'Starbucks China and Pokémon’s New Year wave is all Eevee: Starbucks Reserve Eeveelution tasting cards in gold packs with all eight evolutions, and a boxed Eevee notebook.',
     seoTitle: 'Starbucks China Eeveelution Cards & Eevee Notebook (New Year)',
     seoDescription:
-      'Starbucks China x Pokémon New Year wave: Eeveelution tasting cards with Eevee and all eight evolutions, plus a boxed Eevee notebook.',
+      'Starbucks China x Pokémon New Year wave: Starbucks Reserve Eeveelution tasting cards with Eevee and all eight evolutions, plus a boxed Eevee notebook.',
     tag: 'News',
     date: '2026-12-29',
     heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-eeveelution-new-year-hero-v1.webp`,
