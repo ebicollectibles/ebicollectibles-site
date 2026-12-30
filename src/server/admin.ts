@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, ne, notInArray, or, sql } from 'drizzle-orm'
+import { marketplaceItemBaseName } from '~/lib/marketplace-item-name'
 import { getDb } from '~/lib/db/client'
 import {
   affiliateContacts,
@@ -1724,7 +1725,23 @@ export const adminSyncMarketplaceOrders = createServerFn({ method: 'POST' }).han
           .where(inArray(productsTable.squareVariationId, catalogIds)),
   ])
   const imgByCatalogId = new Map(matchedProducts.map((p) => [p.squareVariationId, p.img]))
-  const resolveImg = (catalogObjectId: string | null) => (catalogObjectId ? squareImages[catalogObjectId] ?? imgByCatalogId.get(catalogObjectId) ?? null : null)
+  // A line Square sends with no catalog id (a custom line, like the
+  // Day/Night acrylic bundle) has nothing to look a photo up by. Reuse the
+  // photo already stored for the same item name on an earlier order. Read
+  // before the refresh below deletes and re-inserts unshipped orders' items.
+  const needsNameFallback = allTouched.some((o) => o.items.some((i) => !i.squareCatalogObjectId))
+  const storedImgs = needsNameFallback
+    ? await db.select({ productName: marketplaceOrderItems.productName, img: marketplaceOrderItems.img }).from(marketplaceOrderItems).where(isNotNull(marketplaceOrderItems.img))
+    : []
+  const imgByBaseName = new Map<string, string>()
+  for (const r of storedImgs) {
+    const key = marketplaceItemBaseName(r.productName)
+    if (r.img && !imgByBaseName.has(key)) imgByBaseName.set(key, r.img)
+  }
+  const resolveImg = (item: { squareCatalogObjectId: string | null; productName: string }) =>
+    (item.squareCatalogObjectId ? squareImages[item.squareCatalogObjectId] ?? imgByCatalogId.get(item.squareCatalogObjectId) : undefined) ??
+    imgByBaseName.get(marketplaceItemBaseName(item.productName)) ??
+    null
 
   if (newOrders.length > 0) {
     // Two batched multi-row inserts instead of two per order — a sync can
@@ -1765,7 +1782,7 @@ export const adminSyncMarketplaceOrders = createServerFn({ method: 'POST' }).han
         order.items.map((item) => ({
           marketplaceOrderId: newRowIdBySquareOrderId.get(order.squareOrderId)!,
           productName: item.productName,
-          img: resolveImg(item.squareCatalogObjectId),
+          img: resolveImg(item),
           squareCatalogObjectId: item.squareCatalogObjectId,
           unitPrice: item.unitPrice,
           qty: item.qty,
@@ -1802,7 +1819,7 @@ export const adminSyncMarketplaceOrders = createServerFn({ method: 'POST' }).han
       order.items.map((item) => ({
         marketplaceOrderId: row.id,
         productName: item.productName,
-        img: resolveImg(item.squareCatalogObjectId),
+        img: resolveImg(item),
         squareCatalogObjectId: item.squareCatalogObjectId,
         unitPrice: item.unitPrice,
         qty: item.qty,
