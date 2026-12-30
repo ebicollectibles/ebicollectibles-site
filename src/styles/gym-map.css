@@ -35,7 +35,6 @@
   /* Ambient motion, passive like a game's deploy screen: slow, faint and easy to ignore. */
   .gym-ping { opacity: 0; animation: gym-ping 8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
   .gym-glow { animation: gym-glow 9s ease-in-out infinite; }
-  .gym-scanline { animation: gym-scan 26s linear infinite; }
   .gym-trace { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gym-trace 6.6s ease-in-out forwards; }
   .gym-reticle { animation: gym-reticle 6.6s ease-out forwards; transform-box: fill-box; transform-origin: center; }
   .gym-feed { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
@@ -130,8 +129,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .gym-pulse { animation: none; opacity: .6; }
-    .gym-ping, .gym-glow, .gym-scanline, .gym-trace, .gym-reticle, .gym-feed i, .gym-ticker { animation: none; }
-    .gym-scanline { display: none; }
+    .gym-ping, .gym-glow, .gym-trace, .gym-reticle, .gym-feed i, .gym-ticker { animation: none; }
   }
 }
 
@@ -139,7 +137,6 @@
 @keyframes gym-pulse { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.3); } }
 @keyframes gym-ping { 0% { opacity: .3; transform: scale(.45); } 45%, 100% { opacity: 0; transform: scale(1.1); } }
 @keyframes gym-glow { 0%, 100% { stroke-opacity: .25; } 50% { stroke-opacity: .5; } }
-@keyframes gym-scan { 0% { transform: translateY(0); opacity: 0; } 8%, 92% { opacity: 1; } 100% { transform: translateY(var(--gym-h)); opacity: 0; } }
 @keyframes gym-trace { 0% { stroke-dashoffset: 1; opacity: 1; } 45% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes gym-reticle { 0% { opacity: 0; transform: scale(1.35); } 22% { opacity: 1; transform: scale(1); } 78% { opacity: 1; } 100% { opacity: 0; transform: scale(1); } }
 @keyframes gym-live { 0% { box-shadow: 0 0 0 0 rgb(95 208 143 / .6); } 100% { box-shadow: 0 0 0 9px rgb(95 208 143 / 0); } }

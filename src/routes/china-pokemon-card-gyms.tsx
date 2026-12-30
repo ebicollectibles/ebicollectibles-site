@@ -519,7 +519,7 @@ function ChinaGymMapPage() {
                   Open <b>{openCount}</b> / {TOTAL}
                 </span>
               </div>
-              <svg ref={svgRef} viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} style={{ '--gym-h': `${view.h}px` } as React.CSSProperties} role="group" aria-label={`Map of mainland China showing ${onMap.length} official Pokémon card gyms`}>
+              <svg ref={svgRef} viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} role="group" aria-label={`Map of mainland China showing ${onMap.length} official Pokémon card gyms`}>
                 <defs>
                   <pattern id="gym-grid" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform={`scale(${unit})`}>
                     <circle cx="1.5" cy="1.5" r="1" fill="#1f2b40" />
@@ -548,12 +548,11 @@ function ChinaGymMapPage() {
                   </g>
                 )}
 
-                {/* Ambient layer, kept passive: a graticule, a very faint drifting line, and the trace and reticle of the current scan. */}
+                {/* Ambient layer, kept passive: a graticule, and a reticle that moves from gym to gym with a faint trace. */}
                 <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
                   {GRATICULE.map((d, i) => (
                     <path key={i} d={d} fill="none" stroke="#8fa6c9" strokeOpacity="0.09" strokeWidth="1" vectorEffect="non-scaling-stroke" />
                   ))}
-                  <rect className="gym-scanline" x={view.x} y={view.y} width={view.w} height={Math.max(1.4 * unit, 0.02)} fill="#bcd6f5" fillOpacity="0.07" />
                   {scanGym &&
                     scanFrom &&
                     (() => {
