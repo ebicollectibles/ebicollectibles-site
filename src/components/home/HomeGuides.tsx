@@ -10,6 +10,7 @@ const TAG_LABEL: Record<string, string> = {
   'Set guide': 'Set guide',
   'Collecting guide': 'Guide',
   News: 'News',
+  PokéNews: 'PokéNews',
 }
 
 function label(p: BlogPostSummary): string {

@@ -35,7 +35,7 @@ function NewAndUpcoming() {
   return (
     <>
       <RankedProductPage title="New" rankField="newAndUpcomingRank" />
-      <HomeGuides live={live} tags={['New release', 'News']} copy={NEWS_COPY} starter={false} />
+      <HomeGuides live={live} tags={['New release', 'News', 'PokéNews']} copy={NEWS_COPY} starter={false} />
     </>
   )
 }

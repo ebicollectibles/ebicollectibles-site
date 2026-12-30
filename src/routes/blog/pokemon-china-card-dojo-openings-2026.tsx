@@ -73,7 +73,7 @@ const FAQ: DojoFaq[] = [
   },
   {
     q: 'Which dojo promos can I still get?',
-    a: 'As of December 30, 2026: Blitzle in Shenzhen Futian (to January 7, 2027), Mienfoo in Foshan (to January 13), Palafin in Zhuhai and Magmar in Nanchang (to February 4), Cottonee in Nantong (to February 17), Steenee in Guangzhou Liwan and the Brionne keyring in Xiamen (to February 18), and the Bastiodon phone stand in Beijing Dongzhimen (December 31 to February 28).',
+    a: 'As of December 30, 2026: Blitzle in Shenzhen Futian (to January 7, 2027), Mienfoo in Foshan (to January 13), Palafin in Zhuhai and Magmar in Nanchang (to February 4), Cottonee in Nantong (to February 17), Steenee in Guangzhou Liwan and the Brionne keyring in Xiamen (to February 18), and the Bastiodon phone grip in Beijing Dongzhimen (December 31 to February 28).',
   },
   {
     q: 'Which Pokémon card dojos are opening next?',
@@ -81,7 +81,7 @@ const FAQ: DojoFaq[] = [
   },
   {
     q: 'Why are some dojos named after a Pokémon?',
-    a: 'In cities with more than one dojo, Pokémon China adds a Pokémon to each dojo’s name, such as 深圳 福田（斑斑马）, the Shenzhen Futian Blitzle dojo. Every dojo named after a Pokémon in 2026 gave out something with that Pokémon on it when it opened: its card, or for Beijing Dongzhimen, a Bastiodon phone stand.',
+    a: 'In cities with more than one dojo, Pokémon China adds a Pokémon to each dojo’s name, such as 深圳 福田（斑斑马）, the Shenzhen Futian Blitzle dojo. Every dojo named after a Pokémon in 2026 gave out something with that Pokémon on it when it opened: its card, or for Beijing Dongzhimen, a Bastiodon phone grip.',
   },
   {
     q: 'What is a Pokémon official card dojo?',

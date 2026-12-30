@@ -6,7 +6,7 @@ import { dojoOpening } from '~/data/dojo-openings-2026'
 import { SITE_URL } from '~/lib/gem-sets/constants'
 import { getBlogPostStatus } from '~/server/blog-status'
 
-const post = BLOG_POSTS.find((p) => p.slug === 'beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news')!
+const post = BLOG_POSTS.find((p) => p.slug === 'beijing-dongzhimen-card-dojo-bastiodon-phone-grip-release-news')!
 const d = dojoOpening('bastiodon')
 
 // Sources (research only, never named in the post): Pokémon China's page for the Beijing Dongzhimen dojo,
@@ -26,14 +26,14 @@ const FAQ: DojoFaq[] = [
   },
   {
     q: 'Is there a Beijing Dongzhimen dojo promo card?',
-    a: 'No promo card has been announced for this opening. Its opening gift is a Bastiodon phone stand (“护城龙”手机支架).',
+    a: 'No promo card has been announced for this opening. Its opening gift is a Bastiodon phone grip, which Pokémon China lists as a phone stand (“护城龙”手机支架).',
   },
   {
-    q: 'How do I get the Bastiodon phone stand?',
-    a: 'Make a single qualifying purchase at the Beijing Dongzhimen dojo, scan the event QR code, and show that day’s paper receipt to the staff. They hand you the phone stand on the spot. Only receipts from the same day count, and it is one per person.',
+    q: 'How do I get the Bastiodon phone grip?',
+    a: 'Make a single qualifying purchase at the Beijing Dongzhimen dojo, scan the event QR code, and show that day’s paper receipt to the staff. They hand you the phone grip on the spot. Only receipts from the same day count, and it is one per person.',
   },
   {
-    q: 'How many Bastiodon phone stands are there?',
+    q: 'How many Bastiodon phone grips are there?',
     a: 'Pokémon China made 15,000, handed out while stocks last.',
   },
   {
@@ -53,12 +53,12 @@ const FAQ: DojoFaq[] = [
     a: 'Beijing Dongzhimen is the third Beijing dojo to open in 2026, after Zhongguancun, which opened with a Larvitar card in January, and Chaoyang, which opened with a Nosepass card in September.',
   },
   {
-    q: 'Can I get the Bastiodon phone stand from outside China?',
+    q: 'Can I get the Bastiodon phone grip from outside China?',
     a: 'Only through someone who visits the dojo for you, such as a friend or a shopping agent, or on the secondhand market. Pokémon China hands it out in person at the Beijing Dongzhimen dojo only.',
   },
 ]
 
-export const Route = createFileRoute('/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-stand-release-news')({
+export const Route = createFileRoute('/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-grip-release-news')({
   loader: () => getBlogPostStatus({ data: post.slug }),
   head: ({ loaderData }) => dojoPostHead(post, loaderData),
   component: BeijingDongzhimenDojoPost,
@@ -71,7 +71,7 @@ function BeijingDongzhimenDojoPost() {
       post={post}
       d={d}
       liveAt={status.liveAt}
-      lede="Bastiodon is the face of Pokémon China’s new card dojo in Beijing’s Dongzhimen. The official dojo opens on Thursday, December 31, 2026, and instead of a promo card, its opening gift is a Bastiodon phone stand. There are 15,000 of them, handed out until February 28, 2027."
+      lede="Bastiodon is the face of Pokémon China’s new card dojo in Beijing’s Dongzhimen. The official dojo opens on Thursday, December 31, 2026, and instead of a promo card, its opening gift is a Bastiodon phone grip. There are 15,000 of them, handed out until February 28, 2027."
       intro={
         <>
           <p>
@@ -83,25 +83,25 @@ function BeijingDongzhimenDojoPost() {
           <p>
             Beijing Dongzhimen is one of the exceptions. In cities with more than one dojo, Pokémon China names each one after a
             Pokémon, and this one carries Bastiodon’s name (<Zh>北京 东直门（护城龙）</Zh>). Its opening present (<Zh>开业赠品</Zh>) is
-            a Bastiodon phone stand (<Zh>“护城龙”手机支架</Zh>).
+            a Bastiodon phone grip. Pokémon China calls it a phone stand (<Zh>“护城龙”手机支架</Zh>).
           </p>
         </>
       }
-      itemHeading="The Bastiodon phone stand"
+      itemHeading="The Bastiodon phone grip"
       image={{
-        src: img('phone-stand'),
-        alt: 'The Bastiodon phone stand, the Beijing Dongzhimen card dojo’s opening gift, from Pokémon China’s official image',
-        caption: 'The Bastiodon phone stand. Official image from Pokémon China.',
+        src: img('phone-grip'),
+        alt: 'The Bastiodon phone grip, the Beijing Dongzhimen card dojo’s opening gift, from Pokémon China’s official image',
+        caption: 'The Bastiodon phone grip. Official image from Pokémon China.',
         width: 600,
         height: 694,
         maxWidth: 360,
       }}
-      factImage={{ src: img('phone-stand'), alt: 'The Bastiodon phone stand', width: 600, height: 694 }}
+      factImage={{ src: img('phone-grip'), alt: 'The Bastiodon phone grip', width: 600, height: 694 }}
       item={
         <>
           <p>
             Bastiodon is the Steel and Rock-type Shield Pokémon from Pokémon Diamond and Pearl, the evolution of Shieldon. Pokémon
-            China names the gift as a Bastiodon phone stand, one per person, and has not published its size.
+            China lists the gift as a Bastiodon phone stand (<Zh>手机支架</Zh>), one per person, and has not published its size.
           </p>
           <p>
             It is the fourth dojo this year to open with a gift instead of a card, after Xi’an, which ran a stamp rally for opening
@@ -119,7 +119,7 @@ function BeijingDongzhimenDojoPost() {
       faq={FAQ}
       take={
         <p>
-          A phone stand is a change from the usual promo card. Anyone who
+          A phone grip is a change from the usual promo card. Anyone who
           keeps a piece from each dojo will want to get to Dongzhimen before February 28.
         </p>
       }
