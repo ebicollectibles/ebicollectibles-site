@@ -229,8 +229,6 @@ export function blogSetKeyForProduct(productId: string): string | null {
 // as a set's booster box and its accessory. Each one leads the other's
 // "You may also like" row.
 const COMPANION_GROUPS: string[][] = [
-  // The two Ditto blind boxes: HOLLYBOX squishy and Funism Happy Ditto.
-  ['pokemon-chinese-hollybox-ditto-squishy-plush-blind-box', 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box'],
   // Each Gem Pack booster box with the mini binders from the same volume.
   [
     'pokemon-chinese-gem-volume-3-booster-box',
@@ -249,14 +247,21 @@ const COMPANION_GROUPS: string[][] = [
   ['pokemon-chinese-gem-volume-6-booster-box', 'pokemon-chinese-gem-pack-vol6-mini-folio-applin'],
 ]
 
-// One-way suggestions: the listing on the left leads its row with the
-// products on the right, in this order, without appearing on theirs.
-const DITTO_BLIND_BOXES = ['pokemon-chinese-hollybox-ditto-squishy-plush-blind-box', 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box']
+// Fixed suggestion rows: the listing on the left leads its row with the
+// products on the right, in this order.
+const DITTO_SQUISHY = 'pokemon-chinese-hollybox-ditto-squishy-plush-blind-box'
+const DITTO_FUNISM = 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box'
+const DITTO_STICKERS = 'pokemon-chinese-hollybox-ditto-crystal-sticker-sheets'
 const COMPANION_LEADS: Record<string, string[]> = {
-  // The HOLLYBOX Ditto sticker sheets point at the two Ditto blind boxes.
-  'pokemon-chinese-hollybox-ditto-crystal-sticker-sheets': DITTO_BLIND_BOXES,
-  'pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-ditto': DITTO_BLIND_BOXES,
-  'pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-bad-at-transforming': DITTO_BLIND_BOXES,
+  // The three Ditto lines point at each other: the HOLLYBOX sticker
+  // sheets, the HOLLYBOX squishy plush and the Funism blind box.
+  [DITTO_STICKERS]: [DITTO_SQUISHY, DITTO_FUNISM],
+  'pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-ditto': [DITTO_SQUISHY, DITTO_FUNISM],
+  'pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-bad-at-transforming': [DITTO_SQUISHY, DITTO_FUNISM],
+  [DITTO_SQUISHY]: [DITTO_FUNISM, DITTO_STICKERS],
+  'pokemon-chinese-funism-ditto-palmsize-wonders': [DITTO_SQUISHY, DITTO_STICKERS],
+  [DITTO_FUNISM]: [DITTO_SQUISHY, DITTO_STICKERS],
+  'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box-case': [DITTO_SQUISHY, DITTO_STICKERS],
 }
 
 /** Ids of the products that go with this one, for the top of its "You may also like" row. */

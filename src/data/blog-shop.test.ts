@@ -43,11 +43,19 @@ describe('companionProductIds', () => {
     expect(companionProductIds('pokemon-chinese-gem-volume-5-booster-box')).toHaveLength(4)
   })
 
-  it('leads the Ditto sticker sheets with the HOLLYBOX squishy, then the Funism blind box, one way only', () => {
-    const boxes = ['pokemon-chinese-hollybox-ditto-squishy-plush-blind-box', 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box']
-    expect(companionProductIds('pokemon-chinese-hollybox-ditto-crystal-sticker-sheets')).toEqual(boxes)
-    expect(companionProductIds('pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-ditto')).toEqual(boxes)
-    expect(companionProductIds('pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-bad-at-transforming')).toEqual(boxes)
-    expect(companionProductIds(boxes[0])).toEqual([boxes[1]])
+  it('links the three Ditto lines in the order the owner set', () => {
+    const squishy = 'pokemon-chinese-hollybox-ditto-squishy-plush-blind-box'
+    const funism = 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box'
+    const stickers = 'pokemon-chinese-hollybox-ditto-crystal-sticker-sheets'
+    // Sticker pages: HOLLYBOX squishy, then Funism.
+    expect(companionProductIds(stickers)).toEqual([squishy, funism])
+    expect(companionProductIds('pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-ditto')).toEqual([squishy, funism])
+    expect(companionProductIds('pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-bad-at-transforming')).toEqual([squishy, funism])
+    // Squishy page: Funism, then the stickers.
+    expect(companionProductIds(squishy)).toEqual([funism, stickers])
+    // Funism pages: HOLLYBOX squishy, then the stickers.
+    expect(companionProductIds(funism)).toEqual([squishy, stickers])
+    expect(companionProductIds('pokemon-chinese-funism-ditto-palmsize-wonders')).toEqual([squishy, stickers])
+    expect(companionProductIds('pokemon-chinese-funism-ditto-palmsize-wonders-blind-box-case')).toEqual([squishy, stickers])
   })
 })
