@@ -75,7 +75,7 @@ export const Route = createRootRoute({
       // Site-wide link-preview card. No width, height or alt here on purpose:
       // pages that set their own og:image (products, for one) would inherit
       // them and describe the wrong picture.
-      { property: 'og:image', content: 'https://ebicollectibles.com/assets/share/site.jpg' },
+      { property: 'og:image', content: 'https://ebicollectibles.com/assets/share/site-v2.jpg' },
       { property: 'og:url', content: 'https://ebicollectibles.com' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
