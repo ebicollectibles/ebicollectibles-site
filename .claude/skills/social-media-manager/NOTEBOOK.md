@@ -258,6 +258,14 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-31 · Daily review (IG views). Snorlax tote (12/30 03:00) 111,
+  the best since the pivot. "Two sets" explainer (12/30 09:00) 5. Slot gap
+  is now clear over the last week: 03:00 PT posts 106, 81, 111, 24, 8 vs
+  09:00 PT posts 15, 44, 7, 9, 5. The 6am ET slot does far better. Lesson:
+  put the strongest Reel at 03:00 PT; pitch the owner a different time for
+  the second slot (needs the owner's OK, the slots are theirs). 1/1 slots
+  already filled (Gem 7 03:00, Black Bolt 09:00); 1/2 09:00 White Flare.
+
 - 2026-12-30 · Owner: "Help me sell some gem7, bb, wf". Square stock:
   Gem 7 box 28 ($34.99, was $37.99), Black Bolt slim 24 / jumbo 11, White
   Flare slim 29 / jumbo 12 ($31.99 slim, $59.99 jumbo). Built one Reel per set
