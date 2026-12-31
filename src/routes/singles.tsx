@@ -234,13 +234,11 @@ function SinglesPage() {
                     {meta && <span className="ebi-single-meta">{meta}</span>}
                     <span className="ebi-single-foot">
                       <span className="ebi-single-price">{many && !samePrice ? `From ${formatMoney(low)}` : priceLabel(p)}</span>
-                      {many ? (
-                        <span className="ebi-single-chip">{group.length} copies</span>
-                      ) : p.comingSoon ? (
+                      {p.comingSoon && !many ? (
                         <span className="ebi-single-chip">Coming soon</span>
-                      ) : condition ? (
-                        <span className="ebi-single-chip">{condition}</span>
-                      ) : null}
+                      ) : (
+                        <span className="ebi-single-chip">{group.length === 1 ? '1 copy' : `${group.length} copies`}</span>
+                      )}
                     </span>
                   </span>
                 </button>
