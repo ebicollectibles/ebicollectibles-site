@@ -1,0 +1,208 @@
+/* The China card gym map (src/routes/china-pokemon-card-gyms.tsx). The page
+   wears the set tracker's shell, so it loads gem-set.css for the hero, the
+   sticky filter bar, chips and buttons, and this file only adds what a map
+   page needs. Every rule is nested under .gem-set, the same as that file. */
+
+.gem-set {
+  .gym-hero-map {
+    position: relative;
+    svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .cap { text-align: center; font-size: 12px; color: #c8d0db; margin-top: 6px; }
+  }
+
+  .gym-main { padding-block: 26px 60px; }
+  .gym-layout {
+    display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: 'map panel' 'time panel'; gap: 14px 20px; align-items: start; scroll-margin-top: calc(var(--header-h) + 130px);
+    > .gym-map { grid-area: map; }
+    > .gym-panel { grid-area: panel; }
+    > .gym-timeline { grid-area: time; }
+  }
+
+  /* The map: the hero's own navy, so it reads as part of the same page. */
+  .gym-map { border-radius: 6px; overflow: hidden; background: var(--hero); color: var(--hero-fg); box-shadow: var(--shadow); }
+  .gym-map-head {
+    display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; border-bottom: 1px solid rgb(255 255 255 / .1);
+    font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--hero-dim);
+    b { color: var(--hero-fg); font-weight: 500; }
+  }
+  .gym-stage { position: relative; overflow: hidden; background: #131b28; }
+  .gym-base { display: block; width: 100%; height: auto; }
+  .gym-glow, .gym-top { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gym-glow { pointer-events: none; mix-blend-mode: screen; opacity: .3; animation: gym-glow 9s ease-in-out infinite; }
+  .gym-top { cursor: grab; user-select: none; -webkit-user-select: none; outline-offset: -3px; }
+  .gym-top.is-dragging { cursor: grabbing; }
+  .gym-top.is-dragging .gym-marker { pointer-events: none; }
+  .gym-stage.is-moving .gym-ping { animation: none; }
+
+  /* Controls that sit on the map itself. */
+  .gym-ctl {
+    position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; border-radius: 6px; overflow: hidden; background: rgb(19 27 40 / .86); border: 1px solid rgb(255 255 255 / .2); backdrop-filter: blur(6px);
+    button {
+      width: 36px; height: 36px; display: grid; place-items: center; background: transparent; border: 0; color: var(--hero-fg); font-size: 19px; line-height: 1;
+      & + button { border-top: 1px solid rgb(255 255 255 / .14); }
+      &:hover:not(:disabled) { background: rgb(255 255 255 / .12); }
+      &:disabled { opacity: .35; cursor: default; }
+      svg { width: 15px; height: 15px; }
+    }
+  }
+  .gym-back {
+    position: absolute; top: 10px; left: 10px; height: 36px; padding: 0 14px 0 12px; display: inline-flex; align-items: center; gap: 7px; border-radius: 18px; background: #f3f5f8; color: #131b28; border: 0; font-size: 13px; font-weight: 600;
+    box-shadow: 0 4px 14px rgb(0 0 0 / .35); animation: gym-in .18s ease-out;
+    &:hover { background: #fff; }
+  }
+  .gym-mini {
+    position: absolute; left: 10px; bottom: 10px; width: 118px; height: auto; border-radius: 4px; background: rgb(19 27 40 / .86); border: 1px solid rgb(255 255 255 / .2); padding: 5px; cursor: pointer; animation: gym-in .18s ease-out;
+  }
+  .gym-scale {
+    position: absolute; right: 10px; bottom: 9px; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .08em; color: #c8d0db; pointer-events: none; text-shadow: 0 1px 2px #131b28;
+    i { display: block; height: 5px; border: 1px solid #c8d0db; border-top: 0; }
+  }
+  .gym-tip {
+    position: absolute; z-index: 2; pointer-events: none; display: flex; flex-direction: column; gap: 2px; min-width: 150px; max-width: 240px; padding: 9px 11px; border-radius: 6px; background: #f3f5f8; color: #131b28; font-size: 12.5px; line-height: 1.35;
+    box-shadow: 0 8px 24px rgb(0 0 0 / .4); transform: translate(18px, calc(-100% - 12px)); animation: gym-in .12s ease-out;
+    b { font-size: 13.5px; font-weight: 700; }
+    .dim { color: #55637a; }
+    &[data-side='left'] { transform: translate(calc(-100% - 18px), calc(-100% - 12px)); }
+    &[data-drop='down'] { transform: translate(18px, 14px); }
+    &[data-drop='down'][data-side='left'] { transform: translate(calc(-100% - 18px), 14px); }
+  }
+  .gym-map-foot { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 10px 12px; border-top: 1px solid rgb(255 255 255 / .1); font-size: 12.5px; color: var(--hero-dim); }
+  .gym-map-foot .grow { flex: 1; min-width: 12px; }
+  .gym-map-foot .key { display: inline-flex; align-items: center; gap: 7px; }
+  .gym-map-foot .key i { display: grid; place-items: center; border-radius: 50%; background: #f3f5f8; color: #131b28; font-style: normal; font-family: var(--f-mono); font-weight: 600; }
+  .gym-map-foot .key .one { width: 11px; height: 11px; box-shadow: inset 0 0 0 3.5px #f3f5f8, inset 0 0 0 6px #131b28; }
+  .gym-map-foot .key .many { width: 18px; height: 18px; font-size: 10px; }
+  .gym-map-foot .how.coarse { display: none; }
+  @media (pointer: coarse) {
+    .gym-map-foot .how.fine { display: none; }
+    .gym-map-foot .how.coarse { display: inline; }
+  }
+  .gym-map :focus-visible { outline-color: var(--hero-fg); }
+  .gym-marker { cursor: pointer; }
+  .gym-marker:focus { outline: none; }
+  .gym-marker:focus-visible .gym-dot { stroke: #fff; stroke-width: 3px; }
+  .gym-pulse { animation: gym-pulse 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  /* Ambient motion, passive like a game's deploy screen: slow, faint and easy to ignore. */
+  .gym-ping { opacity: 0; animation: gym-ping 8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .gym-trace { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gym-trace 6.6s ease-in-out forwards; }
+  .gym-reticle { animation: gym-reticle 6.6s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+  .gym-feed { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .gym-feed i { width: 7px; height: 7px; border-radius: 50%; background: #5fd08f; box-shadow: 0 0 0 0 rgb(95 208 143 / .6); animation: gym-live 4s ease-out infinite; flex: none; }
+  .gym-ticker { color: var(--hero-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: gym-ticker .5s ease-out; }
+
+  .gym-timeline {
+    border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 14px 16px;
+    .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+    .lbl { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+    .now { font-size: 13.5px; b { font-weight: 600; } }
+    .ctl { display: flex; gap: 12px; align-items: center; margin-top: 10px; }
+    input[type='range'] { flex: 1; accent-color: var(--ink); min-width: 0; }
+    /* One band per year under the slider, as wide as that year's share of the gyms. */
+    .years { display: flex; gap: 3px; margin: 6px 0 0 76px; font-family: var(--f-mono); font-size: 11px; color: var(--slate); }
+    .years span { flex-basis: 0; min-width: 0; min-height: 20px; border-top: 2px solid var(--line-2); padding-top: 4px; white-space: nowrap; overflow: hidden; }
+    .years small { opacity: .7; }
+  }
+
+  .btn-line {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 2px; border: 1px solid var(--line-2); background: var(--raise); font-size: 13.5px; font-weight: 600;
+    &:hover:not(:disabled) { border-color: var(--ink); }
+    &:disabled { opacity: .45; cursor: default; }
+  }
+  .btn-ink { background: var(--ink); color: #fff; border-color: var(--ink); &:hover:not(:disabled) { background: var(--ink-2); } }
+
+  /* The selected gym. */
+  .gym-panel { border: 1px solid var(--line-2); border-radius: 6px; background: var(--raise); box-shadow: var(--shadow); overflow: hidden; }
+  .gym-panel-head {
+    display: flex; justify-content: space-between; gap: 10px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line);
+    font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate);
+  }
+  .gym-panel-body {
+    padding: 16px 16px 18px;
+    .top { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
+    .top img { width: 108px; height: auto; border-radius: 5px; flex: none; box-shadow: 0 6px 18px rgb(19 27 40 / .22); animation: gym-in .25s ease-out; }
+    h2 { font-family: var(--f-display); font-weight: 700; font-size: 24px; line-height: 1.1; letter-spacing: -.015em; margin: 0; }
+    a.btn-line { text-decoration: none; color: inherit; }
+    .zh { font-size: 13px; color: var(--slate); margin-top: 4px; }
+    .top > div { min-width: 0; flex: 1; }
+    dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px 14px; margin: 16px 0 0; font-size: 14px; }
+    dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); padding-top: 2px; }
+    dd { margin: 0; }
+    .note { font-size: 13.5px; line-height: 1.55; margin: 14px 0 0; }
+    .addr { margin-top: 16px; padding: 11px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+    .addr .lbl { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+    .addr .txt { font-size: 14px; line-height: 1.5; margin: 4px 0 9px; }
+    .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .nav .wide { grid-column: 1 / -1; }
+  }
+  .gym-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--r-rr); }
+  .gym-tag[data-kind='gift'] { color: var(--r-c); }
+  .gym-tag .sym { font-size: 10px; }
+
+  /* The list below the map, in the set tracker's card-grid rhythm. */
+  .gym-sec-head { font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); margin: 40px 0 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .gym-city-head { font-family: var(--f-display); font-weight: 700; font-size: 18px; letter-spacing: -.01em; margin: 26px 0 10px; small { font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--slate); margin-left: 8px; } }
+  .gym-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(214px, 1fr)); gap: 12px; }
+  .gym-tile {
+    display: flex; flex-direction: column; gap: 3px; text-align: left; border: 1px solid var(--line); border-radius: 6px; background: var(--raise); padding: 12px 14px 13px; transition: border-color .15s ease, box-shadow .15s ease;
+    &:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+    &[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+    .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .no { font-family: var(--f-mono); font-size: 11.5px; color: var(--slate); }
+    .mid { display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; margin-top: 2px; }
+    .txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .mid img { width: 43px; height: auto; border-radius: 3px; flex: none; box-shadow: 0 2px 6px rgb(19 27 40 / .2); }
+    .nm { font-size: 15.5px; font-weight: 700; line-height: 1.2; letter-spacing: -.005em; }
+    .sub { font-size: 13px; color: var(--slate); }
+    .gym-tag { margin-top: 6px; white-space: normal; }
+  }
+  .gym-empty { padding: 34px 0; text-align: center; color: var(--slate); }
+
+  .gym-about {
+    border-top: 1px solid var(--line); background: var(--surface);
+    .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; padding-block: 44px; }
+    h2 { font-family: var(--f-display); font-weight: 700; font-size: 20px; letter-spacing: -.01em; margin: 0 0 10px; }
+    p { font-size: 14.5px; line-height: 1.65; margin: 0; }
+    .fine { grid-column: 1 / -1; font-size: 12.5px; color: var(--slate); max-width: 80ch; }
+  }
+  .gym-cta {
+    .wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding-block: 34px 56px; }
+    h2 { font-family: var(--f-display); font-weight: 700; font-size: 22px; letter-spacing: -.015em; margin: 0; }
+    p { font-size: 14px; color: var(--slate); margin: 4px 0 0; }
+  }
+
+  @media (max-width: 900px) {
+    .gym-ticker { display: none; }
+    /* On a phone the filter bar scrolls away with the page, and its chips sit on one swipeable row. */
+    .gym-bar { position: static; }
+    .gym-bar .search { max-width: none; flex-basis: 100%; }
+    .gym-bar .chips { flex-wrap: nowrap; overflow-x: auto; flex-basis: 100%; padding-bottom: 2px; scrollbar-width: none; }
+    .gym-bar .chips::-webkit-scrollbar { display: none; }
+    .gym-bar .chip { flex: none; }
+    .gym-bar .count { width: auto; margin-left: auto; align-self: center; }
+    .gym-layout { scroll-margin-top: calc(var(--header-h) + 12px); }
+    .gym-hero-map { display: none; }
+    .gym-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'map' 'panel' 'time'; }
+    /* On a phone the corner near Harbin and Shenyang stays clear: zoom sits bottom left, the locator top right. */
+    .gym-ctl { top: auto; right: auto; left: 10px; bottom: 10px; flex-direction: row; }
+    .gym-ctl button { width: 40px; height: 40px; }
+    .gym-ctl button + button { border-top: 0; border-left: 1px solid rgb(255 255 255 / .14); }
+    .gym-mini { width: 84px; left: auto; bottom: auto; right: 10px; top: 10px; }
+    .gym-back { height: 40px; }
+    .gym-about .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .btn-line { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gym-pulse { animation: none; opacity: .6; }
+    .gym-ping, .gym-glow, .gym-trace, .gym-reticle, .gym-feed i, .gym-ticker, .gym-back, .gym-mini, .gym-tip, .gym-panel-body .top img { animation: none; }
+  }
+}
+
+/* Keyframes cannot be nested inside a style rule, so this one sits at the top level. */
+@keyframes gym-pulse { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.3); } }
+@keyframes gym-ping { 0% { opacity: .3; transform: scale(.45); } 45%, 100% { opacity: 0; transform: scale(1.1); } }
+@keyframes gym-glow { 0%, 100% { opacity: .22; } 50% { opacity: .46; } }
+@keyframes gym-trace { 0% { stroke-dashoffset: 1; opacity: 1; } 45% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes gym-reticle { 0% { opacity: 0; transform: scale(1.35); } 22% { opacity: 1; transform: scale(1); } 78% { opacity: 1; } 100% { opacity: 0; transform: scale(1); } }
+@keyframes gym-live { 0% { box-shadow: 0 0 0 0 rgb(95 208 143 / .6); } 100% { box-shadow: 0 0 0 9px rgb(95 208 143 / 0); } }
+@keyframes gym-ticker { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes gym-in { from { opacity: 0; } to { opacity: 1; } }

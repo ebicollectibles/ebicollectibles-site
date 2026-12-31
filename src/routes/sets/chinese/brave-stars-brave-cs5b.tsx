@@ -50,7 +50,7 @@ const config: GemSetConfig = {
     "Ultra Rare (UR)": "172–178"
   },
   "aboutParagraphs": [
-    "Brave Stars: Brave (勇魅群星 勇, set code CS5bC, printed as CS5b) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on June 18, 2024. Main expansions came in 5-card packs (30 per box) and 25-card packs (24 per box).",
+    "Brave Stars: Brave (勇魅群星 勇, set code CS5bC, printed as CS5b) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on June 18, 2024. Main expansions came in 25-card packs (6 per box) and 5-card packs sold singly, not by the box.",
     "It has 178 cards: 128 in the main set (113 Pokémon, the rest Trainers and Energy) and 50 secret cards numbered above /128. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Star Birth (S9), Space Juggler (S10P), Time Gazer (S10D), Battle Region (S9a), Dark Phantasma (S10a) and Pokémon GO (S10b).",
     "Brave Stars: Brave is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
@@ -69,7 +69,7 @@ const config: GemSetConfig = {
     },
     {
       "q": "How were Brave Stars: Brave packs sold?",
-      "a": "5-card pack: 1 holo per pack, 30 packs per box. 25-card pack: 5 holos per pack, 24 packs per box."
+      "a": "25-card pack: 5 holos per pack, 6 packs per box. 5-card pack: 1 holo per pack, sold singly, not by the box."
     },
     {
       "q": "Where do the Brave Stars: Brave cards come from?",

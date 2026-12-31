@@ -42,6 +42,31 @@ plainly in the notebook.
 - Use sharp official card scans and the site's product cut-outs
   (public/assets/...). Never crop a card or product off the edge.
 
+### Highlight headline (keyword highlighting)
+
+A text style to use sometimes, not on every post. The owner saw it on a
+viral news-style carousel and asked to learn it. Names for it: keyword
+highlighting, selective colour emphasis, or a two-tone headline. It is
+common on news-style meme and news pages.
+
+- Type: heavy condensed sans in ALL CAPS, set tight (line height about 1.0).
+  Use Anton (free Google Font); Bebas Neue and Oswald Bold also work.
+- Colour: white text on a solid dark band below the image, never on top of
+  busy art. Key words go in ONE accent colour; the sample used hot pink
+  (#F26BC4).
+- What to highlight: the hook words only (who, what, the number, the date,
+  "Chinese Exclusive"). Aim for about a third of the words. Never highlight
+  filler (the, and, of). If more than half the text is coloured, nothing
+  stands out.
+- Extras: a small kicker tag above the headline (white box, dark text:
+  NEW RELEASE, TRENDING, CHINESE EXCLUSIVE) and the site name at the bottom
+  in small type.
+- Slide 1 is a short claim. Later slides can run 4 to 6 lines of fact.
+- The usual rules still apply: no prices, no hype words, the whole product
+  shown, official images only.
+- Renderer (kept outside the repo): scratchpad hl/hl.py with Anton-Regular.ttf.
+  Wrap key words in *stars* in the cfg text.
+
 ## Content pillars (the site is the source)
 
 Owner, Nov 30: "Use existing information as a pillar so theres consistency,
@@ -116,3 +141,39 @@ product photos, real numbers, and a clear point per slide.
 - Never post to the PokéNews Discord channel or any Discord.
 - Show the owner previews (images) of every slideshow before it goes to
   Metricool.
+
+## Chinese Exclusive and chase claims: hard gate (2026-12-23)
+
+Six posts went out calling reprinted English art "Chinese Exclusive"
+because rarity was taken as proof. This gate is mandatory, every time.
+
+1. **Source of truth:** `src/data/chinese-exclusives.ts` (the site's
+   verified list, backed by each set's card-origins post). A card not on it
+   is NOT a Chinese Exclusive, whatever its rarity. Sets with no data yet
+   (e.g. CM1C) need the blog post that confirms it, added to `EXTRA` in
+   `exclusive-guard.cjs` with that citation.
+2. **Renderer hook:** any render script must call
+   `require('/home/user/ebicollectibles-site/.claude/skills/social-media-manager/exclusive-guard.cjs').check(deck.name, slides)`
+   before screenshots. It stops the render when a slide says "Chinese
+   Exclusive", "Only released in China", "the chase of", "the top one" or
+   "the top card" next to a card that is not verified. If the renderer is
+   rebuilt (the scratchpad is wiped), put this line back first.
+3. **Caption check before scheduling:** run
+   `node .claude/skills/social-media-manager/exclusive-guard.cjs --caption "<caption>" <card file>`
+   for every caption. Only schedule on "OK caption".
+4. **The chase** in a Chinese set is its Chinese Exclusive, never the gold
+   card (owner, 2026-12-22). Other cards can be "one of" the chase at most.
+5. **Every other fact** on a slide or caption (set, number, rarity, odds,
+   release date, artist) comes from our own blog post for that set. If our
+   post does not say it, do not say it. Never infer a fact from a pattern.
+6. If the guard fails or a fact cannot be confirmed: do not post, pick
+   another card. Never edit the guard or the data file to make a post pass.
+
+## Reel renderer (in the repo since 2026-12-29)
+
+Use `.claude/skills/social-media-manager/reels/`: write a deck JSON (hook +
+Q/A beats, images relative to public/assets), run
+`node reels/render.cjs <deck.json> <scratch frames dir>` then
+`bash reels/make.sh <frames dir> <scratch out.mp4>`; upload the `-sm.mp4`.
+The exclusive guard runs inside render.cjs. Never keep the only copy of a
+render tool in the scratchpad: it gets wiped.

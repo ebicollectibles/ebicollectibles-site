@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { BuyStrip } from '~/components/blog/BlogShop'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -13,8 +14,8 @@ const post = BLOG_POSTS.find((p) => p.slug === 'collect-151-gathering-release-ne
 
 // Collect 151 is one 192-card list released four times (Journey, Hope,
 // Surprise, Gathering). This post is the Gathering release. Facts are from
-// Pokémon China's announcement of June 8, 2025 (pokemon.cn) and our card list; Gathering's own cards
-// match the per-release Chen Cards pages behind /sets/chinese/collect-151-gathering.
+// Pokémon China's announcement of June 8, 2025 (pokemon.cn/tcg/product/15486.html), the printed
+// cards and our card list; Gathering's own cards match the per-release card list behind /sets/chinese/collect-151-gathering.
 const cardImg = (n: string) => `${R2_IMAGE_HOST}/Chinese/Collect%20151/Cards/0${n}.webp`
 const PACK = `${SITE_URL}/assets/sets/packs/collect-151-gathering.webp`
 
@@ -101,6 +102,10 @@ const FAQ = [
     q: 'Which types are boosted in Collect 151: Gathering?',
     a: 'Fire, Lightning and Fighting. Pokémon China says their Poké Ball and Master Ball pattern holos turn up more often than other types in Gathering.',
   },
+  {
+    q: 'Is Collect 151: Gathering the same as Collect 151 Gather?',
+    a: 'Yes. The set has no official English name, so shops translate 聚 differently. Gathering and Gather both mean this release, 收集啦151 聚.',
+  },
 ]
 
 export const Route = createFileRoute('/blog/collect-151-gathering-release-news')({
@@ -166,7 +171,7 @@ function Collect151GatheringReleasePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Collect 151: Gathering released on October 17, 2025, the fourth and last Collect 151 release. Pikachu, Vulpix and Cubone are on the pack, and its own cards are a Pikachu Art Rare and the Zapdos ex Special Art Rare."
+        lede="Zapdos ex and a whole crowd of Pikachu close out Collect 151. Gathering, out October 17, 2025, has the Zapdos ex Special Art Rare and the last of the four Pikachu Art Rares, with Vulpix and Cubone joining Pikachu on the pack."
         cta={{
           heading: 'Collect 151: Gathering',
           body: 'See every card on the full card list, or read the set guide for all four releases.',
@@ -188,7 +193,7 @@ function Collect151GatheringReleasePost() {
         <aside className="fact-box" aria-label="Collect 151: Gathering key facts">
           <img
             src={PACK}
-            alt="Collect 151: Gathering booster pack with Pikachu, Vulpix and Cubone on the front"
+            alt="Collect 151: Gathering booster pack"
             loading="lazy"
             width={405}
             height={760}
@@ -236,7 +241,8 @@ function Collect151GatheringReleasePost() {
           of Poké Ball and Master Ball pattern holos turn up more often.
         </p>
         <p>
-          Gathering is the fourth release. Its pack shows a group of Pikachu, with Vulpix and Cubone.
+          Gathering is the fourth release. Pokémon China says the Vulpix, Pikachu and Cubone on its pack hint at the boosted Fire,
+          Lightning and Fighting pattern holos.
         </p>
 
         <h2 id="own-cards">Gathering's own cards</h2>
@@ -246,7 +252,7 @@ function Collect151GatheringReleasePost() {
         <Grid cards={OWN} cols={2} />
         <p>
           Our card lists mark each release's own cards with the Chinese Exclusive label, since you will only find them in that
-          release. The Pikachu Art Rare is new art. The Special Art Rare uses art first printed in Japan, which our card origins guide covers. The other three Pikachu Art Rares are in the other releases:
+          release. The Pikachu Art Rare is new art. The Zapdos ex Special Art Rare reuses Japanese art: it is the English 151 Special Illustration Rare 202/165. Our <Link to="/blog/collect-151-card-origins">card origins guide</Link> matches every card. The other three Pikachu Art Rares are in the other releases:
         </p>
         <Grid cards={OTHER_PIKACHU} cols={3} />
 
@@ -265,15 +271,16 @@ function Collect151GatheringReleasePost() {
         <p>Pokémon China announced these products with Gathering packs inside:</p>
         <ul>
           <li>
-            <strong>Collect 151 coin sets: Gathering (<Zh>收集啦151硬币套装 聚</Zh>):</strong> 139 versions, one for each Pokémon that is not an ex. Each has a Poké Ball pattern holo of its Pokémon (sometimes the Master Ball pattern instead), a coin of the same Pokémon and three 5-card Gathering packs. The regular coins come in three colors, for Fire, Lightning and Fighting, plus one hidden version.
+            <strong>Collect 151 coin sets: Gathering (<Zh>收集啦151硬币套装 聚</Zh>):</strong> 139 versions, one for each Pokémon that is not an ex. Each has a Poké Ball pattern holo of its Pokémon (1 in 100 is the Master Ball pattern instead), a coin of the same Pokémon and three 5-card Gathering packs. The regular coins come in three colors, for Fire, Lightning and Fighting, and 1 in 100 is the hidden version.
           </li>
           <li>
-            <strong>Collect 151 ex coin sets: Gathering (<Zh>收集啦151硬币套装ex 聚</Zh>):</strong> 12 versions, one for each Pokémon ex. Each has a holo of its Pokémon ex, a coin, three 5-card Gathering packs and one 20-card Gathering pack.
-          </li>
-          <li>
-            <strong>Collect 151 coin display frame (<Zh>收集啦151 硬币收藏艺术展示框</Zh>):</strong> A 75.5 cm metal frame in black or white, with 151 coin slots in Pokédex order around a gold Collect 151 logo.
+            <strong>Collect 151 ex coin sets: Gathering (<Zh>收集啦151硬币套装ex 聚</Zh>):</strong> 12 versions, one for each Pokémon ex. Each has a holo of its Pokémon ex (1 in 100 is a special illustration version instead), a coin, three 5-card Gathering packs and one 20-card Gathering pack.
           </li>
         </ul>
+        <p>
+          The coins fill the <strong>Collect 151 coin display frame</strong> (<Zh>收集啦151 硬币收藏艺术展示框</Zh>), a 75.5 cm square
+          metal frame in black or white with 151 slots in Pokédex order, which went on order at Pokémon card gyms with Surprise.
+        </p>
 
         <h2 id="chase">The top cards in every release</h2>
         <p>
@@ -310,7 +317,8 @@ function Collect151GatheringReleasePost() {
           </table>
         </div>
         <p>
-          The <Link to="/sets/chinese/collect-151-gathering">Collect 151: Gathering card list</Link> shows every card.
+          The <Link to="/sets/chinese/collect-151-gathering">Collect 151: Gathering card list</Link> shows every card. For where Collect 151
+          sits among the other Chinese sets, see <Link to="/blog/chinese-pokemon-sets-in-order">Chinese Pokémon sets in order</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>
@@ -322,6 +330,21 @@ function Collect151GatheringReleasePost() {
             </details>
           ))}
         </div>
+
+        <h2 id="our-take">Our take</h2>
+        <p>
+          Gathering finishes the set. Open it for the Zapdos ex Special Art Rare, the last Pikachu Art Rare and Fire,
+          Lightning and Fighting pattern holos. With Gathering out, all four Pikachu Art Rares and all three Special Art Rares are in
+          circulation, so a full Collect 151 master set is finally possible. How close is yours? Want to hear about the next release?{' '}
+          <a href="#release-alerts">Get email alerts for new releases</a>.
+        </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-collect-151-gathering"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

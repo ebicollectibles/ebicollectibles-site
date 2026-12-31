@@ -18,7 +18,7 @@
   "Ultra Rare (UR)"
  ],
  "exclusiveCardNumbers": [],
- "source": "Official Pokemon China card database via duanxr/PTCG-CHS-Datasets (commit 76c1f52); English names from Bulbapedia",
+ "source": "Official Pokemon China card database via duanxr/PTCG-CHS-Datasets (commit 76c1f52; numbers, rarities and images re-checked against commit 5b507fb on 2026-12-17); English names from Bulbapedia",
  "groupByName": true,
  "cards": [
   {

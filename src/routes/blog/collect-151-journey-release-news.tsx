@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { BuyStrip } from '~/components/blog/BlogShop'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -13,8 +14,9 @@ const post = BLOG_POSTS.find((p) => p.slug === 'collect-151-journey-release-news
 
 // Collect 151 is one 192-card list released four times (Journey, Hope,
 // Surprise, Gathering). This post is the Journey release. Facts are from
-// Pokémon China's announcement of December 22, 2024 (pokemon.cn) and our card list; Journey's own cards
-// match the per-release Chen Cards pages behind /sets/chinese/collect-151-journey.
+// Pokémon China's announcements (pokemon.cn/tcg/product/15688.html, December 22, 2024, and
+// 15567.html, January 24, 2025), the printed cards and our card list; Journey's own card
+// matches the per-release card list behind /sets/chinese/collect-151-journey.
 const cardImg = (n: string) => `${R2_IMAGE_HOST}/Chinese/Collect%20151/Cards/0${n}.webp`
 const PACK = `${SITE_URL}/assets/sets/packs/collect-151-journey.webp`
 
@@ -100,6 +102,10 @@ const FAQ = [
     q: 'How many cards are in a Journey pack?',
     a: '5. Every Journey product Pokémon China announced uses the 5-card pack.',
   },
+  {
+    q: 'Is Collect 151: Journey also sold under other names?',
+    a: 'Yes. The set has no official English name, so shops translate it differently. Chinese 151, Collection 151 and 151C Journey all mean this release, 收集啦151 旅.',
+  },
 ]
 
 export const Route = createFileRoute('/blog/collect-151-journey-release-news')({
@@ -165,7 +171,7 @@ function Collect151JourneyReleasePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Collect 151: Journey released on January 17, 2025, the first of four Collect 151 releases. It brings the 151 original Kanto Pokémon to Simplified Chinese in Pokédex order, with Pikachu on the pack and a Pikachu Art Rare of its own."
+        lede="Pikachu, Charizard, Mew and every other original Kanto Pokémon arrived in Simplified Chinese on January 17, 2025, with Collect 151: Journey. It holds the full Kanto list, the gold Mew ex, and a Pikachu Art Rare no other release has."
         cta={{
           heading: 'Collect 151: Journey',
           body: 'See every card on the full card list, or read the set guide for all four releases.',
@@ -187,7 +193,7 @@ function Collect151JourneyReleasePost() {
         <aside className="fact-box" aria-label="Collect 151: Journey key facts">
           <img
             src={PACK}
-            alt="Collect 151: Journey booster pack with Pikachu on the front"
+            alt="Collect 151: Journey booster pack"
             loading="lazy"
             width={416}
             height={760}
@@ -232,13 +238,10 @@ function Collect151JourneyReleasePost() {
           gold Mew ex can come from any of them. What changes is the pack art, a few cards found in only one release, and which types
           of Poké Ball and Master Ball pattern holos turn up more often.
         </p>
-        <p>
-          Journey is the first release. Its pack shows Pikachu, with Mew and Oddish in the background.
-        </p>
 
         <h2 id="own-cards">Journey's own card</h2>
         <p>
-          Journey's own card is Pikachu 170/151, an Art Rare by Oswaldo KATO. It shows Pikachu running through a meadow with Mew in the sky behind it, much like the pack. Each later release has a different Pikachu Art Rare by the same artist, numbered 171 to 173.
+          Journey's own card is Pikachu 170/151, an Art Rare by Oswaldo KATO. Each later release has a different Pikachu Art Rare by the same artist, numbered 171 to 173.
         </p>
         <Grid cards={OWN} cols={1} />
         <p>
@@ -252,14 +255,14 @@ function Collect151JourneyReleasePost() {
           Journey came in 5-card packs. That is the pack in every Journey product Pokémon China announced, from the fridge magnet set to the gift boxes below. Pokémon China has not published an odds chart for Collect 151.
         </p>
         <p>
-          The later releases each favor three types among their Poké Ball and Master Ball pattern holos. We have not found an
-          announcement that names boosted types for Journey.
+          The later releases each favor three types among their Poké Ball and Master Ball pattern holos. Pokémon China named no
+          boosted types for Journey, so treat every type as even here.
         </p>
 
         <BuyStrip />
 
         <h2 id="products">Products with Journey packs</h2>
-        <p>Pokémon China announced these products with Journey packs inside:</p>
+        <p>Pokémon China announced these products with Journey packs inside, all with the 5-card pack:</p>
         <ul>
           <li>
             <strong>Collect 151 puzzle fridge magnet set (<Zh>收集啦151拼图冰箱贴套装</Zh>):</strong> One random metal fridge magnet of a Pokémon from 001 to 151, with one hidden version, plus a 5-card Journey pack. The magnets fit together like puzzle pieces.
@@ -270,15 +273,19 @@ function Collect151JourneyReleasePost() {
           <li>
             <strong>Collect 151 plush deck box sets (<Zh>收集啦151毛绒卡组收纳盒套装</Zh>):</strong> A Pikachu or Eevee plush deck box with a 5-card Journey pack.
           </li>
+          <li>
+            <strong>Collect 151 acrylic clip set (<Zh>收集啦151宝可夹架乐套装</Zh>):</strong> One random acrylic clip that stands a sleeved card up on a desk (13 designs, with Mew as the hidden one), a card sleeve and two 5-card Journey packs.
+          </li>
         </ul>
         <p>
-          Journey packs also come in products we have covered: the <Link to="/blog/dream-painting-151-vol-1-release-news">Collect 151 Dream Painting figure set</Link>, with two Journey packs in every box; the <Link to="/blog/collect-151-first-partner-display-sets-release-news">Collect 151 First Partner display sets</Link>, with one Journey, one Hope and one Surprise pack.
+          Journey packs also come in products we have covered: the <Link to="/blog/dream-painting-151-vol-1-release-news">Collect 151 Dream Painting figure set</Link>, with two Journey packs in every box (<Link to="/products/$id" params={{ id: 'pokemon-chinese-collect-151-dream-painting-figures-blind-box-vol1' }}>shop the figure blind box</Link>), and the <Link to="/blog/collect-151-first-partner-display-sets-release-news">Collect 151 First Partner display sets</Link>, with one Journey, one Hope and one Surprise pack.
         </p>
 
         <h2 id="chase">The top cards in every release</h2>
         <p>
           These are part of the shared list, so they can come from Journey packs or any other Collect 151 release. The gold Mew ex
-          192/151 is the top card of the set, and Charizard ex comes as a Super Rare full art.
+          192/151 is the top card of the set, and Charizard ex comes as a Super Rare full art by PLANETA Mochizuki. The Mew ex and
+          Alakazam ex Special Art Rares are not in Journey: they are <Link to="/blog/collect-151-surprise-release-news">Surprise</Link> cards.
         </p>
         <Grid cards={SHARED} cols={4} />
 
@@ -310,7 +317,8 @@ function Collect151JourneyReleasePost() {
           </table>
         </div>
         <p>
-          The <Link to="/sets/chinese/collect-151-journey">Collect 151: Journey card list</Link> shows every card.
+          The <Link to="/sets/chinese/collect-151-journey">Collect 151: Journey card list</Link> shows every card. For how Collect 151
+          fits among the other Chinese sets, see <Link to="/blog/chinese-pokemon-sets-in-order">Chinese Pokémon sets in order</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>
@@ -322,6 +330,21 @@ function Collect151JourneyReleasePost() {
             </details>
           ))}
         </div>
+
+        <h2 id="our-take">Our take</h2>
+        <p>
+          Journey is where Collect 151 starts: every original Kanto Pokémon in Pokédex order, the gold Mew ex and the Charizard ex
+          Super Rare in the mix, and the Pikachu Art Rare that only Journey has. Open it for the main set and that Pikachu.
+          For the Mew ex Special Art Rare, go to Surprise. Which of the four Pikachu Art Rares is your favourite? Want to hear about
+          the next release? <a href="#release-alerts">Get email alerts for new releases</a>.
+        </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-collect-151-journey"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

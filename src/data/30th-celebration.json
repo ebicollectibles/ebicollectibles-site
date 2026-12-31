@@ -822,7 +822,7 @@
       "number": "101/103",
       "pokemonIndex": 101,
       "version": 1,
-      "name": "Poké Pad",
+      "name": "Ultra Ball",
       "rarity": "Common (C)",
       "image": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/30th%20Celebration/Cards/0101.webp"
     },
@@ -830,7 +830,7 @@
       "number": "102/103",
       "pokemonIndex": 102,
       "version": 1,
-      "name": "Switch",
+      "name": "Poké Pad",
       "rarity": "Common (C)",
       "image": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/30th%20Celebration/Cards/0102.webp"
     },
@@ -838,7 +838,7 @@
       "number": "103/103",
       "pokemonIndex": 103,
       "version": 1,
-      "name": "Ultra Ball",
+      "name": "Switch",
       "rarity": "Common (C)",
       "image": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/30th%20Celebration/Cards/0103.webp"
     },

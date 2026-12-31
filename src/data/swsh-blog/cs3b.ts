@@ -21,8 +21,8 @@ export const CS3B: SwshBlogSet = {
   cardListPath: '/sets/chinese/primordial-arts-torrent-cs3b',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, sold as single packs, not by the box' },
+    { label: '25-card pack', detail: '5 holos per pack, 6 packs per box' },
   ],
   theme:
     'It is the Rapid Strike half of Primordial Arts, with Gigantamax Blastoise on the pack and Character Rare and Character Super Rare cards among its secret cards.',
@@ -97,4 +97,7 @@ export const CS3B: SwshBlogSet = {
     CSR: 'Pokémon V and VMAX shown with a Trainer (Trainer Gallery in English)',
     UR: 'Gold Pokémon, Items, Tools and Energy',
   },
+  chase: "Blastoise VMAX 160 is the rainbow to chase, the same art as the English promo SWSH103. Rapid Strike Urshifu VMAX, Ice Rider Calyrex VMAX and Blaziken VMAX each have a rainbow and an alternate art Hyper Rare, so this half has three alternate art VMAX to Overgrow's two.",
+  originsHook: "Blastoise V 129 is a Super Rare with no English print: its art comes from a Japanese deck product. The Blaziken V and VMAX Character Super Rares match the Silver Tempest Trainer Gallery, a much later English set.",
+  odds: {"order": ["C", "U", "R", "RH", "RR", "RRR", "CHR", "CSR", "SR", "HR", "UR"], "pack": "5-card and 25-card packs", "cardsPerPack": 5, "source": "pokemon.cn/tcg/product/16063"},
 }

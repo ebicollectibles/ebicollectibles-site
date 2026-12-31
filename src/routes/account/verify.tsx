@@ -2,6 +2,7 @@ import * as React from 'react'
 import { createFileRoute, Link, useNavigate, useRouter } from '@tanstack/react-router'
 import { useSignUp } from '@clerk/tanstack-react-start/legacy'
 import { syncClerkUser } from '~/server/customer-auth'
+import { finishSignup } from '~/lib/signup-followup'
 import { clerkErrorMessage } from '~/lib/clerk-error'
 
 export const Route = createFileRoute('/account/verify')({
@@ -9,7 +10,7 @@ export const Route = createFileRoute('/account/verify')({
 })
 
 const field: React.CSSProperties = {
-  border: '1px solid #cfd4da',
+  border: '1px solid #858e9a',
   borderRadius: 2,
   padding: '11px 13px',
   fontSize: 22,
@@ -76,8 +77,9 @@ function VerifyPage() {
       }
       await setActive({ session: result.createdSessionId })
       await syncClerkUser()
+      const next = await finishSignup()
       await router.invalidate()
-      navigate({ to: '/account/orders' })
+      navigate({ to: next })
     } catch (err) {
       setError(clerkErrorMessage(err, 'Verification failed.'))
     } finally {

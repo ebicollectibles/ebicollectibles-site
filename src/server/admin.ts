@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, ne, notInArray, or, sql } from 'drizzle-orm'
+import { marketplaceItemBaseName } from '~/lib/marketplace-item-name'
 import { getDb } from '~/lib/db/client'
 import {
   affiliateContacts,
@@ -32,11 +33,12 @@ import {
   subscribers,
   users,
 } from '~/lib/db/schema'
-import { CARRIERS } from '~/lib/carriers'
+import { CARRIERS, UNTRACKED_LETTER, shipmentTrackingError } from '~/lib/carriers'
 import { PRODUCT_CATEGORIES, SUBCATEGORIES_BY_CATEGORY, ALL_SUBCATEGORIES, isValidGtin13, GOOGLE_CONDITIONS } from '~/lib/products'
 import { buildShipmentsByOrder, computeFulfillmentStatus, groupBy, remainingQtyByItem } from '~/lib/shipments'
-import { computeRefundable, customerRefundReason, isCancellationRefund, REFUND_REASON_MAX_LENGTH, validatePartialRefund } from '~/lib/refunds'
+import { computeRefundable, customerRefundReason, isCancellationRefund, isShippingRefund, REFUND_REASON_MAX_LENGTH, refundReasonKey, validatePartialRefund } from '~/lib/refunds'
 import { assertAdmin } from './admin-auth'
+import { clearProductsCache } from './products'
 import { buildAffiliateDashboard } from './affiliate-dashboard'
 import { adjustCommission, completedRefundTotals } from './affiliate-refunds'
 import {
@@ -182,6 +184,7 @@ export const adminSetProductRanks = createServerFn({ method: 'POST' })
         .set({ [data.field]: i + 1, updatedAt: new Date() })
         .where(eq(productsTable.id, data.orderedIds[i]))
     }
+    await clearProductsCache()
     return { ok: true }
   })
 
@@ -278,6 +281,7 @@ export const adminBulkAssignVariants = createServerFn({ method: 'POST' })
         results.push({ id: row.id, ok: false, error: err?.message ?? 'Unknown error' })
       }
     }
+    await clearProductsCache()
     return { results }
   })
 
@@ -310,6 +314,7 @@ export const adminCreateProduct = createServerFn({ method: 'POST' })
       }
       throw err
     }
+    await clearProductsCache()
     // A brand-new product can launch already in stock and opted in — same
     // claim-based gating as a restock (see claimDropnotifyAlert in
     // discord-webhook.ts), just against a row that was only just inserted.
@@ -346,6 +351,7 @@ export const adminUpdateProduct = createServerFn({ method: 'POST' })
       }
       throw err
     }
+    await clearProductsCache()
 
     if (before) {
       const edits = TRACKED_EDIT_FIELDS.filter((field) => before[field] !== rest[field]).map((field) => ({
@@ -389,6 +395,7 @@ export const adminDeleteProduct = createServerFn({ method: 'POST' })
     await assertAdmin()
     const db = getDb()
     await db.delete(productsTable).where(eq(productsTable.id, data.id))
+    await clearProductsCache()
     return { ok: true }
   })
 
@@ -757,6 +764,8 @@ export const adminCancelAndRefundOrder = createServerFn({ method: 'POST' })
         email: order.email,
         firstName: order.firstName,
         subtotal: order.subtotal,
+        discountAmount: order.discountAmount,
+        discountCode: order.discountCode,
         shippingCost: order.shippingCost,
         tax: order.tax,
         total: order.total,
@@ -811,6 +820,8 @@ export const adminSendCancellationEmailTest = createServerFn({ method: 'POST' })
       email: data.testEmail,
       firstName: order.firstName,
       subtotal: order.subtotal,
+      discountAmount: order.discountAmount,
+      discountCode: order.discountCode,
       shippingCost: order.shippingCost,
       tax: order.tax,
       total: order.total,
@@ -888,6 +899,18 @@ async function loadPartialRefundEmail(db: ReturnType<typeof getDb>, orderId: str
   if (refund.status !== 'COMPLETED' || refund.amount == null) throw new Error("This refund hasn't completed in Square yet.")
   if (isCancellationRefund(refund.reason)) throw new Error('This refund came from Cancel & refund, which already sends the cancellation email.')
   const items = await db.select().from(orderItems).where(eq(orderItems.orderId, orderId))
+  const reasonKey = refundReasonKey(refund.reason)
+  // For a combined shipping refund, name the orders that went in the same
+  // package: the order this one was combined into, and any combined into it.
+  let combinedOrderNos: number[] = []
+  if (reasonKey === 'combined_shipping') {
+    const anchorId = order.combineWithOrderId ?? order.id
+    const group = await db
+      .select({ orderNo: orders.orderNo })
+      .from(orders)
+      .where(and(or(eq(orders.id, anchorId), eq(orders.combineWithOrderId, anchorId)), ne(orders.fulfillmentStatus, 'cancelled')))
+    combinedOrderNos = group.map((g) => g.orderNo).sort((a, b) => a - b)
+  }
   return {
     order,
     refund,
@@ -896,7 +919,10 @@ async function loadPartialRefundEmail(db: ReturnType<typeof getDb>, orderId: str
       orderNo: order.orderNo,
       firstName: order.firstName,
       amount: refund.amount,
+      shippingRefund: isShippingRefund(refund.amount, order.shippingCost),
       reason: customerRefundReason(refund.reason),
+      reasonKey,
+      combinedOrderNos,
       paymentMethodSummary: order.paymentMethodSummary,
       items: items.map((i) => ({ productName: i.productName, qty: i.qty, unitPrice: i.unitPrice, img: i.img })),
     },
@@ -1065,7 +1091,9 @@ export const adminCreateShipment = createServerFn({ method: 'POST' })
     await assertAdmin()
     const db = getDb()
     const carrier = data.carrier || null
-    const trackingNumber = data.trackingNumber || null
+    const trackingError = shipmentTrackingError(carrier, data.trackingNumber)
+    if (trackingError) throw new Error(trackingError)
+    const trackingNumber = carrier === UNTRACKED_LETTER ? null : data.trackingNumber?.trim() || null
 
     const newStatus = await shipOneOrder(db, data.orderId, carrier, trackingNumber, data.items)
 
@@ -1157,7 +1185,9 @@ export const adminSendShipmentTest = createServerFn({ method: 'POST' })
     await assertAdmin()
     const db = getDb()
     const carrier = data.carrier || null
-    const trackingNumber = data.trackingNumber?.trim() || null
+    const trackingError = shipmentTrackingError(carrier, data.trackingNumber)
+    if (trackingError) throw new Error(trackingError)
+    const trackingNumber = carrier === UNTRACKED_LETTER ? null : data.trackingNumber?.trim() || null
 
     await sendTestShipmentEmailForOrder(db, data.orderId, data.testEmail, carrier, trackingNumber, data.items)
 
@@ -1695,7 +1725,23 @@ export const adminSyncMarketplaceOrders = createServerFn({ method: 'POST' }).han
           .where(inArray(productsTable.squareVariationId, catalogIds)),
   ])
   const imgByCatalogId = new Map(matchedProducts.map((p) => [p.squareVariationId, p.img]))
-  const resolveImg = (catalogObjectId: string | null) => (catalogObjectId ? squareImages[catalogObjectId] ?? imgByCatalogId.get(catalogObjectId) ?? null : null)
+  // A line Square sends with no catalog id (a custom line, like the
+  // Day/Night acrylic bundle) has nothing to look a photo up by. Reuse the
+  // photo already stored for the same item name on an earlier order. Read
+  // before the refresh below deletes and re-inserts unshipped orders' items.
+  const needsNameFallback = allTouched.some((o) => o.items.some((i) => !i.squareCatalogObjectId))
+  const storedImgs = needsNameFallback
+    ? await db.select({ productName: marketplaceOrderItems.productName, img: marketplaceOrderItems.img }).from(marketplaceOrderItems).where(isNotNull(marketplaceOrderItems.img))
+    : []
+  const imgByBaseName = new Map<string, string>()
+  for (const r of storedImgs) {
+    const key = marketplaceItemBaseName(r.productName)
+    if (r.img && !imgByBaseName.has(key)) imgByBaseName.set(key, r.img)
+  }
+  const resolveImg = (item: { squareCatalogObjectId: string | null; productName: string }) =>
+    (item.squareCatalogObjectId ? squareImages[item.squareCatalogObjectId] ?? imgByCatalogId.get(item.squareCatalogObjectId) : undefined) ??
+    imgByBaseName.get(marketplaceItemBaseName(item.productName)) ??
+    null
 
   if (newOrders.length > 0) {
     // Two batched multi-row inserts instead of two per order — a sync can
@@ -1736,7 +1782,7 @@ export const adminSyncMarketplaceOrders = createServerFn({ method: 'POST' }).han
         order.items.map((item) => ({
           marketplaceOrderId: newRowIdBySquareOrderId.get(order.squareOrderId)!,
           productName: item.productName,
-          img: resolveImg(item.squareCatalogObjectId),
+          img: resolveImg(item),
           squareCatalogObjectId: item.squareCatalogObjectId,
           unitPrice: item.unitPrice,
           qty: item.qty,
@@ -1773,7 +1819,7 @@ export const adminSyncMarketplaceOrders = createServerFn({ method: 'POST' }).han
       order.items.map((item) => ({
         marketplaceOrderId: row.id,
         productName: item.productName,
-        img: resolveImg(item.squareCatalogObjectId),
+        img: resolveImg(item),
         squareCatalogObjectId: item.squareCatalogObjectId,
         unitPrice: item.unitPrice,
         qty: item.qty,
@@ -1801,6 +1847,8 @@ export const adminCreateMarketplaceShipment = createServerFn({ method: 'POST' })
   )
   .handler(async ({ data }) => {
     await assertAdmin()
+    const shipTrackingError = shipmentTrackingError(data.carrier, data.trackingNumber)
+    if (shipTrackingError) throw new Error(shipTrackingError)
     const db = getDb()
 
     const [order] = await db.select().from(marketplaceOrders).where(eq(marketplaceOrders.id, data.id)).limit(1)
@@ -1824,7 +1872,9 @@ export const adminCreateMarketplaceShipment = createServerFn({ method: 'POST' })
     }
 
     const carrier = data.carrier || null
-    const trackingNumber = data.trackingNumber || null
+    const trackingError = shipmentTrackingError(carrier, data.trackingNumber)
+    if (trackingError) throw new Error(trackingError)
+    const trackingNumber = carrier === UNTRACKED_LETTER ? null : data.trackingNumber?.trim() || null
 
     const [shipment] = await db.insert(marketplaceShipments).values({ marketplaceOrderId: data.id, carrier, trackingNumber }).returning()
     await db
@@ -1901,6 +1951,8 @@ export const adminSendMarketplaceShipmentTest = createServerFn({ method: 'POST' 
   )
   .handler(async ({ data }) => {
     await assertAdmin()
+    const shipTrackingError = shipmentTrackingError(data.carrier, data.trackingNumber)
+    if (shipTrackingError) throw new Error(shipTrackingError)
     const db = getDb()
 
     const [order] = await db.select().from(marketplaceOrders).where(eq(marketplaceOrders.id, data.id)).limit(1)
@@ -1929,7 +1981,7 @@ export const adminSendMarketplaceShipmentTest = createServerFn({ method: 'POST' 
       state: order.state,
       zip: order.zip,
       carrier: data.carrier || null,
-      trackingNumber: data.trackingNumber?.trim() || null,
+      trackingNumber: data.carrier === UNTRACKED_LETTER ? null : data.trackingNumber?.trim() || null,
       isFinalShipment,
       items: data.items.map((line) => {
         const item = itemById.get(line.marketplaceOrderItemId)

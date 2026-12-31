@@ -83,7 +83,6 @@ const TOC = [
   { id: 'more-cards', label: 'Other main set cards' },
   { id: 'card-list', label: 'Full card list by rarity' },
   { id: 'names', label: 'What is it called?' },
-  { id: 'not-known', label: 'What has not been announced' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -680,12 +679,6 @@ function AuraSeekerPost() {
         <p>
           The official name is <Ja>拡張パック「ハドウシーカー」</Ja>, which reads Hadō Shīkā. In English it is usually written as Aura
           Seeker, and that is the name we use.
-        </p>
-
-        <h2 id="not-known">What has not been announced</h2>
-        <p>
-          The full card list is out, but pull rates for the secret rares have not been announced. The official English names of the
-          Trainer and Energy cards will not be known until the cards are printed in English.
         </p>
 
         <h2 id="faq">FAQ</h2>

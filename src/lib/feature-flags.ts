@@ -1,3 +1,10 @@
+// Discount codes (/admin/referral-codes): referral codes (5% off for a
+// friend) and welcome codes (one person, one first order). false hides the
+// code box on the cart and checkout pages, ignores any code an old cart
+// still holds, and hides the admin nav link. Turned back on Dec 26, 2026 for
+// welcome codes; no referral codes have been issued.
+export const REFERRAL_CODES_ENABLED = true
+
 // Temporary on/off switch for the whole Acrylic Cases category, at Leon's
 // request — flip back to true to bring it back. Kept here (not inline)
 // since it's referenced from nav (header + footer) as well as shop

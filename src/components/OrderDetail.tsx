@@ -18,6 +18,8 @@ export interface OrderDetailView {
   combineWithOrderNo: number | null
   combineWithOrderStatus: string | null
   subtotal: Money
+  discountAmount?: Money
+  discountCode?: string | null
   shippingCost: Money
   tax: Money
   creditApplied: Money
@@ -142,7 +144,9 @@ export function OrderDetail({ order, view, banner }: { order: OrderDetailView | 
           }}
         >
           <p style={{ fontSize: 13, lineHeight: 1.6, color: '#131b28', margin: 0 }}>
-            You chose free shipping on this order by waiting for it to ship together with order{' '}
+            {order.shippingCost > 0
+              ? 'This order is set to ship together with order'
+              : 'You chose free shipping on this order by waiting for it to ship together with order'}{' '}
             {order.combineWithOrderId ? (
               <Link to="/account/orders/$id" params={{ id: order.combineWithOrderId }} style={{ color: '#131b28', fontWeight: 600 }}>
                 #EBI-{order.combineWithOrderNo}
@@ -150,7 +154,7 @@ export function OrderDetail({ order, view, banner }: { order: OrderDetailView | 
             ) : (
               <b>#EBI-{order.combineWithOrderNo}</b>
             )}
-            . It'll ship once that one does.
+            {order.shippingCost > 0 ? '.' : ". It'll ship once that one does."}
           </p>
         </div>
       )}
@@ -166,7 +170,8 @@ export function OrderDetail({ order, view, banner }: { order: OrderDetailView | 
               return (
                 <div key={s.id}>
                   <div style={{ fontSize: 13.5, color: '#131b28' }}>
-                    <span style={{ fontWeight: 700 }}>{s.carrier || 'Package'}</span>
+                    <span style={{ fontWeight: 700 }}>{s.carrier === 'USPS Letter' ? 'USPS' : s.carrier || 'Package'}</span>
+                    {!s.trackingNumber && (s.carrier === 'USPS Letter' || s.carrier === 'USPS' ? ' First-Class Mail, no tracking' : ' — no tracking')}
                     {s.trackingNumber &&
                       (url ? (
                         <>
@@ -223,6 +228,12 @@ export function OrderDetail({ order, view, banner }: { order: OrderDetailView | 
           <span>Subtotal</span>
           <span>{formatMoney(order.subtotal)}</span>
         </div>
+        {order.discountAmount != null && order.discountAmount > 0 && (
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#3f7a63' }}>
+            <span>Discount code{order.discountCode ? ` ${order.discountCode}` : ''}</span>
+            <span>-{formatMoney(order.discountAmount)}</span>
+          </div>
+        )}
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#131b28' }}>
           <span>Shipping</span>
           <span>{formatMoney(order.shippingCost)}</span>

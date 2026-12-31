@@ -17,9 +17,12 @@ import {
   storeCreditEvents,
   users,
 } from '~/lib/db/schema'
-import { computeOrderTotals, findUnorderableLine, isHiOrAk } from '~/lib/order-math'
+import { computeOrderTotals, findUnorderableLine, isHiOrAk, referralDiscountFor } from '~/lib/order-math'
+import { lookupReferralCode } from './referral-codes'
+import { ENVELOPE_TO_BOX_SHIPPING_TOP_UP, FLAT_SHIPPING_RATE, addOnShippingFor, flatShippingRateFor } from '~/lib/products'
 import { US_STATE_CODES } from '~/lib/us-states'
-import { BLOCK_HI_AK_CHECKOUT } from '~/lib/feature-flags'
+import { BLOCK_HI_AK_CHECKOUT, REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
+import { clearProductsCache } from './products'
 import { chargeSquarePayment, createSquareOrder, getSquareCatalogPrices, getSquareInventoryCounts, recordSquareInventorySale } from './square'
 import { sendOrderConfirmationEmail } from './email'
 import { getCurrentUserId } from './customer-auth'
@@ -74,6 +77,11 @@ const placeOrderSchema = z.object({
   // combineWithOrderId link itself — see resolveAutoCombineLink, which
   // sets that automatically regardless of this field.
   combineWithOrderId: z.string().optional(),
+  // Referral code typed on the cart or checkout page. Looked up again
+  // below (lookupReferralCode) and the discount worked out here; an
+  // invalid code stops the order with a message rather than charging the
+  // full price the shopper didn't expect.
+  referralCode: z.string().max(40).optional(),
 })
 
 // Waives the flat shipping rate when this signed-in account already has an
@@ -91,20 +99,32 @@ const placeOrderSchema = z.object({
 // Not for pre-orders: new items can no longer be added onto a pre-order
 // that's already been placed (owner's call, Nov 2026). A pre-order only
 // ships with in-stock items bought in the same cart.
-// Switched off entirely (owner's call, Nov 2026): a new order is never added
-// onto an earlier one, so every order pays its own shipping and ships on its
-// own. Admin can still link orders by hand from the order page.
-const ALLOW_ADDING_ONTO_PENDING_ORDERS = false
-async function resolveFreeShippingOverride(sessionUserId: string | null, hasPreorder: boolean): Promise<number | undefined> {
+// Back on (owner's call, Dec 2026, "just like how it used to be"): a
+// signed-in customer with an in-stock order that hasn't shipped pays no
+// shipping on the next in-stock order, and the two are linked to ship in one
+// box. Pre-orders still stay out of it (see above).
+// Not always free (owner's call, Dec 2026): when every unshipped order is
+// promo cards going out in an envelope and this cart needs a box, this order
+// pays ENVELOPE_TO_BOX_SHIPPING_TOP_UP instead of nothing. The rule itself is
+// addOnShippingFor in lib/products.ts; this only loads what it needs, from
+// the database and the validated cart lines, never from the client.
+const ALLOW_ADDING_ONTO_PENDING_ORDERS = true
+async function resolveFreeShippingOverride(sessionUserId: string | null, hasPreorder: boolean, cartProductIds: string[]): Promise<number | undefined> {
   if (!ALLOW_ADDING_ONTO_PENDING_ORDERS) return undefined
   if (!sessionUserId || hasPreorder) return undefined
   const db = getDb()
-  const [pending] = await db
-    .select({ id: orders.id })
+  const rows = await db
+    .select({ id: orders.id, shippingCost: orders.shippingCost, productId: orderItems.productId })
     .from(orders)
-    .where(and(eq(orders.userId, sessionUserId), eq(orders.fulfillmentStatus, 'pending'), eq(orders.hasPreorder, hasPreorder)))
-    .limit(1)
-  return pending ? 0 : undefined
+    .leftJoin(orderItems, eq(orderItems.orderId, orders.id))
+    .where(and(eq(orders.userId, sessionUserId), eq(orders.fulfillmentStatus, 'pending'), eq(orders.hasPreorder, false)))
+  const pendingById = new Map<string, { shippingCost: number; productIds: string[] }>()
+  for (const row of rows) {
+    const pending = pendingById.get(row.id) ?? { shippingCost: row.shippingCost, productIds: [] }
+    if (row.productId != null) pending.productIds.push(row.productId)
+    pendingById.set(row.id, pending)
+  }
+  return addOnShippingFor(cartProductIds, [...pendingById.values()], hasPreorder)
 }
 
 // The explicit, customer-chosen counterpart to resolveFreeShippingOverride
@@ -197,6 +217,13 @@ export const placeOrder = createServerFn({ method: 'POST' })
     const checkoutMode: 'guest' | 'account' = sessionUserId ? 'account' : 'guest'
     const db = getDb()
 
+    let referral: { code: string; percentOff: number; kind: string } | null = null
+    if (REFERRAL_CODES_ENABLED && data.referralCode && data.referralCode.trim()) {
+      const lookup = await lookupReferralCode(data.referralCode, data.contact.email, { placing: true })
+      if (!lookup.ok) throw new Error(`${lookup.error} Remove the code or try another, then place your order again.`)
+      referral = { code: lookup.code, percentOff: lookup.percentOff, kind: lookup.kind }
+    }
+
     const affiliateAttribution = await resolveAffiliateAttribution(getCookie(AFFILIATE_REF_COOKIE), data.contact.email)
     // Tracked link the shopper arrived through (lib/traffic-source.ts).
     // Advisory only: a missing or broken cookie is just "no source".
@@ -261,7 +288,7 @@ export const placeOrder = createServerFn({ method: 'POST' })
               zip: data.contact.zip,
             },
           }).then((rate) => rate ?? undefined)
-        : resolveFreeShippingOverride(sessionUserId, hasPreorder),
+        : resolveFreeShippingOverride(sessionUserId, hasPreorder, data.lines.map((l) => l.productId)),
       hasPreorder || isHiAk ? Promise.resolve(undefined) : resolveMismatchedTypeShippingWaiver(sessionUserId, data.combineWithOrderId),
       resolveAutoCombineLink(sessionUserId, hasPreorder),
     ])
@@ -274,7 +301,14 @@ export const placeOrder = createServerFn({ method: 'POST' })
     // explicitly-consented combine target also means free shipping on this
     // order. autoCombineLinkId alone never waives shipping — see its own
     // comment for why that's deliberate.
-    const effectiveShippingOverride = shippingCostOverride ?? (mismatchedTypeWaiverAnchorId ? 0 : undefined)
+    // A Starbucks-promo-only cart pays the envelope rate instead of the flat
+    // rate (see flatShippingRateFor); any waiver above still wins.
+    // The add-on rule above can also come back as the envelope-to-box top-up
+    // rather than 0, only ever for a cart that needs a box, so it never meets
+    // the envelope rate below.
+    const lowFlatRate = flatShippingRateFor(data.lines.map((l) => l.productId))
+    const effectiveShippingOverride =
+      shippingCostOverride ?? (mismatchedTypeWaiverAnchorId ? 0 : undefined) ?? (lowFlatRate !== FLAT_SHIPPING_RATE ? lowFlatRate : undefined)
 
     // Defense-in-depth beyond the disabled add-to-cart button — a coming-soon
     // or unpublished product is listed (or was, before being hidden) but
@@ -380,6 +414,9 @@ export const placeOrder = createServerFn({ method: 'POST' })
           .set({ stock: sql`${productsTable.stock} - ${line.qty}`, updatedAt: new Date() })
           .where(sql`${productsTable.id} = ${line.productId} AND ${productsTable.stock} >= ${line.qty}`)
           .returning()
+        // Stock kept on the site (no Square link) just changed, and the
+        // cached catalog would keep showing the old number.
+        if (updated) await clearProductsCache()
 
         if (!updated) {
           throw new Error(`Not enough stock for "${product.name}" — refresh your cart and try again.`)
@@ -411,7 +448,9 @@ export const placeOrder = createServerFn({ method: 'POST' })
         }
       }
 
-      const { subtotal, shippingCost, tax, total } = computeOrderTotals(lineDetails, taxRate, effectiveShippingOverride)
+      const merchandiseSubtotal = lineDetails.reduce((t, l) => t + l.unitPrice * l.qty, 0)
+      const referralDiscount = referral ? referralDiscountFor(merchandiseSubtotal, referral.percentOff) : 0
+      const { subtotal, discountAmount, shippingCost, tax, total } = computeOrderTotals(lineDetails, taxRate, effectiveShippingOverride, 0, referralDiscount)
 
       // Store credit: clamp the requested amount to what's actually
       // possible (signed-in only, never more than this order costs), then
@@ -500,6 +539,7 @@ export const placeOrder = createServerFn({ method: 'POST' })
         shippingCost,
         tax,
         creditApplied,
+        discount: discountAmount > 0 && referral ? { name: `${referral.kind === 'welcome' ? 'Welcome' : 'Referral'} code ${referral.code}`, amount: discountAmount } : undefined,
         recipient: {
           name: `${data.contact.firstName} ${data.contact.lastName}`,
           phone: data.contact.phone || null,
@@ -620,6 +660,8 @@ export const placeOrder = createServerFn({ method: 'POST' })
           tax,
           total,
           creditApplied,
+          discountCode: discountAmount > 0 && referral ? referral.code : null,
+          discountAmount,
           paymentStatus: charge.status,
           squarePaymentId: charge.squarePaymentId,
           squareOrderId,
@@ -674,6 +716,8 @@ export const placeOrder = createServerFn({ method: 'POST' })
         paymentStatus: charge.status,
         paymentMethodSummary: charge.paymentMethodSummary ?? null,
         subtotal,
+        discountAmount,
+        discountCode: discountAmount > 0 && referral ? referral.code : null,
         shippingCost,
         tax,
         lineDetails,
@@ -729,6 +773,8 @@ export const placeOrder = createServerFn({ method: 'POST' })
         state: data.contact.state || null,
         zip: data.contact.zip || null,
         subtotal: result.subtotal,
+        discountAmount: result.discountAmount,
+        discountCode: result.discountCode,
         shippingCost: result.shippingCost,
         tax: result.tax,
         total: result.total,
@@ -736,6 +782,9 @@ export const placeOrder = createServerFn({ method: 'POST' })
         items: result.lineDetails.map((l) => ({ productName: l.name, qty: l.qty, unitPrice: l.unitPrice, img: l.img })),
         hasPreorder,
         combineWithOrderNo,
+        // Never in the AK/HI branch, where shippingCostOverride is a live
+        // rate that could happen to equal the top-up.
+        envelopeTopUp: !isHiAk && shippingCostOverride === ENVELOPE_TO_BOX_SHIPPING_TOP_UP,
         hasAccount: !!userId,
       })
       await db.insert(emailEvents).values({

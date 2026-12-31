@@ -1,0 +1,11 @@
+{
+  "name": "cant-get-instore-pack",
+  "theme": { "acc": "#f5c542", "acc2": "#fde7a6" },
+  "hook": { "html": "You can't get this <span class=\"acc\">at your Starbucks.</span>", "img": "products/pokemon-chinese-starbucks-lenticular-cards-sealed-in-store-pack-v3-product-photo-badged.webp", "w": 440, "size": 104 },
+  "beats": [
+    { "q": "Why not?", "a": "No other country's Starbucks has them.", "small": "Starbucks China gave them out from December 1, 2026.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-sealed-in-store-pack-v3-product-photo-badged.webp", "w": 380 },
+    { "q": "What's inside?", "a": "1 random card of 6.", "small": "Pikachu, Charmander, Eevee, Jigglypuff, Psyduck, Primarina.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-in-store-vs-delivery-badged.webp", "w": 760 },
+    { "q": "How much?", "a": "$16.99 a pack.", "small": "Shipping from the US.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-sealed-in-store-pack-v3-product-photo-badged.webp", "w": 380 },
+    { "q": "Which one are you pulling?", "a": "Comment your pick.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-pikachu-v3-product-photo-badged.webp", "w": 400 }
+  ]
+}

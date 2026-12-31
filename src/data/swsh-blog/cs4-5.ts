@@ -21,7 +21,7 @@ export const CS4_5: SwshBlogSet = {
   origins: ORIGINS,
   packs: [{ label: '6-card enhanced pack', detail: '2 holos per pack, 20 packs per box' }],
   theme:
-    'It is the enhanced pack set that followed Nine Colors Gathering, with Inteleon VMAX and Garbodor VMAX as its Hyper Rare Pokémon and alternate art Super Rares of Dragonite V and Noivern V.',
+    'It is the enhanced pack set that followed Nine Colors Gathering, with Volcarona V on the pack, Inteleon VMAX and Garbodor VMAX as its Hyper Rare Pokémon and alternate art Super Rares of Dragonite V and Noivern V.',
   japaneseSources:
     'Most of its cards were first printed in the Japanese Sword & Shield sets Skyscraping Perfection (S7D) and Blue Sky Stream (S7R).',
   products: [
@@ -45,4 +45,7 @@ export const CS4_5: SwshBlogSet = {
     SR: 'Full art and alternate art Pokémon V, and full art Supporters',
     UR: 'Gold Items',
   },
+  coverPokemon: "Volcarona V",
+  chase: "Dragonite V 069 is the alternate art to chase, the same art as English Evolving Skies 192, and Noivern V 071 (Evolving Skies 196) is the other. Inteleon VMAX 079 is an alternate art Hyper Rare from Fusion Strike (266), and Volcarona V, the Pokémon on the pack, has a full art at 064.",
+  originsHook: "Its two alternate art Super Rares, Dragonite V 069 and Noivern V 071, are the Chinese prints of Evolving Skies 192 and 196, and its Mimikyu Character Super Rares match the Brilliant Stars Trainer Gallery.",
 }

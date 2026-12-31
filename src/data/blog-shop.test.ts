@@ -35,4 +35,27 @@ describe('companionProductIds', () => {
     expect(companionProductIds('pokemon-chinese-gem-volume-7-booster-box')).toEqual([])
     expect(companionProductIds('pokemon-chinese-gem-volume-7-psyduck-collector-binder')).toEqual([])
   })
+
+  it('pairs each Gem Pack box from Vol. 3 to 6 with the mini binders from the same volume', () => {
+    expect(companionProductIds('pokemon-chinese-gem-volume-4-booster-box')).toEqual(['pokemon-chinese-gem-pack-vol4-mini-folio-ponyta'])
+    expect(companionProductIds('pokemon-chinese-gem-pack-vol6-mini-folio-applin')).toEqual(['pokemon-chinese-gem-volume-6-booster-box'])
+    expect(companionProductIds('pokemon-chinese-gem-pack-vol3-mini-folio-gengar')[0]).toBe('pokemon-chinese-gem-volume-3-booster-box')
+    expect(companionProductIds('pokemon-chinese-gem-volume-5-booster-box')).toHaveLength(4)
+  })
+
+  it('links the three Ditto lines in the order the owner set', () => {
+    const squishy = 'pokemon-chinese-hollybox-ditto-squishy-plush-blind-box'
+    const funism = 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box'
+    const stickers = 'pokemon-chinese-hollybox-ditto-crystal-sticker-sheets'
+    // Sticker pages: HOLLYBOX squishy, then Funism.
+    expect(companionProductIds(stickers)).toEqual([squishy, funism])
+    expect(companionProductIds('pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-ditto')).toEqual([squishy, funism])
+    expect(companionProductIds('pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-bad-at-transforming')).toEqual([squishy, funism])
+    // Squishy page: Funism, then the stickers.
+    expect(companionProductIds(squishy)).toEqual([funism, stickers])
+    // Funism pages: HOLLYBOX squishy, then the stickers.
+    expect(companionProductIds(funism)).toEqual([squishy, stickers])
+    expect(companionProductIds('pokemon-chinese-funism-ditto-palmsize-wonders')).toEqual([squishy, stickers])
+    expect(companionProductIds('pokemon-chinese-funism-ditto-palmsize-wonders-blind-box-case')).toEqual([squishy, stickers])
+  })
 })

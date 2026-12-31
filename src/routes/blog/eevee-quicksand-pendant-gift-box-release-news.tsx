@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import blogCssUrl from '~/styles/blog.css?url'
@@ -43,7 +44,7 @@ const FAQ = [
   },
   {
     q: "When was the pendant gift box released?",
-    a: "June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026.",
+    a: "June 12, 2026, in mainland China, the same day as Terastal Gathering.",
   },
   {
     q: "How many pendants are there?",
@@ -51,7 +52,7 @@ const FAQ = [
   },
   {
     q: "What are the odds of a hidden pendant?",
-    a: "Pokémon China gives the hidden pendant rate as 10%, so about 1 box in 10. Any one hidden design is about 1 in 90. It is a rate for the whole print run, not a promise for any one case of boxes.",
+    a: "Pokémon China gives the hidden pendant rate as 10%, so about 1 box in 10. Any one hidden design is about 1 in 90. It is a rate for the whole print run, so one case of boxes can have more or fewer.",
   },
   {
     q: "Which holo card comes with the pendant?",
@@ -156,7 +157,7 @@ function PostPendant() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Each box holds two Terastal Gathering packs, a holo card and one of 18 glitter sand pendants of Eevee and its evolutions. Land one of the 9 hidden, Terastallized pendants, about 1 box in 10, and the holo card is that Pokémon's ex. Pokémon China released it on June 12, 2026, alongside Terastal Gathering."
+        lede="Eevee, Umbreon, Sylveon and the rest of the Eevee family hang in glitter sand card frames: 18 pendants, one at random in every box with two Terastal Gathering packs and a holo card. Land one of the 9 hidden, Terastallized pendants, about 1 box in 10, and the holo card is that Pokémon's ex. Pokémon China released it on June 12, 2026."
         cta={{
           heading: 'Shop Terastal Gathering',
           body: "Each pendant box holds two Terastal Gathering packs. A full booster box holds 10.",
@@ -236,7 +237,7 @@ function PostPendant() {
           </table>
         </div>
         <figure style={{ margin: '28px auto', maxWidth: 300 }}>
-          <img src={img('box')} alt="The Quicksand Card Display Pendant Gift Box: a white box showing an Eevee pendant frame and an Eevee holo card on the front" loading="lazy" width={647} height={888} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('box')} alt="The Eevee and Friends Quicksand Card Display Pendant Gift Box, from Pokémon China's product image" loading="lazy" width={647} height={888} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The Quicksand Card Display Pendant Gift Box, from Pokémon China’s product image. Pokémon China notes its images are design renders.</figcaption>
         </figure>
 
@@ -253,14 +254,14 @@ function PostPendant() {
           Each box has one pendant, packed at random. The 9 regular pendants, made in equal numbers, show Eevee and its eight evolutions, with glitter sand in the acrylic layer.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 820 }}>
-          <img src={img('regular')} alt="The nine regular pendants, front and back, each an acrylic card display frame with one of Eevee and its eight evolutions" loading="lazy" width={1400} height={905} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('regular')} alt="The 9 regular quicksand pendants, front and back, from Pokémon China's product image" loading="lazy" width={1400} height={905} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The 9 regular pendants, front and back.</figcaption>
         </figure>
         <p>
           The 9 hidden pendants, also made in equal numbers, show the Eevee family Terastallized, with crystal crowns on their heads.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 820 }}>
-          <img src={img('hidden')} alt="The nine hidden pendants, front and back, each showing a Terastallized Eevee or Eeveelution with a crystal crown" loading="lazy" width={1400} height={905} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('hidden')} alt="The 9 hidden quicksand pendants, front and back, from Pokémon China's product image" loading="lazy" width={1400} height={905} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The 9 hidden pendants, front and back.</figcaption>
         </figure>
         <h2 id="cards">The holo cards</h2>
@@ -268,11 +269,11 @@ function PostPendant() {
           The holo card in the box matches the pendant. A regular pendant comes with a Poké Ball pattern holo of the same Pokémon. A hidden pendant comes with that Pokémon’s Pokémon ex holo instead.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 700 }}>
-          <img src={img('cards-regular')} alt="Nine Poké Ball pattern holo cards, one for each of Eevee and its eight evolutions" loading="lazy" width={1100} height={1537} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('cards-regular')} alt="The Poké Ball pattern holo cards, from Pokémon China's product image" loading="lazy" width={1100} height={1537} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The Poké Ball pattern holos that come with regular pendants.</figcaption>
         </figure>
         <figure style={{ margin: '28px auto', maxWidth: 700 }}>
-          <img src={img('cards-ex')} alt="Nine Pokémon ex holo cards, one for each of Eevee and its eight evolutions" loading="lazy" width={1100} height={1537} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('cards-ex')} alt="The Pokémon ex holo cards, from Pokémon China's product image" loading="lazy" width={1100} height={1537} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The Pokémon ex holos that come with hidden pendants.</figcaption>
         </figure>
 
@@ -306,9 +307,14 @@ function PostPendant() {
         <p className="table-note">
           Worked out from the printed 10% hidden rate. It describes the whole print run, so a case of boxes can have more or fewer hidden pendants.
         </p>
+        <p>
+          Over several boxes the hidden rate adds up quickly: about a 41% chance of at least one hidden pendant in 5 boxes and 65% in
+          10. You cannot pick the Pokémon, so seeing all 9 regular pendants takes about 28 boxes on average, and all 9 hidden ones far
+          more. If you want one Pokémon in particular, a single is the sure route.
+        </p>
 
         <h2 id="released-with">What else came out the same day</h2>
-        <p>Pokémon China announced this gift box on May 25, 2026, alongside three other Eevee products with Terastal Gathering packs. All released on June 12, 2026:</p>
+        <p>These Eevee products, all with Terastal Gathering packs, came out on June 12, 2026, too:</p>
         <ul>
           <li>
             <strong>Eevee and Friends Coin Set.</strong> 1 Terastal Gathering pack, a holo card and one of 10 coins for each Pokémon. See our <Link to="/blog/eevee-coin-set-release-news">Eevee and Friends Coin Set post</Link>.
@@ -320,6 +326,9 @@ function PostPendant() {
             <strong>Eevee and Friends Badge Set.</strong> 1 pack and one of 81 badges. See our <Link to="/blog/eevee-badge-set-release-news">Eevee and Friends Badge Set post</Link>.
           </li>
           <li>
+            <strong>Eevee and Friends Set Gift Box.</strong> 8 Terastal Gathering packs, a binder and 64 sleeves, in nine versions. See our <Link to="/blog/eevee-set-gift-box-release-news">Eevee and Friends Set Gift Box post</Link>.
+          </li>
+          <li>
             <strong>Eevee and Friends Exclusive Gift Box.</strong> 15 Terastal Gathering packs, Espeon ex and Umbreon ex promos and play
             accessories. See our <Link to="/blog/eevee-gift-box-release-news">Eevee and Friends gift box post</Link>.
           </li>
@@ -329,8 +338,14 @@ function PostPendant() {
           </li>
         </ul>
         <p>
-          The Eevee family also has its own figure line, covered in our{' '}
-          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link>.
+          The Eevee family also has its own figure line: see our{' '}
+          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link> or{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-eevee-friends-dream-painting-figures-blind-box' }}>
+            shop the figure blind box
+          </Link>
+          . Espeon ex and Umbreon ex came back as promos in the{' '}
+          <Link to="/blog/day-night-gift-box-release-news">Day &amp; Night gift box</Link>, and Sylveon ex has its own keychain
+          display set in our <Link to="/blog/greninja-sylveon-display-set-release-news">Greninja ex and Sylveon ex post</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>
@@ -348,8 +363,16 @@ function PostPendant() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          The display piece of the four: a hanging card frame with moving glitter sand, two packs and a holo card. A hidden pendant, about 1 box in 10, also upgrades the card to a Pokémon ex.
+          The display piece of the four: a hanging card frame with moving glitter sand, two packs and a holo card. A hidden pendant, about 1 box in 10, also upgrades the card to a Pokémon ex. Which Terastal Eevee would you hope for? Want to hear about the next Eevee release?{' '}
+          <a href="#release-alerts">Get email alerts for new releases</a>.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-eevee-quicksand-pendant-gift-box"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

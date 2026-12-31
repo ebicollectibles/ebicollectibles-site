@@ -76,6 +76,14 @@ const FAQ = [
     a: `On this site, a Chinese Exclusive is a card whose illustration is only printed in the Simplified Chinese release. Our set lists flag ${plural(TOTAL_EXCLUSIVES, 'card')} across ${plural(WITH_EXCLUSIVES, 'set')}.`,
   },
   {
+    q: 'Do Chinese Pokémon cards have the same back as English cards?',
+    a: 'Yes. Pokémon China’s card guide says every card has the same back design, and the Play! Pokémon handbook names Japanese cards as the ones whose backs differ from all other Pokémon cards. A Simplified Chinese card and an English card look the same from behind.',
+  },
+  {
+    q: 'Should I collect Chinese or English Pokémon cards?',
+    a: 'Collect Chinese for holo-heavy packs, Gem Packs and Chinese Exclusives you cannot get in English. Collect English if you want to play at Play! Pokémon events outside China or follow one English set card for card. Plenty of collectors do both.',
+  },
+  {
     q: 'Can Chinese and English cards be played together?',
     a: 'At home, that is up to you. At official events the language rules depend on where the event is held. Our tournament article quotes the rules.',
   },
@@ -117,6 +125,7 @@ const TOC = [
   { id: 'rarities', label: 'Rarity names' },
   { id: 'exclusives', label: 'Chinese Exclusives' },
   { id: 'cards', label: 'On the card itself' },
+  { id: 'which', label: 'Chinese or English: which to collect' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -154,7 +163,7 @@ function ChineseVsEnglishPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="Simplified Chinese Pokémon cards are not English cards in another language. They come in their own sets, in different pack sizes, with different rarity names, and some of their cards are never printed in English."
+        lede="The Arcanine ex Special Art Rare in Fearless Terastal and the Misty’s Psyduck full art in Gem Pack Vol. 7 have never been printed in English. That is the clearest sign that Simplified Chinese Pokémon cards are not English cards in another language: they come in their own sets, in different pack sizes, with different rarity names."
         cta={{
           heading: 'Explore the Chinese sets',
           body: `Card lists for ${num(SETS.length)} Simplified Chinese sets, each matched to English in its card origins post.`,
@@ -203,7 +212,8 @@ function ChineseVsEnglishPost() {
         <p>
           Chinese sets are not one-for-one copies of English sets. Each one is its own list of cards, numbered its own way, and most
           draw their artwork from more than one English set. Our card origins posts match every card in a Chinese set to its
-          English version. A few of the results:
+          English version, and our <Link to="/blog/chinese-pokemon-set-english-equivalents">English equivalents guide</Link> sums it
+          up set by set. A few of the results:
         </p>
         <ul>
           {ORIGINS.map((p) => (
@@ -297,14 +307,15 @@ function ChineseVsEnglishPost() {
         </div>
         <p>
           Gem Packs have their own marks, ● ◆ ★ ★★ ★★★, and Pokémon China notes that they differ from the marks in regular booster
-          packs.
+          packs. Our <Link to="/blog/chinese-pokemon-card-rarities">Chinese rarity guide</Link> shows a real card for every mark.
         </p>
 
         <h2 id="exclusives">Chinese Exclusives</h2>
         <p>
           <ChineseExclusiveBadge /> On this site, a Chinese Exclusive is a card whose illustration is only printed in the Simplified Chinese
           release. Our set lists flag {plural(TOTAL_EXCLUSIVES, 'card')} across {plural(WITH_EXCLUSIVES, 'set')}. {MOST_EXCLUSIVES.name}{' '}
-          has the most, with {num(MOST_EXCLUSIVES.exclusiveCount)}. Each set guide and card origins post points them out.
+          has the most, with {num(MOST_EXCLUSIVES.exclusiveCount)}. Each set guide and card origins post points them out, and{' '}
+          <Link to="/blog/chinese-exclusive-pokemon-cards">every Chinese Exclusive, set by set</Link> shows them all in one place.
         </p>
 
         <h2 id="cards">On the card itself</h2>
@@ -323,8 +334,14 @@ function ChineseVsEnglishPost() {
             card origins posts list both.
           </li>
           <li>
-            <strong>An embossed logo on holos.</strong> Pokémon China’s 2022 launch post says Simplified Chinese holo cards have a Pokémon
-            logo pressed into the lower left corner, which it calls a design only genuine Simplified Chinese cards have.
+            <strong>An embossed logo on holos.</strong> Pokémon China’s October 2022 article on the card craft of the Simplified Chinese
+            edition says every holo card carries a Pokémon logo in the lower left corner, pressed in with a special embossing process,
+            and calls it a design only genuine Simplified Chinese cards have.
+          </li>
+          <li>
+            <strong>The back is the same.</strong> Pokémon China&rsquo;s card guide says every card has the same back design, and the
+            Play! Pokémon handbook singles out Japanese cards as the only ones whose backs differ from all other Pokémon cards. From
+            behind, a Simplified Chinese card and an English card match.
           </li>
           <li>
             <strong>The deck rules are the same.</strong> Pokémon China’s card guide says a deck can hold at most 4 cards with the same
@@ -338,6 +355,32 @@ function ChineseVsEnglishPost() {
           <Link to="/blog/simplified-vs-traditional-chinese-pokemon-cards">Simplified vs Traditional Chinese Pokémon cards</Link>. For
           playing them at events, see{' '}
           <Link to="/blog/are-chinese-pokemon-cards-tournament-legal">Can you play Chinese Pokémon cards in tournaments?</Link>
+        </p>
+
+        <h2 id="which">Chinese or English: which to collect</h2>
+        <ul>
+          <li>
+            <strong>For opening packs, Chinese.</strong> Every slim pack has a guaranteed holo, a jumbo pack has six or seven, and a
+            Gem Pack is all holo with a Rare or better in every pack. Our{' '}
+            <Link to="/blog/chinese-booster-box-guaranteed-hits">guaranteed hits guide</Link> has the odds for every box.
+          </li>
+          <li>
+            <strong>For cards you cannot get in English, Chinese.</strong> Chinese Exclusives such as the Applin full art in Gem Pack
+            Vol. 6 exist in Simplified Chinese only.
+          </li>
+          <li>
+            <strong>For tournament play outside China, English.</strong> Chinese is not a legal language at Championship Series
+            events, apart from a few exceptions.
+          </li>
+          <li>
+            <strong>For one English set card for card, English.</strong> A Chinese set mixes cards from several English sets, so it
+            will not line up with one English checklist.
+          </li>
+        </ul>
+        <p>
+          The test: if you want the cards for the rip and the binder, start Chinese; if you want them for a Play! Pokémon event, stay
+          English. New to Chinese cards? Our <Link to="/blog/chinese-pokemon-cards-for-beginners">beginner&rsquo;s guide</Link> picks
+          the first box for you.
         </p>
 
         <h2 id="faq">FAQ</h2>

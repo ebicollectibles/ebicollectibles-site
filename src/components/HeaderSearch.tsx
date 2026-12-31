@@ -95,7 +95,7 @@ export function HeaderSearch({
           display: 'flex',
           alignItems: 'center',
           gap: 10,
-          border: '1px solid #e3e6ea',
+          border: '1px solid #858e9a',
           borderRadius: 2,
           padding: desktop ? '13px 14px' : '12px 12px',
           width: '100%',

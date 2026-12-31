@@ -181,6 +181,7 @@ const FAQ: { q: string; a: string; link?: FaqLink }[] = [
               ? ` All ${num(TOTAL_EXCLUSIVES)} are cards from the Japanese Pokémon GO set (S10b): the Simplified Chinese printing gives them new illustrations and drops the Pokémon GO logo.`
               : ''
           }`,
+    link: { to: '/blog/chinese-exclusive-pokemon-cards', before: 'The newer sets’ exclusives are in ', label: 'every Chinese Exclusive Pokémon card', after: '.' },
   },
   {
     q: 'Are the Scarlet & Violet era sets included?',
@@ -355,9 +356,9 @@ function SwordShieldTimelinePost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede={`A release timeline of the Simplified Chinese Pokémon TCG Sword & Shield era, oldest first: ${plural(SETS.length, 'set')} from ${formatDate(
+        lede={`Pikachu VMAX, Charizard VMAX, Umbreon VMAX and Lugia V all came to Simplified Chinese in the Sword & Shield era: ${plural(SETS.length, 'set')} from ${formatDate(
           FIRST_STOP.date,
-        )} to ${formatDate(LAST_STOP.date)}, each with its set code, card count and full card list.`}
+        )} to ${formatDate(LAST_STOP.date)}. Every one is below in release order, oldest first, with its set code, card count and full card list.`}
         cta={{
           heading: 'Explore the Chinese sets',
           body: 'See the Scarlet & Violet era sets that followed, or see what is in the shop.',
@@ -368,8 +369,8 @@ function SwordShieldTimelinePost() {
         }}
       >
         <p>
-          This is every Simplified Chinese Pokémon TCG set of the Sword &amp; Shield era, in release order, from {nameWithCode(SETS[0])} on{' '}
-          {formatDate(FIRST_STOP.date)} to {stopNames(LAST_STOP)} on {formatDate(LAST_STOP.date)}. The set codes run from {CODE_RANGE}.
+          The era opens with {stopNames(FIRST_STOP)} on {formatDate(FIRST_STOP.date)} and closes with {stopNames(LAST_STOP)} on{' '}
+          {formatDate(LAST_STOP.date)}. The set codes run from {CODE_RANGE}.
           {SV_AFTER && (
             <>
               {' '}

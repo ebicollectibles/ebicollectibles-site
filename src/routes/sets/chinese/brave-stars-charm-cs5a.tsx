@@ -50,7 +50,7 @@ const config: GemSetConfig = {
     "Ultra Rare (UR)": "170–176"
   },
   "aboutParagraphs": [
-    "Brave Stars: Charm (勇魅群星 魅, set code CS5aC, printed as CS5a) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on June 18, 2024. Main expansions came in 5-card packs (30 per box) and 25-card packs (24 per box).",
+    "Brave Stars: Charm (勇魅群星 魅, set code CS5aC, printed as CS5a) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on June 18, 2024. Main expansions came in 25-card packs (6 per box) and 5-card packs sold singly, not by the box.",
     "It has 176 cards: 127 in the main set (111 Pokémon, the rest Trainers and Energy) and 49 secret cards numbered above /127. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Star Birth (S9), Battle Region (S9a), Space Juggler (S10P), Pokémon GO (S10b), Time Gazer (S10D) and Dark Phantasma (S10a).",
     "Brave Stars: Charm is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
@@ -69,7 +69,7 @@ const config: GemSetConfig = {
     },
     {
       "q": "How were Brave Stars: Charm packs sold?",
-      "a": "5-card pack: 1 holo per pack, 30 packs per box. 25-card pack: 5 holos per pack, 24 packs per box."
+      "a": "25-card pack: 5 holos per pack, 6 packs per box. 5-card pack: 1 holo per pack, sold singly, not by the box."
     },
     {
       "q": "Where do the Brave Stars: Charm cards come from?",

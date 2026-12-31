@@ -21,8 +21,8 @@ export const CS4B: SwshBlogSet = {
   cardListPath: '/sets/chinese/nine-colors-gathering-origin-cs4b',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, sold as single packs, not by the box' },
+    { label: '25-card pack', detail: '5 holos per pack, 6 packs per box' },
   ],
   theme:
     'It is the Fusion Strike half of Nine Colors Gathering, with Mew, Genesect and Dragapult on the pack and Mew VMAX and Rayquaza VMAX as its best-known cards.',
@@ -76,4 +76,7 @@ export const CS4B: SwshBlogSet = {
     HR: 'Rainbow and alternate art Pokémon VMAX, and rainbow Supporters',
     UR: 'Gold Pokémon, Items, Stadiums and basic Energy',
   },
+  chase: "Rayquaza VMAX 165 is the alternate art to chase (Evolving Skies 218), with the Mew VMAX alternate art 162 (Fusion Strike 269) close behind. Both also have rainbows, at 164 and 161, and Rayquaza VMAX has a Character Super Rare at 156.",
+  originsHook: "121 cards match Fusion Strike, more than any other English source, and the two alternate art VMAX are the Chinese prints of Fusion Strike 269 (Mew) and Evolving Skies 218 (Rayquaza).",
+  faq: [{"q": "Where is the Chinese Rayquaza VMAX alternate art?", "a": "Rayquaza VMAX 165/132 in Nine Colors Gathering: Origin, a Hyper Rare with the same art as English Evolving Skies 218/203. The rainbow Rayquaza VMAX is 164 and the Character Super Rare is 156."}],
 }

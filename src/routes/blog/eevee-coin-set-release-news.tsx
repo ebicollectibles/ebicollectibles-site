@@ -1,3 +1,4 @@
+import { BlogEmailSignup } from '~/components/blog/BlogEmailSignup'
 import { Zh, zh } from '~/components/blog/Zh'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import blogCssUrl from '~/styles/blog.css?url'
@@ -33,6 +34,7 @@ const TOC = [
   { id: "cards", label: "The holo cards" },
   { id: "coins", label: "The coins" },
   { id: "odds", label: "Hidden coin odds" },
+  { id: "complete", label: "How many sets for a full coin run" },
   { id: "released-with", label: "What else came out the same day" },
   { id: "faq", label: "FAQ" },
 ]
@@ -44,7 +46,7 @@ const FAQ = [
   },
   {
     q: "When was the Coin Set released?",
-    a: "June 12, 2026, at 10:00 in mainland China, the same day as Terastal Gathering. Pokémon China announced it on May 25, 2026.",
+    a: "June 12, 2026, in mainland China, the same day as Terastal Gathering.",
   },
   {
     q: "How many coin designs are there?",
@@ -52,7 +54,7 @@ const FAQ = [
   },
   {
     q: "What are the odds of the gold hidden coin?",
-    a: "Pokémon China gives the hidden coin rate as 1%, so about 1 set in 100. It is a rate for the whole print run, not a promise for any one case of sets.",
+    a: "Pokémon China gives the hidden coin rate as 1%, so about 1 set in 100. It is a rate for the whole print run, so one case of sets can have more or fewer.",
   },
   {
     q: "Is the holo card random?",
@@ -159,10 +161,11 @@ function PostCoin() {
         post={post}
         lede="Eevee, Umbreon, Sylveon and the rest of the Eevee family each get their own coin set: one Terastal Gathering pack, a matching holo card and a coin, with a 1% chance of a gold hidden coin. Pokémon China released all nine versions on June 12, 2026, alongside Terastal Gathering."
         cta={{
-          heading: 'Shop Terastal Gathering',
-          body: "Each coin set holds one Terastal Gathering pack. A full booster box holds 10.",
+          heading: 'Shop the Eevee coin sets',
+          body: "We stock the Eevee and Friends Coin Set. Each one holds a Terastal Gathering pack, and a full booster box holds 10.",
           links: [
-            { to: '/products/$id', params: { id: 'pokemon-chinese-terastal-gathering-booster-box' }, label: 'Terastal Gathering booster box' },
+            { to: '/products/$id', params: { id: 'pokemon-chinese-terastal-gathering-eevee-coin-sets' }, label: 'Shop the Eevee coin sets' },
+            { to: '/products/$id', params: { id: 'pokemon-chinese-terastal-gathering-booster-box' }, label: 'Terastal Gathering booster box', variant: 'ghost' },
             { to: '/products/$id', params: { id: 'pokemon-chinese-eevees-exclusive-premium-box' }, label: 'Eevee and Friends gift box', variant: 'ghost' },
             { to: '/sets/chinese/terastal-gathering-csv9-5', label: 'See the Terastal Gathering card list', variant: 'ghost' },
           ],
@@ -237,7 +240,7 @@ function PostCoin() {
           </table>
         </div>
         <figure style={{ margin: '28px auto', maxWidth: 300 }}>
-          <img src={img('box')} alt="The Eevee version of the Coin Set: a white hanging box with a round Eevee coin on the front and the Chinese name 硬币套装 at the top" loading="lazy" width={700} height={1486} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('box')} alt="The Eevee version of the Eevee and Friends Coin Set, from Pokémon China's product image" loading="lazy" width={700} height={1486} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The Eevee version, from Pokémon China’s product image. Pokémon China notes its images are design renders.</figcaption>
         </figure>
 
@@ -254,7 +257,7 @@ function PostCoin() {
           One version for each of Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon and Sylveon. The coin and the holo card always match the version’s Pokémon, so you pick the Pokémon when you buy. Only the coin design inside is random.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 560 }}>
-          <img src={img('versions')} alt="The nine Coin Set boxes side by side, one for each of Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon and Sylveon, each with a round coin of its Pokémon on the front" loading="lazy" width={1400} height={2916} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('versions')} alt="The nine versions of the Eevee and Friends Coin Set, from Pokémon China's product image" loading="lazy" width={1400} height={2916} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The nine versions.</figcaption>
         </figure>
         <h2 id="cards">The holo cards</h2>
@@ -262,19 +265,19 @@ function PostCoin() {
           Each set has one holo card of the version’s Pokémon. Pokémon China says the card matches the version, so the Eevee set always has the Eevee card.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 560 }}>
-          <img src={img('cards')} alt="The nine holo cards in a three by three grid: Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon and Sylveon" loading="lazy" width={1100} height={1537} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('cards')} alt="The Coin Set holo cards for Eevee and its eight evolutions, from Pokémon China's product image" loading="lazy" width={1100} height={1537} style={{ width: '100%', height: 'auto' }} />
           <figcaption>One holo card per version.</figcaption>
         </figure>
         <h2 id="coins">The coins</h2>
         <p>
-          Each Pokémon has 10 coin designs. Nine are regular, each made in equal numbers, and one is a hidden coin that shines gold.
+          Each Pokémon has 10 coin designs. Nine are regular, each made in equal numbers. The tenth is a hidden coin, which Pokémon China describes as shining with a gold light.
         </p>
         <figure style={{ margin: '28px auto', maxWidth: 560 }}>
-          <img src={img('coins')} alt="A grid of the 81 regular coins: one row for each Pokémon from Eevee to Sylveon, each in nine different colour finishes" loading="lazy" width={1100} height={1208} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('coins')} alt="The regular coins for Eevee and its eight evolutions, from Pokémon China's product image" loading="lazy" width={1100} height={1208} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The regular coins, nine for each Pokémon.</figcaption>
         </figure>
         <figure style={{ margin: '28px auto', maxWidth: 820 }}>
-          <img src={img('hidden-coins')} alt="The nine gold hidden coins in a row, one each for Eevee and its eight evolutions" loading="lazy" width={1400} height={137} style={{ width: '100%', height: 'auto' }} />
+          <img src={img('hidden-coins')} alt="The gold hidden coins for Eevee and its eight evolutions, from Pokémon China's product image" loading="lazy" width={1400} height={137} style={{ width: '100%', height: 'auto' }} />
           <figcaption>The gold hidden coins.</figcaption>
         </figure>
 
@@ -309,8 +312,17 @@ function PostCoin() {
           Worked out from the printed 1% hidden rate. It describes the whole print run, so a case of sets can have more or fewer hidden coins.
         </p>
 
+        <h2 id="complete">How many sets for a full coin run</h2>
+        <p>
+          Because you pick the Pokémon, a coin run is per Pokémon: 9 regular coins, made in equal numbers, plus the gold one. Going by
+          Pokémon China’s rates, seeing all 9 regular coins for one Pokémon takes about 26 sets on average, and the last missing coin
+          is the slow one. The gold coin is separate luck: about a 10% chance in 10 sets and 63% in 100. Most collectors finish their
+          favourite Pokémon with singles. Which Eevee would you build a full run for? Want to hear about the next Eevee release?{' '}
+          <a href="#release-alerts">Get email alerts for new releases</a>.
+        </p>
+
         <h2 id="released-with">What else came out the same day</h2>
-        <p>Pokémon China announced this coin set on May 25, 2026, alongside three other Eevee products with Terastal Gathering packs. All released on June 12, 2026:</p>
+        <p>These Eevee products, all with Terastal Gathering packs, came out on June 12, 2026, too:</p>
         <ul>
           <li>
             <strong>Eevee and Friends Collection Goods Gift Box.</strong> 2 packs, a damage counter box and a metal magnet. See our <Link to="/blog/eevee-collection-gift-box-release-news">Eevee and Friends Collection Goods Gift Box post</Link>.
@@ -322,6 +334,9 @@ function PostCoin() {
             <strong>Eevee and Friends Quicksand Card Display Pendant Gift Box.</strong> 2 packs, a holo card and one of 18 glitter sand pendants. See our <Link to="/blog/eevee-quicksand-pendant-gift-box-release-news">Eevee and Friends Quicksand Card Display Pendant Gift Box post</Link>.
           </li>
           <li>
+            <strong>Eevee and Friends Set Gift Box.</strong> 8 Terastal Gathering packs, a binder and 64 sleeves, in nine versions. See our <Link to="/blog/eevee-set-gift-box-release-news">Eevee and Friends Set Gift Box post</Link>.
+          </li>
+          <li>
             <strong>Eevee and Friends Exclusive Gift Box.</strong> 15 Terastal Gathering packs, Espeon ex and Umbreon ex promos and play
             accessories. See our <Link to="/blog/eevee-gift-box-release-news">Eevee and Friends gift box post</Link>.
           </li>
@@ -331,8 +346,14 @@ function PostCoin() {
           </li>
         </ul>
         <p>
-          The Eevee family also has its own figure line, covered in our{' '}
-          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link>.
+          The Eevee family also has its own figure line: see our{' '}
+          <Link to="/blog/eevee-dream-painting-figures-release-news">Dream Painting Eevee and Friends figures post</Link> or{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-eevee-friends-dream-painting-figures-blind-box' }}>
+            shop the figure blind box
+          </Link>
+          . Espeon ex and Umbreon ex came back as promos in the{' '}
+          <Link to="/blog/day-night-gift-box-release-news">Day &amp; Night gift box</Link>, and Sylveon ex has its own keychain
+          display set in our <Link to="/blog/greninja-sylveon-display-set-release-news">Greninja ex and Sylveon ex post</Link>.
         </p>
 
         <h2 id="faq">FAQ</h2>
@@ -350,8 +371,15 @@ function PostCoin() {
 
         <h2 id="our-take">Our take</h2>
         <p>
-          A small, cheap way to collect the Eevee family: you choose your Pokémon, get one Terastal Gathering pack and a matching holo card, and the only random part is the coin. With nine regular designs per Pokémon and a 1 in 100 gold coin, a full run for even one Pokémon takes a lot of sets.
+          The easiest way into Eevee family merch: you choose your Pokémon, get one Terastal Gathering pack and a matching holo card, and the only random part is the coin. With nine regular designs per Pokémon and a 1 in 100 gold coin, a full run for even one Pokémon takes about 26 sets, and the gold coin is pure luck on top.
         </p>
+        <h2 id="release-alerts">New release alerts</h2>
+        <BlogEmailSignup
+          heading="Get email alerts for new releases"
+          body="Leave your email and we will let you know about new Pokémon China releases like this one."
+          source="blog-eevee-coin-set"
+          doneText="You're on the list."
+        />
       </BlogPostLayout>
     </>
   )

@@ -131,6 +131,10 @@ export const products = pgTable('products', {
   // purchasable now, for future shipment) and from `published` (which hides
   // it from the shop entirely).
   comingSoon: boolean('coming_soon').notNull().default(false),
+  // Listed so shoppers can see it exists, but never sold on its own (e.g. a
+  // card only found inside a blind pack). Shows "Unavailable" instead of
+  // "Out of stock" or "Coming soon", with no price and no notify button.
+  unavailable: boolean('unavailable').notNull().default(false),
   // Forces "Price to be announced" on a coming-soon item regardless of
   // what `price` actually holds — including a real price that
   // overlaySquareData filled in from a linked Square catalog item, which
@@ -290,6 +294,12 @@ export const orders = pgTable('orders', {
   // Store credit redeemed against this order, if any — see
   // server/store-credit.ts. 0 for the vast majority of orders.
   creditApplied: numeric('credit_applied', { precision: 10, scale: 2, mode: 'number' }).notNull().default(0),
+  // Referral code the shopper entered at checkout (see referralCodes below),
+  // and how much it took off the merchandise subtotal. total above is
+  // already net of it: total = subtotal - discountAmount + shipping + tax,
+  // with tax charged on the discounted subtotal.
+  discountCode: text('discount_code'),
+  discountAmount: numeric('discount_amount', { precision: 10, scale: 2, mode: 'number' }).notNull().default(0),
   paymentStatus: text('payment_status').notNull().default('unpaid'), // unpaid | paid | test | failed
   squarePaymentId: text('square_payment_id'),
   // Square's own /v2/orders Order id, set only when createSquareOrder
@@ -847,6 +857,36 @@ export const pendingStoreCredits = pgTable('pending_store_credits', {
   canceledAt: timestamp('canceled_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [index('pending_store_credits_email_idx').on(table.email)])
+
+// Referral codes: the owner gives one to a customer, who passes it to a
+// friend for a percentage off the friend's merchandise subtotal (5% by
+// default). Reusable; the customer the code was made for can't use it on
+// their own orders (ownerEmail). Checked and applied in placeOrder, never
+// trusted from the client.
+export const referralCodes = pgTable('referral_codes', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  code: text('code').notNull(),
+  ownerName: text('owner_name').notNull(),
+  ownerEmail: text('owner_email'),
+  percentOff: numeric('percent_off', { precision: 5, scale: 2, mode: 'number' }).notNull().default(5),
+  active: boolean('active').notNull().default(true),
+  note: text('note'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  // 'referral' (shared by a customer with friends) or 'welcome' (issued to
+  // one person). The limits below are only set on welcome codes; null or
+  // false means no limit. They are checked in lib/code-rules.ts.
+  kind: text('kind').notNull().default('referral'),
+  // Only this email may use the code.
+  restrictedEmail: text('restricted_email'),
+  // How many paid orders may use the code in total.
+  maxUses: integer('max_uses'),
+  // Only for an email with no earlier paid order.
+  firstOrderOnly: boolean('first_order_only').notNull().default(false),
+  expiresAt: timestamp('expires_at', { withTimezone: true }),
+  // Only for a shopper signed in to an account (under restrictedEmail when
+  // that is set). Guest checkout can't use the code.
+  requireAccount: boolean('require_account').notNull().default(false),
+}, (table) => [uniqueIndex('referral_codes_code_idx').on(table.code)])
 
 // Branded /links/{slug} redirects for posting clean, trackable links outside
 // the site (Discord announcements, etc.) — admin picks the slug (not a

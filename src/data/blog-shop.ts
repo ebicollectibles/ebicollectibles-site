@@ -35,6 +35,8 @@ const SET_PRODUCTS: Record<string, string[]> = {
     'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box',
     'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box-case',
   ],
+  'ditto-squishy-blind-box': ['pokemon-chinese-hollybox-ditto-squishy-plush-blind-box'],
+  'funism-first-partner-mini-figures': ['pokemon-chinese-funism-first-partner-blind-box'],
   'pikachu-30th-plush-keychain': [
     'pokemon-chinese-pikachu-30th-celebration-plush-keychain',
     'pokemon-chinese-pikachu-30th-celebration-plush-keychain-15',
@@ -227,9 +229,44 @@ export function blogSetKeyForProduct(productId: string): string | null {
 // as a set's booster box and its accessory. Each one leads the other's
 // "You may also like" row.
 const COMPANION_GROUPS: string[][] = [
+  // Each Gem Pack booster box with the mini binders from the same volume.
+  [
+    'pokemon-chinese-gem-volume-3-booster-box',
+    'pokemon-chinese-gem-pack-vol3-mini-folio-gengar',
+    'pokemon-chinese-gem-pack-vol3-mini-folio-meowth',
+    'pokemon-chinese-gem-pack-vol3-mini-folio-cubone',
+  ],
+  ['pokemon-chinese-gem-volume-4-booster-box', 'pokemon-chinese-gem-pack-vol4-mini-folio-ponyta'],
+  [
+    'pokemon-chinese-gem-volume-5-booster-box',
+    'pokemon-chinese-gem-pack-vol5-mini-folio-pikachu',
+    'pokemon-chinese-gem-pack-vol5-mini-folio-floragato',
+    'pokemon-chinese-gem-pack-vol5-mini-folio-crocalor',
+    'pokemon-chinese-gem-pack-vol5-mini-binder-quaxwell',
+  ],
+  ['pokemon-chinese-gem-volume-6-booster-box', 'pokemon-chinese-gem-pack-vol6-mini-folio-applin'],
 ]
+
+// Fixed suggestion rows: the listing on the left leads its row with the
+// products on the right, in this order.
+const DITTO_SQUISHY = 'pokemon-chinese-hollybox-ditto-squishy-plush-blind-box'
+const DITTO_FUNISM = 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box'
+const DITTO_STICKERS = 'pokemon-chinese-hollybox-ditto-crystal-sticker-sheets'
+const COMPANION_LEADS: Record<string, string[]> = {
+  // The three Ditto lines point at each other: the HOLLYBOX sticker
+  // sheets, the HOLLYBOX squishy plush and the Funism blind box.
+  [DITTO_STICKERS]: [DITTO_SQUISHY, DITTO_FUNISM],
+  'pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-ditto': [DITTO_SQUISHY, DITTO_FUNISM],
+  'pokemon-chinese-hollybox-ditto-crystal-sticker-sheet-bad-at-transforming': [DITTO_SQUISHY, DITTO_FUNISM],
+  [DITTO_SQUISHY]: [DITTO_FUNISM, DITTO_STICKERS],
+  'pokemon-chinese-funism-ditto-palmsize-wonders': [DITTO_SQUISHY, DITTO_STICKERS],
+  [DITTO_FUNISM]: [DITTO_SQUISHY, DITTO_STICKERS],
+  'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box-case': [DITTO_SQUISHY, DITTO_STICKERS],
+}
 
 /** Ids of the products that go with this one, for the top of its "You may also like" row. */
 export function companionProductIds(productId: string): string[] {
+  const leads = COMPANION_LEADS[productId]
+  if (leads) return leads
   return COMPANION_GROUPS.filter((g) => g.includes(productId)).flatMap((g) => g.filter((id) => id !== productId))
 }

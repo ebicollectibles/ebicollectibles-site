@@ -142,18 +142,22 @@ function FunismFirstPartnerReleasePost() {
         post={post}
         lede="Funism's First Partner set has 27 small figures, the three first partner Pokémon from all nine generations. Each blind box is shaped like a suitcase and holds three figures with three Poké Balls."
         cta={{
-          heading: 'More Funism figures',
-          body: 'The First Partner set is not in our shop. Funism’s Happy Ditto, from the same Palm-Size Wonders series, has its own listing, and our other blind boxes are in the shop.',
+          heading: 'Shop the Funism First Partner blind box',
+          body: 'One suitcase box from a random generation, with its three first partners and three Poké Balls.',
           links: [
-            { to: '/products/$id', params: { id: 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box' }, label: 'See Funism Happy Ditto' },
-            { to: '/shop', search: { subcategory: 'Blind Box' }, label: 'Browse blind boxes', variant: 'ghost' },
+            { to: '/products/$id', params: { id: 'pokemon-chinese-funism-first-partner-blind-box' }, label: 'Shop the First Partner box' },
+            { to: '/products/$id', params: { id: 'pokemon-chinese-funism-ditto-palmsize-wonders-blind-box' }, label: 'See Funism Happy Ditto', variant: 'ghost' },
           ],
         }}
       >
         <h2 id="what-it-is">What is the Funism First Partner set?</h2>
         <p>
           First Partner (<Zh>最初的伙伴</Zh>) is a set of 27 small Pokémon figures from Funism's Palm-Size Wonders (<Zh>小小奇遇</Zh>) series.
-          It went on sale in China on July 10, 2026, and the box carries the Pokémon 30th anniversary logo. The lineup is every
+          It went on sale in China on July 10, 2026, and the box carries the Pokémon 30th anniversary logo. We carry it too:{' '}
+          <Link to="/products/$id" params={{ id: 'pokemon-chinese-funism-first-partner-blind-box' }}>
+            Funism First Partner blind box
+          </Link>
+          . The lineup is every
           generation's three first partners, from Bulbasaur, Charmander and Squirtle in Kanto to Sprigatito, Fuecoco and Quaxly in
           Paldea.
         </p>

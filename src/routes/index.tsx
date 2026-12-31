@@ -7,6 +7,31 @@ import { useCart } from '~/lib/cart-context'
 import { getMySubscriptionStatus } from '~/server/subscribers'
 import { getBlogLiveMap } from '~/server/blog-status'
 import { contestLive } from '~/lib/contest'
+import { safeJsonLd } from '~/lib/gem-sets/head'
+
+// Tells Google the site's name for search results (its "site names"
+// feature reads WebSite structured data on the homepage), so results show
+// "EBI Collectibles" rather than the bare domain.
+const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://ebicollectibles.com/#website',
+      name: 'EBI Collectibles',
+      alternateName: ['EBI', 'ebicollectibles.com'],
+      url: 'https://ebicollectibles.com/',
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://ebicollectibles.com/#organization',
+      name: 'EBI Collectibles',
+      url: 'https://ebicollectibles.com/',
+      logo: 'https://ebicollectibles.com/assets/email/ebi-logo-email.png',
+      sameAs: ['https://www.instagram.com/ebicollectibles', 'https://x.com/ebicollectibles'],
+    },
+  ],
+}
 
 // Homepage: category chips, trust strip, shop by set, sale,
 // best sellers, other categories, new & upcoming, pre-orders,
@@ -51,6 +76,7 @@ function HomePage() {
   const { status, live } = Route.useLoaderData()
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(siteJsonLd) }} />
       <h1 className="sr-only">EBI Collectibles: sealed Simplified Chinese Pokémon cards, figures and blind boxes</h1>
       <HomeV2 products={products} live={live} />
       <div className="hv2-email-wrap" id="restock-alerts">

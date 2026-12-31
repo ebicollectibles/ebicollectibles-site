@@ -1,0 +1,11 @@
+{
+  "name": "size-check-1-ditto",
+  "theme": { "acc": "#b48cff", "acc2": "#dccbff" },
+  "hook": { "html": "Size check #1: <span class=\"acc\">Starbucks Ditto</span> vs a Pokémon card.", "img": { "compare": ["https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/Collect%20151/Cards/0170.webp", "products/pokemon-chinese-starbucks-lenticular-cards-ditto-v3-product-photo-badged.webp"] }, "w": 360, "size": 96 },
+  "beats": [
+    { "q": "How much bigger?", "a": "5 mm wider, 7 mm taller.", "small": "68 × 95 mm vs 63 × 88 mm.", "img": { "compare": ["https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/Collect%20151/Cards/0170.webp", "products/pokemon-chinese-starbucks-lenticular-cards-ditto-v3-product-photo-badged.webp"] }, "w": 300 },
+    { "q": "Will it fit my sleeves?", "a": "Not penny sleeves.", "small": "Fits a standard toploader without a sleeve.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-ditto-v3-product-photo-badged.webp", "w": 400 },
+    { "q": "Where is it from?", "a": "Starbucks China.", "small": "No other country's Starbucks has them.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-ditto-v3-product-photo-badged.webp", "w": 400 },
+    { "q": "Who should be size check #2?", "a": "Comment it.", "img": "products/pokemon-chinese-starbucks-lenticular-cards-in-store-vs-delivery-badged.webp", "w": 760 }
+  ]
+}

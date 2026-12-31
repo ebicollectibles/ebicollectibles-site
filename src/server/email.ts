@@ -3,6 +3,7 @@
 
 import { carrierTrackingUrl } from '~/lib/carriers'
 import { formatMoney } from '~/lib/products'
+import type { RefundReasonKey } from '~/lib/refunds'
 import { orderViewUrl } from './order-link'
 
 // Shared visual language for every email — same palette as the site itself
@@ -290,6 +291,9 @@ interface OrderEmailData {
   state: string | null
   zip: string | null
   subtotal: number
+  // Referral code discount, taken off the subtotal (see orders.discountAmount).
+  discountAmount?: number
+  discountCode?: string | null
   shippingCost: number
   tax: number
   total: number
@@ -308,6 +312,10 @@ interface OrderEmailData {
   // checkout, which reads like a pricing mistake rather than the free
   // shipping they just picked.
   combineWithOrderNo?: number
+  // Set with combineWithOrderNo when this order paid the envelope-to-box
+  // top-up (see addOnShippingFor in lib/products.ts) rather than shipping
+  // free, so the note below explains the charge instead of calling it free.
+  envelopeTopUp?: boolean
   // Whether the order is on a customer account (signed in, or a guest email
   // that matches one). Only then can a later in-stock order be set to ship
   // with this pre-order, so the add-on prompt below only offers that here.
@@ -367,6 +375,9 @@ export async function sendOrderConfirmationEmail(order: OrderEmailData): Promise
     ${section(
       totalsHtml([
         { label: 'Subtotal', value: formatMoney(order.subtotal) },
+        order.discountAmount && order.discountAmount > 0
+          ? { label: order.discountCode ? `Code ${escapeHtml(order.discountCode)}` : 'Discount', value: `-${formatMoney(order.discountAmount)}` }
+          : null,
         { label: 'Shipping', value: formatMoney(order.shippingCost) },
         order.tax > 0 ? { label: 'Tax', value: formatMoney(order.tax) } : null,
         { label: 'Total', value: formatMoney(order.total), strong: true },
@@ -377,7 +388,9 @@ export async function sendOrderConfirmationEmail(order: OrderEmailData): Promise
       order.combineWithOrderNo != null
         ? section(
             noticeHtml(
-              `You chose free shipping on this order by waiting for it to ship together with order <strong>#EBI-${order.combineWithOrderNo}</strong>. It'll ship once that one does.`,
+              order.envelopeTopUp
+                ? `This order ships together with order <strong>#EBI-${order.combineWithOrderNo}</strong>. That order was set to ship in an envelope and these items need a box, so shipping on this order is ${formatMoney(order.shippingCost)}.`
+                : `You chose free shipping on this order by waiting for it to ship together with order <strong>#EBI-${order.combineWithOrderNo}</strong>. It'll ship once that one does.`,
               NOTICE_GREEN,
             ),
             20,
@@ -419,12 +432,17 @@ export async function sendOrderConfirmationEmail(order: OrderEmailData): Promise
     ...order.items.map((item) => `${item.qty}x ${item.productName} — ${item.unitPrice === 0 ? 'FREE' : formatMoney(item.unitPrice * item.qty)}`),
     '',
     `Subtotal: ${formatMoney(order.subtotal)}`,
+    order.discountAmount && order.discountAmount > 0
+      ? `${order.discountCode ? `Code ${order.discountCode}` : 'Discount'}: -${formatMoney(order.discountAmount)}`
+      : null,
     `Shipping: ${formatMoney(order.shippingCost)}`,
     order.tax > 0 ? `Tax: ${formatMoney(order.tax)}` : null,
     `Total: ${formatMoney(order.total)}`,
     '',
     order.combineWithOrderNo != null
-      ? `You chose free shipping on this order by waiting for it to ship together with order #EBI-${order.combineWithOrderNo}. It'll ship once that one does.\n`
+      ? order.envelopeTopUp
+        ? `This order ships together with order #EBI-${order.combineWithOrderNo}. That order was set to ship in an envelope and these items need a box, so shipping on this order is ${formatMoney(order.shippingCost)}.\n`
+        : `You chose free shipping on this order by waiting for it to ship together with order #EBI-${order.combineWithOrderNo}. It'll ship once that one does.\n`
       : null,
     address ? `Ship to:\n${address.replace(/<br>/g, '\n')}` : null,
     order.paymentMethodSummary ? `Payment method: ${order.paymentMethodSummary}` : null,
@@ -473,6 +491,8 @@ interface OrderCancellationEmailData {
   email: string | null
   firstName: string | null
   subtotal: number
+  discountAmount?: number
+  discountCode?: string | null
   shippingCost: number
   tax: number
   total: number
@@ -514,6 +534,9 @@ export async function sendOrderCancellationEmail(order: OrderCancellationEmailDa
     ${section(
       totalsHtml([
         { label: 'Subtotal', value: formatMoney(order.subtotal) },
+        order.discountAmount && order.discountAmount > 0
+          ? { label: order.discountCode ? `Code ${escapeHtml(order.discountCode)}` : 'Discount', value: `-${formatMoney(order.discountAmount)}` }
+          : null,
         { label: 'Shipping', value: formatMoney(order.shippingCost) },
         order.tax > 0 ? { label: 'Tax', value: formatMoney(order.tax) } : null,
         { label: 'Order total', value: formatMoney(order.total), strong: true },
@@ -560,6 +583,9 @@ export async function sendOrderCancellationEmail(order: OrderCancellationEmailDa
     ...order.items.map((item) => `${item.qty}x ${item.productName} — ${item.unitPrice === 0 ? 'FREE' : formatMoney(item.unitPrice * item.qty)}`),
     '',
     `Subtotal: ${formatMoney(order.subtotal)}`,
+    order.discountAmount && order.discountAmount > 0
+      ? `${order.discountCode ? `Code ${order.discountCode}` : 'Discount'}: -${formatMoney(order.discountAmount)}`
+      : null,
     `Shipping: ${formatMoney(order.shippingCost)}`,
     order.tax > 0 ? `Tax: ${formatMoney(order.tax)}` : null,
     `Order total: ${formatMoney(order.total)}`,
@@ -607,10 +633,20 @@ export interface PartialRefundEmailData {
   email: string | null
   firstName: string | null
   amount: number
+  // True when the refund is exactly the order's shipping charge
+  // (isShippingRefund in lib/refunds.ts): the email then says so.
+  shippingRefund?: boolean
   // Already in its customer-facing form (customerRefundReason in
   // lib/refunds.ts). Null for a refund made in Square's dashboard with no
   // reason: the email then just leaves the reason out.
   reason: string | null
+  // Set when the reason is one of the admin form's presets
+  // (refundReasonKey in lib/refunds.ts): the email is then written around
+  // that reason instead of quoting it.
+  reasonKey?: RefundReasonKey | null
+  // For a combined shipping refund: the other order numbers that shipped in
+  // the same package, so the email can name them.
+  combinedOrderNos?: number[]
   paymentMethodSummary: string | null
   items: OrderEmailItem[]
 }
@@ -624,15 +660,72 @@ export async function sendPartialRefundEmail(data: PartialRefundEmailData): Prom
 
   const orderUrl = await orderViewUrl(data.orderId)
   const amount = formatMoney(data.amount)
+  const payTo = data.paymentMethodSummary ? 'card' : 'original payment method'
+  const order = `order #EBI-${data.orderNo}`
+  const others = (data.combinedOrderNos ?? []).filter((n) => n !== data.orderNo)
+  const together = others.length ? `Order #EBI-${data.orderNo} shipped together with ${others.map((n) => `#EBI-${n}`).join(' and ')} in one package` : 'Your orders shipped together in one package'
+  // One plain sentence that carries the reason, so the email never needs a
+  // bare "Reason:" line for a preset.
+  const story: { heading: string; badge: string; subject: string; lead: string } = (() => {
+    switch (data.reasonKey) {
+      case 'combined_shipping':
+        return {
+          heading: 'We refunded your shipping',
+          badge: 'Shipping refund',
+          subject: `Shipping refunded, your orders shipped together: #EBI-${data.orderNo}`,
+          lead: `${together}, so you only paid for shipping once. We refunded the ${amount} shipping on ${order} to your ${payTo}.`,
+        }
+      case 'shipping_overcharge':
+        return {
+          heading: `We refunded ${amount} in shipping`,
+          badge: 'Shipping refund',
+          subject: `Shipping refund: #EBI-${data.orderNo}`,
+          lead: `Shipping on ${order} cost less than what you paid at checkout, so we refunded the ${amount} difference to your ${payTo}.`,
+        }
+      case 'out_of_stock':
+        return {
+          heading: `We refunded ${amount}`,
+          badge: 'Partial refund',
+          subject: `Refund for an out of stock item: #EBI-${data.orderNo}`,
+          lead: `An item in ${order} is out of stock, so we refunded ${amount} to your ${payTo}. Everything else in your order is unchanged.`,
+        }
+      case 'damaged':
+        return {
+          heading: `We refunded ${amount}`,
+          badge: 'Partial refund',
+          subject: `Refund for a damaged item: #EBI-${data.orderNo}`,
+          lead: `We're sorry an item in ${order} arrived damaged. We refunded ${amount} to your ${payTo}.`,
+        }
+      case 'price_adjustment':
+        return {
+          heading: `We refunded ${amount}`,
+          badge: 'Price adjustment',
+          subject: `Price adjustment refund: #EBI-${data.orderNo}`,
+          lead: `We adjusted the price on ${order} and refunded the ${amount} difference to your ${payTo}.`,
+        }
+      default:
+        return {
+          heading: data.shippingRefund ? 'We refunded your shipping' : `We refunded ${amount}`,
+          badge: data.shippingRefund ? 'Shipping refund' : 'Partial refund',
+          subject: data.shippingRefund ? `Shipping refunded: #EBI-${data.orderNo}` : `Partial refund: #EBI-${data.orderNo}`,
+          lead: data.shippingRefund ? `We refunded the ${amount} shipping on ${order} to your ${payTo}.` : `We refunded ${amount} on ${order} to your ${payTo}.`,
+        }
+    }
+  })()
+  const heading = story.heading
+  // A typed reason (or one from Square's dashboard) is shown as its own
+  // short paragraph under the opening line, not behind a "Reason:" label.
+  const typedReason = !data.reasonKey && data.reason ? data.reason : null
   const statementNote = 'It usually shows on your statement in 2–10 business days, depending on your bank.'
 
   const leadHtml = `
-    ${data.reason ? section(`${monoLabel('Reason')}${section(paragraph(escapeHtml(data.reason).replace(/\n/g, '<br>'), { size: 14.5, color: INK }), 6)}`, 22) : ''}
+    ${typedReason ? section(paragraph(escapeHtml(typedReason).replace(/\n/g, '<br>'), { size: 14.5, color: INK }), 22) : ''}
     ${section(
       detailsBoxHtml([
         ...(data.paymentMethodSummary ? [{ label: 'Refunded to', valueHtml: escapeHtml(data.paymentMethodSummary) }] : []),
         { label: 'Amount', valueHtml: `<strong>${amount}</strong>` },
         { label: 'Order', valueHtml: `#EBI-${data.orderNo}` },
+        ...(data.reasonKey === 'combined_shipping' && others.length ? [{ label: 'Shipped together', valueHtml: [data.orderNo, ...others].sort((a, b) => a - b).map((n) => `#EBI-${n}`).join(', ') }] : []),
       ]),
       22,
     )}
@@ -644,23 +737,25 @@ export async function sendPartialRefundEmail(data: PartialRefundEmailData): Prom
   `
 
   const html = emailShell({
-    badgeLabel: 'Partial refund',
+    badgeLabel: story.badge,
     badgeColor: GREEN,
-    heading: `We've refunded ${amount}`,
-    intro: `${data.firstName ? `Hi ${escapeHtml(data.firstName)}, w` : 'W'}e've refunded part of order #EBI-${data.orderNo} to your ${data.paymentMethodSummary ? 'card' : 'original payment method'}.`,
+    heading,
+    intro: `${data.firstName ? `Hi ${escapeHtml(data.firstName)}, ` : ''}${escapeHtml(data.firstName ? story.lead.charAt(0).toLowerCase() + story.lead.slice(1) : story.lead)}`,
     leadHtml,
     primaryButton: { label: 'View your order', url: orderUrl },
     bodyHtml,
   })
 
   const text = [
-    `We've refunded ${amount}`,
-    `${data.firstName ? `Hi ${data.firstName}, w` : 'W'}e've refunded part of order #EBI-${data.orderNo} to your ${data.paymentMethodSummary ? 'card' : 'original payment method'}.`,
+    heading,
+    `${data.firstName ? `Hi ${data.firstName}, ` : ''}${data.firstName ? story.lead.charAt(0).toLowerCase() + story.lead.slice(1) : story.lead}`,
     '',
-    data.reason ? `Reason: ${data.reason}` : null,
+    typedReason,
+    typedReason ? '' : null,
     data.paymentMethodSummary ? `Refunded to: ${data.paymentMethodSummary}` : null,
     `Amount: ${amount}`,
     `Order: #EBI-${data.orderNo}`,
+    data.reasonKey === 'combined_shipping' && others.length ? `Shipped together: ${[data.orderNo, ...others].sort((a, b) => a - b).map((n) => `#EBI-${n}`).join(', ')}` : null,
     '',
     statementNote,
     '',
@@ -682,7 +777,7 @@ export async function sendPartialRefundEmail(data: PartialRefundEmailData): Prom
     body: JSON.stringify({
       from,
       to: data.email,
-      subject: `Partial refund — #EBI-${data.orderNo}`,
+      subject: story.subject,
       html,
       text,
     }),
@@ -767,6 +862,75 @@ export async function sendStoreCreditEmail(data: StoreCreditEmailData): Promise<
     const json = await res.json().catch(() => null)
     const error = json?.message || `HTTP ${res.status}`
     console.error('Failed to send store credit email:', error)
+    return { status: 'failed', error }
+  }
+
+  const sentJson = await res.json().catch(() => null)
+  return { status: 'sent', resendId: sentJson?.id }
+}
+
+// A welcome code the owner issues to one person from /admin/referral-codes
+// (see adminCreateWelcomeCode in server/referral-codes.ts). Same best-effort
+// contract as the sends above.
+interface WelcomeCodeEmailData {
+  email: string
+  firstName: string | null
+  code: string
+  percentOff: number
+  expiresAt: Date
+}
+
+export async function sendWelcomeCodeEmail(data: WelcomeCodeEmailData): Promise<EmailSendResult> {
+  const apiKey = process.env.RESEND_API_KEY
+  const from = process.env.ORDER_FROM_EMAIL
+  if (!apiKey || !from) return { status: 'skipped' }
+
+  const percent = `${Number(data.percentOff)}%`
+  const goodUntil = data.expiresAt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Los_Angeles' })
+  const how = `Sign in or create an account with this email address, then enter the code in the code box on the cart or checkout page. It takes ${percent} off the items in your order, not shipping, and works once, on a first order.`
+
+  const leadHtml = `
+    ${section(
+      detailsBoxHtml([
+        { label: 'Your code', valueHtml: escapeHtml(data.code), large: true },
+        { label: 'Good until', valueHtml: escapeHtml(goodUntil) },
+      ]),
+      24,
+    )}
+    ${section(paragraph(escapeHtml(how), { size: 13.5 }), 14)}
+  `
+
+  const heading = data.firstName ? `Welcome, ${data.firstName}` : 'Welcome to EBI Collectibles'
+  const html = emailShell({
+    badgeLabel: 'Welcome code',
+    badgeColor: GREEN,
+    heading: escapeHtml(heading),
+    intro: `Here is ${percent} off your first order at EBI Collectibles.`,
+    leadHtml,
+    primaryButton: { label: 'Shop EBI Collectibles', url: SITE_URL },
+  })
+
+  const text = [heading, `Here is ${percent} off your first order at EBI Collectibles.`, '', `Your code: ${data.code}`, `Good until: ${goodUntil}`, '', how, '', `Shop: ${SITE_URL}`].join('\n')
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from,
+      to: data.email,
+      subject: `Your ${percent} welcome code from EBI Collectibles`,
+      html,
+      text,
+    }),
+  })
+
+  if (!res.ok) {
+    const json = await res.json().catch(() => null)
+    const error = json?.message || `HTTP ${res.status}`
+    console.error('Failed to send welcome code email:', error)
     return { status: 'failed', error }
   }
 
@@ -1062,7 +1226,27 @@ export async function sendNotifyMeAlertEmail(data: NotifyMeAlertData): Promise<E
 // One tidy card for a shipment: carrier and tracking number (linked to the
 // carrier), with a small "Track package" button under it. Used instead of a
 // full-width button, which repeated what the tracking number already says.
+// "USPS First-Class Mail" for the USPS / USPS Letter choices, plain "mail"
+// otherwise. Only used for shipments with no tracking number.
+function letterMailVia(carrier: string | null): string {
+  if (carrier === 'USPS' || carrier === 'USPS Letter') return 'USPS First-Class Mail'
+  if (carrier && carrier !== 'Other') return `${escapeHtml(carrier)} mail`
+  return 'mail'
+}
+
 function shipmentCardHtml(carrier: string | null, trackingNumber: string | null, trackingUrl: string | null, orderUrl: string | null): string {
+  // No tracking number: an untracked letter (e.g. a single card in a plain
+  // envelope). Say that plainly instead of an empty "Tracking" box.
+  if (!trackingNumber) {
+    const via = letterMailVia(carrier)
+    const orderButton = orderUrl
+      ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:16px;"><tr><td bgcolor="${INK}" style="background:${INK};border-radius:3px;"><a href="${orderUrl}" style="display:inline-block;padding:10px 18px;white-space:nowrap;${BODY_FONT}font-size:13px;font-weight:700;color:#ffffff;text-decoration:none;">View order details &rarr;</a></td></tr></table>`
+      : ''
+    return section(
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${BORDER};border-radius:6px;"><tr><td style="padding:18px 20px;">${monoLabel('Mailed in an envelope')}<p style="${BODY_FONT}font-size:14px;line-height:1.6;color:${INK};margin:8px 0 0;">Your order is on its way in an envelope by ${via}, which doesn't come with tracking, so you won't see updates along the way.</p><p style="${BODY_FONT}font-size:14px;line-height:1.6;color:${INK};margin:10px 0 0;">If it hasn't arrived after 10 business days, check in with us at <a href="mailto:eastblueinternational@gmail.com" style="color:${INK};">eastblueinternational@gmail.com</a> and we're happy to help.</p>${orderButton}</td></tr></table>`,
+      24,
+    )
+  }
   // "Track package" opens the carrier's own tracking page; the site's order
   // page is the quieter link under it (or the button, if there's no carrier link).
   const buttonUrl = trackingUrl ?? orderUrl
@@ -1152,7 +1336,7 @@ export async function sendShipmentEmail(order: ShipmentEmailData): Promise<Email
   const text = [
     heading,
     `${intro} Includes: ${itemsLine}.`,
-    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : null,
+    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : `Your order is on its way in an envelope by ${letterMailVia(order.carrier)}, which doesn't come with tracking, so you won't see updates along the way. If it hasn't arrived after 10 business days, check in with us at eastblueinternational@gmail.com and we're happy to help.`,
     trackingUrl ?? null,
     '',
     address ? `Ship to:\n${address.replace(/<br>/g, '\n')}` : null,
@@ -1261,7 +1445,7 @@ export async function sendMarketplaceShipmentEmail(order: MarketplaceShipmentEma
   const text = [
     heading,
     `Includes: ${itemsLine}.`,
-    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : null,
+    order.trackingNumber ? `Tracking number: ${order.trackingNumber}` : `Your order is on its way in an envelope by ${letterMailVia(order.carrier)}, which doesn't come with tracking, so you won't see updates along the way. If it hasn't arrived after 10 business days, check in with us at eastblueinternational@gmail.com and we're happy to help.`,
     trackingUrl ?? null,
     '',
     address ? `Ship to:\n${address.replace(/<br>/g, '\n')}` : null,

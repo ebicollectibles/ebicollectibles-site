@@ -1,0 +1,9 @@
+{ "name": "black-bolt-exclusive", "theme": { "acc": "#9fb3ff" },
+  "hook": { "html": "Chinese Black Bolt has its own <span class=\"acc\">N's Plan.</span>", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/Black%20Bolt/Cards/0173.webp", "w": 440, "size": 96 },
+  "beats": [
+    { "q": "Its own?", "a": "It's a Chinese Exclusive.", "small": "Special Art Rare 173/086, art by Iwamoto05.", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/Black%20Bolt/Cards/0173.webp", "w": 380 },
+    { "q": "How hard is it to pull?", "a": "Its rarity group: about 1 in 5 jumbo packs.", "small": "About 1 in 27 slim packs, with the Super Rares and Zekrom ex.", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/Black%20Bolt/Cards/0173.webp", "w": 380 },
+    { "q": "Slim or jumbo?", "a": "Jumbo for chase cards.", "small": "About 1.2 top hits per jumbo box vs 0.55 per slim.", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/CSV10.5C/pokemon-tcg-chinese-zekrom-black-bolt-csv10-5c-jumbo-product-photo-badged.webp", "w": 440 },
+    { "q": "Wait, Pokémon cards come out in China?", "a": "Yep. Official ones, in Chinese, since 2022.", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/CSV10.5C/pokemon-tcg-chinese-zekrom-black-bolt-csv10-5c-slim-product-photo-badged.webp", "w": 440 },
+    { "q": "How much?", "a": "$31.99 slim. $59.99 jumbo.", "small": "Shipping from the US.", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/CSV10.5C/pokemon-tcg-chinese-zekrom-black-bolt-csv10-5c-jumbo-product-photo-badged.webp", "w": 440 }
+  ] }

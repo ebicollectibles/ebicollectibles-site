@@ -109,6 +109,7 @@ const TOC = [
   { id: 'exceptions', label: 'The exceptions' },
   { id: 'mixing', label: 'Mixed language decks and card backs' },
   { id: 'china', label: 'Mainland China, Hong Kong and Macau' },
+  { id: 'before', label: 'Before you bring Chinese cards to an event' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -146,7 +147,7 @@ function TournamentLegalPost() {
         updated={status.liveAt}
         wide
         post={post}
-        lede="It depends on where you play. At Play! Pokémon Championship Series events, Chinese is not on the handbook’s list of legal languages, apart from a few exceptions. Local events set their own language rules, and in mainland China only Simplified Chinese cards are allowed."
+        lede="Can the Charizard ex you pulled from Black Crystal Blaze, or Team Rocket’s Mewtwo ex from Chasing Glory, go in your tournament deck? It depends on where you play. At Play! Pokémon Championship Series events, Chinese is not on the handbook’s list of legal languages, apart from a few exceptions. Local events set their own language rules, and in mainland China only Simplified Chinese cards are allowed."
         cta={{
           heading: 'Explore the Chinese sets',
           body: 'Card lists for every Simplified Chinese set we cover, with rarities and set codes.',
@@ -351,6 +352,34 @@ function TournamentLegalPost() {
           <Link to="/blog/simplified-vs-traditional-chinese-pokemon-cards">Simplified vs Traditional Chinese Pokémon cards</Link>. For how
           Chinese sets differ from English ones, see{' '}
           <Link to="/blog/chinese-vs-english-pokemon-cards">Chinese vs English Pokémon cards</Link>.
+        </p>
+
+        <h2 id="before">Before you bring Chinese cards to an event</h2>
+        <ol>
+          <li>
+            <strong>Know what kind of event it is.</strong> A Championship Series event follows the handbook&rsquo;s language table. A
+            League session or local tournament follows whatever its Organizer or League staff decide.
+          </li>
+          <li>
+            <strong>Ask the Organizer before the day.</strong> The handbook tells players who would find the language rules hard to
+            follow to contact the Organizer before the event, and any exception is at the Head Judge&rsquo;s or Organizer&rsquo;s sole
+            discretion.
+          </li>
+          <li>
+            <strong>Keep Japanese cards out of the same deck.</strong> The handbook treats Japanese cards as marked because their
+            backs differ. Simplified Chinese cards share the back that English cards use.
+          </li>
+          <li>
+            <strong>Count copies by English name.</strong> The 4-copy limit goes by each card&rsquo;s English name, so a Chinese and an
+            English copy of the same card count together.
+          </li>
+          <li>
+            <strong>Build from main sets, not Gem Packs.</strong> Pokémon China says a Gem Pack on its own cannot be used to play. For
+            what Gem Packs are, see <Link to="/blog/what-is-a-gem-pack">what is a Gem Pack</Link>.
+          </li>
+        </ol>
+        <p>
+          The test: at a Championship Series event outside China, bring English unless the Organizer has told you otherwise.
         </p>
 
         <h2 id="faq">FAQ</h2>

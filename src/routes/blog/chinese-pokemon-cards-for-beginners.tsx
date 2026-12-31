@@ -54,7 +54,7 @@ const TOC = [
 const FAQ = [
   {
     q: 'What is the best Chinese Pokémon product for a beginner?',
-    a: 'A Gem Pack booster box. Every pack has 4 holo cards, and one of them is always Rare (★) or better, so every pack you open has a hit. A box of 18 packs averages about 1.3 full art cards.',
+    a: 'A Gem Pack booster box. Every pack has 4 holo cards, and one of them is always Rare (★) or better, so every pack you open has a hit. An 18-pack box of Vol. 4, 5, 6 or 7 averages about 1.3 full art cards.',
   },
   {
     q: 'Do Chinese Pokémon packs have guaranteed hits?',
@@ -156,7 +156,7 @@ function BeginnersGuidePost() {
       <BlogPostLayout
         updated={status.liveAt}
         post={post}
-        lede="New to Chinese Pokémon cards? Start with a Gem Pack box. Every Gem Pack has 4 holo cards and a guaranteed Rare or better, so every pack has a hit, and chase cards like Misty's Psyduck and Applin exist only in Chinese. Read on for which box to open first, how to read what you pull and how to spot a fake."
+        lede="New to Chinese Pokémon cards? Start with a Gem Pack box. Every Gem Pack has 4 holo cards and a guaranteed Rare or better, so every pack has a hit, and chase full arts like Misty's Psyduck, Captain Pikachu and Applin exist only in Chinese."
         cta={{
           heading: 'Open your first Chinese box',
           body: 'Gem Pack boxes: 18 packs, every card holo, a hit in every pack.',
@@ -169,8 +169,8 @@ function BeginnersGuidePost() {
         <p>
           Chinese Pokémon cards are the official Simplified Chinese version of the Pokémon Trading Card Game. They look like the cards
           you know, but they come in their own sets, their own pack sizes and with some art you will never find in English. That makes
-          the first box confusing to pick. We sell these cards, so we will take you from zero to your first opened box
-          and tell you plainly which product we put in a beginner&rsquo;s hands first, and why.
+          the first box confusing to pick. We sell these cards, and below is the box we put in a beginner&rsquo;s hands first, why,
+          and what to do with the cards once they are out of the pack.
         </p>
 
         <nav className="toc" aria-label="In this guide">
@@ -192,7 +192,7 @@ function BeginnersGuidePost() {
           </li>
           <li>
             <strong>Start with a Gem Pack box.</strong> 4 cards a pack, all holo, and one card in every pack is Rare (★) or better. No
-            empty packs, and about 1.3 full arts per box on average.
+            empty packs, and about 1.3 full arts per box on average in Vols. 4 to {volNo(LATEST.code)}.
           </li>
           <li>
             <strong>Move to a jumbo box</strong> when you want Pokémon ex, Special Art Rares and the full playable set. A jumbo box
@@ -213,13 +213,14 @@ function BeginnersGuidePost() {
           {LAUNCH}, with Sun &amp; Moon era products. It is now on its Scarlet &amp; Violet era sets, and it has its own release
           schedule, so a Chinese set rarely matches one English set card for card. Our{' '}
           <Link to="/blog/chinese-pokemon-set-english-equivalents">English equivalents guide</Link> shows which English sets each
-          Chinese set draws from.
+          Chinese set draws from, and <Link to="/blog/chinese-vs-english-pokemon-cards">Chinese vs English Pokémon cards</Link> covers
+          every other difference.
         </p>
         <p>Three things set them apart from English cards:</p>
         <ul>
           <li>
-            <strong>Different products.</strong> Main expansions come in slim and jumbo packs, and there is a collector line, the Gem
-            Packs, that has no English version at all.
+            <strong>Different products.</strong> Main expansions come in slim and jumbo packs, and there is a Chinese Exclusive collector line, the Gem
+            Packs, only released in China.
           </li>
           <li>
             <strong>Chinese Exclusives.</strong> Some cards carry art printed only in Simplified Chinese. They are the cards Chinese
@@ -279,7 +280,7 @@ function BeginnersGuidePost() {
               </tr>
               <tr>
                 <th scope="row">Top cards per box (average)</th>
-                <td>About 1.3 full arts</td>
+                <td>About 1.3 three-star cards (all full arts in Vols. 4 to {volNo(LATEST.code)})</td>
                 <td>About 0.55 Super Rares or better</td>
                 <td>About 1.2 Super Rares or better</td>
               </tr>
@@ -300,12 +301,12 @@ function BeginnersGuidePost() {
         </div>
         <p className="table-note">
           Pack contents and odds from Pokémon China&rsquo;s product pages and odds charts. Box sizes are the boxes we sell: Gem Pack Vol. 3
-          to Vol. {volNo(LATEST.code)} hold 18 packs (Vols. 1 and 2 hold 15). Averages, not promises: cards are packed at random.
+          to Vol. {volNo(LATEST.code)} hold 18 packs (Vols. 1 and 2 hold 15). These are averages, and cards are packed at random.
         </p>
         <ul className="card-grid cols-3">
           <li>
             <figure>
-              <img src={pack('gem-vol-4')} alt="Gem Pack Vol. 4 booster pack with Ponyta on the front" loading="lazy" width={418} height={760} style={{ aspectRatio: '418/760', background: 'none', boxShadow: 'none' }} />
+              <img src={pack('gem-vol-4')} alt="Gem Pack Vol. 4 booster pack" loading="lazy" width={418} height={760} style={{ aspectRatio: '418/760', background: 'none', boxShadow: 'none' }} />
               <figcaption>
                 <strong>Gem Pack</strong>4 cards, all holo
               </figcaption>
@@ -347,7 +348,7 @@ function BeginnersGuidePost() {
             {volNo(LATEST.code)}, about 1.3 per box on average.
           </li>
           <li>
-            <strong>Easy to follow.</strong> Each Pokémon comes in seven versions, from a common holo to a full art, and the card number
+            <strong>Easy to follow.</strong> In Vols. 4 to {volNo(LATEST.code)}, each Pokémon comes in seven versions, from a common holo to a full art, and the card number
             tells you which one you have. Once you know the pattern, you can sort a box in minutes.
           </li>
           <li>
@@ -425,7 +426,7 @@ function BeginnersGuidePost() {
         <ul>
           <li>
             <strong>Want Pokémon ex and Special Art Rares.</strong> The big chase cards of the Scarlet &amp; Violet era are in the main
-            expansions, not the Gem Packs.
+            expansions.
           </li>
           <li>
             <strong>Want to play.</strong> Main expansion cards are the playable set in mainland China.
@@ -437,7 +438,8 @@ function BeginnersGuidePost() {
         </ul>
         <p>
           Between the two sizes, a jumbo box gives better odds per box (about 1.2 Super Rares or better, against about 0.55 in a slim
-          box) and a slim box gives more packs to open (15 against 6). Same card list either way. Our{' '}
+          box) and a slim box gives more packs to open (15 against 6). Same card list either way, and no box guarantees a top card:
+          our <Link to="/blog/chinese-booster-box-guaranteed-hits">guaranteed hits guide</Link> shows how often a box has none. Our{' '}
           <Link to="/blog/chinese-pokemon-slim-vs-jumbo">slim vs jumbo guide</Link> has the full comparison, and{' '}
           <Link to="/blog/chinese-pokemon-sets-in-order">every Chinese set in order</Link> shows what each set is.
         </p>
@@ -511,6 +513,10 @@ function BeginnersGuidePost() {
             is Traditional Chinese: real, but a different version.
           </li>
           <li>
+            <strong>Look for the embossed logo on holos.</strong> Pokémon China says every Simplified Chinese holo card carries a
+            Pokémon logo in its lower left corner, pressed in with a special embossing process. Tilt the card under a light to see it.
+          </li>
+          <li>
             <strong>Compare with a card you trust.</strong> Fonts, the holo pattern and the card back should match a card from the same
             set.
           </li>
@@ -546,8 +552,8 @@ function BeginnersGuidePost() {
             <Zh>宝可梦</Zh>.
           </li>
           <li>
-            <strong>Expecting a full art in every Gem Pack box.</strong> The guarantee is one Rare or better per pack, not a full art
-            per box.
+            <strong>Expecting a full art in every Gem Pack box.</strong> The guarantee is one Rare or better per pack. A full art
+            per box is never promised.
           </li>
           <li>
             <strong>Buying a Gem Pack box to build a deck.</strong> Gem Packs are a collector line. For a deck, open a jumbo box.

@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { ExpressApplePayButton } from '~/components/ExpressApplePayButton'
+import { ReferralCodeField } from '~/components/ReferralCodeField'
 import { OrderConfirmation } from '~/components/OrderConfirmation'
 import { ShipTogetherChoice } from '~/components/ShipTogetherChoice'
 import { useCombineShippingChoice } from '~/lib/use-combine-shipping'
@@ -13,7 +14,7 @@ import {
   hasMixedDelayedShipment,
   hasMixedPreorderCart,
 } from '~/lib/order-math'
-import { formatMoney } from '~/lib/products'
+import { STARBUCKS_PROMO_SHIPPING_RATE, envelopeTopUpNote, formatMoney } from '~/lib/products'
 import { thumbSrcSet } from '~/components/ResponsiveImage'
 import { FreeGiftRows } from '~/components/FreeGiftRows'
 import { ContestCartNote } from '~/components/ContestCartNote'
@@ -64,12 +65,14 @@ function CartPage() {
   // mid-flow, so there's no login event that would need a re-check.
   const {
     pendingOrderWaivesShipping,
+    addOnShipping,
+    envelopeOrder,
     combineCandidate,
     shipTogetherChoice,
     setShipTogetherChoice,
     shipChoiceMissing,
     setShipChoiceMissing,
-  } = useCombineShippingChoice(cartHasPreorder)
+  } = useCombineShippingChoice(cartHasPreorder, lines.map((l) => l.id))
   // No AK/HI guard needed here (unlike checkout.tsx's combineOfferable) —
   // Express Apple Pay already refuses AK/HI addresses outright (see
   // BLOCK_HI_AK_CHECKOUT below in ExpressApplePayButton), so there's no
@@ -241,7 +244,18 @@ function CartPage() {
                 <span style={{ fontSize: 14, color: '#131b28' }}>Subtotal ({cartCount} item{cartCount === 1 ? '' : 's'})</span>
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 20, fontWeight: 500 }}>{formatMoney(subtotal)}</span>
               </div>
+              {!cartEmpty && <ReferralCodeField />}
               <div style={{ fontSize: 11.5, color: '#5a6875', marginTop: 8 }}>Shipping and tax are calculated at checkout.</div>
+              {!cartEmpty && shippingCost === STARBUCKS_PROMO_SHIPPING_RATE && (
+                <div style={{ fontSize: 12.5, color: '#a85b2c', marginTop: 8, lineHeight: 1.5 }}>
+                  Shipping is {formatMoney(STARBUCKS_PROMO_SHIPPING_RATE)} on any order with just Starbucks promos. It may ship in a plain envelope without tracking.
+                </div>
+              )}
+              {!cartEmpty && pendingOrderWaivesShipping && addOnShipping > 0 && envelopeOrder && (
+                <div style={{ fontSize: 12.5, color: '#a85b2c', marginTop: 8, lineHeight: 1.5 }}>
+                  {envelopeTopUpNote(envelopeOrder.orderNo, envelopeOrder.shippingCost)}
+                </div>
+              )}
               <ContestCartNote />
               <HolidayShippingNote />
               {!mixedPreorder && !cartHasPreorder && delayedShipment && (
@@ -352,6 +366,7 @@ function CartPage() {
                   }
                   preorderAcknowledged={preorderAgreed}
                   pendingOrderWaivesShipping={pendingOrderWaivesShipping}
+                  addOnShipping={addOnShipping}
                   combineCandidate={combineCandidate}
                   shipTogether={shipTogether}
                   onOrderPlaced={setConfirmed}

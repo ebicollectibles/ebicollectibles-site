@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__Shippo__shippo_write_execute_tool"
+    ]
+  }
+}

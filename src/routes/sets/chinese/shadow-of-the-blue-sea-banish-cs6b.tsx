@@ -50,7 +50,7 @@ const config: GemSetConfig = {
     "Ultra Rare (UR)": "169–172"
   },
   "aboutParagraphs": [
-    "Shadow of the Blue Sea: Banish (碧海暗影 逐, set code CS6bC, printed as CS6b) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on September 20, 2024. Main expansions came in 5-card packs (30 per box) and 25-card packs (24 per box).",
+    "Shadow of the Blue Sea: Banish (碧海暗影 逐, set code CS6bC, printed as CS6b) is an official Simplified Chinese Pokémon TCG set from the Sword & Shield series, released in mainland China on September 20, 2024. Main expansions came in 25-card packs (6 per box) and 5-card packs sold singly, not by the box.",
     "It has 172 cards: 131 in the main set (120 Pokémon, the rest Trainers and Energy) and 41 secret cards numbered above /131. The rarities are Common, Uncommon, Rare, Double Rare, Triple Rare, Radiant Rare, Art Rare, Super Rare, Special Art Rare, Hyper Rare and Ultra Rare. Most of its cards were first printed in the Japanese Sword & Shield sets Lost Abyss (S11), Paradigm Trigger (S12) and Star Birth (S9).",
     "Shadow of the Blue Sea: Banish is the English translation English-language collectors use; the set has no official English name. Card names here are the English names of the same cards."
   ],
@@ -69,7 +69,7 @@ const config: GemSetConfig = {
     },
     {
       "q": "How were Shadow of the Blue Sea: Banish packs sold?",
-      "a": "5-card pack: 1 holo per pack, 30 packs per box. 25-card pack: 5 holos per pack, 24 packs per box."
+      "a": "25-card pack: 5 holos per pack, 6 packs per box. 5-card pack: 1 holo per pack, sold singly, not by the box."
     },
     {
       "q": "Where do the Shadow of the Blue Sea: Banish cards come from?",

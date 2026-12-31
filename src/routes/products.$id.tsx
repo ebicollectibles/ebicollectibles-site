@@ -9,7 +9,7 @@ import { ResponsiveImage, thumbSrcSet } from '~/components/ResponsiveImage'
 import { trackEvent } from '~/lib/analytics'
 import { useCart } from '~/lib/cart-context'
 import { promoForBuyProduct, promoForGiftProduct } from '~/lib/promotions'
-import { FLAT_SHIPPING_RATE, formatMoney, getHubPriceRange, getHubSale, getHubVariants, type Product } from '~/lib/products'
+import { FLAT_SHIPPING_RATE, formatMoney, getHubDisplayRange, getHubSale, getHubVariants, starbucksRelatedProducts, type Product } from '~/lib/products'
 import { RETURN_POLICY_CATEGORY_URL, SHIPPING_HANDLING_MAX_DAYS, SHIPPING_HANDLING_MIN_DAYS, SHIPS_TO_COUNTRY } from '~/lib/policy'
 import { getProduct } from '~/server/products'
 import shareProductIds from '~/data/share-products.json'
@@ -316,6 +316,9 @@ function ProductDetailPage() {
 
   const related = React.useMemo(() => {
     if (!product) return []
+    // A Pokemon x Starbucks listing suggests the rest of that range.
+    const starbucks = starbucksRelatedProducts(product, products)
+    if (starbucks && starbucks.length > 0) return starbucks
     // Companions first (a set's booster box and its binder), then the same
     // kind of product, then everything else.
     const companionIds = companionProductIds(product.id)
@@ -346,6 +349,7 @@ function ProductDetailPage() {
   // notSellable wins over soldOut but not comingSoon — see the comment in
   // AddToCartControl.tsx.
   const comingSoon = product.comingSoon === true
+  const unavailable = !notSellable && product.unavailable === true
   // <= 0, not === 0 — see AddToCartControl.tsx's identical fix for why.
   const soldOut = !notSellable && product.stock <= 0
   const onSale = product.compareAtPrice != null && product.compareAtPrice > product.price
@@ -357,14 +361,16 @@ function ProductDetailPage() {
   // A notSellable hub has no price of its own (product.price is always 0)
   // — when it's also comingSoon, the top price area and each dropdown
   // option below show the real price pulled from its variants instead,
-  // as a range if they differ. The hub's own hidePrice still blanket-hides
-  // all of it; a variant's own hidePrice excludes just that one variant,
-  // same as it does for its own dropdown option label.
-  const hubPriceRange = notSellable ? getHubPriceRange(variants) : null
-  const hubSale = notSellable && !comingSoon && !product.hidePrice ? getHubSale(variants) : { onSale: false, wasPrice: null }
-  const badge = comingSoon ? (product.preorder ? 'Pre-order' : 'Coming soon') : product.preorder ? 'Pre-order' : soldOut ? 'Sold out' : onSale || hubSale.onSale ? 'Sale' : null
+  // as a range if they differ. The hub's own hidePrice hides all of it
+  // while the hub is coming soon; once live, the range shows whenever an
+  // option has a visible price (getHubDisplayRange). A variant's own
+  // hidePrice excludes just that one variant, same as it does for its own
+  // dropdown option label.
+  const hubPriceRange = notSellable ? getHubDisplayRange(product, variants) : null
+  const hubSale = notSellable && !comingSoon ? getHubSale(variants) : { onSale: false, wasPrice: null }
+  const badge = unavailable ? 'Unavailable' : comingSoon ? (product.preorder ? 'Pre-order' : 'Coming soon') : product.preorder ? 'Pre-order' : soldOut ? 'Sold out' : onSale || hubSale.onSale ? 'Sale' : null
   const badgeBg = product.preorder && (comingSoon || !soldOut) ? '#3f7a63' : comingSoon || soldOut ? '#5a6875' : '#a85b2c'
-  const stockLabel = comingSoon ? (product.preorder ? 'Pre-orders open soon' : 'Coming soon') : soldOut ? 'Out of stock' : product.preorder ? 'Ships after release' : `${product.stock} in stock`
+  const stockLabel = unavailable ? 'Unavailable' : comingSoon ? (product.preorder ? 'Pre-orders open soon' : 'Coming soon') : soldOut ? 'Out of stock' : product.preorder ? 'Ships after release' : `${product.stock} in stock`
   const stockColor = comingSoon || soldOut ? '#5a6875' : '#3f7a63'
 
   return (
@@ -527,14 +533,13 @@ function ProductDetailPage() {
                 {selectedVariant.compareAtPrice != null && selectedVariant.compareAtPrice > selectedVariant.price && (
                   <span style={{ fontSize: 18, color: '#5a6875', textDecoration: 'line-through' }}>{formatMoney(selectedVariant.compareAtPrice)}</span>
                 )}
-                <span style={{ fontSize: 26, fontWeight: 700, color: '#131b28' }}>{formatMoney(selectedVariant.price)}</span>
-                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: selectedVariant.stock <= 0 ? '#5a6875' : '#3f7a63' }}>
-                  {selectedVariant.stock <= 0 ? 'Out of stock' : `${selectedVariant.stock} in stock`}
+                {!selectedVariant.unavailable && <span style={{ fontSize: 26, fontWeight: 700, color: '#131b28' }}>{formatMoney(selectedVariant.price)}</span>}
+                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: selectedVariant.unavailable || selectedVariant.stock <= 0 ? '#5a6875' : '#3f7a63' }}>
+                  {selectedVariant.unavailable ? 'Unavailable' : selectedVariant.stock <= 0 ? 'Out of stock' : `${selectedVariant.stock} in stock`}
                 </span>
               </div>
             ) : (
               // Before a pick: the range across the options, like the shop card.
-              !product.hidePrice &&
               hubPriceRange && (
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 18, flexWrap: 'wrap' }}>
                   {hubSale.wasPrice != null && (
@@ -548,7 +553,7 @@ function ProductDetailPage() {
             )
           ) : notSellable && comingSoon ? (
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 18, flexWrap: 'wrap' }}>
-              {product.hidePrice || hubPriceRange == null ? (
+              {hubPriceRange == null ? (
                 <span style={{ fontSize: 18, fontWeight: 500, color: '#5a6875' }}>Price to be announced</span>
               ) : hubPriceRange.min === hubPriceRange.max ? (
                 <span style={{ fontSize: 26, fontWeight: 700, color: '#5a6875' }}>{formatMoney(hubPriceRange.min)}</span>
@@ -561,7 +566,7 @@ function ProductDetailPage() {
             </div>
           ) : (
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 18, flexWrap: 'wrap' }}>
-              {comingSoon && !priceKnown ? (
+              {unavailable ? null : comingSoon && !priceKnown ? (
                 <span style={{ fontSize: 18, fontWeight: 500, color: '#5a6875' }}>Price to be announced</span>
               ) : (
                 <>
@@ -645,44 +650,18 @@ function ProductDetailPage() {
           })()}
 
           {(notSellable ? variants.length >= 1 : variants.length > 1) && (
-            <div style={{ marginTop: 22, maxWidth: 320 }}>
-              <label htmlFor="product-variant-select" style={monoLabel}>
+            <div style={{ marginTop: 22, maxWidth: 380 }}>
+              <div id="product-variant-label" style={monoLabel}>
                 Options
-              </label>
-              <select
-                id="product-variant-select"
-                value={notSellable ? selectedVariantId : product.id}
-                onChange={(e) => {
-                  if (notSellable) {
-                    selectVariant(e.target.value)
-                  } else {
-                    navigate({ to: '/products/$id', params: { id: e.target.value } })
-                  }
+              </div>
+              <VariantDropdown
+                variants={variants}
+                currentId={notSellable ? selectedVariantId : product.id}
+                onPick={(id) => {
+                  if (notSellable) selectVariant(id)
+                  else if (id !== product.id) navigate({ to: '/products/$id', params: { id } })
                 }}
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  marginTop: 10,
-                  padding: '11px 13px',
-                  fontSize: 14,
-                  border: '1px solid #cfd4da',
-                  borderRadius: 2,
-                  background: '#ffffff',
-                  color: '#131b28',
-                }}
-              >
-                {notSellable && (
-                  <option value="" disabled>
-                    Style: Select
-                  </option>
-                )}
-                {variants.map((v) => (
-                  <option key={v.id} value={v.id}>
-                    {v.variantLabel || v.name} — {v.price > 0 && !v.hidePrice ? formatMoney(v.price) : 'Price TBD'}
-                    {v.stock <= 0 ? ' — Out of stock' : ''}
-                  </option>
-                ))}
-              </select>
+              />
             </div>
           )}
 
@@ -695,7 +674,7 @@ function ProductDetailPage() {
               {selectedVariant && (
                 <>
                   <AddToCartControl product={selectedVariant} padding={14} fontSize={13.5} qtyBtnWidth={48} maxWidth={320} marginTop={26} />
-                  {(selectedVariant.comingSoon || selectedVariant.stock <= 0) && (
+                  {!selectedVariant.unavailable && (selectedVariant.comingSoon || selectedVariant.stock <= 0) && (
                     <NotifyMeButton productId={selectedVariant.id} padding={14} fontSize={13.5} maxWidth={320} marginTop={12} />
                   )}
                 </>
@@ -757,7 +736,7 @@ function ProductDetailPage() {
           ) : (
             <>
               <AddToCartControl product={product} padding={14} fontSize={13.5} qtyBtnWidth={48} maxWidth={320} marginTop={26} />
-              {(comingSoon || soldOut) && <NotifyMeButton productId={product.id} padding={14} fontSize={13.5} maxWidth={320} marginTop={12} />}
+              {!unavailable && (comingSoon || soldOut) && <NotifyMeButton productId={product.id} padding={14} fontSize={13.5} maxWidth={320} marginTop={12} />}
             </>
           )}
           <BlogGuideLinks guides={blogGuides} />
@@ -790,5 +769,99 @@ function ProductDetailPage() {
         </div>
       )}
     </section>
+  )
+}
+
+type VariantOption = { id: string; name: string; variantLabel?: string | null; price: number; hidePrice?: boolean | null; comingSoon?: boolean | null; unavailable?: boolean | null; stock: number }
+
+// Options dropdown. A native <select> can't line up names and prices, so
+// this is a button that opens a list: name on the left, price on the right,
+// stock status under the name. Closes on pick, Escape or a click outside.
+function VariantDropdown({ variants, currentId, onPick }: { variants: VariantOption[]; currentId: string; onPick: (id: string) => void }) {
+  const [open, setOpen] = React.useState(false)
+  const wrapRef = React.useRef<HTMLDivElement>(null)
+  const btnRef = React.useRef<HTMLButtonElement>(null)
+  const listId = React.useId()
+  const current = variants.find((v) => v.id === currentId)
+
+  React.useEffect(() => {
+    if (!open) return
+    const onDown = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        btnRef.current?.focus()
+      }
+    }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const priceText = (v: VariantOption) => (v.unavailable ? '' : v.price > 0 && !v.hidePrice ? formatMoney(v.price) : 'Price TBD')
+  const statusText = (v: VariantOption) => (v.unavailable ? 'Unavailable' : v.comingSoon ? 'Coming soon' : v.stock <= 0 ? 'Out of stock' : null)
+  const row: React.CSSProperties = { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, width: '100%', textAlign: 'left', font: 'inherit', fontSize: 14, color: '#131b28' }
+  const priceStyle = (v: VariantOption): React.CSSProperties => ({ flex: '0 0 auto', fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: v.price > 0 && !v.hidePrice ? '#131b28' : '#5a6875' })
+  const statusStyle: React.CSSProperties = { display: 'block', fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: '#5a6875', marginTop: 2 }
+
+  return (
+    <div ref={wrapRef} style={{ position: 'relative', marginTop: 10 }}>
+      <button
+        ref={btnRef}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-labelledby="product-variant-label product-variant-current"
+        onClick={() => setOpen((o) => !o)}
+        className="ebi-field"
+        style={{ ...row, alignItems: 'center', padding: '11px 13px', border: '1px solid #858e9a', borderRadius: 2, background: '#ffffff', cursor: 'pointer' }}
+      >
+        <span id="product-variant-current" style={{ minWidth: 0, fontWeight: 600 }}>
+          {current ? current.variantLabel || current.name : 'Select an option'}
+        </span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '0 0 auto' }}>
+          {current && <span style={priceStyle(current)}>{priceText(current)}</span>}
+          <span aria-hidden="true" style={{ fontSize: 11, transform: open ? 'rotate(180deg)' : undefined }}>▼</span>
+        </span>
+      </button>
+      {open && (
+        <ul
+          id={listId}
+          role="listbox"
+          aria-labelledby="product-variant-label"
+          style={{ position: 'absolute', zIndex: 20, left: 0, right: 0, top: 'calc(100% + 4px)', listStyle: 'none', margin: 0, padding: 0, maxHeight: 380, overflowY: 'auto', border: '1px solid #858e9a', borderRadius: 2, background: '#ffffff', boxShadow: '0 10px 24px rgba(19,27,40,0.14)' }}
+        >
+          {variants.map((v, i) => {
+            const selected = v.id === currentId
+            const status = statusText(v)
+            return (
+              <li key={v.id} role="option" aria-selected={selected} style={{ borderTop: i === 0 ? 0 : '1px solid #e3e6ea' }}>
+                <button
+                  type="button"
+                  autoFocus={selected}
+                  onClick={() => {
+                    setOpen(false)
+                    onPick(v.id)
+                  }}
+                  style={{ ...row, padding: '10px 13px', border: 0, borderLeft: selected ? '3px solid #131b28' : '3px solid transparent', background: selected ? '#f6f7f8' : 'transparent', cursor: 'pointer' }}
+                >
+                  <span style={{ minWidth: 0, fontWeight: selected ? 700 : 500 }}>
+                    {v.variantLabel || v.name}
+                    {status && <span style={statusStyle}>{status}</span>}
+                  </span>
+                  <span style={priceStyle(v)}>{priceText(v)}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </div>
   )
 }

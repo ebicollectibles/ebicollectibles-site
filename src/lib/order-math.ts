@@ -15,13 +15,33 @@ export function computeOrderTotals(
   taxRate: number,
   shippingCostOverride?: number,
   creditApplied = 0,
+  // Referral code discount (see referralDiscountFor below), taken off the
+  // merchandise subtotal only, never shipping. Tax is charged on what's left.
+  discountAmount = 0,
 ) {
   const subtotal = lines.reduce((t, l) => t + l.unitPrice * l.qty, 0)
   const shippingCost = subtotal === 0 ? 0 : (shippingCostOverride ?? FLAT_SHIPPING_RATE)
-  const tax = Math.round(subtotal * taxRate * 100) / 100
-  const total = subtotal + shippingCost + tax
+  const discount = Math.min(Math.max(0, discountAmount), subtotal)
+  const taxable = subtotal - discount
+  const tax = Math.round(taxable * taxRate * 100) / 100
+  const total = discount > 0 ? Math.round((taxable + shippingCost + tax) * 100) / 100 : subtotal + shippingCost + tax
   const amountDue = Math.max(0, Math.round((total - creditApplied) * 100) / 100)
-  return { subtotal, shippingCost, tax, total, creditApplied, amountDue }
+  return { subtotal, discountAmount: discount, shippingCost, tax, total, creditApplied, amountDue }
+}
+
+// A referral code's discount on a merchandise subtotal, in dollars, rounded to
+// the cent. The one place this is worked out, so the cart page, checkout,
+// both Apple Pay sheets and placeOrder always land on the same number.
+export function referralDiscountFor(subtotal: number, percentOff: number): number {
+  if (!(subtotal > 0) || !(percentOff > 0)) return 0
+  const cents = Math.round((Math.round(subtotal * 100) * percentOff) / 100)
+  return Math.min(cents, Math.round(subtotal * 100)) / 100
+}
+
+// Codes are matched case-insensitively and without spaces or dashes, so
+// "ebi-jen5", "EBI JEN5" and "ebijen5" are the same code.
+export function normalizeReferralCode(input: string): string {
+  return input.toUpperCase().replace(/[^A-Z0-9]/g, '')
 }
 
 // Same idea for the "is this line even orderable" business rules — kept as

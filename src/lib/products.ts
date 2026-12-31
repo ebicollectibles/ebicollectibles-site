@@ -72,6 +72,8 @@ export interface Product {
   // of the other stock-related flags on this type.
   restockNote?: string
   comingSoon?: boolean
+  // Never sold on its own; shows "Unavailable". See lib/db/schema.ts.
+  unavailable?: boolean
   // Forces "Price to be announced" on a coming-soon item even if a real
   // price is set or synced live from a linked Square catalog item.
   hidePrice?: boolean
@@ -136,6 +138,76 @@ export function inSubcategories(p: Pick<Product, 'subcategory' | 'name'>, subs: 
 
 export const FLAT_SHIPPING_RATE = 10
 
+// Starbucks China lenticular promos ship in an envelope: a cart holding only
+// these (any options, any quantity, the 5-pack set included) pays this flat
+// rate instead. Anything else in the cart and the normal flat rate applies.
+export const STARBUCKS_PROMO_SHIPPING_RATE = 1.99
+const STARBUCKS_PROMO_ID_PREFIX = 'pokemon-chinese-starbucks-lenticular-cards'
+
+export function isStarbucksPromo(productId: string): boolean {
+  return productId.startsWith(STARBUCKS_PROMO_ID_PREFIX)
+}
+
+export function flatShippingRateFor(productIds: string[]): number {
+  return productIds.length > 0 && productIds.every(isStarbucksPromo) ? STARBUCKS_PROMO_SHIPPING_RATE : FLAT_SHIPPING_RATE
+}
+
+// What an add-on order pays when the order it joins was only ever charged for
+// an envelope but the new items need a box (owner's call, Dec 2026). Without
+// it, a card-only order at the envelope rate followed by a boxed add-on at no
+// shipping got a box shipped for the envelope rate.
+export const ENVELOPE_TO_BOX_SHIPPING_TOP_UP = 8
+
+// One of the account's unshipped in-stock orders, as far as shipping goes.
+export interface PendingOrderShipping {
+  shippingCost: number
+  productIds: string[]
+}
+
+// Shipping for an in-stock order placed by a signed-in customer who may have
+// unshipped in-stock orders it can ship with. The one place this is decided:
+// placeOrder (server/orders.ts) charges it and hasPendingOrder
+// (server/customers.ts) previews it.
+//   undefined  no add-on rule applies: the cart pays its normal rate
+//   0          ships with a pending order at no extra shipping
+//   top-up     the cart needs a box and nothing pending has paid for one
+// pendingOrders must already be limited to the account's orders with
+// fulfillment_status 'pending' and has_preorder false. A pre-order cart never
+// adds onto anything.
+export function addOnShippingFor(
+  cartProductIds: string[],
+  pendingOrders: PendingOrderShipping[],
+  cartHasPreorder = false,
+): number | undefined {
+  if (cartHasPreorder || pendingOrders.length === 0) return undefined
+  const cartNeedsBox = flatShippingRateFor(cartProductIds) === FLAT_SHIPPING_RATE
+  if (!cartNeedsBox) return 0
+  // A box is already paid for when any pending order holds something other
+  // than promo cards, or paid at least the top-up in shipping. An order with
+  // no items on record counts as boxed, so a gap in the data never charges.
+  const boxAlreadyPaid = pendingOrders.some(
+    (o) => o.shippingCost >= ENVELOPE_TO_BOX_SHIPPING_TOP_UP || o.productIds.length === 0 || !o.productIds.every(isStarbucksPromo),
+  )
+  return boxAlreadyPaid ? 0 : ENVELOPE_TO_BOX_SHIPPING_TOP_UP
+}
+
+// Whether checkout asks "ship now, or wait and ship with your pre-order".
+// Only for an in-stock cart on an account with an unshipped pre-order, and
+// not when the add-on rule above already decides this order's shipping (an
+// unshipped in-stock order exists): that order ships with the in-stock one,
+// so there is nothing to choose. Asking anyway left checkout waiting on a
+// choice card that the pages hide in that case, so nothing could be ordered.
+export function shipTogetherChoiceOffered(opts: { cartHasPreorder: boolean; hasPendingPreorder: boolean; addOnRuleApplies: boolean }): boolean {
+  return !opts.cartHasPreorder && opts.hasPendingPreorder && !opts.addOnRuleApplies
+}
+
+// The checkout note that goes with the top-up. envelopeOrderShipping is what
+// that earlier order paid for shipping.
+export function envelopeTopUpNote(envelopeOrderNo: number, envelopeOrderShipping: number): string {
+  const paid = envelopeOrderShipping > 0 ? ` for ${formatMoney(envelopeOrderShipping)}` : ''
+  return `Your order #EBI-${envelopeOrderNo} was set to ship in an envelope${paid}. These items need a box, so shipping on this order is ${formatMoney(ENVELOPE_TO_BOX_SHIPPING_TOP_UP)} and both orders ship together.`
+}
+
 export function formatMoney(n: number): string {
   return '$' + n.toFixed(2)
 }
@@ -190,7 +262,7 @@ export function getHubSale(variants: Product[]): { onSale: boolean; wasPrice: nu
 export function isOnSale(p: Product, allProducts: Product[]): boolean {
   const own = (x: Product) => x.price > 0 && !x.hidePrice && x.compareAtPrice != null && x.compareAtPrice > x.price
   if (p.comingSoon) return false
-  if (p.notSellable) return !p.hidePrice && getHubSale(getHubVariants(p, allProducts)).onSale
+  if (p.notSellable) return getHubSale(getHubVariants(p, allProducts)).onSale
   if (own(p)) return true
   const alt = p.stock <= 0 ? getInStockVariant(p, allProducts) : undefined
   return !!alt && own(alt)
@@ -203,6 +275,57 @@ export function getHubPriceRange(variants: Product[]): { min: number; max: numbe
   const prices = variants.filter((v) => v.price > 0 && !v.hidePrice).map((v) => v.price)
   if (prices.length === 0) return null
   return { min: Math.min(...prices), max: Math.max(...prices) }
+}
+
+// The price range a hub's card and page show, or null for none. The hub's
+// own hidePrice means "price to be announced", so it only applies while the
+// hub is still coming soon. Once the hub is live its options are on sale
+// with their prices in the Options list, so the range shows whenever any
+// option has a visible price; a flag left ticked from before launch no
+// longer blanks the card. An option's own hidePrice still leaves that one
+// option out (getHubPriceRange).
+export function getHubDisplayRange(hub: Pick<Product, 'comingSoon' | 'hidePrice'>, variants: Product[]): { min: number; max: number } | null {
+  if (hub.comingSoon && hub.hidePrice) return null
+  return getHubPriceRange(variants)
+}
+
+/** Every listing in the Pokemon x Starbucks range shares this id prefix. */
+export const STARBUCKS_RANGE_ID_PREFIX = 'pokemon-chinese-starbucks-'
+
+/** True when the catalog has a Pokemon x Starbucks listing with its own shop tile. */
+export function hasStarbucksRange(products: Pick<Product, 'id' | 'hideFromShopGrid'>[]): boolean {
+  return products.some((p) => p.id.startsWith(STARBUCKS_RANGE_ID_PREFIX) && !p.hideFromShopGrid)
+}
+
+const STARBUCKS_LENTICULAR_HUB_ID = 'pokemon-chinese-starbucks-lenticular-cards'
+const STARBUCKS_TOTE_HUB_ID = 'pokemon-chinese-starbucks-tote-bags'
+
+function isStarbucksCup(p: Pick<Product, 'id'>): boolean {
+  return (
+    p.id.startsWith(STARBUCKS_RANGE_ID_PREFIX) &&
+    !p.id.startsWith(STARBUCKS_LENTICULAR_HUB_ID) &&
+    !p.id.startsWith('pokemon-chinese-starbucks-tote-bag') &&
+    !p.id.includes('fridge-magnet') &&
+    !p.id.includes('calendar')
+  )
+}
+
+/**
+ * "You may also like" for a Pokemon x Starbucks listing: the lenticular
+ * cards, the tote bags, then more cups. Cups follow the one being viewed in
+ * the owner's New & Upcoming order (wrapping round), so each cup's page
+ * shows different neighbours. Returns null for any other product, which
+ * keeps the default suggestions.
+ */
+export function starbucksRelatedProducts(product: Product, products: Product[], limit = 4): Product[] | null {
+  if (!product.id.startsWith(STARBUCKS_RANGE_ID_PREFIX)) return null
+  const visible = products.filter((p) => p.id !== product.id && !p.hideFromShopGrid && !(product.variantGroupId && p.variantGroupId === product.variantGroupId))
+  const hubs = [STARBUCKS_LENTICULAR_HUB_ID, STARBUCKS_TOTE_HUB_ID].flatMap((id) => visible.filter((p) => p.id === id))
+  const byRank = (a: Product, b: Product) => (a.newAndUpcomingRank ?? 999) - (b.newAndUpcomingRank ?? 999) || a.id.localeCompare(b.id)
+  const cups = visible.filter(isStarbucksCup).sort(byRank)
+  const after = cups.filter((p) => byRank(p, product) > 0)
+  const before = cups.filter((p) => byRank(p, product) <= 0)
+  return [...hubs, ...after, ...before].slice(0, limit)
 }
 
 const HIDE_FIELD = {
@@ -228,4 +351,25 @@ export function rankProducts(products: Product[], rankField: 'bestSellingRank' |
   const ranked = eligible.filter((p) => p[rankField] != null).sort((a, b) => a[rankField]! - b[rankField]!)
   const unranked = eligible.filter((p) => p[rankField] == null).slice().reverse()
   return [...ranked, ...unranked]
+}
+
+/**
+ * "Upcoming" is for what is not in hand yet: pre-orders, and coming-soon
+ * products whose price is still to be announced. A coming-soon product that
+ * already shows its price is in hand and waiting to go on sale, so it
+ * belongs under "New".
+ */
+export function isUpcomingProduct(p: Product): boolean {
+  return !!(p.preorder || (p.comingSoon && p.hidePrice))
+}
+
+/**
+ * The admin's New & Upcoming list (one ranked list in /admin) split into the
+ * two shelves customers see: "New" for what is here, "Upcoming" for
+ * pre-orders and price-to-be-announced products (see isUpcomingProduct). Only ranked products appear; an empty
+ * shelf is simply not shown.
+ */
+export function splitNewAndUpcoming(products: Product[]): { fresh: Product[]; upcoming: Product[] } {
+  const ranked = rankProducts(products, 'newAndUpcomingRank').filter((p) => p.newAndUpcomingRank != null)
+  return { fresh: ranked.filter((p) => !isUpcomingProduct(p)), upcoming: ranked.filter(isUpcomingProduct) }
 }

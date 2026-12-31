@@ -98,6 +98,9 @@ export const ORIGINS: SwshOrigin[] = [
   ['089', 'swsh9', '108', "hatachu"],
   ['090', 'swsh9', '109', "Nurikabe"],
   ['091', 'swsh10', '117', "N-DESIGN Inc."],
+  // Radiant Eevee is a Japanese Pokémon GO set card (S10b 055/071), so it fits GO_EXCLUSIVE_NOTE. English left it out
+  // of its Pokémon GO set and printed the same art as promo SWSH230, which is why the English twin named here is a promo.
+  // The Chinese 092 has new art by Sanosuke Sakuma (Pokémon China card database). Checked 2026-12-10.
   ['092', 'cn', 'SWSH Black Star Promo SWSH230', "Sanosuke Sakuma"],
   ['093', 'cn', 'Pokémon GO 55', "Saboteri"],
   ['094', 'swsh10', '120', "Pani Kobayashi"],

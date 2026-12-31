@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatMoney, isValidGtin13, rankProducts, type Product } from './products'
+import { shipTogetherChoiceOffered, ENVELOPE_TO_BOX_SHIPPING_TOP_UP, addOnShippingFor, envelopeTopUpNote, flatShippingRateFor as _flatShip, formatMoney, getHubDisplayRange, hasStarbucksRange, isOnSale, isValidGtin13, rankProducts, splitNewAndUpcoming, starbucksRelatedProducts, type Product } from './products'
 
 function product(overrides: Partial<Product> & { id: string }): Product {
   return {
@@ -56,6 +56,61 @@ describe('rankProducts', () => {
   })
 })
 
+describe('splitNewAndUpcoming', () => {
+  it('puts pre-orders and price-TBA coming-soon products under upcoming, priced coming-soon products under new', () => {
+    const products = [
+      product({ id: 'bag', newAndUpcomingRank: 0 }),
+      product({ id: 'in-hand-soon', newAndUpcomingRank: 1, comingSoon: true }),
+      product({ id: 'preorder', newAndUpcomingRank: 2, preorder: true }),
+      product({ id: 'tba', newAndUpcomingRank: 3, comingSoon: true, hidePrice: true }),
+      product({ id: 'unranked' }),
+    ]
+    const { fresh, upcoming } = splitNewAndUpcoming(products)
+    expect(fresh.map((p) => p.id)).toEqual(['bag', 'in-hand-soon'])
+    expect(upcoming.map((p) => p.id)).toEqual(['preorder', 'tba'])
+  })
+
+  it('leaves upcoming empty when nothing ranked is a pre-order or coming soon', () => {
+    const { fresh, upcoming } = splitNewAndUpcoming([product({ id: 'a', newAndUpcomingRank: 0 }), product({ id: 'b', newAndUpcomingRank: 1 })])
+    expect(fresh.map((p) => p.id)).toEqual(['a', 'b'])
+    expect(upcoming).toEqual([])
+  })
+})
+
+describe('starbucksRelatedProducts', () => {
+  const range = [
+    product({ id: 'pokemon-chinese-starbucks-lenticular-cards' }),
+    product({ id: 'pokemon-chinese-starbucks-lenticular-cards-eevee', hideFromShopGrid: true }),
+    product({ id: 'pokemon-chinese-starbucks-tote-bags', newAndUpcomingRank: 0 }),
+    product({ id: 'pokemon-chinese-starbucks-snorlax-travel-tumbler', newAndUpcomingRank: 1 }),
+    product({ id: 'pokemon-chinese-starbucks-eevee-straw-tumbler', newAndUpcomingRank: 2 }),
+    product({ id: 'pokemon-chinese-starbucks-psyduck-slowpoke-tumbler', newAndUpcomingRank: 3 }),
+    product({ id: 'pokemon-chinese-starbucks-perpetual-calendar', newAndUpcomingRank: 4 }),
+    product({ id: 'some-booster-box' }),
+  ]
+
+  it('suggests lenticular cards, tote bags, then the next cups for a cup', () => {
+    const cup = range[4]
+    expect(starbucksRelatedProducts(cup, range)!.map((p) => p.id)).toEqual([
+      'pokemon-chinese-starbucks-lenticular-cards',
+      'pokemon-chinese-starbucks-tote-bags',
+      'pokemon-chinese-starbucks-psyduck-slowpoke-tumbler',
+      'pokemon-chinese-starbucks-snorlax-travel-tumbler',
+    ])
+  })
+
+  it('leaves the tote bags out of their own page and fills with cups', () => {
+    const ids = starbucksRelatedProducts(range[2], range)!.map((p) => p.id)
+    expect(ids[0]).toBe('pokemon-chinese-starbucks-lenticular-cards')
+    expect(ids).not.toContain('pokemon-chinese-starbucks-tote-bags')
+    expect(ids).toHaveLength(4)
+  })
+
+  it('returns null for products outside the range', () => {
+    expect(starbucksRelatedProducts(range[7], range)).toBeNull()
+  })
+})
+
 describe('isValidGtin13', () => {
   it('accepts a real, correctly-check-digited GTIN-13', () => {
     expect(isValidGtin13('4006381333931')).toBe(true)
@@ -73,5 +128,152 @@ describe('isValidGtin13', () => {
 
   it('rejects non-numeric input', () => {
     expect(isValidGtin13('400638133393a')).toBe(false)
+  })
+})
+
+describe('flatShippingRateFor', () => {
+  it('charges $1.99 when the cart is only Starbucks promos, any options', () => {
+    expect(_flatShip(['pokemon-chinese-starbucks-lenticular-cards-sealed-delivery-set'])).toBe(1.99)
+    expect(_flatShip(['pokemon-chinese-starbucks-lenticular-cards-sealed-in-store-pack', 'pokemon-chinese-starbucks-lenticular-cards-charmander'])).toBe(1.99)
+  })
+  it('charges the normal flat rate when anything else is in the cart', () => {
+    expect(_flatShip(['pokemon-chinese-starbucks-lenticular-cards-eevee', 'pokemon-chinese-gem-volume-7-booster-box'])).toBe(10)
+    expect(_flatShip(['pokemon-chinese-gem-volume-7-booster-box'])).toBe(10)
+    expect(_flatShip([])).toBe(10)
+  })
+})
+
+describe('getHubDisplayRange', () => {
+  const options = [
+    product({ id: 'a', price: 6.99 }),
+    product({ id: 'b', price: 34.99 }),
+    // Variable price in Square: no price of its own, and hidden.
+    product({ id: 'c', price: 0, hidePrice: true }),
+    product({ id: 'sold-out', price: 12.99, stock: 0 }),
+  ]
+
+  it('shows a live hub its options range even when the hub has hidePrice ticked', () => {
+    expect(getHubDisplayRange({ comingSoon: false, hidePrice: true }, options)).toEqual({ min: 6.99, max: 34.99 })
+    expect(getHubDisplayRange({ comingSoon: false, hidePrice: false }, options)).toEqual({ min: 6.99, max: 34.99 })
+  })
+
+  it('keeps the price hidden for a coming-soon hub with hidePrice ticked', () => {
+    expect(getHubDisplayRange({ comingSoon: true, hidePrice: true }, options)).toBeNull()
+    expect(getHubDisplayRange({ comingSoon: true, hidePrice: false }, options)).toEqual({ min: 6.99, max: 34.99 })
+  })
+
+  it('is null when no option has a visible price', () => {
+    expect(getHubDisplayRange({ comingSoon: false, hidePrice: false }, [options[2]])).toBeNull()
+    expect(getHubDisplayRange({ comingSoon: false, hidePrice: false }, [])).toBeNull()
+  })
+})
+
+describe('isOnSale for a live hub', () => {
+  it('counts a marked-down option whether or not the hub has hidePrice ticked', () => {
+    const hub = product({ id: 'hub', price: 0, stock: 0, notSellable: true, hidePrice: true, variantGroupId: 'g' })
+    const option = product({ id: 'opt', price: 8, compareAtPrice: 10, variantGroupId: 'g', variantLabel: 'One' })
+    expect(isOnSale(hub, [hub, option])).toBe(true)
+    expect(isOnSale({ ...hub, comingSoon: true }, [hub, option])).toBe(false)
+  })
+})
+
+describe('hasStarbucksRange', () => {
+  it('is true when a Starbucks listing has its own shop tile', () => {
+    expect(hasStarbucksRange([product({ id: 'x' }), product({ id: 'pokemon-chinese-starbucks-tote-bags' })])).toBe(true)
+  })
+
+  it('is false with no Starbucks listing, or only hidden option rows', () => {
+    expect(hasStarbucksRange([product({ id: 'x' })])).toBe(false)
+    expect(hasStarbucksRange([product({ id: 'pokemon-chinese-starbucks-tote-bag-gengar', hideFromShopGrid: true })])).toBe(false)
+  })
+})
+
+describe('addOnShippingFor', () => {
+  const card = 'pokemon-chinese-starbucks-lenticular-cards-gengar'
+  const cardSet = 'pokemon-chinese-starbucks-lenticular-cards-sealed-delivery-pack'
+  const tumbler = 'pokemon-chinese-starbucks-tumbler'
+  const cardOrder = { shippingCost: 1.99, productIds: [card, cardSet] }
+  const boxedOrder = { shippingCost: 10, productIds: [tumbler] }
+
+  it('charges the top-up for a boxed cart added onto a card-only order', () => {
+    expect(ENVELOPE_TO_BOX_SHIPPING_TOP_UP).toBe(8)
+    expect(addOnShippingFor([tumbler], [cardOrder])).toBe(8)
+    expect(addOnShippingFor([card, tumbler], [cardOrder])).toBe(8)
+  })
+
+  it('keeps a card-only cart added onto a card-only order free', () => {
+    expect(addOnShippingFor([card], [cardOrder])).toBe(0)
+  })
+
+  it('keeps a boxed cart added onto a boxed order free', () => {
+    expect(addOnShippingFor([tumbler], [boxedOrder])).toBe(0)
+    expect(addOnShippingFor([card], [boxedOrder])).toBe(0)
+  })
+
+  it('stays free when one of two pending orders is boxed', () => {
+    expect(addOnShippingFor([tumbler], [cardOrder, boxedOrder])).toBe(0)
+    expect(addOnShippingFor([tumbler], [boxedOrder, cardOrder])).toBe(0)
+  })
+
+  it('stays free when a pending order holds a boxed item, whatever it paid', () => {
+    expect(addOnShippingFor([tumbler], [{ shippingCost: 0, productIds: [card, tumbler] }])).toBe(0)
+  })
+
+  it('stays free when a pending order already paid the top-up or more', () => {
+    expect(addOnShippingFor([tumbler], [{ shippingCost: 8, productIds: [card] }])).toBe(0)
+    expect(addOnShippingFor([tumbler], [{ shippingCost: 10, productIds: [card] }])).toBe(0)
+    // The earlier card order, then the add-on that paid the top-up.
+    expect(addOnShippingFor([tumbler], [cardOrder, { shippingCost: 8, productIds: [tumbler] }])).toBe(0)
+  })
+
+  it('charges the top-up once when every pending order is card-only', () => {
+    expect(addOnShippingFor([tumbler], [cardOrder, { shippingCost: 0, productIds: [card] }])).toBe(8)
+  })
+
+  it('treats a pending order with no items on record as boxed', () => {
+    expect(addOnShippingFor([tumbler], [{ shippingCost: 1.99, productIds: [] }])).toBe(0)
+  })
+
+  it('gives no override without a pending order, so the normal rate applies', () => {
+    expect(addOnShippingFor([tumbler], [])).toBeUndefined()
+    expect(addOnShippingFor([card], [])).toBeUndefined()
+  })
+
+  it('leaves a pre-order cart unchanged', () => {
+    expect(addOnShippingFor([tumbler], [cardOrder], true)).toBeUndefined()
+    expect(addOnShippingFor([tumbler], [boxedOrder], true)).toBeUndefined()
+  })
+})
+
+describe('envelopeTopUpNote', () => {
+  it('names the order and both amounts', () => {
+    expect(envelopeTopUpNote(123, 1.99)).toBe(
+      'Your order #EBI-123 was set to ship in an envelope for $1.99. These items need a box, so shipping on this order is $8.00 and both orders ship together.',
+    )
+  })
+
+  it('leaves the envelope amount out when that order paid no shipping', () => {
+    expect(envelopeTopUpNote(124, 0)).toBe(
+      'Your order #EBI-124 was set to ship in an envelope. These items need a box, so shipping on this order is $8.00 and both orders ship together.',
+    )
+  })
+})
+
+describe('shipTogetherChoiceOffered', () => {
+  it('asks an in-stock cart with only an unshipped pre-order', () => {
+    expect(shipTogetherChoiceOffered({ cartHasPreorder: false, hasPendingPreorder: true, addOnRuleApplies: false })).toBe(true)
+  })
+
+  it('does not ask when an unshipped in-stock order already sets the shipping', () => {
+    expect(shipTogetherChoiceOffered({ cartHasPreorder: false, hasPendingPreorder: true, addOnRuleApplies: true })).toBe(false)
+  })
+
+  it('does not ask without an unshipped pre-order', () => {
+    expect(shipTogetherChoiceOffered({ cartHasPreorder: false, hasPendingPreorder: false, addOnRuleApplies: false })).toBe(false)
+    expect(shipTogetherChoiceOffered({ cartHasPreorder: false, hasPendingPreorder: false, addOnRuleApplies: true })).toBe(false)
+  })
+
+  it('never asks a pre-order cart', () => {
+    expect(shipTogetherChoiceOffered({ cartHasPreorder: true, hasPendingPreorder: true, addOnRuleApplies: false })).toBe(false)
   })
 })

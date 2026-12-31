@@ -6,7 +6,7 @@
 // the post itself.
 import { SITE_URL, R2_IMAGE_HOST } from '~/lib/gem-sets/constants'
 
-export type BlogPostSlug = 'chinese-pokemon-sets-in-order' | 'chinese-pokemon-cards-for-beginners' | 'why-streamers-open-gem-packs' | 'chinese-pokemon-sword-shield-sets-in-order' | 'how-to-read-chinese-pokemon-cards' | 'chinese-pokemon-card-rarities' | 'chinese-pokemon-slim-vs-jumbo' | 'are-chinese-pokemon-cards-real' | 'simplified-vs-traditional-chinese-pokemon-cards' | 'chinese-vs-english-pokemon-cards' | 'are-chinese-pokemon-cards-tournament-legal' | 'chinese-exclusive-pokemon-cards' | 'what-is-a-gem-pack' | 'chinese-pokemon-set-english-equivalents' | 'gem-vol-7-release-news' | 'gem-vol-7-set-guide' | 'gem-vol-7-card-origins' | 'gem-vol-6-release-news' | 'gem-vol-6-set-guide' | 'gem-vol-6-card-origins' | 'gem-vol-5-release-news' | 'gem-vol-5-set-guide' | 'gem-vol-5-card-origins' | 'gem-vol-4-release-news' | 'gem-vol-4-set-guide' | 'gem-vol-4-card-origins' | 'gem-vol-3-release-news' | 'gem-vol-3-set-guide' | 'gem-vol-3-card-origins' | 'gem-vol-2-release-news' | 'gem-vol-2-set-guide' | 'gem-vol-2-card-origins' | 'gem-vol-1-release-news' | 'gem-vol-1-set-guide' | 'gem-vol-1-card-origins' | '30th-celebration-release-news' | '30th-celebration-set-guide' | '30th-celebration-card-origins' | 'chasing-glory-release-news' | 'chasing-glory-set-guide' | 'chasing-glory-card-origins' | 'terastal-gathering-release-news' | 'terastal-gathering-set-guide' | 'terastal-gathering-card-origins' | 'reward-round-release-news' | 'reward-round-set-guide' | 'reward-round-card-origins' | 'fearless-terastal-release-news' | 'fearless-terastal-set-guide' | 'fearless-terastal-card-origins' | 'eternal-birth-release-news' | 'eternal-birth-set-guide' | 'eternal-birth-card-origins' | 'miracle-journey-release-news' | 'miracle-journey-set-guide' | 'miracle-journey-card-origins' | 'black-crystal-blaze-release-news' | 'black-crystal-blaze-set-guide' | 'black-crystal-blaze-card-origins' | 'black-bolt-white-flare-release-news' | 'black-bolt-set-guide' | 'black-bolt-card-origins' | 'white-flare-set-guide' | 'white-flare-card-origins' | 'true-mystery-release-news' | 'true-mystery-set-guide' | 'true-mystery-card-origins' | 'blade-awakening-release-news' | 'blade-awakening-set-guide' | 'blade-awakening-card-origins' | 'brilliant-fantasy-release-news' | 'brilliant-fantasy-set-guide' | 'brilliant-fantasy-card-origins' | 'stellar-crystal-release-news' | 'stellar-crystal-set-guide' | 'stellar-crystal-card-origins' | 'pikachu-dream-painting-figures-release-news' | 'funism-ditto-palm-size-wonders-release-news' | 'team-rocket-briefcase-release-news' | 'pikachu-gift-box-release-news' | 'day-night-gift-box-release-news' | 'greninja-sylveon-display-set-release-news' | 'charizard-figure-box-release-news' | 'nuzzle-cheeks-plush-card-display-release-news' | 'eevee-gift-box-release-news' | 'gem-badge-set-1-release-news' | 'gem-badge-set-2-release-news' | 'eevee-coin-set-release-news' | 'eevee-collection-gift-box-release-news' | 'eevee-badge-set-release-news' | 'eevee-set-gift-box-release-news' | 'eevee-quicksand-pendant-gift-box-release-news' | 'pikachu-30th-plush-keychain-release-news' | 'funism-first-partner-mini-figures-release-news' | 'first-partner-30th-vol-1-release-news' | 'first-partner-30th-vol-2-release-news' | 'first-partner-30th-vol-3-release-news' | 'aura-seeker-release-news' | 'pokemon-30th-shanghai-gold-pikachu-cards-news' | 'starbucks-china-pokemon-lenticular-cards' | '30th-celebration-pikachu-cards-artists' | 'futuristic-pikachu-box-release-news' | 'lisia-gift-box-release-news' | 'ogerpon-mask-gift-box-release-news' | 'lillie-n-battle-box-release-news' | 'japanese-30th-celebration-release-news' | 'storm-emeralda-release-news' | 'master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news' | 'master-strategy-deck-charizard-gardevoir-miraidon-release-news' | 'espeon-umbreon-deluxe-deck-release-news' | 'journey-gift-boxes-release-news' | 'collect-151-first-partner-display-sets-release-news' | 'eevee-dream-painting-figures-release-news' | 'dream-painting-151-vol-1-release-news' | 'dream-painting-water-vol-2-release-news' | 'chinese-gem-pack-hit-rates' | 'chinese-booster-box-guaranteed-hits' | 'collect-151-journey-release-news' | 'collect-151-hope-release-news' | 'collect-151-surprise-release-news' | 'collect-151-gathering-release-news' | 'collect-151-set-guide' | 'collect-151-card-origins' | 'dynamax-clash-thunder-release-news' | 'dynamax-clash-thunder-card-origins' | 'dynamax-clash-thunder-set-guide' | 'dynamax-clash-flame-release-news' | 'dynamax-clash-flame-card-origins' | 'dynamax-clash-flame-set-guide' | 'dynamax-tactics-release-news' | 'dynamax-tactics-card-origins' | 'dynamax-tactics-set-guide' | 'vivid-portrayals-obsidian-release-news' | 'vivid-portrayals-obsidian-card-origins' | 'vivid-portrayals-obsidian-set-guide' | 'vivid-portrayals-indigo-release-news' | 'vivid-portrayals-indigo-card-origins' | 'vivid-portrayals-indigo-set-guide' | 'brilliant-counterattack-release-news' | 'brilliant-counterattack-card-origins' | 'brilliant-counterattack-set-guide' | 'primordial-arts-overgrow-release-news' | 'primordial-arts-overgrow-card-origins' | 'primordial-arts-overgrow-set-guide' | 'primordial-arts-torrent-release-news' | 'primordial-arts-torrent-card-origins' | 'primordial-arts-torrent-set-guide' | 'scorching-skies-release-news' | 'scorching-skies-card-origins' | 'scorching-skies-set-guide' | 'nine-colors-gathering-friends-release-news' | 'nine-colors-gathering-friends-card-origins' | 'nine-colors-gathering-friends-set-guide' | 'nine-colors-gathering-origin-release-news' | 'nine-colors-gathering-origin-card-origins' | 'nine-colors-gathering-origin-set-guide' | 'final-flame-dance-release-news' | 'final-flame-dance-card-origins' | 'final-flame-dance-set-guide' | 'brave-stars-charm-release-news' | 'brave-stars-charm-card-origins' | 'brave-stars-charm-set-guide' | 'brave-stars-brave-release-news' | 'brave-stars-brave-card-origins' | 'brave-stars-brave-set-guide' | 'shadow-of-glory-release-news' | 'shadow-of-glory-card-origins' | 'shadow-of-glory-set-guide' | 'shadow-of-the-blue-sea-roar-release-news' | 'shadow-of-the-blue-sea-roar-card-origins' | 'shadow-of-the-blue-sea-roar-set-guide' | 'shadow-of-the-blue-sea-banish-release-news' | 'shadow-of-the-blue-sea-banish-card-origins' | 'shadow-of-the-blue-sea-banish-set-guide' | 'victory-stars-release-news' | 'victory-stars-card-origins' | 'victory-stars-set-guide'
+export type BlogPostSlug = 'chinese-pokemon-sets-in-order' | 'chinese-pokemon-cards-for-beginners' | 'why-streamers-open-gem-packs' | 'chinese-pokemon-sword-shield-sets-in-order' | 'how-to-read-chinese-pokemon-cards' | 'chinese-pokemon-card-rarities' | 'chinese-pokemon-slim-vs-jumbo' | 'are-chinese-pokemon-cards-real' | 'simplified-vs-traditional-chinese-pokemon-cards' | 'chinese-vs-english-pokemon-cards' | 'are-chinese-pokemon-cards-tournament-legal' | 'chinese-exclusive-pokemon-cards' | 'what-is-a-gem-pack' | 'chinese-pokemon-set-english-equivalents' | 'gem-vol-8-release-news' | 'gem-vol-7-release-news' | 'gem-vol-7-set-guide' | 'gem-vol-7-card-origins' | 'gem-vol-6-release-news' | 'gem-vol-6-set-guide' | 'gem-vol-6-card-origins' | 'gem-vol-5-release-news' | 'gem-vol-5-set-guide' | 'gem-vol-5-card-origins' | 'gem-vol-4-release-news' | 'gem-vol-4-set-guide' | 'gem-vol-4-card-origins' | 'gem-vol-3-release-news' | 'gem-vol-3-set-guide' | 'gem-vol-3-card-origins' | 'gem-vol-2-release-news' | 'gem-vol-2-set-guide' | 'gem-vol-2-card-origins' | 'gem-vol-1-release-news' | 'gem-vol-1-set-guide' | 'gem-vol-1-card-origins' | '30th-celebration-release-news' | '30th-celebration-set-guide' | '30th-celebration-card-origins' | 'chasing-glory-release-news' | 'chasing-glory-set-guide' | 'chasing-glory-card-origins' | 'terastal-gathering-release-news' | 'terastal-gathering-set-guide' | 'terastal-gathering-card-origins' | 'reward-round-release-news' | 'reward-round-set-guide' | 'reward-round-card-origins' | 'fearless-terastal-release-news' | 'fearless-terastal-set-guide' | 'fearless-terastal-card-origins' | 'eternal-birth-release-news' | 'eternal-birth-set-guide' | 'eternal-birth-card-origins' | 'miracle-journey-release-news' | 'miracle-journey-set-guide' | 'miracle-journey-card-origins' | 'black-crystal-blaze-release-news' | 'black-crystal-blaze-set-guide' | 'black-crystal-blaze-card-origins' | 'black-bolt-white-flare-release-news' | 'black-bolt-set-guide' | 'black-bolt-card-origins' | 'white-flare-set-guide' | 'white-flare-card-origins' | 'true-mystery-release-news' | 'true-mystery-set-guide' | 'true-mystery-card-origins' | 'blade-awakening-release-news' | 'blade-awakening-set-guide' | 'blade-awakening-card-origins' | 'brilliant-fantasy-release-news' | 'brilliant-fantasy-set-guide' | 'brilliant-fantasy-card-origins' | 'stellar-crystal-release-news' | 'stellar-crystal-set-guide' | 'stellar-crystal-card-origins' | 'pikachu-dream-painting-figures-release-news' | 'funism-ditto-palm-size-wonders-release-news' | 'ditto-squishy-blind-box-release-news' | 'spinda-mass-outbreak-release-news' | 'pokemon-china-card-gym-promos-guide' | 'pokemon-china-card-dojo-openings-2026' | 'zhuhai-card-dojo-palafin-promo-release-news' | 'nanchang-card-dojo-magmar-promo-release-news' | 'shenzhen-futian-card-dojo-blitzle-promo-release-news' | 'foshan-card-dojo-mienfoo-promo-release-news' | 'nantong-card-dojo-cottonee-promo-release-news' | 'guangzhou-liwan-card-dojo-steenee-promo-release-news' | 'xiamen-card-dojo-brionne-keyring-release-news' | 'beijing-dongzhimen-card-dojo-bastiodon-phone-grip-release-news' | 'pokemon-30th-anniversary-fridge-magnets-china' | 'pokemon-china-new-merch-december-11-2026' | 'takara-tomy-mega-evolution-moncolle-figures-release-news' | 'welcome-back-pikachu-plush-release-news' | 'takara-tomy-china-pokemon-30th-anniversary-toys' | 'team-rocket-briefcase-release-news' | 'pikachu-gift-box-release-news' | 'day-night-gift-box-release-news' | 'greninja-sylveon-display-set-release-news' | 'charizard-figure-box-release-news' | 'nuzzle-cheeks-plush-card-display-release-news' | 'eevee-gift-box-release-news' | 'gem-badge-set-1-release-news' | 'gem-badge-set-2-release-news' | 'eevee-coin-set-release-news' | 'chinese-destined-rivals-coin-set-release-news' | 'eevee-collection-gift-box-release-news' | 'eevee-badge-set-release-news' | 'eevee-set-gift-box-release-news' | 'eevee-quicksand-pendant-gift-box-release-news' | 'pikachu-30th-plush-keychain-release-news' | 'funism-first-partner-mini-figures-release-news' | 'first-partner-30th-vol-1-release-news' | 'first-partner-30th-vol-2-release-news' | 'first-partner-30th-vol-3-release-news' | 'aura-seeker-release-news' | 'chinese-ascended-heroes-cm1c-release-news' | 'chinese-winning-partners-gift-boxes-release-news' | 'pokemon-chinese-new-year-gift-box-2027-release-news' | 'pokemon-30th-shanghai-gold-pikachu-cards-news' | 'starbucks-china-pokemon-lenticular-cards' | 'starbucks-china-pokemon-collab' | 'starbucks-china-pokemon-eeveelution-new-year' | '30th-celebration-pikachu-cards-artists' | 'futuristic-pikachu-box-release-news' | 'lisia-gift-box-release-news' | 'ogerpon-mask-gift-box-release-news' | 'lillie-n-battle-box-release-news' | 'japanese-30th-celebration-release-news' | 'storm-emeralda-release-news' | 'master-strategy-deck-raging-bolt-dragapult-gholdengo-release-news' | 'master-strategy-deck-charizard-gardevoir-miraidon-release-news' | 'espeon-umbreon-deluxe-deck-release-news' | 'journey-gift-boxes-release-news' | 'collect-151-first-partner-display-sets-release-news' | 'eevee-dream-painting-figures-release-news' | 'dream-painting-151-vol-1-release-news' | 'dream-painting-water-vol-2-release-news' | 'chinese-gem-pack-hit-rates' | 'chinese-booster-box-guaranteed-hits' | 'collect-151-journey-release-news' | 'collect-151-hope-release-news' | 'collect-151-surprise-release-news' | 'collect-151-gathering-release-news' | 'collect-151-set-guide' | 'collect-151-card-origins' | 'dynamax-clash-thunder-release-news' | 'dynamax-clash-thunder-card-origins' | 'dynamax-clash-thunder-set-guide' | 'dynamax-clash-flame-release-news' | 'dynamax-clash-flame-card-origins' | 'dynamax-clash-flame-set-guide' | 'dynamax-tactics-release-news' | 'dynamax-tactics-card-origins' | 'dynamax-tactics-set-guide' | 'vivid-portrayals-obsidian-release-news' | 'vivid-portrayals-obsidian-card-origins' | 'vivid-portrayals-obsidian-set-guide' | 'vivid-portrayals-indigo-release-news' | 'vivid-portrayals-indigo-card-origins' | 'vivid-portrayals-indigo-set-guide' | 'brilliant-counterattack-release-news' | 'brilliant-counterattack-card-origins' | 'brilliant-counterattack-set-guide' | 'primordial-arts-overgrow-release-news' | 'primordial-arts-overgrow-card-origins' | 'primordial-arts-overgrow-set-guide' | 'primordial-arts-torrent-release-news' | 'primordial-arts-torrent-card-origins' | 'primordial-arts-torrent-set-guide' | 'scorching-skies-release-news' | 'scorching-skies-card-origins' | 'scorching-skies-set-guide' | 'nine-colors-gathering-friends-release-news' | 'nine-colors-gathering-friends-card-origins' | 'nine-colors-gathering-friends-set-guide' | 'nine-colors-gathering-origin-release-news' | 'nine-colors-gathering-origin-card-origins' | 'nine-colors-gathering-origin-set-guide' | 'final-flame-dance-release-news' | 'final-flame-dance-card-origins' | 'final-flame-dance-set-guide' | 'brave-stars-charm-release-news' | 'brave-stars-charm-card-origins' | 'brave-stars-charm-set-guide' | 'brave-stars-brave-release-news' | 'brave-stars-brave-card-origins' | 'brave-stars-brave-set-guide' | 'shadow-of-glory-release-news' | 'shadow-of-glory-card-origins' | 'shadow-of-glory-set-guide' | 'shadow-of-the-blue-sea-roar-release-news' | 'shadow-of-the-blue-sea-roar-card-origins' | 'shadow-of-the-blue-sea-roar-set-guide' | 'shadow-of-the-blue-sea-banish-release-news' | 'shadow-of-the-blue-sea-banish-card-origins' | 'shadow-of-the-blue-sea-banish-set-guide' | 'victory-stars-release-news' | 'victory-stars-card-origins' | 'victory-stars-set-guide' | 'yuka-morii-chinese-pokemon-cards' | 'shinji-kanda-chinese-pokemon-cards' | 'asako-ito-chinese-pokemon-cards' | 'tomokazu-komiya-chinese-pokemon-cards'
 
 export interface BlogPostSummary {
   slug: BlogPostSlug
@@ -52,7 +52,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'Why live streamers on Whatnot and TikTok rip and give away Chinese Gem Packs, Gem Vol. 6 above all: a hit in every pack, all-holo cards, fast reveals and a Chinese Exclusive Applin chase. What viewers get, and how streamers run them.',
     seoTitle: 'Why Whatnot & TikTok Streamers Open Chinese Gem Packs',
     seoDescription:
-      'Why Whatnot and TikTok Live streamers rip and give away Chinese Gem Pack Vol. 6: a hit in every pack, all holo, the Applin chase, odds and what viewers get.',
+      'Why Whatnot and TikTok streamers rip and give away Chinese Gem Pack Vol. 6: a hit in every pack, all holo, the Applin chase, odds and what viewers get.',
     tag: 'Collecting guide',
     date: '2026-12-02',
     heroImage: `${SITE_URL}/assets/blog/why-streamers-open-gem-packs-hero.webp`,
@@ -95,12 +95,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'chinese-pokemon-sword-shield-sets-in-order',
     path: '/blog/chinese-pokemon-sword-shield-sets-in-order',
-    title: 'Every Simplified Chinese Sword & Shield Pokémon Set in Order (2023–2024)',
+    title: 'Every Simplified Chinese Sword & Shield Pokémon Set in Order, 2023 to 2024',
     excerpt:
       'A release timeline of the Simplified Chinese Pokémon TCG Sword & Shield era, from Dynamax Clash in 2023 to Victory Stars in 2024, home to Charizard VMAX, Umbreon VMAX and Radiant Charizard: main expansions and enhanced pack sets, with dates, set codes and card counts.',
-    seoTitle: 'Chinese Sword & Shield Pokémon Sets in Order (CS1a–CS6.5)',
+    seoTitle: 'Chinese Sword & Shield Pokémon Sets in Order: CS1a to CS6.5',
     seoDescription:
-      'Simplified Chinese Sword & Shield Pokémon TCG sets in release order, CS1a to CS6.5: dates, set codes, card counts and Chinese Exclusives for every set.',
+      'Simplified Chinese Sword & Shield Pokémon sets in release order, CS1a to CS6.5, with Charizard VMAX and Umbreon VMAX: dates, codes and card counts.',
     tag: 'Collecting guide',
     date: '2026-11-29',
     heroImage: `${SITE_URL}/assets/blog/chinese-sword-shield-sets-timeline-hero-v2.webp`,
@@ -114,10 +114,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-exclusive-pokemon-cards',
     title: 'Every Chinese Exclusive Pokémon Card, Set by Set',
     excerpt:
-      'Every card our Simplified Chinese set lists mark as a Chinese Exclusive, including Misty\'s Psyduck, Applin, Ponyta and Captain Pikachu, grouped by set and newest first, with card numbers, rarities and a link to each card.',
+      'Every card our Simplified Chinese set lists mark as a Chinese Exclusive, including Misty\'s Psyduck, Applin, Umbreon and Captain Pikachu, grouped by set and newest first, with card numbers, rarities and a link to each card, plus the Sword & Shield era and the upcoming Mega Mawile ex.',
     seoTitle: 'Chinese Exclusive Pokémon Cards: Full List by Set',
     seoDescription:
-      'Every Chinese Exclusive Pokémon card in the Simplified Chinese TCG, set by set: Gem Packs, CSV main sets and Collect 151, with numbers, rarities and images.',
+      'Every Chinese Exclusive Pokémon card, set by set: Captain Pikachu, Umbreon, Misty\'s Psyduck and more from Gem Packs, CSV sets, Collect 151 and SwSh.',
     tag: 'Collecting guide',
     date: '2026-11-24',
     heroImage: `${SITE_URL}/assets/blog/chinese-exclusive-cards-hero.webp`,
@@ -146,10 +146,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-pokemon-set-english-equivalents',
     title: 'Chinese Pokémon Sets and Their English Equivalents',
     excerpt:
-      'Which English sets each Simplified Chinese Pokémon set takes its cards from, counted card by card, with the Japanese sets for Collect 151 and 30th Celebration and the Gem Packs marked as their own line.',
+      'The Chinese Prismatic Evolutions is Terastal Gathering, and Chasing Glory is mostly Destined Rivals. Which English sets every Simplified Chinese Pokémon set takes its cards from, counted card by card, plus the reverse lookup and the upcoming Chinese Ascended Heroes (CM1C).',
     seoTitle: 'Chinese Pokémon Sets: English Equivalents for Every Set',
     seoDescription:
-      'Each Simplified Chinese Pokémon TCG set and the English sets its cards come from, with card counts: CSV main sets, Collect 151, 30th Celebration and Gem Packs.',
+      'Every Simplified Chinese Pokémon set and its English equivalent, card by card: Terastal Gathering is Prismatic Evolutions, plus each CSV set and Gem Pack.',
     tag: 'Collecting guide',
     date: '2026-11-24',
     heroImage: `${SITE_URL}/assets/blog/chinese-set-english-equivalents-hero.webp`,
@@ -451,29 +451,45 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-coin-set-release-news',
     title: "Chinese Eevee and Friends Coin Set: A Terastal Gathering Pack, a Holo Card and a Coin, 9 Versions",
     excerpt:
-      "Pokémon China's Eevee and Friends Coin Set released on June 12, 2026, with Terastal Gathering. This post covers what is in it: one Terastal Gathering pack, a holo card and a coin in nine versions, from Eevee to Umbreon and Sylveon, with the official 1% gold hidden coin rate.",
-    seoTitle: "Chinese Eevee Coin Set: Contents, 9 Versions & Gold Hidden Coin",
+      "Eevee, Umbreon, Sylveon and the rest of the Eevee family each get their own coin set: one Terastal Gathering pack, a matching holo card and a coin, with a 1 in 100 chance the coin is gold. All nine versions and every coin, from Pokémon China's June 12, 2026 release.",
+    seoTitle: "Chinese Eevee Coin Set: All 9 Versions, 90 Coins & Gold Odds",
     seoDescription:
-      "The Chinese Eevee and Friends Coin Set: 1 Terastal Gathering pack, a matching holo card and 1 of 10 coins per Pokémon, with the 1% gold coin rate.",
+      "Every coin in the Chinese Eevee and Friends Coin Set, from Eevee to Umbreon and Sylveon: a Terastal Gathering pack, a holo card and the 1% gold coin.",
     tag: 'New release',
     date: '2026-06-12',
-    heroImage: `${SITE_URL}/assets/blog/eevee-coin-set-release-hero.webp`,
+    heroImage: `${SITE_URL}/assets/blog/eevee-coin-set-release-hero-v2.webp`,
     heroAlt: "The Eevee version of the Coin Set box between a regular Eevee coin and the gold hidden Eevee coin",
     glow1: 'rgb(240 196 110 / .28)',
     glow2: 'rgb(140 190 240 / .22)',
+  },
+  {
+    slug: 'chinese-destined-rivals-coin-set-release-news',
+    path: '/blog/chinese-destined-rivals-coin-set-release-news',
+    title: "Chinese Destined Rivals Coin Bag: Team Rocket's Mewtwo ex, 30 Featured Holos and a Gold Hidden Coin",
+    excerpt:
+      "Team Rocket's Mewtwo, Cynthia's Garchomp, N's Zoroark and 27 more Pokémon each have a coin in the Chasing Glory Coin Set, the Simplified Chinese coin bag for the set that matches Destined Rivals: 3 slim packs, 1 of 30 featured holos and the matching coin, with a gold hidden coin at 1 in 100.",
+    seoTitle: "Chinese Destined Rivals Coin Bag (Chasing Glory): All 30 Coins & Odds",
+    seoDescription:
+      "The Chinese Chasing Glory Coin Set: 3 slim packs, 1 of 30 featured holos and a matching coin. Team Rocket's Mewtwo ex, gold hidden coin and Master Ball odds.",
+    tag: 'New release',
+    date: '2026-07-16',
+    heroImage: `${SITE_URL}/assets/blog/chinese-destined-rivals-coin-set-release-hero-v1.webp`,
+    heroAlt: "The Chasing Glory Coin Set bag with Mewtwo and Giovanni on the front, between a rainbow Mewtwo coin and the gold hidden Mewtwo coin",
+    glow1: 'rgb(240 140 70 / .28)',
+    glow2: 'rgb(150 100 200 / .22)',
   },
   {
     slug: 'eevee-collection-gift-box-release-news',
     path: '/blog/eevee-collection-gift-box-release-news',
     title: "Chinese Eevee and Friends Collection Goods Gift Box: 2 Terastal Gathering Packs, a Damage Counter Box and a Magnet",
     excerpt:
-      "Pokémon China's Eevee and Friends Collection Goods Gift Box released on June 12, 2026, with Terastal Gathering. This post covers what is in it: two Terastal Gathering packs and a matching damage counter box and metal magnet, in nine versions from Eevee to Umbreon and Sylveon, with the official hidden and super hidden rates.",
-    seoTitle: "Chinese Eevee Collection Goods Gift Box: Contents & Hidden Odds",
+      "Eevee, Umbreon, Sylveon and six more each get a Collection Goods Gift Box: two Terastal Gathering packs plus a matching damage counter box and metal magnet, with a 7.5% hidden and 2.5% super hidden design to chase. All 27 designs and the odds.",
+    seoTitle: "Chinese Eevee Collection Gift Box: Contents & Hidden Odds",
     seoDescription:
       "The Chinese Eevee and Friends Collection Goods Gift Box: 2 Terastal Gathering packs, a damage counter box and a magnet, 7.5% hidden and 2.5% super hidden.",
     tag: 'New release',
     date: '2026-06-12',
-    heroImage: `${SITE_URL}/assets/blog/eevee-collection-gift-box-release-hero.webp`,
+    heroImage: `${SITE_URL}/assets/blog/eevee-collection-gift-box-release-hero-v2.webp`,
     heroAlt: "The Eevee version of the Collection Goods Gift Box between the hidden and super hidden Eevee magnet and damage counter box sets",
     glow1: 'rgb(240 200 120 / .28)',
     glow2: 'rgb(230 150 120 / .22)',
@@ -483,13 +499,13 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-badge-set-release-news',
     title: "Chinese Eevee and Friends Badge Set: A Terastal Gathering Pack and 1 of 81 Badges",
     excerpt:
-      "Pokémon China's Eevee and Friends Badge Set released on June 12, 2026, with Terastal Gathering. This post covers what is in it: one Terastal Gathering pack and one of 81 Eevee family badges, 9 of them hidden, with the official hidden badge rate.",
-    seoTitle: "Chinese Eevee Badge Set: Contents & All 81 Badges",
+      "81 badges of Eevee, Umbreon, Sylveon and the rest of the Eevee family, 9 of them hidden at 1%, and one comes in every Badge Set with a Terastal Gathering pack. Every design, the odds and what a full run takes.",
+    seoTitle: "Chinese Eevee Badge Set: All 81 Badges & Hidden Odds",
     seoDescription:
       "The Chinese Eevee and Friends Badge Set: 1 Terastal Gathering pack and 1 of 81 badges of Eevee and its evolutions, 9 hidden, with the 1% hidden rate.",
     tag: 'New release',
     date: '2026-06-12',
-    heroImage: `${SITE_URL}/assets/blog/eevee-badge-set-release-hero.webp`,
+    heroImage: `${SITE_URL}/assets/blog/eevee-badge-set-release-hero-v2.webp`,
     heroAlt: "The Eevee and Friends Badge Set box between a regular Eevee badge and the hidden Eevee badge",
     glow1: 'rgb(236 160 200 / .28)',
     glow2: 'rgb(150 200 240 / .22)',
@@ -499,14 +515,14 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-set-gift-box-release-news',
     title: "Chinese Eevee and Friends Set Gift Box: 8 Terastal Gathering Packs, a Binder and 64 Sleeves, 9 Versions",
     excerpt:
-      "Pokémon China's Eevee and Friends Set Gift Box released on June 12, 2026, with Terastal Gathering, in nine versions. This post covers what is in each one: 8 Terastal Gathering packs, a collection binder and 64 sleeves in that Pokémon's design, from Eevee to Umbreon and Sylveon.",
+      "Eevee, Umbreon, Sylveon or any other Eevee evolution: pick your favourite and its Set Gift Box holds a matching binder, 64 sleeves and 8 Terastal Gathering packs. All nine versions from Pokémon China's June 12, 2026 release.",
     seoTitle: "Chinese Eevee Set Gift Box: Binder, Sleeves & 8 Packs",
     seoDescription:
       "The Chinese Eevee and Friends Set Gift Box: 8 Terastal Gathering packs, a binder and 64 sleeves for Eevee or any of its 8 evolutions. All 9 versions.",
     tag: 'New release',
     date: '2026-06-12',
-    heroImage: `${SITE_URL}/assets/blog/eevee-set-gift-box-release-hero.webp`,
-    heroAlt: "The Eevee version of the Eevee and Friends Set Gift Box in front of the gold Eevee binder and the pink Sylveon binder",
+    heroImage: `${SITE_URL}/assets/blog/eevee-set-gift-box-release-hero-v2.webp`,
+    heroAlt: "The Eevee version of the Eevee and Friends Set Gift Box in front of the Eevee and Sylveon binders",
     glow1: 'rgb(240 196 110 / .28)',
     glow2: 'rgb(236 160 200 / .22)',
   },
@@ -515,13 +531,13 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/eevee-quicksand-pendant-gift-box-release-news',
     title: "Chinese Eevee and Friends Quicksand Card Display Pendant Gift Box: 2 Packs, a Holo Card and 1 of 18 Pendants",
     excerpt:
-      "Pokémon China's Eevee and Friends Quicksand Card Display Pendant Gift Box released on June 12, 2026, with Terastal Gathering. This post covers what is in it: two Terastal Gathering packs, a holo card and one of 18 glitter sand pendants, and how a hidden pendant comes with a Pokémon ex.",
-    seoTitle: "Chinese Eevee Quicksand Pendant Gift Box: Contents & Hidden Odds",
+      "Eevee, Umbreon, Sylveon and their family in glitter sand card frames: 18 pendants, 9 of them hidden Terastallized designs that come with that Pokémon's ex card. Two Terastal Gathering packs in every box, and a 10% hidden rate.",
+    seoTitle: "Chinese Eevee Quicksand Pendant Box: Contents & Hidden Odds",
     seoDescription:
       "The Chinese Eevee and Friends quicksand pendant gift box: 2 Terastal Gathering packs, a holo card and 1 of 18 glitter sand pendants, 10% hidden.",
     tag: 'New release',
     date: '2026-06-12',
-    heroImage: `${SITE_URL}/assets/blog/eevee-quicksand-pendant-release-hero.webp`,
+    heroImage: `${SITE_URL}/assets/blog/eevee-quicksand-pendant-release-hero-v2.webp`,
     heroAlt: "The Quicksand Card Display Pendant Gift Box between a regular Eevee pendant and the hidden Terastallized Eevee pendant",
     glow1: 'rgb(150 200 240 / .28)',
     glow2: 'rgb(240 196 150 / .22)',
@@ -615,7 +631,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'One Pikachu in every pack, 30 artists, 30 different illustrations. The full checklist of the 30 Pikachu Rares in Pokémon TCG 30th Celebration, with English, Chinese and Japanese numbers, attacks and who drew each card, from Ken Sugimori and Atsuko Nishida, who designed Pikachu, to the winners of Pokémon\'s illustration contests. Plus every other Pikachu in the set and what a full run of 30 takes.',
     seoTitle: '30th Celebration Pikachu Cards: All 30 Artists & Checklist',
     seoDescription:
-      'Checklist of all 30 Pikachu in Pokémon 30th Celebration: who drew each one, English 023–052 and Chinese 017–046 numbers, attacks, and every Pikachu ex.',
+      'All 30 Pikachu in Pokémon 30th Celebration, from Ken Sugimori to Atsuko Nishida: who drew each, English and Chinese numbers, attacks and every Pikachu ex.',
     tag: 'Set guide',
     date: '2026-11-23',
     heroImage: `${SITE_URL}/assets/blog/pikachu-30-artists-hero-v2.webp`,
@@ -623,16 +639,84 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     glow1: 'rgb(246 206 60 / .28)',
     glow2: 'rgb(90 45 5 / .40)',
   },
+  // Also add | 'shinji-kanda-chinese-pokemon-cards' to BlogPostSlug
+  {
+    slug: 'shinji-kanda-chinese-pokemon-cards',
+    path: '/blog/shinji-kanda-chinese-pokemon-cards',
+    title: 'Shinji Kanda’s Pokémon Cards in Chinese: Every Card From Giratina V to Roaring Moon ex',
+    excerpt:
+      'Shinji Kanda is the artist behind the Lost Origin Giratina V, and that illustration is in Simplified Chinese too. Here is every one of his 33 Chinese cards up to December 2026, from the Giratina V Super Rare, the Roaring Moon ex Special Art Rare and the Seismitoad Art Rare to his 30th Celebration Pikachu, Magikarp, Absol and Kecleon, with set, number and rarity.',
+    seoTitle: 'Shinji Kanda Chinese Pokémon Cards: Full List to 2026',
+    seoDescription:
+      'All 33 Simplified Chinese Pokémon cards by Shinji Kanda: Giratina V, Roaring Moon ex SAR, Seismitoad AR, Pikachu and more, with set, number and rarity.',
+    tag: 'Collecting guide',
+    date: '2026-12-18',
+    heroImage: `${SITE_URL}/assets/blog/shinji-kanda-chinese-pokemon-cards-hero-v1.webp`,
+    heroAlt: 'Shinji Kanda banner with the scene from his Simplified Chinese Giratina V Super Rare',
+    glow1: 'rgb(222 172 72 / .26)',
+    glow2: 'rgb(150 60 50 / .30)',
+  },
+  // Also add | 'tomokazu-komiya-chinese-pokemon-cards' to BlogPostSlug
+  {
+    slug: 'tomokazu-komiya-chinese-pokemon-cards',
+    path: '/blog/tomokazu-komiya-chinese-pokemon-cards',
+    title: 'Tomokazu Komiya’s Expressive Pokémon Cards in Chinese: Every Card From Plusle to Eevee & Snorlax-GX',
+    excerpt:
+      'Tomokazu Komiya has drawn for the Pokémon card game since 1996, and his cards have been in Simplified Chinese since launch. Here is every one of his 89 Chinese cards up to December 2026, from the Eevee & Snorlax-GX Super Rare, the 30th Celebration Pikachu and Gengar to the Frigibax, Arctibax and Baxcalibur Art Rares, with set, number and rarity.',
+    seoTitle: 'Tomokazu Komiya Chinese Pokémon Cards: Full List to 2026',
+    seoDescription:
+      'All 89 Simplified Chinese Pokémon cards by Tomokazu Komiya: Eevee & Snorlax-GX, the 30th Pikachu, Gengar, Baxcalibur and more, with set, number and rarity.',
+    tag: 'Collecting guide',
+    date: '2026-12-18',
+    heroImage: `${SITE_URL}/assets/blog/tomokazu-komiya-chinese-pokemon-cards-hero-v1.webp`,
+    heroAlt: 'Tomokazu Komiya banner with the art from his Simplified Chinese Eevee & Snorlax-GX Super Rare',
+    glow1: 'rgb(242 184 72 / .26)',
+    glow2: 'rgb(60 120 130 / .28)',
+  },
+  // Also add | 'yuka-morii-chinese-pokemon-cards' to BlogPostSlug
+  {
+    slug: 'yuka-morii-chinese-pokemon-cards',
+    path: '/blog/yuka-morii-chinese-pokemon-cards',
+    title: 'Yuka Morii’s Clay Pokémon Cards in Chinese: Every Card From Rowlet to Drapion V',
+    excerpt:
+      'Yuka Morii has sculpted Pokémon in clay for the card game since around 2000, and her cards have been in Simplified Chinese since launch day. Here is every one of her 87 Chinese cards up to December 2026, from the Drapion V Special Art Rare, Venusaur & Snivy-GX and Klinklang to Magnemite, Minccino and the 30th Celebration Ultra Ball, with set, number and rarity.',
+    seoTitle: 'Yuka Morii Chinese Pokémon Cards: Full List to 2026',
+    seoDescription:
+      'All 87 Simplified Chinese Pokémon cards by Yuka Morii: Drapion V SAR, Venusaur & Snivy-GX, Klinklang, Magnemite and more, with set, number and rarity.',
+    tag: 'Collecting guide',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/yuka-morii-chinese-pokemon-cards-hero-v3.webp`,
+    heroAlt: 'Yuka Morii banner with the clay scene from her Simplified Chinese Drapion V Special Art Rare',
+    glow1: 'rgb(236 168 98 / .26)',
+    glow2: 'rgb(110 75 140 / .30)',
+  },
+  // Also add | 'asako-ito-chinese-pokemon-cards' to BlogPostSlug
+  {
+    slug: 'asako-ito-chinese-pokemon-cards',
+    path: '/blog/asako-ito-chinese-pokemon-cards',
+    title: 'Asako Ito’s Crochet Pokémon Cards in Chinese: Every Card From Tynamo to Pikachu and Audino',
+    excerpt:
+      'Asako Ito has made Pokémon cards in crochet since 2016, and her cards have been in Simplified Chinese since launch day. Here is every one of her 33 Chinese cards up to December 2026, from the Black Bolt Audino Art Rare, the 30th Celebration Pikachu and Altaria to Snorlax, Swirlix and Cherubi, with set, number and rarity.',
+    seoTitle: 'Asako Ito Chinese Pokémon Cards: Full List to 2026',
+    seoDescription:
+      'All 33 Simplified Chinese Pokémon cards by crochet artist Asako Ito: Audino Art Rare, 30th Celebration Pikachu, Altaria, Snorlax and more, with set, number and rarity.',
+    tag: 'Collecting guide',
+    date: '2026-12-18',
+    heroImage: `${SITE_URL}/assets/blog/asako-ito-chinese-pokemon-cards-hero-v1.webp`,
+    heroAlt: 'Asako Ito banner with the crochet scene from her Simplified Chinese Audino Art Rare',
+    glow1: 'rgb(236 140 160 / .26)',
+    glow2: 'rgb(90 150 110 / .26)',
+  },
   // Also add | 'pokemon-30th-shanghai-gold-pikachu-cards-news' to BlogPostSlug
   {
     slug: 'pokemon-30th-shanghai-gold-pikachu-cards-news',
     path: '/blog/pokemon-30th-shanghai-gold-pikachu-cards-news',
-    title: "Pokémon China's 30 Pikachu Cards Made of Real Gold Go On Show in Shanghai",
+    title: "Pokémon's 30th Shanghai Finale: Gold Pikachu Cards, Articuno, Zapdos and Moltres Promos, and Event Merch",
     excerpt:
-      'Pokémon China has revealed 30 Pikachu cards made of 999 pure gold, 30g each, every one in its own display case. All 30 are on show free in Shanghai from November 28 to December 27, 2026.',
-    seoTitle: 'Chinese 30th Gold Cards: 30 Pure Gold Pikachu Cards, 999 Gold, 30g',
+      "Pokémon China's 30th Shanghai Finale shows 30 Pikachu cards made of real gold, gives Articuno, Zapdos and Moltres promos to tournament players, and sells event-only merch with tuxedo Pikachu and Totodile.",
+    seoTitle: 'Pokémon 30th Shanghai: Gold Pikachu, Articuno, Zapdos, Moltres',
     seoDescription:
-      "Pokémon China's 30 pure gold Pikachu cards: 999 gold, 30g each, every one in its own case. Free to see in Shanghai, Nov 28 to Dec 27.",
+      'Pokémon 30th Shanghai Finale: 30 real gold Pikachu cards, the Articuno, Zapdos and Moltres 30th promos, event-only merch, free gifts and the Dec 27 final.',
     tag: 'News',
     date: '2026-11-23',
     heroImage: `${SITE_URL}/assets/blog/shanghai-gold-pikachu-cards-news-hero-v6.webp`,
@@ -645,7 +729,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/starbucks-china-pokemon-lenticular-cards',
     title: 'Pokémon and Starbucks China Give Away 11 Lenticular Cards',
     excerpt:
-      'Pokémon and Starbucks China are giving away 11 lenticular cards with designated drinks in mainland China until December 30, 2026, including Pikachu, Gengar, Mew, Eevee and Psyduck. No release outside China.',
+      'Pokémon and Starbucks China are giving away 11 lenticular cards in mainland China while 110,000 blind boxes last, including Pikachu, Gengar, Mew, Eevee and Psyduck. No release outside China.',
     seoTitle: 'Starbucks China Pokémon Promo Cards: All 11 Lenticular Designs',
     seoDescription:
       'All 11 Starbucks China Pokémon lenticular promo cards: Pikachu, Gengar, Mew, Eevee and more, with the slogans translated and how to get them abroad.',
@@ -656,6 +740,40 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'Headline Starbucks China Pokémon Lenticular Cards beside the Starbucks and Pokémon logos and a fanned hand of the five delivery cards: Gengar in front, with Meowth, Mimikyu, Mew and Ditto',
     glow1: 'rgb(110 207 151 / .26)',
     glow2: 'rgb(150 120 230 / .18)',
+  },
+  {
+    slug: 'starbucks-china-pokemon-eeveelution-new-year',
+    path: '/blog/starbucks-china-pokemon-eeveelution-new-year',
+    title: 'Starbucks China x Pokémon Eeveelution New Year Cards and Eevee Notebook',
+    excerpt:
+      'Starbucks China and Pokémon’s New Year wave is all Eevee: Starbucks Reserve Eeveelution tasting cards in gold packs with all eight evolutions, and a boxed Eevee notebook.',
+    seoTitle: 'Starbucks China Eeveelution Cards & Eevee Notebook (New Year)',
+    seoDescription:
+      'Starbucks China x Pokémon New Year wave: Starbucks Reserve Eeveelution tasting cards with Eevee and all eight evolutions, plus a boxed Eevee notebook.',
+    tag: 'News',
+    date: '2026-12-29',
+    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-eeveelution-new-year-hero-v1.webp`,
+    heroAlt:
+      'Headline Starbucks China Eeveelutions beside the boxed Eevee notebook and two Eeveelution card packs',
+    glow1: 'rgb(242 176 90 / .24)',
+    glow2: 'rgb(170 110 190 / .18)',
+  },
+  {
+    slug: 'starbucks-china-pokemon-collab',
+    path: '/blog/starbucks-china-pokemon-collab',
+    title: 'Starbucks China x Pokémon Mugs: The Hidden Pikachu Mug, Titanium Cups and More',
+    excerpt:
+      'The best of the Starbucks China Pokémon collab: a mug with a hidden Pikachu, titanium Pikachu cups, tumblers with charms, Poké Ball sleeves, storage bags, a magnetic calendar and spinning magnets.',
+    seoTitle: 'Starbucks China Pokémon Mugs & Cups: Hidden Pikachu Mug and More',
+    seoDescription:
+      'Starbucks China x Pokémon mugs and cups: the hidden Pikachu mug, titanium Pikachu cups, tumblers, Poké Ball sleeves, bags, a calendar and magnets.',
+    tag: 'News',
+    date: '2026-12-23',
+    heroImage: `${SITE_URL}/assets/blog/starbucks-china-pokemon-collab-hero-v6.webp`,
+    heroAlt:
+      'Headline Starbucks China x Pokémon beside a group of Starbucks China Pokémon cups: the Snorlax bottle, the Eevee and Pikachu straw tumbler, the 405 ml mug on its Poké Ball coaster, the Pikachu milk-bottle tumbler and the Psyduck and Slowpoke tumbler',
+    glow1: 'rgb(242 196 72 / .24)',
+    glow2: 'rgb(110 207 151 / .18)',
   },
   {
     slug: 'aura-seeker-release-news',
@@ -672,6 +790,54 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     heroAlt: 'A Japanese Aura Seeker booster pack with Mega Lucario Z on the front, the Mega Lucario Z ex Special Art Rare 110/078 in front of it and the Crasher Wake\'s Fervor Special Art Rare behind',
     glow1: 'rgb(112 214 226 / .28)',
     glow2: 'rgb(236 72 130 / .22)',
+  },
+  {
+    slug: 'chinese-ascended-heroes-cm1c-release-news',
+    path: '/blog/chinese-ascended-heroes-cm1c-release-news',
+    title: 'Chinese Ascended Heroes: Mega Dragonite, Mega Charizard X and a Chinese Exclusive Mega Mawile',
+    excerpt:
+      'Mega Dragonite ex, Mega Charizard X ex, Mega Gengar ex and a Chinese Exclusive Mega Mawile ex Special Art Rare headline the Chinese Ascended Heroes set (CM1C), out on January 15, 2027.',
+    seoTitle: 'Chinese Ascended Heroes CM1C: Release Date, Odds & Chase Cards',
+    seoDescription:
+      'Chinese Ascended Heroes (CM1C), Jan 15, 2027: Mega Dragonite ex SAR and gold MUR, Chinese Exclusive Mega Mawile ex SAR, every card revealed and the odds.',
+    tag: 'New release',
+    date: '2026-12-08',
+    heroImage: `${SITE_URL}/assets/blog/chinese-ascended-heroes-cm1c-release-hero-v2.webp`,
+    heroAlt: 'Chinese Ascended Heroes banner with the Chinese Exclusive Mega Mawile ex Special Art Rare 237/189 in front of the CM1C slim and jumbo packs',
+    glow1: 'rgb(244 180 66 / .28)',
+    glow2: 'rgb(70 190 176 / .22)',
+  },
+  {
+    slug: 'chinese-winning-partners-gift-boxes-release-news',
+    path: '/blog/chinese-winning-partners-gift-boxes-release-news',
+    title: 'Chinese Winning Partners Display Frames, Sleeves and Gift Boxes: Mewtwo, Iono, Cynthia, Ho-Oh and Everything Inside',
+    excerpt:
+      'Pokémon China’s Winning Partners display frames, art sleeves and gift boxes come out on January 15, 2027, in 14 Trainer and partner designs including Team Rocket’s Mewtwo, Iono’s Bellibolt, Cynthia’s Garchomp and Ethan’s Ho-Oh. Every box adds a new Trainer’s Pokémon theme pack.',
+    seoTitle: 'Chinese Winning Partners Display Frames, Sleeves, Gift Boxes',
+    seoDescription:
+      'Pokémon China’s Winning Partners display frames, art sleeves and 5 gift boxes (Jan 15, 2027): 14 Trainer designs, Mewtwo, Iono and theme pack odds.',
+    tag: 'New release',
+    date: '2026-12-15',
+    heroImage: `${SITE_URL}/assets/blog/chinese-winning-partners-gift-boxes-release-hero-v3.webp`,
+    heroAlt: 'Winning Partners banner with the Winning Partners theme pack in front of its five Special Art Rares: N’s Zoroark ex in the centre with Iono’s Bellibolt ex, Team Rocket’s Mewtwo ex, Marnie’s Grimmsnarl ex and Steven’s Metagross ex',
+    glow1: 'rgb(246 196 70 / .26)',
+    glow2: 'rgb(70 120 170 / .20)',
+  },
+  {
+    slug: 'pokemon-chinese-new-year-gift-box-2027-release-news',
+    path: '/blog/pokemon-chinese-new-year-gift-box-2027-release-news',
+    title: 'Pokémon Chinese New Year Gift Box 2027 for the Year of the Goat: Gem Vol 8 Packs and Everything Inside',
+    excerpt:
+      'Pokémon China’s 2027 New Year gift box is made for the Lunar New Year of the Goat, with sheep Pokémon Mareep and Wooloo beside Pikachu and Rayquaza on the cover, and 3 Gem Vol 8 packs, 2 Chinese Ascended Heroes (CM1C) packs, a fridge magnet and 3 window clings inside. Out January 15, 2027.',
+    seoTitle: 'Pokémon Chinese New Year Gift Box 2027: Year of the Goat',
+    seoDescription:
+      'Pokémon China’s 2027 Year of the Goat gift box, out Jan 15: Mareep, Wooloo, Pikachu and Rayquaza on the cover, 3 Gem Vol 8 packs, 2 Ascended Heroes packs.',
+    tag: 'New release',
+    date: '2026-12-22',
+    heroImage: `${SITE_URL}/assets/blog/pokemon-chinese-new-year-gift-box-2027-release-hero-v2.webp`,
+    heroAlt: 'Banner for the 2027 Pokémon New Year gift box, with Pokémon China’s official box image in front of a Gem Vol 8 pack and a Chinese Ascended Heroes pack',
+    glow1: 'rgb(236 84 64 / .26)',
+    glow2: 'rgb(240 190 80 / .20)',
   },
   // Also add | 'futuristic-pikachu-box-release-news' to BlogPostSlug
   {
@@ -747,14 +913,14 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/japanese-30th-celebration-release-news',
     title: 'Japanese 30th Celebration (M6a): Pikachu ex, Futuristic Rares and Everything Released With It',
     excerpt:
-      'The Japanese Pokémon TCG set 30th Celebration (M6a) released on September 16, 2026. This post covers the pack and box, Pikachu ex, the two Futuristic Rares, the 30 Pikachu cards, the 30 classic cards and the other products released with it.',
-    seoTitle: 'Japanese 30th Celebration (M6a): Release Date, Cards & Box',
+      'Pikachu ex, Futuristic Rare Mew ex and Mewtwo ex by YOSHIROTTEN, 30 different Pikachu and a classic Charizard: Japan\'s all-holo 30th Celebration set (M6a) arrived on September 16, 2026.',
+    seoTitle: 'Japanese 30th Celebration (M6a): Pikachu ex, FUR & Card List',
     seoDescription:
-      'Japanese Pokémon TCG 30th Celebration (M6a), released September 16, 2026: 6 holo cards a pack, 20 packs a box, Pikachu ex, Futuristic Rares and 173 cards.',
+      'Japanese 30th Celebration (M6a), out Sept 16, 2026: Pikachu ex, Futuristic Rare Mew ex and Mewtwo ex, 30 Pikachu cards, 30 classics and the 20-pack box.',
     tag: 'New release',
     date: '2026-09-16',
-    heroImage: `${SITE_URL}/assets/blog/japanese-30th-celebration-release-hero.webp`,
-    heroAlt: 'The Pikachu ex card standing in front of a Japanese 30th Celebration booster pack, which shows Pikachu, Mew and Mewtwo on the front',
+    heroImage: `${SITE_URL}/assets/blog/japanese-30th-celebration-release-hero-v2.webp`,
+    heroAlt: 'A Japanese 30th Celebration booster pack with the Pikachu ex Special Art Rare 126/103 in front and the Futuristic Rare Mewtwo ex behind',
     glow1: 'rgb(244 200 66 / .28)',
     glow2: 'rgb(90 150 230 / .22)',
   },
@@ -764,14 +930,14 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/storm-emeralda-release-news',
     title: 'Storm Emeralda (Japanese M6): Release Date, Mega Rayquaza ex and the 113-Card List',
     excerpt:
-      'The Japanese Pokémon TCG set Storm Emeralda (M6) released on July 31, 2026. This post covers the pack and box, the 113-card list, all four Mega Rayquaza ex cards and the other Special Art Rares.',
+      'Mega Rayquaza ex comes four ways in Storm Emeralda (M6), up to a Mega Ultra Rare, with Special Art Rares of Raikou ex, Mega Golisopod ex and Mega Golurk ex. Japan\'s set arrived on July 31, 2026.',
     seoTitle: 'Storm Emeralda (Japanese M6): Mega Rayquaza ex & Card List',
     seoDescription:
-      'Japanese Pokémon TCG Storm Emeralda (M6), released July 31, 2026: 5 cards a pack, 30 packs a box, 113 cards and four Mega Rayquaza ex versions.',
+      'Japanese Storm Emeralda (M6), out July 31, 2026: all four Mega Rayquaza ex cards, Raikou ex and Mega Golurk ex SARs, the 113-card rarity count and box.',
     tag: 'New release',
     date: '2026-07-31',
-    heroImage: `${SITE_URL}/assets/blog/storm-emeralda-release-hero.webp`,
-    heroAlt: 'The Mega Rayquaza ex card standing in front of a Japanese Storm Emeralda booster pack, which shows Mega Rayquaza on the front',
+    heroImage: `${SITE_URL}/assets/blog/storm-emeralda-release-hero-v2.webp`,
+    heroAlt: 'A Japanese Storm Emeralda booster pack with the Mega Rayquaza ex Special Art Rare 110/076 in front and the Mega Rayquaza ex Mega Ultra Rare behind',
     glow1: 'rgb(96 214 140 / .28)',
     glow2: 'rgb(236 72 60 / .20)',
   },
@@ -846,12 +1012,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'collect-151-journey-release-news',
     path: '/blog/collect-151-journey-release-news',
-    title: 'Collect 151: Journey Is Here: All 151 Kanto Pokémon and a Pikachu Art Rare',
+    title: 'Collect 151 Journey Is Here: Pikachu, Mew and All 151 Kanto Pokémon in Chinese',
     excerpt:
-      'Collect 151: Journey is the first of four Collect 151 releases. It brings the 151 original Kanto Pokémon to Simplified Chinese in Pokédex order, with Pikachu on the pack and its own Pikachu Art Rare.',
-    seoTitle: 'Pokémon Collect 151: Journey (151C): Release Info & Pikachu AR',
+      'Pikachu, Charizard, Mew and every original Kanto Pokémon in Simplified Chinese. Collect 151: Journey opened the set on January 17, 2025, with a Pikachu Art Rare that no other release has.',
+    seoTitle: 'Chinese Collect 151 Journey (151C): Pikachu AR & Release Info',
     seoDescription:
-      'Chinese Pokémon TCG Collect 151: Journey (151C), out January 17, 2025: all 151 Kanto Pokémon, Mew ex, Shiny cards and the Journey Pikachu Art Rare.',
+      'Chinese Pokémon TCG Collect 151 Journey (151C), out January 17, 2025: all 151 Kanto Pokémon, Charizard ex, the gold Mew ex and the Journey Pikachu AR.',
     tag: 'New release',
     date: '2025-01-17',
     heroImage: `${SITE_URL}/assets/blog/collect-151-journey-release-hero-v1.webp`,
@@ -862,12 +1028,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'collect-151-hope-release-news',
     path: '/blog/collect-151-hope-release-news',
-    title: 'Collect 151: Hope Is Here: A Second Pikachu Art Rare and More Water, Dragon and Colorless Holos',
+    title: 'Collect 151 Hope Is Here: A New Pikachu Art Rare and More Water, Dragon and Colorless Holos',
     excerpt:
-      'Collect 151: Hope is the second Collect 151 release, with Psyduck and Pikachu on the pack. It has the same card list as Journey, a new Pikachu Art Rare, and more Water, Dragon and Colorless pattern holos.',
-    seoTitle: 'Pokémon Collect 151: Hope (151C): Release Info & Pikachu AR',
+      'Pikachu, Charizard ex and the gold Mew ex are all back in Collect 151: Hope. Same 192-card list as Journey, a Pikachu Art Rare of its own, and more Water, Dragon and Colorless pattern holos.',
+    seoTitle: 'Chinese Collect 151 Hope (151C): Pikachu AR & Release Info',
     seoDescription:
-      'Chinese Pokémon TCG Collect 151: Hope (151C), out April 18, 2025: the Hope Pikachu Art Rare, boosted pattern holo types, coin sets and pack sizes.',
+      'Chinese Pokémon TCG Collect 151 Hope (151C), out April 18, 2025: the Hope Pikachu Art Rare, boosted Water, Dragon and Colorless holos and coin sets.',
     tag: 'New release',
     date: '2025-04-18',
     heroImage: `${SITE_URL}/assets/blog/collect-151-hope-release-hero-v1.webp`,
@@ -878,12 +1044,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'collect-151-surprise-release-news',
     path: '/blog/collect-151-surprise-release-news',
-    title: 'Collect 151: Surprise Is Here: Mew ex and Alakazam ex Special Art Rares and a Gengar Pikachu',
+    title: 'Collect 151 Surprise Is Here: The Bubble Mew ex, Alakazam ex and a Gengar Pikachu',
     excerpt:
-      'Collect 151: Surprise is the third Collect 151 release, with Gengar and Pikachu on the pack. It has three cards of its own: a Pikachu Art Rare and the Mew ex and Alakazam ex Special Art Rares.',
-    seoTitle: 'Pokémon Collect 151: Surprise (151C): Mew ex SAR & Release Info',
+      'Mew ex, Alakazam ex and a Pikachu hiding from Gengar. Collect 151: Surprise holds three cards no other release has, including the Bubble Mew ex Special Art Rare, plus more Grass, Psychic and Darkness pattern holos.',
+    seoTitle: 'Chinese Collect 151 Surprise (151C): Bubble Mew ex SAR & Info',
     seoDescription:
-      'Chinese Pokémon TCG Collect 151: Surprise (151C), out July 18, 2025: the Mew ex and Alakazam ex Special Art Rares, a Pikachu Art Rare and pack sizes.',
+      'Chinese Pokémon TCG Collect 151 Surprise (151C), out July 18, 2025: the Bubble Mew ex and Alakazam ex Special Art Rares and the Gengar Pikachu Art Rare.',
     tag: 'New release',
     date: '2025-07-18',
     heroImage: `${SITE_URL}/assets/blog/collect-151-surprise-release-hero-v1.webp`,
@@ -894,12 +1060,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'collect-151-gathering-release-news',
     path: '/blog/collect-151-gathering-release-news',
-    title: 'Collect 151: Gathering Is Here: A Zapdos ex Special Art Rare and the Last Pikachu Art Rare',
+    title: 'Collect 151 Gathering Is Here: A Zapdos ex Special Art Rare and the Last Pikachu Art Rare',
     excerpt:
-      'Collect 151: Gathering is the fourth and last Collect 151 release, with Pikachu, Vulpix and Cubone on the pack. Its own cards are a Pikachu Art Rare and the Zapdos ex Special Art Rare.',
-    seoTitle: 'Pokémon Collect 151: Gathering (151C): Zapdos ex SAR & Release Info',
+      'Zapdos ex and a crowd of Pikachu close out Collect 151. Gathering has the Zapdos ex Special Art Rare and the last Pikachu Art Rare, with Vulpix and Cubone on the pack and more Fire, Lightning and Fighting pattern holos.',
+    seoTitle: 'Chinese Collect 151 Gathering (151C): Zapdos ex SAR & Info',
     seoDescription:
-      'Chinese Pokémon TCG Collect 151: Gathering (151C), out October 17, 2025: the Zapdos ex Special Art Rare, the last Pikachu Art Rare and boosted holo types.',
+      'Chinese Pokémon TCG Collect 151 Gathering (151C), out October 17, 2025: the Zapdos ex Special Art Rare, the last Pikachu Art Rare and boosted holo types.',
     tag: 'New release',
     date: '2025-10-17',
     heroImage: `${SITE_URL}/assets/blog/collect-151-gathering-release-hero-v1.webp`,
@@ -910,12 +1076,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'collect-151-set-guide',
     path: '/blog/collect-151-set-guide',
-    title: 'Collect 151 Set Guide: Journey, Hope, Surprise, Gathering and Which Has Which Chase Card',
+    title: 'Collect 151 Set Guide: Mew ex, Pikachu and Which Release Has Which Chase Card',
     excerpt:
-      'Collect 151 is one 192-card set sold in four releases: Journey, Hope, Surprise and Gathering. This guide explains how they differ, shows which release has which chase card, and covers what a master set takes.',
-    seoTitle: 'Pokémon Collect 151 (151C) Set Guide: Chase Cards by Release',
+      'Mew ex, Alakazam ex, Zapdos ex and four different Pikachu Art Rares, spread over four releases of one 192-card set. Which of Journey, Hope, Surprise and Gathering has which chase card, every secret rare, and what a 470-card master set takes.',
+    seoTitle: 'Chinese Collect 151 (151C) Set Guide: Chase Cards by Release',
     seoDescription:
-      'Chinese Pokémon TCG Collect 151 (151C) set guide: how Journey, Hope, Surprise and Gathering differ, every Special Art Rare and Pikachu Art Rare, and the master set.',
+      'Chinese Pokémon TCG Collect 151 (151C) set guide: which release has the Bubble Mew ex, Alakazam ex, Zapdos ex and each Pikachu Art Rare, and the master set.',
     tag: 'Set guide',
     date: '2025-10-17',
     heroImage: `${SITE_URL}/assets/blog/collect-151-guide-hero-v1.webp`,
@@ -928,10 +1094,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/collect-151-card-origins',
     title: 'Where Every Collect 151 Card Comes From',
     excerpt:
-      'All 192 Collect 151 cards matched to Japanese and English: 166 from Pokémon Card 151 (English 151), 22 from Shiny Treasure ex (English Paldean Fates), and 4 new Pikachu Art Rares.',
-    seoTitle: 'Pokémon Collect 151 (151C) Card Origins: Japanese & English Matches',
+      'Charizard ex, the gold Mew ex and the Bubble Mew, matched to Japanese and English: 166 Collect 151 cards come from Pokémon Card 151 (English 151), 22 from Shiny Treasure ex (English Paldean Fates), and 4 Pikachu Art Rares are new.',
+    seoTitle: 'Chinese Collect 151 (151C) Card Origins: Japanese & English',
     seoDescription:
-      'All 192 Pokémon TCG Collect 151 (151C) cards matched to Japanese SV2a and Shiny Treasure ex, and to English 151 and Paldean Fates, plus 4 new Pikachu ARs.',
+      'All 192 Chinese Collect 151 (151C) cards matched to Japanese SV2a and Shiny Treasure ex and English 151 and Paldean Fates, including the Bubble Mew ex.',
     tag: 'Collecting guide',
     date: '2025-10-17',
     heroImage: `${SITE_URL}/assets/blog/collect-151-origins-hero-v1.webp`,
@@ -1010,10 +1176,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/are-chinese-pokemon-cards-real',
     title: 'Are Chinese Pokémon Cards Real? What Official Simplified Chinese Cards Are',
     excerpt:
-      'Simplified Chinese Pokémon cards are official, made for mainland China and on sale there since October 28, 2022. What they are, who makes them, and five checks from Pokémon China’s own pages.',
-    seoTitle: 'Are Chinese Pokémon Cards Real? Official Simplified Chinese TCG',
+      'From the Black Crystal Blaze Charizard ex to the Misty’s Psyduck Gem Pack full art, Simplified Chinese Pokémon cards are official, on sale in mainland China since October 28, 2022. Who makes them, and seven checks to spot a fake.',
+    seoTitle: 'Are Chinese Pokémon Cards Real? How to Spot a Fake',
     seoDescription:
-      'Yes: Simplified Chinese Pokémon cards are official, sold in mainland China since October 2022. Who makes them and how to check a card, from official sources.',
+      'Yes: Simplified Chinese Pokémon cards are official, sold in mainland China since October 2022. Who makes them and seven checks to spot a fake.',
     tag: 'Collecting guide',
     date: '2026-11-24',
     heroImage: `${SITE_URL}/assets/blog/are-chinese-pokemon-cards-real-hero.webp`,
@@ -1042,14 +1208,14 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-vs-english-pokemon-cards',
     title: 'Chinese vs English Pokémon Cards: What Is Actually Different',
     excerpt:
-      'Simplified Chinese Pokémon cards come in their own sets, in slim, jumbo and Gem Packs, with different rarity names and Chinese Exclusive cards. What changes from English, set by set.',
-    seoTitle: 'Chinese vs English Pokémon Cards: Sets, Packs & Rarities Compared',
+      'The Arcanine ex Special Art Rare in Fearless Terastal and the Misty’s Psyduck Gem Pack full art were never printed in English. How Simplified Chinese cards differ: their own sets, slim, jumbo and Gem Packs, rarity names, and which to collect.',
+    seoTitle: 'Chinese vs English Pokémon Cards: Sets, Packs and Rarities',
     seoDescription:
       'How Simplified Chinese Pokémon cards differ from English: their own sets, slim, jumbo and Gem Packs, rarity names and Chinese Exclusive cards.',
     tag: 'Collecting guide',
     date: '2026-11-24',
     heroImage: `${SITE_URL}/assets/blog/chinese-vs-english-pokemon-cards-hero.webp`,
-    heroAlt: 'Chinese vs English Pokémon Cards banner: the Simplified Chinese 30th Celebration pack in front of a Gem Pack Vol. 7 pack and a Chasing Glory pack',
+    heroAlt: 'Chinese vs English Pokémon Cards banner: the Simplified Chinese 30th Celebration pack in front of a Gem Vol 7 pack and a Chasing Glory pack',
     glow1: 'rgb(240 120 160 / .24)',
     glow2: 'rgb(222 185 97 / .26)',
   },
@@ -1058,10 +1224,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/are-chinese-pokemon-cards-tournament-legal',
     title: 'Can You Play Chinese Pokémon Cards in Tournaments?',
     excerpt:
-      'What the Play! Pokémon TCG Tournament Handbook, Pokémon China and Pokémon’s Hong Kong site say about card languages, quoted word for word: where Chinese cards are legal and where they are not.',
-    seoTitle: 'Are Chinese Pokémon Cards Tournament Legal? The Official Rules',
+      'Can your Chinese Charizard ex or Team Rocket’s Mewtwo ex go in a tournament deck? What the Play! Pokémon handbook, Pokémon China and Pokémon’s Hong Kong site say about card languages, quoted word for word.',
+    seoTitle: 'Are Chinese Pokémon Cards Tournament Legal? The Rules',
     seoDescription:
-      'Are Chinese Pokémon cards tournament legal? The Play! Pokémon handbook’s language rules, the exceptions, and the rules in mainland China, Hong Kong and Macau.',
+      'Are Chinese Pokémon cards tournament legal? The Play! Pokémon handbook’s language rules, the exceptions, and mainland China, Hong Kong and Macau.',
     tag: 'Collecting guide',
     date: '2026-11-24',
     heroImage: `${SITE_URL}/assets/blog/chinese-pokemon-cards-tournament-legal-hero.webp`,
@@ -1074,7 +1240,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-booster-box-guaranteed-hits',
     title: 'Do Chinese Pokémon Booster Boxes Have Guaranteed Hits? Slim and Jumbo Odds',
     excerpt:
-      'No Chinese Pokémon booster box has a guaranteed hit. Every pack has a guaranteed holo, and a jumbo box averages about one top card. The official odds for every Scarlet & Violet set, with the maths and the odds of one chase card.',
+      'Hoping for Charizard ex, Team Rocket’s Mewtwo ex or the Zekrom ex Black White Rare? No Chinese Pokémon booster box has a guaranteed hit. Every pack has a holo, and a jumbo box averages about one top card, with about 3 boxes in 10 holding none. Official odds for every Scarlet & Violet set.',
     seoTitle: 'Do Chinese Pokémon Booster Boxes Have Guaranteed Hits?',
     seoDescription:
       'No box has a guaranteed hit. Every pack has a holo, and a jumbo box averages about 1.2 top cards. Official slim and jumbo odds for every Chinese set.',
@@ -1109,7 +1275,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
       'A labelled walkthrough of a real Simplified Chinese card, Kirlia 054/128 from Miracle Journey: the name, HP, type, attacks, regulation mark, set code, collector number, rarity mark and illustrator, with the Chinese words you will see.',
     seoTitle: 'How to Read Chinese Pokémon Cards: Set Codes, Numbers & Rarity',
     seoDescription:
-      'How to read a Simplified Chinese Pokémon card: name, HP, attacks, set code such as CSV2C, collector number, rarity mark, regulation mark and illustrator, labelled.',
+      'How to read a Chinese Pokémon card, labelled: name, HP, attacks, set code such as CSV2C, card number, rarity mark, regulation mark and illustrator.',
     tag: 'Collecting guide',
     date: '2026-11-24',
     heroImage: `${SITE_URL}/assets/blog/how-to-read-chinese-pokemon-cards-hero.webp`,
@@ -1122,7 +1288,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-pokemon-card-rarities',
     title: 'Chinese Pokémon Card Rarities Explained: C, U, R, RR, AR, SR, SAR, UR and More',
     excerpt:
-      'Every rarity in the Simplified Chinese Pokémon TCG sets, from Common to Ultra Rare, plus ACE SPEC, Black White Rare, Shiny, Pikachu Rare, Futuristic Rare and the Gem Pack star marks, with example cards and counts for every set.',
+      'Every rarity on Simplified Chinese Pokémon cards, from a Common Kirlia to the Zekrom ex Black White Rare: C to UR, ACE SPEC, Shiny, Pikachu Rare, Futuristic Rare, the Gem Pack stars and the new Mega Ultra Rare, with example cards and counts for every set.',
     seoTitle: 'Chinese Pokémon Card Rarities: SR, SAR, UR, RR Chart and Odds',
     seoDescription:
       'Every rarity code on Simplified Chinese Pokémon cards, C to SAR and UR, with English names, official odds, Gem Pack stars and example cards.',
@@ -1138,7 +1304,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/chinese-pokemon-slim-vs-jumbo',
     title: 'Slim vs Jumbo: The Two Pack Sizes in Chinese Pokémon Sets',
     excerpt:
-      'Simplified Chinese Pokémon expansions come in a 5-card slim pack with 1 holo and a 20-card jumbo pack with 6 or 7 holos. What each pack and box holds, which sets have both, and how the official odds differ.',
+      'Zekrom ex, Reshiram ex and every other chase card can come from either size: a 5-card slim pack with 1 holo or a 20-card jumbo pack with 6 or 7. What each pack and box holds, the official odds side by side, and which to open.',
     seoTitle: 'Chinese Pokémon Slim vs Jumbo Packs: Cards, Holos and Odds',
     seoDescription:
       'Chinese Pokémon slim vs jumbo: a 5-card slim pack has 1 holo, a 20-card jumbo pack has 6 or 7. Box contents, which sets have both, and the official odds.',
@@ -1228,6 +1394,278 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     heroAlt: 'Funism Happy Ditto display case of four plastic Dittos with the Ditto as Gengar, Pikachu and Jigglypuff figures in front',
     glow1: 'rgb(196 160 230 / .30)',
     glow2: 'rgb(246 206 60 / .22)',
+  },
+  {
+    slug: 'ditto-squishy-blind-box-release-news',
+    path: '/blog/ditto-squishy-blind-box-release-news',
+    title: 'Ditto Squishy Blind Box: All 5 Plush Ditto Faces From HOLLY BOX',
+    excerpt:
+      'Five squishy plush Ditto, from Angry to Boo-Hoo, in a Pokémon 30th anniversary blind box from HOLLY BOX. Every box hides one of the five at random.',
+    seoTitle: 'Ditto Squishy Plush Blind Box: All 5 Styles (HOLLY BOX)',
+    seoDescription:
+      'The HOLLY BOX Pokémon Ditto squishy blind box: all 5 plush Ditto faces, one at random in each box, the display box of five, and whether there is a secret.',
+    tag: 'News',
+    date: '2026-12-09',
+    heroImage: `${SITE_URL}/assets/blog/ditto-squishy-blind-box-release-hero-v5.webp`,
+    heroAlt: 'Ditto Squishy Blind Box banner with HOLLY BOX’s official photo of all five plush Ditto',
+    glow1: 'rgb(192 160 240 / .30)',
+    glow2: 'rgb(120 160 230 / .20)',
+  },
+  {
+    slug: 'pokemon-30th-anniversary-fridge-magnets-china',
+    path: '/blog/pokemon-30th-anniversary-fridge-magnets-china',
+    title: 'Pokémon 30th Anniversary Fridge Magnets: Every Type Batch From Pokémon Center China, Now With Pikachu',
+    excerpt:
+      'Pokémon Center China has been releasing its 30th anniversary fridge magnets one Pokémon type at a time, and on December 11 Pikachu got a batch of its own. Here is every batch so far, why the Ghost types went online only, and the matching sticker series.',
+    seoTitle: 'Pokémon 30th Anniversary Fridge Magnets (China): Every Batch',
+    seoDescription:
+      'Pokémon Center China’s 30th anniversary fridge magnets: every type batch, the Dec 11, 2026 Pikachu Collection, the Ghost pre-order and the stickers.',
+    tag: 'New release',
+    date: '2026-12-13',
+    heroImage: `${SITE_URL}/assets/blog/pokemon-30th-anniversary-fridge-magnets-china-hero-v1.webp`,
+    heroAlt: 'Pokémon 30th anniversary fridge magnets banner with Pikachu magnets from Pokémon Center China',
+    glow1: 'rgb(246 200 72 / .26)',
+    glow2: 'rgb(220 70 80 / .18)',
+  },
+  {
+    slug: 'pokemon-china-card-gym-promos-guide',
+    path: '/blog/pokemon-china-card-gym-promos-guide',
+    title: 'Pokémon China Card Gym Promos: Onix, Articuno, Togekiss and Every Gym’s Own Card',
+    excerpt:
+      'Onix in Beijing, Articuno in Harbin, Togekiss in Nanjing, Volcarona in Chongqing: every official Pokémon card gym in China, its mascot Pokémon, its opening date and the promo card it gave out, with a map of them all.',
+    seoTitle: 'Pokémon China Gym Promo Cards: Every Gym and SV-P Promo',
+    seoDescription:
+      'Every official Pokémon card gym in China and its gym promo card, from Onix 086/SV-P in Beijing to Articuno 433/SV-P in Harbin, with a map of all the gyms.',
+    tag: 'Collecting guide',
+    date: '2026-12-30',
+    heroImage: `${SITE_URL}/assets/blog/pokemon-china-card-gym-promos-guide-hero-v1.webp`,
+    heroAlt: 'Pokémon China card gym promos banner with a map of mainland China marking every official card gym',
+    glow1: 'rgb(58 110 165 / .26)',
+    glow2: 'rgb(244 180 66 / .16)',
+  },
+  {
+    slug: 'pokemon-china-card-dojo-openings-2026',
+    path: '/blog/pokemon-china-card-dojo-openings-2026',
+    title: 'Pokémon China’s 2026 Card Dojo Openings: Every Promo Card, From Articuno to Palafin',
+    excerpt:
+      'Articuno, Togekiss, Volcarona, Spinda, Uxie and 21 more: every Pokémon China official card dojo that opened in 2026, its opening promo card and number, how the cards were handed out, and the dojos opening next.',
+    seoTitle: 'Pokémon China Card Dojo (Gym) Promos 2026: Every Opening',
+    seoDescription:
+      'Every Pokémon China official card dojo (gym) of 2026 and its promo card, from Articuno 433/SV-P to Palafin 491/SV-P, and how the cards are handed out.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/pokemon-china-card-dojo-openings-2026-hero-v1.webp`,
+    heroAlt: 'Pokémon China card dojo promos of 2026 banner with the Articuno, Togekiss, Volcarona, Spinda and Uxie promo cards',
+    glow1: 'rgb(110 170 230 / .24)',
+    glow2: 'rgb(244 180 66 / .16)',
+  },
+  {
+    slug: 'zhuhai-card-dojo-palafin-promo-release-news',
+    path: '/blog/zhuhai-card-dojo-palafin-promo-release-news',
+    title: 'Palafin 491/SV-P: The Promo Card of Pokémon China’s New Zhuhai Card Dojo',
+    excerpt:
+      'Palafin is the opening promo card of Pokémon China’s official card dojo in Zhuhai, handed out from December 5, 2026 to February 4, 2027. The card, how to get one, and the other dojo promos running in Guangdong.',
+    seoTitle: 'Palafin 491/SV-P Promo: Pokémon China Zhuhai Card Dojo',
+    seoDescription:
+      'Palafin 491/SV-P is the opening promo card of Pokémon China’s Zhuhai card dojo, Dec 5, 2026 to Feb 4, 2027: the card, how to get it and where.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/zhuhai-card-dojo-palafin-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Zhuhai card dojo banner with Pokémon China’s Palafin 491/SV-P promo card',
+    glow1: 'rgb(96 176 236 / .26)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'nanchang-card-dojo-magmar-promo-release-news',
+    path: '/blog/nanchang-card-dojo-magmar-promo-release-news',
+    title: 'Magmar 492/SV-P: The Promo Card of Pokémon China’s New Nanchang Card Dojo',
+    excerpt:
+      'Magmar is the opening promo card of Pokémon China’s official card dojo in Nanchang, handed out from December 5, 2026 to February 4, 2027. The card, how to get one, and where the dojo is.',
+    seoTitle: 'Magmar 492/SV-P Promo: Pokémon China Nanchang Card Dojo',
+    seoDescription:
+      'Magmar 492/SV-P is the opening promo card of Pokémon China’s Nanchang card dojo, Dec 5, 2026 to Feb 4, 2027: the card, how to get it and where.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/nanchang-card-dojo-magmar-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Nanchang card dojo banner with Pokémon China’s Magmar 492/SV-P promo card',
+    glow1: 'rgb(240 124 62 / .26)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'shenzhen-futian-card-dojo-blitzle-promo-release-news',
+    path: '/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news',
+    title: 'Blitzle 436/SV-P: The Promo Card of Pokémon China’s Shenzhen Futian Card Dojo',
+    excerpt:
+      'Blitzle is the opening promo card of Pokémon China’s Shenzhen Futian card dojo, the dojo named after it, handed out until January 7, 2027. The card, how to get one, and the other Guangdong dojo promos running now.',
+    seoTitle: 'Blitzle 436/SV-P Promo: Shenzhen Futian Card Dojo',
+    seoDescription:
+      'Blitzle 436/SV-P is the opening promo card of Pokémon China’s Shenzhen Futian (Blitzle) card dojo, Nov 8, 2026 to Jan 7, 2027: the card and how to get it.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/shenzhen-futian-card-dojo-blitzle-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Shenzhen Futian card dojo banner with Pokémon China’s Blitzle 436/SV-P promo card',
+    glow1: 'rgb(244 204 64 / .24)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'foshan-card-dojo-mienfoo-promo-release-news',
+    path: '/blog/foshan-card-dojo-mienfoo-promo-release-news',
+    title: 'Mienfoo 368/SV-P: The Promo Card of Pokémon China’s Foshan Card Dojo',
+    excerpt:
+      'Mienfoo is the opening promo card of Pokémon China’s official card dojo in Foshan, handed out until January 13, 2027. The card, how to get one, and the other Guangdong dojo promos running now.',
+    seoTitle: 'Mienfoo 368/SV-P Promo: Pokémon China Foshan Card Dojo',
+    seoDescription:
+      'Mienfoo 368/SV-P is the opening promo card of Pokémon China’s Foshan card dojo, Nov 14, 2026 to Jan 13, 2027: the card, how to get it and where.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/foshan-card-dojo-mienfoo-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Foshan card dojo banner with Pokémon China’s Mienfoo 368/SV-P promo card',
+    glow1: 'rgb(232 162 64 / .24)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'nantong-card-dojo-cottonee-promo-release-news',
+    path: '/blog/nantong-card-dojo-cottonee-promo-release-news',
+    title: 'Cottonee 497/SV-P: The Promo Card of Pokémon China’s New Nantong Card Dojo',
+    excerpt:
+      'Cottonee is the opening promo card of Pokémon China’s official card dojo in Nantong, opening December 18, 2026 with the card handed out until February 17, 2027. The card, how to get one, and where the dojo is.',
+    seoTitle: 'Cottonee 497/SV-P Promo: Pokémon China Nantong Card Dojo',
+    seoDescription:
+      'Cottonee 497/SV-P is the opening promo card of Pokémon China’s Nantong card dojo, Dec 18, 2026 to Feb 17, 2027: the card, how to get it and where.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/nantong-card-dojo-cottonee-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Nantong card dojo banner with Pokémon China’s Cottonee 497/SV-P promo card',
+    glow1: 'rgb(150 206 120 / .24)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'guangzhou-liwan-card-dojo-steenee-promo-release-news',
+    path: '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news',
+    title: 'Steenee 435/SV-P: The Promo Card of Pokémon China’s New Guangzhou Liwan Card Dojo',
+    excerpt:
+      'Steenee is the opening promo card of Pokémon China’s Guangzhou Liwan card dojo, the dojo named after it, opening December 19, 2026 with the card handed out until February 18, 2027. The card, how to get one, and the other Guangdong promos.',
+    seoTitle: 'Steenee 435/SV-P Promo: Guangzhou Liwan Card Dojo',
+    seoDescription:
+      'Steenee 435/SV-P is the opening promo card of Pokémon China’s Guangzhou Liwan card dojo, Dec 19, 2026 to Feb 18, 2027: the card and how to get it.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news-hero-v1.webp`,
+    heroAlt: 'Guangzhou Liwan card dojo banner with Pokémon China’s Steenee 435/SV-P promo card',
+    glow1: 'rgb(176 212 70 / .24)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'beijing-dongzhimen-card-dojo-bastiodon-phone-grip-release-news',
+    path: '/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-grip-release-news',
+    title: 'Beijing Dongzhimen Card Dojo Opens December 31 With a Bastiodon Phone Grip',
+    excerpt:
+      'Pokémon China’s new card dojo in Beijing’s Dongzhimen opens on December 31, 2026, and its opening gift is a Bastiodon phone grip instead of a promo card: 15,000 of them, until February 28, 2027. How to get one and where the dojo is.',
+    seoTitle: 'Beijing Dongzhimen Pokémon Card Dojo: Bastiodon Phone Grip Gift',
+    seoDescription:
+      'Pokémon China’s Beijing Dongzhimen card dojo opens Dec 31, 2026 with a Bastiodon phone grip as its opening gift, 15,000 made: how to get one and where it is.',
+    tag: 'PokéNews',
+    date: '2026-12-30',
+    heroImage: `${SITE_URL}/assets/blog/beijing-dongzhimen-card-dojo-bastiodon-phone-grip-release-news-hero-v2.webp`,
+    heroAlt: 'PokéNews banner: new Beijing dojo opens with a Bastiodon phone grip, beside Pokémon China’s image of the phone grip',
+    glow1: 'rgb(242 196 72 / .22)',
+    glow2: 'rgb(90 100 130 / .16)',
+  },
+  {
+    slug: 'xiamen-card-dojo-brionne-keyring-release-news',
+    path: '/blog/xiamen-card-dojo-brionne-keyring-release-news',
+    title: 'Xiamen Card Dojo Opens December 19 With a Brionne Keyring',
+    excerpt:
+      'Pokémon China’s official card dojo in Xiamen opens on December 19, 2026, and its opening gift is a Brionne acrylic keyring instead of a promo card: 12,000 of them, until February 18, 2027. How to get one and where the dojo is.',
+    seoTitle: 'Xiamen Pokémon Card Dojo Opening: Brionne Keyring Gift',
+    seoDescription:
+      'Pokémon China’s Xiamen card dojo opens Dec 19, 2026 with a Brionne acrylic keyring as its opening gift, 12,000 made: how to get one and where the dojo is.',
+    tag: 'News',
+    date: '2026-12-17',
+    heroImage: `${SITE_URL}/assets/blog/xiamen-card-dojo-brionne-keyring-release-news-hero-v1.webp`,
+    heroAlt: 'Xiamen card dojo banner with Pokémon China’s Brionne acrylic keyring opening gift',
+    glow1: 'rgb(120 192 240 / .24)',
+    glow2: 'rgb(60 70 110 / .16)',
+  },
+  {
+    slug: 'spinda-mass-outbreak-release-news',
+    path: '/blog/spinda-mass-outbreak-release-news',
+    title: 'Spinda Mass Outbreak: Pokémon Center China’s Spinda Plush Series, and the Green Spinda',
+    excerpt:
+      'Every Spinda has its own spot pattern, so Pokémon Center China made a whole crowd of them. Here is what the official photos show, plus the green-spotted Spinda hiding among them.',
+    seoTitle: 'Spinda Mass Outbreak Plush: Official Photos & the Green Spinda',
+    seoDescription:
+      'Pokémon Center China’s Spinda Mass Outbreak plush (Dec 11, 2026): the official photos, the fridge magnet blind box, the green Spinda and how to get one.',
+    tag: 'New release',
+    date: '2026-12-13',
+    heroImage: `${SITE_URL}/assets/blog/spinda-mass-outbreak-release-hero-v5.webp`,
+    heroAlt: 'Spinda Mass Outbreak banner with Pokémon Center China’s crowd of Spinda plush, the green Spinda among them',
+    glow1: 'rgb(236 96 104 / .28)',
+    glow2: 'rgb(150 200 110 / .16)',
+  },
+  {
+    slug: 'pokemon-china-new-merch-december-11-2026',
+    path: '/blog/pokemon-china-new-merch-december-11-2026',
+    title: 'Pokémon China’s December 11 Merch: Pikachu 30th Magnets, Christmas Pikachu, a Starter Diorama Blind Box and Spinda',
+    excerpt:
+      'Pikachu 30th anniversary fridge magnets, Pikachu riding a sleigh pulled by Clodsire, Christmas Pikachu dolls and starter dioramas with Piplup, Snivy and Fennekin: the new Pokémon China merch of December 11, 2026.',
+    seoTitle: 'Pokémon China Dec 11 Merch: Pikachu 30th Magnets & Christmas',
+    seoDescription:
+      'Pokémon China’s Dec 11, 2026 merch: Pikachu 30th magnets, the Pikachu and Clodsire sleigh plush, Christmas Pikachu, starter dioramas and Spinda.',
+    tag: 'News',
+    date: '2026-12-13',
+    heroImage: `${SITE_URL}/assets/blog/pokemon-china-new-merch-december-11-2026-hero-v1.webp`,
+    heroAlt: 'Pokémon China December 11 merch: Pikachu in a sleigh pulled by Clodsire, the Sinnoh starter diorama with Piplup, Turtwig and Chimchar, a Christmas Pikachu figure and a Pikachu 30th fridge magnet',
+    glow1: 'rgb(246 200 72 / .26)',
+    glow2: 'rgb(220 70 80 / .18)',
+  },
+  {
+    slug: 'takara-tomy-mega-evolution-moncolle-figures-release-news',
+    path: '/blog/takara-tomy-mega-evolution-moncolle-figures-release-news',
+    title: 'Mega Evolution Moncolle: All 17 Takara Tomy Mega Figures in China, From Mega Charizard X to Mega Rayquaza',
+    excerpt:
+      'Mega Charizard X and Y, Mega Mewtwo X and Y, Mega Rayquaza, Mega Gengar, Mega Lucario and Mega Garchomp: every Mega Evolution Moncolle figure Takara Tomy China sells, with Chinese names, item numbers, heights and the Megas only Japan lists.',
+    seoTitle: 'Mega Moncolle Figures: Full Checklist, Sizes and Item Numbers',
+    seoDescription:
+      'Every Mega Evolution Moncolle figure Takara Tomy sells in China: Mega Charizard X and Y, Mewtwo X and Y, Rayquaza, Gengar. Item numbers, sizes, Japan dates.',
+    tag: 'New release',
+    date: '2026-12-10',
+    heroImage: `${SITE_URL}/assets/blog/mega-evolution-moncolle-release-hero-v1.webp`,
+    heroAlt: 'Takara Tomy Moncolle figures of Mega Rayquaza coiled behind Mega Charizard X and Mega Charizard Y',
+    glow1: 'rgb(120 190 255 / .28)',
+    glow2: 'rgb(240 140 70 / .20)',
+  },
+  {
+    slug: 'welcome-back-pikachu-plush-release-news',
+    path: '/blog/welcome-back-pikachu-plush-release-news',
+    title: 'Welcome Back! Pikachu 1/1: Japan’s Round 1997 Pikachu Plush Returns for Pokémon’s 30th',
+    excerpt:
+      'Fat Pikachu is back in Japan. Japanese toy maker Takara Tomy has remade its life-size 1997 Pikachu plush for Pokémon’s 30th anniversary: about 40 cm tall, with the Japanese tag remade close to the original. Out in Japan February 28, 2026, and sold in mainland China by Takara Tomy China.',
+    seoTitle: 'Fat Pikachu Plush Is Back: Japan’s Welcome Back! Pikachu 1/1',
+    seoDescription:
+      'Takara Tomy’s Japanese remake of the 1997 life-size Pikachu plush (Chonkachu): about 40 cm, out in Japan Feb 28, 2026, also sold in China.',
+    tag: 'New release',
+    date: '2026-12-10',
+    heroImage: `${SITE_URL}/assets/blog/welcome-back-pikachu-plush-release-hero-v1.webp`,
+    heroAlt: 'The Welcome Back! Pikachu 1/1 plush from Takara Tomy, with its remade Pikachu 1/1 tag',
+    glow1: 'rgb(246 206 60 / .30)',
+    glow2: 'rgb(200 150 70 / .22)',
+  },
+  {
+    slug: 'takara-tomy-china-pokemon-30th-anniversary-toys',
+    path: '/blog/takara-tomy-china-pokemon-30th-anniversary-toys',
+    title: 'Takara Tomy China’s Pokémon 30th Lineup: Singing Pikachu, Pikachu 1/1 and Bulbasaur, Charmander, Squirtle',
+    excerpt:
+      'Singing Pikachu, the life-size Pikachu 1/1, Poké-fuwa and a Moncolle box of Bulbasaur, Charmander and Squirtle: every Pokémon 30th anniversary toy from Takara Tomy China, with Chinese names, item numbers and the Japanese original of each.',
+    seoTitle: 'Takara Tomy Pokémon 30th Toys: Singing Pikachu & Moncolle',
+    seoDescription:
+      'Takara Tomy China’s Pokémon 30th toys: Singing Pikachu, Pikachu 1/1, Poké-fuwa and the Bulbasaur, Charmander, Squirtle Moncolle set, with item numbers.',
+    tag: 'New release',
+    date: '2026-12-10',
+    heroImage: `${SITE_URL}/assets/blog/takara-tomy-china-pokemon-30th-hero-v1.webp`,
+    heroAlt: 'Singing Pikachu Moncolle figure in front of Bulbasaur, Charmander and Squirtle from Takara Tomy’s Pokémon 30th anniversary Kanto set',
+    glow1: 'rgb(246 206 60 / .30)',
+    glow2: 'rgb(120 170 120 / .20)',
   },
   {
     slug: 'black-bolt-white-flare-release-news',
@@ -1694,6 +2132,22 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     glow2: 'rgb(90 45 5 / .40)',
   },
   {
+    slug: 'gem-vol-8-release-news',
+    path: '/blog/gem-vol-8-release-news',
+    title: 'Gem Vol 8 Is Coming January 15: Flaaffy Gets a Chinese Exclusive Full Art',
+    excerpt:
+      'The eighth Simplified Chinese Gem Pack, out just before the Lunar New Year of the Goat: Flaaffy, a sheep Pokémon, on the pack and a brand-new Flaaffy full art, with Togekiss, Meowth, Budew and Dreepy among the full arts revealed so far. Every card is a holo.',
+    seoTitle: 'Pokémon Gem Pack Vol. 8 (Gem 8): Flaaffy & Release Date',
+    seoDescription:
+      'Pokémon TCG Gem Pack Vol. 8 (Gem 8, CBB8C), out Jan 15, 2027 for the Year of the Goat: all-holo packs and a Chinese Exclusive Flaaffy full art.',
+    tag: 'New release',
+    date: '2026-12-18',
+    heroImage: `${SITE_URL}/assets/blog/gem-vol-8-release-hero-v1.webp`,
+    heroAlt: 'The Gem Pack Vol. 8 booster pack with two Flaaffy cards, over a dark blurred wash of the pack art',
+    glow1: 'rgb(214 96 150 / .30)',
+    glow2: 'rgb(240 190 90 / .22)',
+  },
+  {
     slug: 'gem-vol-7-release-news',
     path: '/blog/gem-vol-7-release-news',
     title: "Gem Vol 7 Is Here: Misty's Psyduck Leads a Trainer-Paired Lineup",
@@ -2034,10 +2488,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-clash-thunder-release-news',
     title: 'Dynamax Clash: Thunder (CS1a) Set Overview: Pikachu VMAX, Packs and Every Rarity',
     excerpt:
-      'Dynamax Clash: Thunder (CS1aC) is the Water, Lightning, Psychic and Fighting half of Dynamax Clash, which started the Simplified Chinese Sword & Shield series on May 19, 2023. The headline card is Pikachu VMAX. How it was sold, its 217 cards and every rarity.',
-    seoTitle: 'Pokémon Dynamax Clash: Thunder (CS1aC) Set Overview',
+      "Pikachu VMAX, Marnie and 39 Shiny cards headline Dynamax Clash: Thunder (CS1aC), the Gigantamax Pikachu half of Dynamax Clash, released May 19, 2023. Packs, every rarity and Pokémon China's official odds chart, rarity by rarity.",
+    seoTitle: 'Chinese Dynamax Clash: Thunder (CS1a): Pikachu VMAX, Odds',
     seoDescription:
-      'Simplified Chinese Dynamax Clash: Thunder (CS1aC), May 19, 2023: 5-card and 25-card packs, 217 cards, every rarity and the English sets its cards come from.',
+      "Chinese Dynamax Clash: Thunder (CS1a), May 19, 2023: rainbow Pikachu VMAX, 39 Shiny cards, Pokémon China's odds chart, packs and all 217 cards.",
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/dynamax-clash-thunder-overview-hero-v2.webp`,
@@ -2050,10 +2504,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-clash-thunder-card-origins',
     title: 'Where Every Dynamax Clash: Thunder Card Comes From',
     excerpt:
-      'All 217 Dynamax Clash: Thunder (CS1aC) cards matched to their English versions: 69 from Rebel Clash, 68 from Sword & Shield, 45 from the Shining Fates Shiny Vault and 35 from seven other sources.',
-    seoTitle: 'Dynamax Clash: Thunder (CS1aC) Card Origins: English Matches',
+      'Dynamax Clash: Thunder carries 45 Shiny Vault cards, more than any other Chinese set. All 217 cards (CS1aC) matched to their English twins: 69 from Rebel Clash, 68 from Sword & Shield and 35 from seven other sources.',
+    seoTitle: 'Dynamax Clash: Thunder (CS1a) English Equivalents, Card by Card',
     seoDescription:
-      'All 217 Pokémon TCG Dynamax Clash: Thunder (CS1aC) cards matched to English: 69 Rebel Clash, 68 Sword & Shield, 45 Shining Fates Shiny Vault.',
+      'All 217 Dynamax Clash: Thunder (CS1a) cards matched to English: 69 Rebel Clash, 68 Sword & Shield and 45 Shining Fates Shiny Vault cards.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/dynamax-clash-thunder-origins-hero-v2.webp`,
@@ -2066,10 +2520,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-clash-thunder-set-guide',
     title: 'Dynamax Clash: Thunder Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Dynamax Clash: Thunder (CS1aC), including Pikachu VMAX, from the gold Ultra Rares and rainbow Hyper Rares to the Shiny cards, plus how the numbers work and the 329-card master set.',
-    seoTitle: 'Dynamax Clash: Thunder (CS1aC) Set Guide: Secret Cards',
+      "Every secret card in Dynamax Clash: Thunder (CS1aC), from the rainbow Pikachu VMAX and Marnie to the 39 Shiny cards, in the order Pokémon China's chart ranks them, plus the 329-card master set.",
+    seoTitle: 'Chinese Dynamax Clash: Thunder Set Guide: Pikachu VMAX, Shinies',
     seoDescription:
-      'Pokémon TCG Dynamax Clash: Thunder (CS1aC) set guide: every Ultra Rare, Hyper Rare, Super Rare and Shiny card, the numbering and the 329-card master set.',
+      'Dynamax Clash: Thunder (CS1a) set guide: the rainbow Pikachu VMAX, all 39 Shiny cards, every secret rarity in odds order and the 329-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/dynamax-clash-thunder-guide-hero.webp`,
@@ -2082,10 +2536,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-clash-flame-release-news',
     title: 'Dynamax Clash: Flame (CS1b) Set Overview: Cinderace VMAX, Packs and Every Rarity',
     excerpt:
-      'Dynamax Clash: Flame (CS1bC) is the Grass, Fire, Darkness and Metal half of Dynamax Clash, released in mainland China on May 19, 2023. Headline cards include Cinderace VMAX, Zacian V and Zamazenta V. How it was sold, its 199 cards and every rarity.',
-    seoTitle: 'Pokémon Dynamax Clash: Flame (CS1bC) Set Overview',
+      "Cinderace VMAX, Zacian V and Zamazenta V headline Dynamax Clash: Flame (CS1bC), released May 19, 2023 with 10 gold Ultra Rares and 25 Shiny cards. Packs, every rarity and Pokémon China's official odds chart.",
+    seoTitle: 'Chinese Dynamax Clash: Flame (CS1b): Cinderace, Zacian, Odds',
     seoDescription:
-      'Simplified Chinese Dynamax Clash: Flame (CS1bC), May 19, 2023: 5-card and 25-card packs, 199 cards, every rarity and the English sets its cards come from.',
+      "Chinese Dynamax Clash: Flame (CS1b), May 19, 2023: Cinderace VMAX, gold Zacian V and Zamazenta V, Pokémon China's odds chart and all 199 cards.",
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/dynamax-clash-flame-overview-hero-v2.webp`,
@@ -2098,10 +2552,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-clash-flame-card-origins',
     title: 'Where Every Dynamax Clash: Flame Card Comes From',
     excerpt:
-      'All 199 Dynamax Clash: Flame (CS1bC) cards matched to their English versions: 73 from Rebel Clash, 52 from Sword & Shield, 33 from Darkness Ablaze, 32 from the Shining Fates Shiny Vault and 9 from five other sources.',
-    seoTitle: 'Dynamax Clash: Flame (CS1bC) Card Origins: English Matches',
+      'All 199 Dynamax Clash: Flame (CS1bC) cards matched to their English versions, from the gold Zacian V and Zamazenta V (Sword & Shield 211 and 212) to 32 Shiny Vault cards: 73 from Rebel Clash and 52 from Sword & Shield.',
+    seoTitle: 'Dynamax Clash: Flame (CS1b) English Equivalents, Card by Card',
     seoDescription:
-      'All 199 Pokémon TCG Dynamax Clash: Flame (CS1bC) cards matched to English: 73 Rebel Clash, 52 Sword & Shield, 33 Darkness Ablaze, 32 Shiny Vault.',
+      'All 199 Dynamax Clash: Flame (CS1b) cards matched to English: 73 Rebel Clash, 52 Sword & Shield, 33 Darkness Ablaze and 32 Shiny Vault cards.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/dynamax-clash-flame-origins-hero-v2.webp`,
@@ -2114,10 +2568,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-clash-flame-set-guide',
     title: 'Dynamax Clash: Flame Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Dynamax Clash: Flame (CS1bC), including Cinderace VMAX, Zacian V and Zamazenta V, from the gold Ultra Rares and rainbow Hyper Rares to the Shiny cards, plus how the numbers work and the 315-card master set.',
-    seoTitle: 'Dynamax Clash: Flame (CS1bC) Set Guide: Secret Cards',
+      "Every secret card in Dynamax Clash: Flame (CS1bC), including Cinderace VMAX and the gold Zacian V and Zamazenta V, in the order Pokémon China's chart ranks them, plus the 315-card master set.",
+    seoTitle: 'Chinese Dynamax Clash: Flame Set Guide: Cinderace, Gold Zacian',
     seoDescription:
-      'Pokémon TCG Dynamax Clash: Flame (CS1bC) set guide: every Ultra Rare, Hyper Rare, Super Rare and Shiny card, the numbering and the 315-card master set.',
+      'Dynamax Clash: Flame (CS1b) set guide: Cinderace VMAX, gold Zacian V and Zamazenta V, every Shiny card, secret rarities in odds order, the master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/dynamax-clash-flame-guide-hero.webp`,
@@ -2130,10 +2584,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-tactics-release-news',
     title: 'Dynamax Tactics (CS1.5) Set Overview: Dragapult VMAX, Packs and Every Rarity',
     excerpt:
-      'Dynamax Tactics (CS1.5C) is the Simplified Chinese enhanced pack set that followed Dynamax Clash, released on June 28, 2023. Headline cards include Dragapult VMAX and Galarian Perrserker. How it was sold, its 96 cards and every rarity.',
-    seoTitle: 'Pokémon Dynamax Tactics (CS1.5C) Set Overview',
+      "Dragapult VMAX, shiny and rainbow, headlines Dynamax Tactics (CS1.5C), the enhanced pack with Eldegoss V on the pack, released June 28, 2023. Packs, every rarity, Pokémon China's odds chart and its four Special Energy.",
+    seoTitle: 'Chinese Dynamax Tactics (CS1.5): Dragapult VMAX, Odds',
     seoDescription:
-      'Simplified Chinese Dynamax Tactics (CS1.5C), June 28, 2023: 6-card enhanced packs, 96 cards, every rarity and the English sets its cards come from.',
+      'Chinese Dynamax Tactics (CS1.5), June 28, 2023: Eldegoss V on the pack, shiny and rainbow Dragapult VMAX, 6-card packs, the odds chart and 96 cards.',
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/dynamax-tactics-overview-hero.webp`,
@@ -2146,10 +2600,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-tactics-card-origins',
     title: 'Where Every Dynamax Tactics Card Comes From',
     excerpt:
-      'All 96 Dynamax Tactics (CS1.5C) cards matched to their English versions: 31 from Rebel Clash, 23 from Darkness Ablaze, 17 from the Shining Fates Shiny Vault, 14 from Sword & Shield and 11 from four other sources.',
-    seoTitle: 'Dynamax Tactics (CS1.5C) Card Origins: English Matches',
+      'Its four Shiny Super Rares, Dragapult VMAX among them, are English promos, not Shiny Vault cards. All 96 Dynamax Tactics (CS1.5C) cards matched to English: 31 from Rebel Clash, 23 from Darkness Ablaze and 17 from the Shiny Vault.',
+    seoTitle: 'Dynamax Tactics (CS1.5) English Equivalents, Card by Card',
     seoDescription:
-      'All 96 Pokémon TCG Dynamax Tactics (CS1.5C) cards matched to English: 31 Rebel Clash, 23 Darkness Ablaze, 17 Shiny Vault, 14 Sword & Shield.',
+      'All 96 Dynamax Tactics (CS1.5) cards matched to English: 31 Rebel Clash, 23 Darkness Ablaze, 17 Shiny Vault, and shiny V cards that are English promos.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/dynamax-tactics-origins-hero.webp`,
@@ -2162,10 +2616,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/dynamax-tactics-set-guide',
     title: 'Dynamax Tactics Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Dynamax Tactics (CS1.5C), including Dragapult VMAX and Galarian Perrserker, from the gold Ultra Rares and rainbow Hyper Rares to the Shiny cards, plus how the numbers work and the 141-card master set.',
-    seoTitle: 'Dynamax Tactics (CS1.5C) Set Guide: Secret Cards',
+      "Every secret card in Dynamax Tactics (CS1.5C), including the shiny and rainbow Dragapult VMAX, in the order Pokémon China's chart ranks them, plus how the numbers work and the 141-card master set.",
+    seoTitle: 'Chinese Dynamax Tactics Set Guide: Dragapult VMAX and Shinies',
     seoDescription:
-      'Pokémon TCG Dynamax Tactics (CS1.5C) set guide: every Ultra Rare, Hyper Rare, Super Rare and Shiny card, the numbering and the 141-card master set.',
+      'Dynamax Tactics (CS1.5) set guide: shiny and rainbow Dragapult VMAX, 17 Shiny cards, every secret rarity in odds order and the 141-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/dynamax-tactics-guide-hero.webp`,
@@ -2178,10 +2632,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/vivid-portrayals-obsidian-release-news',
     title: 'Vivid Portrayals: Obsidian (CS2a) Set Overview: Charizard VMAX, Packs and Every Rarity',
     excerpt:
-      'Vivid Portrayals: Obsidian (CS2aC) is the Grass, Fire, Fighting and Metal half of Vivid Portrayals, released in mainland China on August 18, 2023. Headline cards include Charizard VMAX, Snorlax and Rayquaza. How it was sold, its 143 cards and every rarity.',
-    seoTitle: 'Pokémon Vivid Portrayals: Obsidian (CS2aC) Set Overview',
+      "Shiny Charizard VMAX, Charizard V and Leon headline Vivid Portrayals: Obsidian (CS2aC), the Gigantamax Charizard half of Vivid Portrayals, released August 18, 2023. Packs, every rarity and Pokémon China's official odds chart.",
+    seoTitle: 'Chinese Vivid Portrayals: Obsidian (CS2a): Shiny Charizard VMAX',
     seoDescription:
-      'Simplified Chinese Vivid Portrayals: Obsidian (CS2aC), August 18, 2023: 5-card and 25-card packs, 143 cards, every rarity and the English sets its cards come from.',
+      "Chinese Vivid Portrayals: Obsidian (CS2a), Aug 18, 2023: shiny Charizard VMAX, Leon, three Amazing Rares, Pokémon China's odds chart and 143 cards.",
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/vivid-portrayals-obsidian-overview-hero-v2.webp`,
@@ -2194,10 +2648,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/vivid-portrayals-obsidian-card-origins',
     title: 'Where Every Vivid Portrayals: Obsidian Card Comes From',
     excerpt:
-      'All 143 Vivid Portrayals: Obsidian (CS2aC) cards matched to their English versions: 85 from Vivid Voltage, 46 from Darkness Ablaze and 12 from five other sources.',
-    seoTitle: 'Vivid Portrayals: Obsidian (CS2aC) Card Origins: English Matches',
+      "The shiny Charizard VMAX is the Chinese print of Shining Fates SV107, and the shiny Charizard V matches Champion's Path 79. All 143 Vivid Portrayals: Obsidian (CS2aC) cards matched: 85 from Vivid Voltage and 46 from Darkness Ablaze.",
+    seoTitle: 'Vivid Portrayals: Obsidian (CS2a) English Equivalents by Card',
     seoDescription:
-      'All 143 Pokémon TCG Vivid Portrayals: Obsidian (CS2aC) cards matched to English: 85 Vivid Voltage, 46 Darkness Ablaze, 12 from five other sources.',
+      'All 143 Vivid Portrayals: Obsidian (CS2a) cards matched to English: 85 Vivid Voltage, 46 Darkness Ablaze, shiny Charizard VMAX as Shiny Vault SV107.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/vivid-portrayals-obsidian-origins-hero-v2.webp`,
@@ -2210,10 +2664,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/vivid-portrayals-obsidian-set-guide',
     title: 'Vivid Portrayals: Obsidian Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Vivid Portrayals: Obsidian (CS2aC), including Charizard VMAX, Snorlax and Rayquaza, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 241-card master set.',
-    seoTitle: 'Vivid Portrayals: Obsidian (CS2aC) Set Guide: Secret Cards',
+      "Every secret card in Vivid Portrayals: Obsidian (CS2aC), from the shiny Charizard VMAX and Charizard V to Leon and the gold Snorlax, in the order Pokémon China's chart ranks them, plus the 241-card master set.",
+    seoTitle: 'Chinese Vivid Portrayals: Obsidian Set Guide: Shiny Charizard',
     seoDescription:
-      'Pokémon TCG Vivid Portrayals: Obsidian (CS2aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 241-card master set.',
+      'Vivid Portrayals: Obsidian (CS2a) set guide: the shiny Charizard VMAX and V, Leon, every secret rarity in odds order and the 241-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/vivid-portrayals-obsidian-guide-hero.webp`,
@@ -2226,10 +2680,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/vivid-portrayals-indigo-release-news',
     title: 'Vivid Portrayals: Indigo (CS2b) Set Overview: Eternatus VMAX, Packs and Every Rarity',
     excerpt:
-      'Vivid Portrayals: Indigo (CS2bC) is the Water, Lightning, Psychic and Darkness half of Vivid Portrayals, released in mainland China on August 18, 2023. Headline cards include Eternatus VMAX, Crobat VMAX and Zacian. How it was sold, its 143 cards and every rarity.',
-    seoTitle: 'Pokémon Vivid Portrayals: Indigo (CS2bC) Set Overview',
+      "Eternatus VMAX, shiny Crobat VMAX and Nessa headline Vivid Portrayals: Indigo (CS2bC), the Eternatus half of Vivid Portrayals, released August 18, 2023. Packs, every rarity, three Amazing Rares and Pokémon China's official odds chart.",
+    seoTitle: 'Chinese Vivid Portrayals: Indigo (CS2b): Eternatus VMAX, Odds',
     seoDescription:
-      'Simplified Chinese Vivid Portrayals: Indigo (CS2bC), August 18, 2023: 5-card and 25-card packs, 143 cards, every rarity and the English sets its cards come from.',
+      "Chinese Vivid Portrayals: Indigo (CS2b), Aug 18, 2023: rainbow Eternatus VMAX, shiny Crobat VMAX, Nessa, Pokémon China's odds chart and 143 cards.",
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/vivid-portrayals-indigo-overview-hero-v2.webp`,
@@ -2242,10 +2696,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/vivid-portrayals-indigo-card-origins',
     title: 'Where Every Vivid Portrayals: Indigo Card Comes From',
     excerpt:
-      'All 143 Vivid Portrayals: Indigo (CS2bC) cards matched to their English versions: 71 from Vivid Voltage, 44 from Darkness Ablaze, 11 from Champion\'s Path and 17 from four other sources.',
-    seoTitle: 'Vivid Portrayals: Indigo (CS2bC) Card Origins: English Matches',
+      "The shiny Crobat V and VMAX match English promos SWSH098 and SWSH099, not the Shiny Vault. All 143 Vivid Portrayals: Indigo (CS2bC) cards matched: 71 from Vivid Voltage, 44 from Darkness Ablaze and 11 from Champion's Path.",
+    seoTitle: 'Vivid Portrayals: Indigo (CS2b) English Equivalents by Card',
     seoDescription:
-      'All 143 Pokémon TCG Vivid Portrayals: Indigo (CS2bC) cards matched to English: 71 Vivid Voltage, 44 Darkness Ablaze, 11 Champion\'s Path.',
+      "All 143 Vivid Portrayals: Indigo (CS2b) cards matched to English: 71 Vivid Voltage, 44 Darkness Ablaze, 11 Champion's Path, and shiny Crobat promos.",
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/vivid-portrayals-indigo-origins-hero-v2.webp`,
@@ -2258,10 +2712,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/vivid-portrayals-indigo-set-guide',
     title: 'Vivid Portrayals: Indigo Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Vivid Portrayals: Indigo (CS2bC), including Eternatus VMAX, Crobat VMAX and Zacian, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 241-card master set.',
-    seoTitle: 'Vivid Portrayals: Indigo (CS2bC) Set Guide: Secret Cards',
+      "Every secret card in Vivid Portrayals: Indigo (CS2bC), from the rainbow Eternatus VMAX and shiny Crobat VMAX to Nessa, Opal and Piers, in the order Pokémon China's chart ranks them, plus the 241-card master set.",
+    seoTitle: 'Chinese Vivid Portrayals: Indigo Set Guide: Eternatus, Crobat',
     seoDescription:
-      'Pokémon TCG Vivid Portrayals: Indigo (CS2bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 241-card master set.',
+      'Vivid Portrayals: Indigo (CS2b) set guide: rainbow Eternatus VMAX, shiny Crobat V and VMAX, Nessa, every secret rarity in odds order and the master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/vivid-portrayals-indigo-guide-hero.webp`,
@@ -2274,10 +2728,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brilliant-counterattack-release-news',
     title: 'Brilliant Counterattack (CS2.5) Set Overview: Togekiss VMAX, Packs and Every Rarity',
     excerpt:
-      'Brilliant Counterattack (CS2.5C) is the Simplified Chinese enhanced pack set that followed Vivid Portrayals, released on September 29, 2023. Headline cards include Togekiss VMAX, Aegislash VMAX and Ditto VMAX. How it was sold, its 79 cards and every rarity.',
-    seoTitle: 'Pokémon Brilliant Counterattack (CS2.5C) Set Overview',
+      "Togekiss VMAX, Aegislash VMAX and a shiny Ditto VMAX headline Brilliant Counterattack (CS2.5C), the enhanced pack with Galarian Sirfetch'd V on the pack, released September 29, 2023. Packs, every rarity and the official odds chart.",
+    seoTitle: 'Chinese Brilliant Counterattack (CS2.5): Togekiss VMAX, Odds',
     seoDescription:
-      'Simplified Chinese Brilliant Counterattack (CS2.5C), September 29, 2023: 6-card enhanced packs, 79 cards, every rarity and the English sets its cards come from.',
+      "Chinese Brilliant Counterattack (CS2.5), Sept 29, 2023: Togekiss and Aegislash VMAX, shiny Ditto VMAX, Pokémon China's odds chart and all 79 cards.",
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/brilliant-counterattack-overview-hero-v2.webp`,
@@ -2290,10 +2744,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brilliant-counterattack-card-origins',
     title: 'Where Every Brilliant Counterattack Card Comes From',
     excerpt:
-      'All 79 Brilliant Counterattack (CS2.5C) cards matched to their English versions: 38 from Vivid Voltage, 15 from Darkness Ablaze, 9 from Shining Fates, 8 from Champion\'s Path and 9 from five other sources.',
-    seoTitle: 'Brilliant Counterattack (CS2.5C) Card Origins: English Matches',
+      'The shiny Ditto V and VMAX are Shiny Vault SV118 and SV119 in English. All 79 Brilliant Counterattack (CS2.5C) cards matched to their English versions: 38 from Vivid Voltage, 15 from Darkness Ablaze and 9 from Shining Fates.',
+    seoTitle: 'Brilliant Counterattack (CS2.5) English Equivalents by Card',
     seoDescription:
-      'All 79 Pokémon TCG Brilliant Counterattack (CS2.5C) cards matched to English: 38 Vivid Voltage, 15 Darkness Ablaze, 9 Shining Fates, 8 Champion\'s Path.',
+      'All 79 Brilliant Counterattack (CS2.5) cards matched to English: 38 Vivid Voltage, 15 Darkness Ablaze, 9 Shining Fates, and the shiny Ditto Vault cards.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/brilliant-counterattack-origins-hero-v2.webp`,
@@ -2306,10 +2760,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brilliant-counterattack-set-guide',
     title: 'Brilliant Counterattack Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Brilliant Counterattack (CS2.5C), including Togekiss VMAX, Aegislash VMAX and Ditto VMAX, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 126-card master set.',
-    seoTitle: 'Brilliant Counterattack (CS2.5C) Set Guide: Secret Cards',
+      "Every secret card in Brilliant Counterattack (CS2.5C), including the shiny Ditto VMAX, which Pokémon China's chart ranks rarer than the rainbow Togekiss VMAX, plus how the numbers work and the 126-card master set.",
+    seoTitle: 'Chinese Brilliant Counterattack Set Guide: Ditto VMAX, Togekiss',
     seoDescription:
-      'Pokémon TCG Brilliant Counterattack (CS2.5C) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 126-card master set.',
+      'Brilliant Counterattack (CS2.5) set guide: shiny Ditto VMAX, rainbow Togekiss and Aegislash VMAX, secret rarities in odds order, 126-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/brilliant-counterattack-guide-hero.webp`,
@@ -2322,10 +2776,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/primordial-arts-overgrow-release-news',
     title: 'Primordial Arts: Overgrow (CS3a) Set Overview: Venusaur VMAX, Packs and Every Rarity',
     excerpt:
-      'Primordial Arts: Overgrow (CS3aC) is the Single Strike half of Primordial Arts, released in mainland China on November 17, 2023. Headline cards include Venusaur VMAX, Single Strike Urshifu VMAX and Shadow Rider Calyrex VMAX. How it was sold, its 184 cards and every rarity.',
-    seoTitle: 'Pokémon Primordial Arts: Overgrow (CS3aC) Set Overview',
+      "Venusaur VMAX, Single Strike Urshifu VMAX and Shadow Rider Calyrex VMAX headline Primordial Arts: Overgrow (CS3aC), released November 17, 2023. Packs, every rarity and Pokémon China's chart, which ranks Character Super Rares above Super Rares.",
+    seoTitle: 'Chinese Primordial Arts: Overgrow (CS3a): Venusaur VMAX, Odds',
     seoDescription:
-      'Simplified Chinese Primordial Arts: Overgrow (CS3aC), November 17, 2023: 5-card and 25-card packs, 184 cards, every rarity and the English sets its cards come from.',
+      'Chinese Primordial Arts: Overgrow (CS3a), Nov 17, 2023: Venusaur VMAX, Single Strike Urshifu, Character Super Rares, the odds chart and 184 cards.',
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/primordial-arts-overgrow-overview-hero-v2.webp`,
@@ -2338,10 +2792,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/primordial-arts-overgrow-card-origins',
     title: 'Where Every Primordial Arts: Overgrow Card Comes From',
     excerpt:
-      'All 184 Primordial Arts: Overgrow (CS3aC) cards matched to their English versions: 80 from Chilling Reign, 69 from Battle Styles, 19 from Evolving Skies, 10 from the Trainer Galleries and 5 promos and others, with one card that English never printed.',
-    seoTitle: 'Primordial Arts: Overgrow (CS3aC) Card Origins: English Matches',
+      'Venusaur V 130 has no English print, and the rainbow Venusaur VMAX matches promo SWSH102. All 184 Primordial Arts: Overgrow (CS3aC) cards matched: 80 from Chilling Reign, 69 from Battle Styles and 10 from the Trainer Galleries.',
+    seoTitle: 'Primordial Arts: Overgrow (CS3a) English Equivalents by Card',
     seoDescription:
-      'All 184 Pokémon TCG Primordial Arts: Overgrow (CS3aC) cards matched to English: 80 Chilling Reign, 69 Battle Styles, 19 Evolving Skies, 10 Trainer Gallery.',
+      'All 184 Primordial Arts: Overgrow (CS3a) cards matched to English: 80 Chilling Reign, 69 Battle Styles, and a Venusaur V that English never printed.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/primordial-arts-overgrow-origins-hero-v2.webp`,
@@ -2354,10 +2808,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/primordial-arts-overgrow-set-guide',
     title: 'Primordial Arts: Overgrow Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Primordial Arts: Overgrow (CS3aC), including Venusaur VMAX, Single Strike Urshifu VMAX and Shadow Rider Calyrex VMAX, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 290-card master set.',
-    seoTitle: 'Primordial Arts: Overgrow (CS3aC) Set Guide: Secret Cards',
+      'Every secret card in Primordial Arts: Overgrow (CS3aC), from the rainbow Venusaur VMAX to the alternate art Single Strike Urshifu and Shadow Rider Calyrex VMAX, in odds order, plus the 290-card master set.',
+    seoTitle: 'Chinese Primordial Arts: Overgrow Set Guide: Venusaur VMAX',
     seoDescription:
-      'Pokémon TCG Primordial Arts: Overgrow (CS3aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 290-card master set.',
+      'Primordial Arts: Overgrow (CS3a) set guide: rainbow Venusaur VMAX, alt art Urshifu and Calyrex VMAX, secret rarities in odds order, 290-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/primordial-arts-overgrow-guide-hero.webp`,
@@ -2370,10 +2824,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/primordial-arts-torrent-release-news',
     title: 'Primordial Arts: Torrent (CS3b) Set Overview: Blastoise VMAX, Packs and Every Rarity',
     excerpt:
-      'Primordial Arts: Torrent (CS3bC) is the Rapid Strike half of Primordial Arts, released in mainland China on November 17, 2023. Headline cards include Blastoise VMAX, Rapid Strike Urshifu VMAX and Ice Rider Calyrex VMAX. How it was sold, its 179 cards and every rarity.',
-    seoTitle: 'Pokémon Primordial Arts: Torrent (CS3bC) Set Overview',
+      "Blastoise VMAX, Rapid Strike Urshifu VMAX and Ice Rider Calyrex VMAX headline Primordial Arts: Torrent (CS3bC), released November 17, 2023. Packs, every rarity and Pokémon China's official odds chart.",
+    seoTitle: 'Chinese Primordial Arts: Torrent (CS3b): Blastoise VMAX, Odds',
     seoDescription:
-      'Simplified Chinese Primordial Arts: Torrent (CS3bC), November 17, 2023: 5-card and 25-card packs, 179 cards, every rarity and the English sets its cards come from.',
+      "Chinese Primordial Arts: Torrent (CS3b), Nov 17, 2023: Blastoise VMAX, Rapid Strike Urshifu, Blaziken VMAX, Pokémon China's odds chart and 179 cards.",
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/primordial-arts-torrent-overview-hero-v2.webp`,
@@ -2386,10 +2840,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/primordial-arts-torrent-card-origins',
     title: 'Where Every Primordial Arts: Torrent Card Comes From',
     excerpt:
-      'All 179 Primordial Arts: Torrent (CS3bC) cards matched to their English versions: 79 from Chilling Reign, 63 from Battle Styles, 21 from Evolving Skies, 11 from the Trainer Galleries and 4 promos and others, with one card that English never printed.',
-    seoTitle: 'Primordial Arts: Torrent (CS3bC) Card Origins: English Matches',
+      'Blastoise V 129 has no English print, and the rainbow Blastoise VMAX matches promo SWSH103. All 179 Primordial Arts: Torrent (CS3bC) cards matched: 79 from Chilling Reign, 63 from Battle Styles and 11 from the Trainer Galleries.',
+    seoTitle: 'Primordial Arts: Torrent (CS3b) English Equivalents by Card',
     seoDescription:
-      'All 179 Pokémon TCG Primordial Arts: Torrent (CS3bC) cards matched to English: 79 Chilling Reign, 63 Battle Styles, 21 Evolving Skies, 11 Trainer Gallery.',
+      'All 179 Primordial Arts: Torrent (CS3b) cards matched to English: 79 Chilling Reign, 63 Battle Styles, and a Blastoise V that English never printed.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/primordial-arts-torrent-origins-hero-v2.webp`,
@@ -2402,10 +2856,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/primordial-arts-torrent-set-guide',
     title: 'Primordial Arts: Torrent Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Primordial Arts: Torrent (CS3bC), including Blastoise VMAX, Rapid Strike Urshifu VMAX and Ice Rider Calyrex VMAX, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 283-card master set.',
-    seoTitle: 'Primordial Arts: Torrent (CS3bC) Set Guide: Secret Cards',
+      'Every secret card in Primordial Arts: Torrent (CS3bC), from the rainbow Blastoise VMAX to the alternate art Rapid Strike Urshifu, Ice Rider Calyrex and Blaziken VMAX, in odds order, plus the 283-card master set.',
+    seoTitle: 'Chinese Primordial Arts: Torrent Set Guide: Blastoise VMAX',
     seoDescription:
-      'Pokémon TCG Primordial Arts: Torrent (CS3bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 283-card master set.',
+      'Primordial Arts: Torrent (CS3b) set guide: rainbow Blastoise VMAX, three alternate art VMAX, secret rarities in odds order and the 283-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/primordial-arts-torrent-guide-hero.webp`,
@@ -2418,10 +2872,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/scorching-skies-release-news',
     title: 'Scorching Skies (CS3.5) Set Overview: Victini VMAX, Packs and Every Rarity',
     excerpt:
-      'Scorching Skies (CS3.5C) is the Simplified Chinese enhanced pack set that followed Primordial Arts, released on January 5, 2024. Headline cards include Victini VMAX, Galarian Moltres V and Empoleon V. How it was sold, its 90 cards and every rarity.',
-    seoTitle: 'Pokémon Scorching Skies (CS3.5C) Set Overview',
+      "Galarian Moltres V, Victini VMAX and Dracozolt VMAX headline Scorching Skies (CS3.5C), the enhanced pack with Galarian Moltres V on the pack, released January 5, 2024. Packs, every rarity and Pokémon China's official odds chart.",
+    seoTitle: 'Chinese Scorching Skies (CS3.5): Galarian Moltres V, Odds',
     seoDescription:
-      'Simplified Chinese Scorching Skies (CS3.5C), January 5, 2024: 6-card enhanced packs, 90 cards, every rarity and the English sets its cards come from.',
+      "Chinese Scorching Skies (CS3.5), Jan 5, 2024: Galarian Moltres V alternate art, Victini VMAX, 6-card packs, Pokémon China's odds chart and all 90 cards.",
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/scorching-skies-overview-hero-v2.webp`,
@@ -2434,10 +2888,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/scorching-skies-card-origins',
     title: 'Where Every Scorching Skies Card Comes From',
     excerpt:
-      'All 90 Scorching Skies (CS3.5C) cards matched to their English versions: 49 from Chilling Reign, 24 from Battle Styles, 9 from Evolving Skies, 4 from the Trainer Galleries and 4 from three other sources.',
-    seoTitle: 'Scorching Skies (CS3.5C) Card Origins: English Matches',
+      'The alternate art Galarian Moltres V is Chilling Reign 177 in English and Empoleon V is Battle Styles 146. All 90 Scorching Skies (CS3.5C) cards matched to English: 49 from Chilling Reign and 24 from Battle Styles.',
+    seoTitle: 'Scorching Skies (CS3.5) English Equivalents, Card by Card',
     seoDescription:
-      'All 90 Pokémon TCG Scorching Skies (CS3.5C) cards matched to English: 49 Chilling Reign, 24 Battle Styles, 9 Evolving Skies.',
+      'All 90 Scorching Skies (CS3.5) cards matched to English: 49 Chilling Reign, 24 Battle Styles; the Galarian Moltres V alt art is Chilling Reign 177.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/scorching-skies-origins-hero-v2.webp`,
@@ -2450,10 +2904,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/scorching-skies-set-guide',
     title: 'Scorching Skies Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Scorching Skies (CS3.5C), including Victini VMAX, Galarian Moltres V and Empoleon V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 147-card master set.',
-    seoTitle: 'Scorching Skies (CS3.5C) Set Guide: Secret Cards',
+      "Every secret card in Scorching Skies (CS3.5C), from the alternate art Galarian Moltres V and Empoleon V to the rainbow Victini VMAX, in the order Pokémon China's chart ranks them, plus the 147-card master set.",
+    seoTitle: 'Chinese Scorching Skies Set Guide: Galarian Moltres V Alt Art',
     seoDescription:
-      'Pokémon TCG Scorching Skies (CS3.5C) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 147-card master set.',
+      'Scorching Skies (CS3.5) set guide: the Galarian Moltres V and Empoleon V alternate arts, Victini VMAX, secret rarities in odds order, 147-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/scorching-skies-guide-hero.webp`,
@@ -2466,10 +2920,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/nine-colors-gathering-friends-release-news',
     title: 'Nine Colors Gathering: Friends (CS4a) Set Overview: Umbreon VMAX, Packs and Every Rarity',
     excerpt:
-      'Nine Colors Gathering: Friends (CS4aC) is the Eevee half of Nine Colors Gathering, released in mainland China on March 1, 2024. Headline cards include Umbreon VMAX, Sylveon VMAX and Leafeon VMAX. How it was sold, its 184 cards and every rarity.',
-    seoTitle: 'Pokémon Nine Colors Gathering: Friends (CS4aC) Set Overview',
+      'The Umbreon VMAX alternate art (Moonbreon), Sylveon VMAX and Leafeon VMAX headline Nine Colors Gathering: Friends (CS4aC), the closest Chinese match to Eevee Heroes, released March 1, 2024. Packs, every rarity and all eight Eeveelutions.',
+    seoTitle: 'Chinese Nine Colors Gathering: Friends (CS4a): Moonbreon',
     seoDescription:
-      'Simplified Chinese Nine Colors Gathering: Friends (CS4aC), March 1, 2024: 5-card and 25-card packs, 184 cards, every rarity and where its cards come from.',
+      'Chinese Nine Colors Gathering: Friends (CS4a), March 1, 2024: the Umbreon VMAX alternate art, all eight Eeveelution V and VMAX, packs and all 184 cards.',
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/nine-colors-gathering-friends-overview-hero-v2.webp`,
@@ -2482,10 +2936,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/nine-colors-gathering-friends-card-origins',
     title: 'Where Every Nine Colors Gathering: Friends Card Comes From',
     excerpt:
-      'All 184 Nine Colors Gathering: Friends (CS4aC) cards matched to their English versions: 94 from Evolving Skies, 78 from Fusion Strike and 12 from four other sources.',
-    seoTitle: 'Nine Colors Gathering: Friends (CS4aC) Card Origins',
+      'Umbreon VMAX 173 is the Chinese print of the Evolving Skies 215 alternate art. All 184 Nine Colors Gathering: Friends (CS4aC) cards matched to their English versions: 94 from Evolving Skies, 78 from Fusion Strike and 12 from four other sources.',
+    seoTitle: 'Nine Colors Gathering: Friends (CS4a) English Equivalents',
     seoDescription:
-      'All 184 Pokémon TCG Nine Colors Gathering: Friends (CS4aC) cards matched to English: 94 Evolving Skies, 78 Fusion Strike, 12 from four other sources.',
+      'All 184 Nine Colors Gathering: Friends (CS4a) cards matched to English: 94 Evolving Skies, 78 Fusion Strike, and Umbreon VMAX 173 as Evolving Skies 215.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/nine-colors-gathering-friends-origins-hero-v2.webp`,
@@ -2498,10 +2952,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/nine-colors-gathering-friends-set-guide',
     title: 'Nine Colors Gathering: Friends Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Nine Colors Gathering: Friends (CS4aC), including Umbreon VMAX, Sylveon VMAX and Leafeon VMAX, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 295-card master set.',
-    seoTitle: 'Nine Colors Gathering: Friends (CS4aC) Set Guide: Secret Cards',
+      'Every secret card in Nine Colors Gathering: Friends (CS4aC), from the Umbreon VMAX alternate art at 173 to the Sylveon, Leafeon, Glaceon and Espeon VMAX alternate arts, plus how the numbers work and the 295-card master set.',
+    seoTitle: 'Chinese Nine Colors Gathering: Friends Set Guide: Umbreon VMAX',
     seoDescription:
-      'Pokémon TCG Nine Colors Gathering: Friends (CS4aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 295-card master set.',
+      'Nine Colors Gathering: Friends (CS4a) set guide: the Umbreon VMAX alternate art 173, every Eeveelution alt art, Super Rares and the 295-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/nine-colors-gathering-friends-guide-hero.webp`,
@@ -2514,10 +2968,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/nine-colors-gathering-origin-release-news',
     title: 'Nine Colors Gathering: Origin (CS4b) Set Overview: Mew VMAX, Packs and Every Rarity',
     excerpt:
-      'Nine Colors Gathering: Origin (CS4bC) is the Fusion Strike half of Nine Colors Gathering, released in mainland China on March 1, 2024. Headline cards include Mew VMAX, Rayquaza VMAX and Genesect V. How it was sold, its 177 cards and every rarity.',
-    seoTitle: 'Pokémon Nine Colors Gathering: Origin (CS4bC) Set Overview',
+      'Mew VMAX, Rayquaza VMAX and Genesect V headline Nine Colors Gathering: Origin (CS4bC), the Fusion Strike half with Mew on the pack, released March 1, 2024. Packs, every rarity and where to find the Rayquaza VMAX alternate art.',
+    seoTitle: 'Chinese Nine Colors Gathering: Origin (CS4b): Rayquaza, Mew',
     seoDescription:
-      'Simplified Chinese Nine Colors Gathering: Origin (CS4bC), March 1, 2024: 5-card and 25-card packs, 177 cards, every rarity and where its cards come from.',
+      'Chinese Nine Colors Gathering: Origin (CS4b), March 1, 2024: Rayquaza VMAX and Mew VMAX alternate arts, Genesect V, Fusion Strike cards and 177 cards.',
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/nine-colors-gathering-origin-overview-hero-v2.webp`,
@@ -2530,10 +2984,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/nine-colors-gathering-origin-card-origins',
     title: 'Where Every Nine Colors Gathering: Origin Card Comes From',
     excerpt:
-      'All 177 Nine Colors Gathering: Origin (CS4bC) cards matched to their English versions: 121 from Fusion Strike, 47 from Evolving Skies and 9 from four other sources.',
-    seoTitle: 'Nine Colors Gathering: Origin (CS4bC) Card Origins',
+      'Rayquaza VMAX 165 and Mew VMAX 162 are the Chinese prints of Evolving Skies 218 and Fusion Strike 269. All 177 Nine Colors Gathering: Origin (CS4bC) cards matched: 121 from Fusion Strike and 47 from Evolving Skies.',
+    seoTitle: 'Nine Colors Gathering: Origin (CS4b) English Equivalents',
     seoDescription:
-      'All 177 Pokémon TCG Nine Colors Gathering: Origin (CS4bC) cards matched to English: 121 Fusion Strike, 47 Evolving Skies, 9 from four other sources.',
+      'All 177 Nine Colors Gathering: Origin (CS4b) cards matched to English: 121 Fusion Strike, 47 Evolving Skies, with the Rayquaza and Mew VMAX alt arts.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/nine-colors-gathering-origin-origins-hero-v2.webp`,
@@ -2546,10 +3000,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/nine-colors-gathering-origin-set-guide',
     title: 'Nine Colors Gathering: Origin Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Nine Colors Gathering: Origin (CS4bC), including Mew VMAX, Rayquaza VMAX and Genesect V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 288-card master set.',
-    seoTitle: 'Nine Colors Gathering: Origin (CS4bC) Set Guide: Secret Cards',
+      'Every secret card in Nine Colors Gathering: Origin (CS4bC), from the Rayquaza VMAX and Mew VMAX alternate arts to the Character Super Rare Rayquaza, plus how the numbers work and the 288-card master set.',
+    seoTitle: 'Chinese Nine Colors Gathering: Origin Set Guide: Rayquaza VMAX',
     seoDescription:
-      'Pokémon TCG Nine Colors Gathering: Origin (CS4bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 288-card master set.',
+      'Nine Colors Gathering: Origin (CS4b) set guide: Rayquaza VMAX and Mew VMAX alternate arts, every Hyper Rare and Super Rare, 288-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/nine-colors-gathering-origin-guide-hero.webp`,
@@ -2562,10 +3016,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/final-flame-dance-release-news',
     title: 'Final Flame Dance (CS4.5) Set Overview: Inteleon VMAX, Packs and Every Rarity',
     excerpt:
-      'Final Flame Dance (CS4.5C) is the Simplified Chinese enhanced pack set that followed Nine Colors Gathering, released on April 26, 2024. Headline cards include Inteleon VMAX, Dragonite V and Noivern V. How it was sold, its 83 cards and every rarity.',
-    seoTitle: 'Pokémon Final Flame Dance (CS4.5C) Set Overview',
+      'Dragonite V, Inteleon VMAX and Mimikyu VMAX headline Final Flame Dance (CS4.5C), the enhanced pack with Volcarona V on the pack, released April 26, 2024. Packs, every rarity and its two alternate art Super Rares.',
+    seoTitle: 'Chinese Final Flame Dance (CS4.5): Dragonite V Alt Art, Inteleon',
     seoDescription:
-      'Simplified Chinese Final Flame Dance (CS4.5C), April 26, 2024: 6-card enhanced packs, 83 cards, every rarity and the English sets its cards come from.',
+      'Chinese Final Flame Dance (CS4.5), April 26, 2024: Volcarona V on the pack, Dragonite V and Noivern V alternate arts, Inteleon VMAX and all 83 cards.',
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/final-flame-dance-overview-hero-v2.webp`,
@@ -2578,10 +3032,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/final-flame-dance-card-origins',
     title: 'Where Every Final Flame Dance Card Comes From',
     excerpt:
-      'All 83 Final Flame Dance (CS4.5C) cards matched to their English versions: 37 from Evolving Skies, 31 from Fusion Strike, 6 from Brilliant Stars, 6 from the Trainer Galleries and 3 from two other sources.',
-    seoTitle: 'Final Flame Dance (CS4.5C) Card Origins: English Matches',
+      'Dragonite V 069 and Noivern V 071 are the Chinese prints of Evolving Skies 192 and 196. All 83 Final Flame Dance (CS4.5C) cards matched to English: 37 from Evolving Skies, 31 from Fusion Strike and 6 from the Trainer Galleries.',
+    seoTitle: 'Final Flame Dance (CS4.5) English Equivalents, Card by Card',
     seoDescription:
-      'All 83 Pokémon TCG Final Flame Dance (CS4.5C) cards matched to English: 37 Evolving Skies, 31 Fusion Strike, 6 Brilliant Stars.',
+      'All 83 Final Flame Dance (CS4.5) cards matched to English: 37 Evolving Skies, 31 Fusion Strike, with Dragonite V as Evolving Skies 192.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/final-flame-dance-origins-hero-v2.webp`,
@@ -2594,10 +3048,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/final-flame-dance-set-guide',
     title: 'Final Flame Dance Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Final Flame Dance (CS4.5C), including Inteleon VMAX, Dragonite V and Noivern V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 136-card master set.',
-    seoTitle: 'Final Flame Dance (CS4.5C) Set Guide: Secret Cards',
+      'Every secret card in Final Flame Dance (CS4.5C), from the alternate art Dragonite V and Noivern V to the Inteleon VMAX Hyper Rare and Mimikyu Character Super Rares, plus the 136-card master set.',
+    seoTitle: 'Chinese Final Flame Dance Set Guide: Dragonite V Alternate Art',
     seoDescription:
-      'Pokémon TCG Final Flame Dance (CS4.5C) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 136-card master set.',
+      'Final Flame Dance (CS4.5) set guide: Dragonite V and Noivern V alternate arts, Inteleon VMAX, Mimikyu Character Super Rares and the 136-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/final-flame-dance-guide-hero.webp`,
@@ -2610,10 +3064,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brave-stars-charm-release-news',
     title: 'Brave Stars: Charm (CS5a) Set Overview: Hisuian Typhlosion VSTAR, Packs and Every Rarity',
     excerpt:
-      'Brave Stars: Charm (CS5aC) is the Fire, Lightning, Psychic and Darkness half of Brave Stars, released in mainland China on June 18, 2024. Headline cards include Hisuian Typhlosion VSTAR, Charizard V and Arceus VSTAR. How it was sold, its 176 cards and every rarity.',
-    seoTitle: 'Pokémon Brave Stars: Charm (CS5aC) Set Overview',
+      "Charizard V, Hisuian Typhlosion VSTAR and Arceus VSTAR headline Brave Stars: Charm (CS5aC), released June 18, 2024 with seven Chinese Exclusives. Packs, every rarity and Pokémon China's production shares, with about one Super Rare or better per 26 packs.",
+    seoTitle: 'Chinese Brave Stars: Charm (CS5a): Charizard V SAR, Odds',
     seoDescription:
-      'Simplified Chinese Brave Stars: Charm (CS5aC), June 18, 2024: 5-card and 25-card packs, 176 cards, every rarity and the English sets its cards come from.',
+      'Chinese Brave Stars: Charm (CS5a), June 18, 2024: Charizard V Special Art Rare, Hisuian Typhlosion, Chinese Exclusives, official pull rates, 176 cards.',
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/brave-stars-charm-overview-hero-v2.webp`,
@@ -2626,10 +3080,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brave-stars-charm-card-origins',
     title: 'Where Every Brave Stars: Charm Card Comes From',
     excerpt:
-      'Where all 176 Brave Stars: Charm (CS5aC) cards come from: 66 from Astral Radiance, 51 from Brilliant Stars, 24 from Lost Origin and 28 from five other sources, plus 7 Chinese Exclusives.',
-    seoTitle: 'Brave Stars: Charm (CS5aC) Card Origins: English Matches',
+      'Seven Brave Stars: Charm cards, the Charmander line among them, have no English twin, and the Charizard V Special Art Rare matches promo SWSH260. All 176 cards (CS5aC) matched: 66 from Astral Radiance and 51 from Brilliant Stars.',
+    seoTitle: 'Brave Stars: Charm (CS5a) English Equivalents and Exclusives',
     seoDescription:
-      'Where all 176 Pokémon TCG Brave Stars: Charm (CS5aC) cards come from: 66 Astral Radiance, 51 Brilliant Stars, 24 Lost Origin, 7 Chinese Exclusives.',
+      'All 176 Brave Stars: Charm (CS5a) cards matched to English: 66 Astral Radiance, 51 Brilliant Stars, plus 7 Chinese Exclusives with no English twin.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/brave-stars-charm-origins-hero-v2.webp`,
@@ -2642,10 +3096,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brave-stars-charm-set-guide',
     title: 'Brave Stars: Charm Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Brave Stars: Charm (CS5aC), including Hisuian Typhlosion VSTAR, Charizard V and Arceus VSTAR, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 275-card master set.',
-    seoTitle: 'Brave Stars: Charm (CS5aC) Set Guide: Secret Cards',
+      "Every secret card in Brave Stars: Charm (CS5aC), from the Charizard V Special Art Rare and rainbow Charizard VSTAR to the gold Arceus VSTAR, with Pokémon China's odds chart and the 275-card master set.",
+    seoTitle: 'Chinese Brave Stars: Charm Set Guide: Charizard V SAR and Odds',
     seoDescription:
-      'Pokémon TCG Brave Stars: Charm (CS5aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 275-card master set.',
+      "Brave Stars: Charm (CS5a) set guide: Charizard V Special Art Rare, Charizard VSTAR, Cynthia's Ambition, every secret rarity and the 275-card master set.",
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/brave-stars-charm-guide-hero.webp`,
@@ -2658,10 +3112,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brave-stars-brave-release-news',
     title: 'Brave Stars: Brave (CS5b) Set Overview: Lucario VSTAR, Packs and Every Rarity',
     excerpt:
-      'Brave Stars: Brave (CS5bC) is the Grass, Water, Fighting and Metal half of Brave Stars, released in mainland China on June 18, 2024. Headline cards include Lucario VSTAR, Suicune V and Lumineon V. How it was sold, its 178 cards and every rarity.',
-    seoTitle: 'Pokémon Brave Stars: Brave (CS5bC) Set Overview',
+      "Lucario VSTAR, Origin Forme Palkia VSTAR and Origin Forme Dialga VSTAR headline Brave Stars: Brave (CS5bC), released June 18, 2024 with seven Chinese Exclusives. Packs, every rarity and Pokémon China's production shares.",
+    seoTitle: 'Chinese Brave Stars: Brave (CS5b): Lucario VSTAR SAR, Odds',
     seoDescription:
-      'Simplified Chinese Brave Stars: Brave (CS5bC), June 18, 2024: 5-card and 25-card packs, 178 cards, every rarity and the English sets its cards come from.',
+      'Chinese Brave Stars: Brave (CS5b), June 18, 2024: Lucario VSTAR Special Art Rare, gold Palkia and Dialga VSTAR, Chinese Exclusives, pull rates, 178 cards.',
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/brave-stars-brave-overview-hero-v2.webp`,
@@ -2674,10 +3128,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brave-stars-brave-card-origins',
     title: 'Where Every Brave Stars: Brave Card Comes From',
     excerpt:
-      'Where all 178 Brave Stars: Brave (CS5bC) cards come from: 66 from Astral Radiance, 36 from Lost Origin, 34 from Brilliant Stars and 35 from six other sources, plus 7 Chinese Exclusives.',
-    seoTitle: 'Brave Stars: Brave (CS5bC) Card Origins: English Matches',
+      'Seven Brave Stars: Brave cards, the Bulbasaur line and Radiant Venusaur among them, have no English twin. All 178 cards (CS5bC) matched to English: 66 from Astral Radiance, 36 from Lost Origin and 34 from Brilliant Stars.',
+    seoTitle: 'Brave Stars: Brave (CS5b) English Equivalents and Exclusives',
     seoDescription:
-      'Where all 178 Pokémon TCG Brave Stars: Brave (CS5bC) cards come from: 66 Astral Radiance, 36 Lost Origin, 34 Brilliant Stars, 7 Chinese Exclusives.',
+      'All 178 Brave Stars: Brave (CS5b) cards matched to English: 66 Astral Radiance, 36 Lost Origin, 34 Brilliant Stars, plus 7 Chinese Exclusives.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/brave-stars-brave-origins-hero-v2.webp`,
@@ -2690,10 +3144,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/brave-stars-brave-set-guide',
     title: 'Brave Stars: Brave Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Brave Stars: Brave (CS5bC), including Lucario VSTAR, Suicune V and Lumineon V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 280-card master set.',
-    seoTitle: 'Brave Stars: Brave (CS5bC) Set Guide: Secret Cards',
+      "Every secret card in Brave Stars: Brave (CS5bC), from the Lucario VSTAR Special Art Rare to the gold Origin Forme Palkia and Dialga VSTAR, with Pokémon China's odds chart and the 280-card master set.",
+    seoTitle: 'Chinese Brave Stars: Brave Set Guide: Lucario VSTAR and Odds',
     seoDescription:
-      'Pokémon TCG Brave Stars: Brave (CS5bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 280-card master set.',
+      'Brave Stars: Brave (CS5b) set guide: Lucario VSTAR Special Art Rare, gold Palkia and Dialga VSTAR, every secret rarity and the 280-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/brave-stars-brave-guide-hero.webp`,
@@ -2706,10 +3160,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-glory-release-news',
     title: 'Shadow of Glory (CS5.5) Set Overview: Hisuian Zoroark VSTAR, Packs and Every Rarity',
     excerpt:
-      'Shadow of Glory (CS5.5C) is the Simplified Chinese enhanced pack set that followed Brave Stars, released on August 2, 2024. Headline cards include Hisuian Zoroark VSTAR, Radiant Charizard and Radiant Blastoise. How it was sold, its 89 cards and every rarity.',
-    seoTitle: 'Pokémon Shadow of Glory (CS5.5C) Set Overview',
+      "Hisuian Zoroark VSTAR, Radiant Charizard and Radiant Blastoise headline Shadow of Glory (CS5.5C), released August 2, 2024. Packs, every rarity and Pokémon China's production shares: about one Super Rare or better per 18 packs.",
+    seoTitle: 'Chinese Shadow of Glory (CS5.5): Hisuian Zoroark VSTAR, Odds',
     seoDescription:
-      'Simplified Chinese Shadow of Glory (CS5.5C), August 2, 2024: 6-card enhanced packs, 89 cards, every rarity and the English sets its cards come from.',
+      'Chinese Shadow of Glory (CS5.5), Aug 2, 2024: Hisuian Zoroark VSTAR, Radiant Charizard, five Chinese Exclusives, official pull rates and all 89 cards.',
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/shadow-of-glory-overview-hero-v2.webp`,
@@ -2722,10 +3176,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-glory-card-origins',
     title: 'Where Every Shadow of Glory Card Comes From',
     excerpt:
-      'Where all 89 Shadow of Glory (CS5.5C) cards come from: 32 from Lost Origin, 25 from Astral Radiance, 10 from Brilliant Stars and 16 from four other sources, plus 5 Chinese Exclusives and one card English never printed.',
-    seoTitle: 'Shadow of Glory (CS5.5C) Card Origins: English Matches',
+      'Jirachi V has no English print and five Pokémon GO cards were redrawn for China. All 89 Shadow of Glory (CS5.5C) cards matched to English: 32 from Lost Origin, 25 from Astral Radiance and 10 from Brilliant Stars.',
+    seoTitle: 'Shadow of Glory (CS5.5) English Equivalents and Exclusives',
     seoDescription:
-      'Where all 89 Pokémon TCG Shadow of Glory (CS5.5C) cards come from: 32 Lost Origin, 25 Astral Radiance, 10 Brilliant Stars, 5 Chinese Exclusives.',
+      'All 89 Shadow of Glory (CS5.5) cards matched to English: 32 Lost Origin, 25 Astral Radiance, five Chinese Exclusives, a Jirachi V English never printed.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/shadow-of-glory-origins-hero-v2.webp`,
@@ -2738,10 +3192,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-glory-set-guide',
     title: 'Shadow of Glory Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Shadow of Glory (CS5.5C), including Hisuian Zoroark VSTAR, Radiant Charizard and Radiant Blastoise, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 143-card master set.',
-    seoTitle: 'Shadow of Glory (CS5.5C) Set Guide: Secret Cards',
+      "Every secret card in Shadow of Glory (CS5.5C), from the Hisuian Zoroark VSTAR Special Art Rare, rainbow and gold to the Supporter Special Art Rares, with Pokémon China's odds chart and the 143-card master set.",
+    seoTitle: 'Chinese Shadow of Glory Set Guide: Hisuian Zoroark VSTAR',
     seoDescription:
-      'Pokémon TCG Shadow of Glory (CS5.5C) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 143-card master set.',
+      'Shadow of Glory (CS5.5) set guide: Hisuian Zoroark VSTAR at three secret rarities, Radiant Charizard, odds chart order and the 143-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/shadow-of-glory-guide-hero.webp`,
@@ -2754,10 +3208,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-the-blue-sea-roar-release-news',
     title: 'Shadow of the Blue Sea: Roar (CS6a) Set Overview: Lugia V, Packs and Every Rarity',
     excerpt:
-      'Shadow of the Blue Sea: Roar (CS6aC) is the Grass, Fire, Lightning and Metal half of Shadow of the Blue Sea, released in mainland China on September 20, 2024. Headline cards include Lugia V, Raikou V and Entei V. How it was sold, its 169 cards and every rarity.',
-    seoTitle: 'Pokémon Shadow of the Blue Sea: Roar (CS6aC) Set Overview',
+      'The Lugia V alternate art, Lugia VSTAR and Raikou V headline Shadow of the Blue Sea: Roar (CS6aC), released September 20, 2024. Packs, every rarity, the Zapdos Chinese Exclusive and where the Lugia V alternate art sits.',
+    seoTitle: 'Chinese Shadow of the Blue Sea: Roar (CS6a): Lugia V Alt Art',
     seoDescription:
-      'Simplified Chinese Shadow of the Blue Sea: Roar (CS6aC), September 20, 2024: 5-card and 25-card packs, 169 cards, every rarity and where its cards come from.',
+      'Chinese Shadow of the Blue Sea: Roar (CS6a), Sept 20, 2024: the Lugia V alternate art, Lugia VSTAR, Raikou V Special Art Rare, packs and all 169 cards.',
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/shadow-of-the-blue-sea-roar-overview-hero-v2.webp`,
@@ -2770,10 +3224,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-the-blue-sea-roar-card-origins',
     title: 'Where Every Shadow of the Blue Sea: Roar Card Comes From',
     excerpt:
-      'Where all 169 Shadow of the Blue Sea: Roar (CS6aC) cards come from: 73 from Silver Tempest, 39 from Crown Zenith, 24 from Lost Origin, 15 from Astral Radiance and 17 from four other sources, plus one Chinese Exclusive.',
-    seoTitle: 'Shadow of the Blue Sea: Roar (CS6aC) Card Origins',
+      'Lugia V 146 is the Chinese print of the Silver Tempest 186 alternate art. All 169 Shadow of the Blue Sea: Roar (CS6aC) cards matched to English: 73 from Silver Tempest, 39 from Crown Zenith and 24 from Lost Origin, plus one Chinese Exclusive.',
+    seoTitle: 'Shadow of the Blue Sea: Roar (CS6a) English Equivalents',
     seoDescription:
-      'Where all 169 Pokémon TCG Shadow of the Blue Sea: Roar (CS6aC) cards come from: 73 Silver Tempest, 39 Crown Zenith, 24 Lost Origin, 15 Astral Radiance.',
+      'All 169 Shadow of the Blue Sea: Roar (CS6a) cards matched to English: 73 Silver Tempest, 39 Crown Zenith, with Lugia V 146 as Silver Tempest 186.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/shadow-of-the-blue-sea-roar-origins-hero-v2.webp`,
@@ -2786,10 +3240,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-the-blue-sea-roar-set-guide',
     title: 'Shadow of the Blue Sea: Roar Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Shadow of the Blue Sea: Roar (CS6aC), including Lugia V, Raikou V and Entei V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 277-card master set.',
-    seoTitle: 'Shadow of the Blue Sea: Roar (CS6aC) Set Guide: Secret Cards',
+      'Every secret card in Shadow of the Blue Sea: Roar (CS6aC), from the Lugia V alternate art at 146 to the rainbow and gold Lugia VSTAR and the Raikou V Special Art Rare, plus the 277-card master set.',
+    seoTitle: 'Chinese Shadow of the Blue Sea: Roar Set Guide: Lugia V Alt Art',
     seoDescription:
-      'Pokémon TCG Shadow of the Blue Sea: Roar (CS6aC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 277-card master set.',
+      'Shadow of the Blue Sea: Roar (CS6a) set guide: the Lugia V alternate art 146, rainbow and gold Lugia VSTAR, Special Art Rares and the 277-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/shadow-of-the-blue-sea-roar-guide-hero.webp`,
@@ -2802,10 +3256,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-the-blue-sea-banish-release-news',
     title: 'Shadow of the Blue Sea: Banish (CS6b) Set Overview: Giratina V, Packs and Every Rarity',
     excerpt:
-      'Shadow of the Blue Sea: Banish (CS6bC) is the Water, Psychic, Fighting and Darkness half of Shadow of the Blue Sea, released in mainland China on September 20, 2024. Headline cards include Giratina V, Regigigas VSTAR and Drapion V. How it was sold, its 172 cards and every rarity.',
-    seoTitle: 'Pokémon Shadow of the Blue Sea: Banish (CS6bC) Set Overview',
+      "The Giratina V alternate art, Giratina VSTAR and Colress's Experiment headline Shadow of the Blue Sea: Banish (CS6bC), released September 20, 2024. Packs, every rarity and Pokémon China's production shares for the 5-card pack.",
+    seoTitle: 'Chinese Shadow of the Blue Sea: Banish (CS6b): Giratina V Alt',
     seoDescription:
-      'Simplified Chinese Shadow of the Blue Sea: Banish (CS6bC), September 20, 2024: 5-card and 25-card packs, 172 cards, every rarity and where its cards come from.',
+      "Chinese Shadow of the Blue Sea: Banish (CS6b), Sept 20, 2024: the Giratina V alternate art, Giratina VSTAR, Pokémon China's pull rates and 172 cards.",
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/shadow-of-the-blue-sea-banish-overview-hero-v2.webp`,
@@ -2818,10 +3272,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-the-blue-sea-banish-card-origins',
     title: 'Where Every Shadow of the Blue Sea: Banish Card Comes From',
     excerpt:
-      'All 172 Shadow of the Blue Sea: Banish (CS6bC) cards matched to their English versions: 60 from Silver Tempest, 57 from Lost Origin, 19 from Crown Zenith, 12 from Astral Radiance and 24 from four other sources.',
-    seoTitle: 'Shadow of the Blue Sea: Banish (CS6bC) Card Origins',
+      'Giratina V 150 is the Chinese print of the Lost Origin 186 alternate art. All 172 Shadow of the Blue Sea: Banish (CS6bC) cards matched to English: 60 from Silver Tempest, 57 from Lost Origin and 19 from Crown Zenith.',
+    seoTitle: 'Shadow of the Blue Sea: Banish (CS6b) English Equivalents',
     seoDescription:
-      'All 172 Pokémon TCG Shadow of the Blue Sea: Banish (CS6bC) cards matched to English: 60 Silver Tempest, 57 Lost Origin, 19 Crown Zenith, 12 Astral Radiance.',
+      'All 172 Shadow of the Blue Sea: Banish (CS6b) cards matched to English: 60 Silver Tempest, 57 Lost Origin, with Giratina V 150 as Lost Origin 186.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/shadow-of-the-blue-sea-banish-origins-hero-v2.webp`,
@@ -2834,10 +3288,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/shadow-of-the-blue-sea-banish-set-guide',
     title: 'Shadow of the Blue Sea: Banish Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Shadow of the Blue Sea: Banish (CS6bC), including Giratina V, Regigigas VSTAR and Drapion V, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 282-card master set.',
-    seoTitle: 'Shadow of the Blue Sea: Banish (CS6bC) Set Guide: Secret Cards',
+      "Every secret card in Shadow of the Blue Sea: Banish (CS6bC), from the Giratina V alternate art at 150 to the rainbow and gold Giratina VSTAR, with Pokémon China's odds chart and the 282-card master set.",
+    seoTitle: 'Chinese Shadow of the Blue Sea: Banish Set Guide: Giratina V',
     seoDescription:
-      'Pokémon TCG Shadow of the Blue Sea: Banish (CS6bC) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 282-card master set.',
+      'Shadow of the Blue Sea: Banish (CS6b) set guide: Giratina V alternate art 150, rainbow and gold Giratina VSTAR, odds chart order, 282-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/shadow-of-the-blue-sea-banish-guide-hero.webp`,
@@ -2850,10 +3304,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/victory-stars-release-news',
     title: 'Victory Stars (CS6.5) Set Overview: Hatterene VMAX, Packs and Every Rarity',
     excerpt:
-      'Victory Stars (CS6.5C) is the Simplified Chinese enhanced pack set that followed Shadow of the Blue Sea, released on November 15, 2024. Headline cards include Hatterene VMAX, Regidrago V and Alolan Vulpix VSTAR. How it was sold, its 96 cards and every rarity.',
-    seoTitle: 'Pokémon Victory Stars (CS6.5C) Set Overview',
+      "Hatterene VMAX, Unown VSTAR and Regidrago VSTAR headline Victory Stars (CS6.5C), the last Sword & Shield set in Simplified Chinese, released November 15, 2024. Packs, every rarity and Pokémon China's production shares: about one Super Rare or better per 20 packs.",
+    seoTitle: 'Chinese Victory Stars (CS6.5): Unown VSTAR, Hatterene, Odds',
     seoDescription:
-      'Simplified Chinese Victory Stars (CS6.5C), November 15, 2024: 6-card enhanced packs, 96 cards, every rarity and the English sets its cards come from.',
+      'Chinese Victory Stars (CS6.5), Nov 15, 2024: Unown on the pack, Hatterene VMAX Special Art Rare, Regidrago VSTAR, official pull rates and all 96 cards.',
     tag: 'Set overview',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/victory-stars-overview-hero-v2.webp`,
@@ -2866,10 +3320,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/victory-stars-card-origins',
     title: 'Where Every Victory Stars Card Comes From',
     excerpt:
-      'Where all 96 Victory Stars (CS6.5C) cards come from: 46 from Silver Tempest, 19 from Lost Origin, 11 from Crown Zenith, 9 from Astral Radiance and 10 from five other sources, plus one Chinese Exclusive.',
-    seoTitle: 'Victory Stars (CS6.5C) Card Origins: English Matches',
+      'Victory Stars draws on Silver Tempest more than any other English set, and its four Special Art Rares match the Crown Zenith Galarian Gallery. All 96 cards (CS6.5C) matched: 46 from Silver Tempest and 19 from Lost Origin, plus one Chinese Exclusive.',
+    seoTitle: 'Victory Stars (CS6.5) English Equivalents, Card by Card',
     seoDescription:
-      'Where all 96 Pokémon TCG Victory Stars (CS6.5C) cards come from: 46 Silver Tempest, 19 Lost Origin, 11 Crown Zenith, 9 Astral Radiance.',
+      'All 96 Victory Stars (CS6.5) cards matched to English: 46 Silver Tempest, 19 Lost Origin, 11 Crown Zenith, plus the Articuno Chinese Exclusive.',
     tag: 'Collecting guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/victory-stars-origins-hero-v2.webp`,
@@ -2882,10 +3336,10 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/victory-stars-set-guide',
     title: 'Victory Stars Set Guide: Every Secret Card and the Master Set',
     excerpt:
-      'Every secret card in Victory Stars (CS6.5C), including Hatterene VMAX, Regidrago V and Alolan Vulpix VSTAR, from the gold Ultra Rares and rainbow Hyper Rares down, plus how the numbers work and the 153-card master set.',
-    seoTitle: 'Victory Stars (CS6.5C) Set Guide: Secret Cards',
+      "Every secret card in Victory Stars (CS6.5C), from the Hatterene VMAX Special Art Rare to the rainbow Unown, Regidrago and Alolan Vulpix VSTAR, with Pokémon China's odds chart and the 153-card master set.",
+    seoTitle: 'Chinese Victory Stars Set Guide: Hatterene VMAX and Unown',
     seoDescription:
-      'Pokémon TCG Victory Stars (CS6.5C) set guide: every Ultra Rare, Hyper Rare and Super Rare, the numbering and the 153-card master set.',
+      'Victory Stars (CS6.5) set guide: Hatterene VMAX Special Art Rare, rainbow Unown and Regidrago VSTAR, odds chart order and the 153-card master set.',
     tag: 'Set guide',
     date: '2026-11-28',
     heroImage: `${SITE_URL}/assets/blog/victory-stars-guide-hero.webp`,

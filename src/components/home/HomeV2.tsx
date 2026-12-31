@@ -2,13 +2,14 @@ import * as React from 'react'
 import { Link } from '@tanstack/react-router'
 import { ResponsiveImage } from '~/components/ResponsiveImage'
 import { SHOW_ACRYLICS } from '~/lib/feature-flags'
-import { isOnSale, rankProducts, type Product } from '~/lib/products'
+import { isOnSale, rankProducts, splitNewAndUpcoming, type Product } from '~/lib/products'
 import { HomeRail, availability, percentOff, sortForRail } from './HomeRail'
 import { HomeGuides } from './HomeGuides'
 import { HomeContest } from './HomeContest'
+import { HomeStarbucksBanner } from './HomeStarbucksBanner'
 
 // Homepage body (routes/index.tsx). Order, top to bottom: the promotion
-// (while live), the shop-by row, best sellers, new & upcoming, the non-card
+// (while live), the shop-by row, the Starbucks range banner, best sellers, new & upcoming, the non-card
 // categories, the biggest markdowns, the blog, and the restock email band
 // (in the route).
 // Everything product-related is worked out from the live catalog.
@@ -131,11 +132,14 @@ export function HomeV2({ products, live }: { products: Product[]; live: Record<s
     const saleCount = eligible.filter((p) => isOnSale(p, products)).length
     // Admin's Best Selling order, minus anything sold out.
     const best = rankProducts(products, 'bestSellingRank').filter((p) => p.bestSellingRank != null && availability(p) < 2)
-    // New & Upcoming as admin ranks it, without what the top of Best sellers
-    // already shows. Pre-orders stay in (owner wants Aura Seeker leading it).
+    // The admin's New & Upcoming list, shown as two rails: "New" (without
+    // what the top of Best sellers already shows) and "Upcoming" (pre-orders
+    // and coming-soon products), which is hidden while it is empty.
     const seen = new Set(best.slice(0, 8).map((p) => p.id))
-    const fresh = rankProducts(products, 'newAndUpcomingRank').filter((p) => p.newAndUpcomingRank != null && (p.preorder || !seen.has(p.id)))
-    return { eligible, sale, saleCount, best, fresh }
+    const split = splitNewAndUpcoming(products)
+    const fresh = split.fresh.filter((p) => !seen.has(p.id))
+    const upcoming = split.upcoming
+    return { eligible, sale, saleCount, best, fresh, upcoming }
   }, [products])
 
   return (
@@ -144,6 +148,7 @@ export function HomeV2({ products, live }: { products: Product[]; live: Record<s
           best sellers, what's new, the other categories and the markdowns. */}
       <HomeContest />
       <ShopBy eligible={data.eligible} all={products} />
+      <HomeStarbucksBanner products={products} />
       <HomeRail
         id="best"
         eyebrow="What collectors buy"
@@ -154,10 +159,19 @@ export function HomeV2({ products, live }: { products: Product[]; live: Record<s
       <HomeRail
         id="new"
         eyebrow="Just landed"
-        title="New & upcoming"
+        title="New"
         products={data.fresh}
         seeAll={{ label: 'See all', to: '/new-and-upcoming' }}
       />
+      {data.upcoming.length > 0 && (
+        <HomeRail
+          id="upcoming"
+          eyebrow="Pre-orders and what's next"
+          title="Upcoming"
+          products={data.upcoming}
+          seeAll={{ label: 'See all', to: '/new-and-upcoming' }}
+        />
+      )}
       <MoreThanCards eligible={data.eligible} />
       <HomeRail
         id="sale"

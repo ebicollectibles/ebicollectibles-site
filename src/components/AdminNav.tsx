@@ -1,3 +1,4 @@
+import { REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
 import { Link, useNavigate, useRouter } from '@tanstack/react-router'
 import { useAuth } from '@clerk/tanstack-react-start'
 
@@ -56,6 +57,9 @@ export function AdminNav() {
       <Link to="/admin/blog" style={navLinkStyle}>
         Blog
       </Link>
+      <Link to="/admin/blog-calendar" style={navLinkStyle}>
+        Blog calendar
+      </Link>
       <Link to="/admin/subscribers" style={navLinkStyle}>
         Subscribers
       </Link>
@@ -68,6 +72,11 @@ export function AdminNav() {
       <Link to="/admin/affiliates" style={navLinkStyle}>
         Affiliates
       </Link>
+      {REFERRAL_CODES_ENABLED && (
+        <Link to="/admin/referral-codes" style={navLinkStyle}>
+          Discount codes
+        </Link>
+      )}
       <Link to="/admin/notify-me" style={navLinkStyle}>
         Notify me
       </Link>

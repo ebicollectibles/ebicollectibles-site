@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { createFileRoute, Link, useRouter } from '@tanstack/react-router'
 import { SquareCardField, squareConfigured, type SquareCardFieldHandle } from '~/components/SquareCardField'
+import { ReferralCodeField } from '~/components/ReferralCodeField'
 import { ApplePayButton } from '~/components/ApplePayButton'
 import { CardBrandLogos } from '~/components/CardBrandLogos'
 import { OrderConfirmation } from '~/components/OrderConfirmation'
@@ -21,7 +22,7 @@ import {
   MIXED_PREORDER_ERROR,
 } from '~/lib/order-math'
 import { BLOCK_HI_AK_CHECKOUT } from '~/lib/feature-flags'
-import { formatMoney } from '~/lib/products'
+import { STARBUCKS_PROMO_SHIPPING_RATE, envelopeTopUpNote, formatMoney } from '~/lib/products'
 import { US_STATES } from '~/lib/us-states'
 import { useAuth } from '@clerk/tanstack-react-start'
 import { useSignIn } from '@clerk/tanstack-react-start/legacy'
@@ -354,7 +355,10 @@ function CheckoutPage() {
       clearTimeout(timer)
     }
   }, [contact.state, contact.street, contact.city, contact.zip])
-  const tax = Math.round(cart.subtotal * taxRate * 100) / 100
+  // Referral code (cart-context): off the merchandise subtotal only, with tax
+  // on what's left, same as computeOrderTotals in placeOrder.
+  const referralDiscount = cart.referralDiscount
+  const tax = Math.round((cart.subtotal - referralDiscount) * taxRate * 100) / 100
 
   // Alaska/Hawaii only — everywhere else keeps the flat cart.shippingCost.
   // Same debounced-preview/authoritative-server-recompute split as tax
@@ -407,22 +411,26 @@ function CheckoutPage() {
   // useCombineShippingChoice.
   const {
     pendingOrderWaivesShipping,
+    addOnShipping,
+    envelopeOrder,
     mismatchedPendingOrder,
     combineCandidate,
     shipTogetherChoice,
     setShipTogetherChoice,
     shipChoiceMissing,
     setShipChoiceMissing,
-  } = useCombineShippingChoice(cartHasPreorder, account?.id)
+  } = useCombineShippingChoice(cartHasPreorder, cart.lines.map((l) => l.id), account?.id)
 
   // Only offered against the flat rate — never in the AK/HI live-rate
   // branch, same reasoning as the server-side guard in orders.ts.
   const combineOfferable = !hiAkShippingCost && combineCandidate !== null
   const shipTogether = combineOfferable && shipTogetherChoice === true
   const shipChoicePending = combineOfferable && shipTogetherChoice === null
-  const shippingCost = hiAkShippingCost ?? (pendingOrderWaivesShipping || shipTogether ? 0 : cart.shippingCost)
+  // addOnShipping is 0 except when the earlier order ships in an envelope and
+  // this cart needs a box (see addOnShippingFor in lib/products.ts).
+  const shippingCost = hiAkShippingCost ?? (pendingOrderWaivesShipping ? addOnShipping : shipTogether ? 0 : cart.shippingCost)
   const shippingLabel = cart.cartEmpty ? '—' : formatMoney(shippingCost)
-  const total = cart.subtotal + shippingCost + tax
+  const total = Math.round((cart.subtotal - referralDiscount + shippingCost + tax) * 100) / 100
 
   // Soft nudge for guest checkout: the typed email matches an account with
   // a compatible pending order, so logging in (rather than continuing as
@@ -813,7 +821,7 @@ function CheckoutPage() {
                 />
                 {guestPendingOrderMatch && (
                   <div style={{ fontSize: 12, color: '#3f7a63', marginTop: 8, lineHeight: 1.5 }}>
-                    You have an order on this email that hasn't shipped yet —{' '}
+                    You have an order on this email that hasn't shipped yet.{' '}
                     <button
                       type="button"
                       onClick={() => {
@@ -822,7 +830,7 @@ function CheckoutPage() {
                       }}
                       style={{ background: 'none', border: 0, padding: 0, color: '#3f7a63', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}
                     >
-                      sign in
+                      Sign in
                     </button>{' '}
                     to combine shipping and skip the $10 charge.
                   </div>
@@ -1080,6 +1088,7 @@ function CheckoutPage() {
                               amount={amountDue}
                               lineItems={[
                                 { label: 'Subtotal', amount: cart.subtotal },
+                                ...(referralDiscount > 0 ? [{ label: `Code ${cart.referral?.code ?? ''}`.trim(), amount: -referralDiscount }] : []),
                                 { label: 'Shipping', amount: shippingCost },
                                 ...(contact.state === 'WA' ? [{ label: 'Tax', amount: tax }] : []),
                                 ...(creditApplied > 0 ? [{ label: 'Store credit', amount: -creditApplied }] : []),
@@ -1201,6 +1210,12 @@ function CheckoutPage() {
               <span style={{ color: '#131b28' }}>Subtotal</span>
               <span style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{formatMoney(cart.subtotal)}</span>
             </div>
+            {referralDiscount > 0 && (
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span style={{ color: '#3f7a63' }}>Code {cart.referral?.code}</span>
+                <span style={{ fontFamily: "'IBM Plex Mono', monospace", color: '#3f7a63' }}>-{formatMoney(referralDiscount)}</span>
+              </div>
+            )}
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ color: '#131b28' }}>Shipping</span>
               {shipChoicePending ? (
@@ -1209,9 +1224,19 @@ function CheckoutPage() {
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{shippingLabel}</span>
               )}
             </div>
-            {pendingOrderWaivesShipping && !hiAkShippingCost && (
+            {!shipChoicePending && !cart.cartEmpty && shippingCost === STARBUCKS_PROMO_SHIPPING_RATE && (
+              <div style={{ fontSize: 11.5, color: '#a85b2c', marginTop: -4 }}>
+                May ship in a plain envelope without tracking.
+              </div>
+            )}
+            {pendingOrderWaivesShipping && !hiAkShippingCost && addOnShipping === 0 && (
               <div style={{ fontSize: 11.5, color: '#3f7a63', marginTop: -4 }}>
-                Free — you have an order that hasn't shipped yet, so this one ships together with it.
+                Free. You have an order that hasn't shipped yet, so this one ships together with it.
+              </div>
+            )}
+            {pendingOrderWaivesShipping && !hiAkShippingCost && !cart.cartEmpty && addOnShipping > 0 && envelopeOrder && (
+              <div style={{ fontSize: 11.5, color: '#a85b2c', marginTop: -4, lineHeight: 1.5 }}>
+                {envelopeTopUpNote(envelopeOrder.orderNo, envelopeOrder.shippingCost)}
               </div>
             )}
             {!pendingOrderWaivesShipping && combineOfferable && combineCandidate && (
@@ -1249,6 +1274,7 @@ function CheckoutPage() {
               </div>
             )}
           </div>
+          {!cart.cartEmpty && <ReferralCodeField email={contact.email} />}
           {checkoutAs === 'account' && creditBalance > 0 && (
             <label
               style={{

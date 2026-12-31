@@ -26,7 +26,7 @@ const LANGUAGES = [
     label: 'Japanese',
     native: '日本語',
     flagline: 'Japanese Pokémon TCG',
-    tagline: 'The Japanese Mega Evolution sets: Storm Emeralda, 30th Celebration and Aura Seeker.',
+    tagline: 'The Japanese Mega Evolution sets, from Mega Brave to Aura Seeker.',
     sets: byNewest(LIVE_JAPANESE_SETS),
   },
 ].filter((l) => l.sets.length > 0)

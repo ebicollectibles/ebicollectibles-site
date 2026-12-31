@@ -1,0 +1,984 @@
+{
+  "name": "Ninja Spinner",
+  "slug": "ninja-spinner-m4",
+  "code": "M4",
+  "series": "Japanese Mega Evolution",
+  "language": "Japanese",
+  "releaseDate": "2026-03-13",
+  "cardCount": 120,
+  "rarityOrder": [
+    "Common (C)",
+    "Uncommon (U)",
+    "Rare (R)",
+    "Double Rare (RR)",
+    "Art Rare (AR)",
+    "Super Rare (SR)",
+    "Special Art Rare (SAR)",
+    "Mega Ultra Rare (MUR)"
+  ],
+  "exclusiveCardNumbers": [],
+  "source": "Official Pokémon Card Game card database (pokemon-card.com/card-search, product 953); English names from the English Chaos Rising list (limitlesstcg.com)",
+  "cards": [
+    {
+      "number": "001/083",
+      "pokemonIndex": 1,
+      "version": 1,
+      "name": "Weedle",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050085_P_BIDORU.jpg"
+    },
+    {
+      "number": "002/083",
+      "pokemonIndex": 2,
+      "version": 1,
+      "name": "Kakuna",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050086_P_KOKUN.jpg"
+    },
+    {
+      "number": "003/083",
+      "pokemonIndex": 3,
+      "version": 1,
+      "name": "Beedrill ex",
+      "rarity": "Double Rare (RR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050087_P_SUPIAEX.jpg"
+    },
+    {
+      "number": "004/083",
+      "pokemonIndex": 4,
+      "version": 1,
+      "name": "Carnivine",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050088_P_MASUKIPPA.jpg"
+    },
+    {
+      "number": "005/083",
+      "pokemonIndex": 5,
+      "version": 1,
+      "name": "Chespin",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050089_P_HARIMARON.jpg"
+    },
+    {
+      "number": "006/083",
+      "pokemonIndex": 6,
+      "version": 1,
+      "name": "Quilladin",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050090_P_HARIBOGU.jpg"
+    },
+    {
+      "number": "007/083",
+      "pokemonIndex": 7,
+      "version": 1,
+      "name": "Chesnaught",
+      "rarity": "Rare (R)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050091_P_BURIGARON.jpg"
+    },
+    {
+      "number": "008/083",
+      "pokemonIndex": 8,
+      "version": 1,
+      "name": "Vulpix",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050092_P_ROKON.jpg"
+    },
+    {
+      "number": "009/083",
+      "pokemonIndex": 9,
+      "version": 1,
+      "name": "Ninetales",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050093_P_KIXYUUKON.jpg"
+    },
+    {
+      "number": "010/083",
+      "pokemonIndex": 10,
+      "version": 1,
+      "name": "Ho-Oh",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050094_P_HOUOU.jpg"
+    },
+    {
+      "number": "011/083",
+      "pokemonIndex": 11,
+      "version": 1,
+      "name": "Fennekin",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050095_P_FUOKKO.jpg"
+    },
+    {
+      "number": "012/083",
+      "pokemonIndex": 12,
+      "version": 1,
+      "name": "Braixen",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050096_P_TERUNA.jpg"
+    },
+    {
+      "number": "013/083",
+      "pokemonIndex": 13,
+      "version": 1,
+      "name": "Delphox",
+      "rarity": "Rare (R)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050097_P_MAFUOKUSHI.jpg"
+    },
+    {
+      "number": "014/083",
+      "pokemonIndex": 14,
+      "version": 1,
+      "name": "Litleo",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050098_P_SHISHIKO.jpg"
+    },
+    {
+      "number": "015/083",
+      "pokemonIndex": 15,
+      "version": 1,
+      "name": "Mega Pyroar ex",
+      "rarity": "Double Rare (RR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050099_P_MKAENJISHIEX.jpg"
+    },
+    {
+      "number": "016/083",
+      "pokemonIndex": 16,
+      "version": 1,
+      "name": "Remoraid",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050100_P_TEPPOUO.jpg"
+    },
+    {
+      "number": "017/083",
+      "pokemonIndex": 17,
+      "version": 1,
+      "name": "Octillery",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050101_P_OKUTAN.jpg"
+    },
+    {
+      "number": "018/083",
+      "pokemonIndex": 18,
+      "version": 1,
+      "name": "Delibird",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050102_P_DERIBADO.jpg"
+    },
+    {
+      "number": "019/083",
+      "pokemonIndex": 19,
+      "version": 1,
+      "name": "Keldeo",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050103_P_KERUDEIO.jpg"
+    },
+    {
+      "number": "020/083",
+      "pokemonIndex": 20,
+      "version": 1,
+      "name": "Froakie",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050104_P_KEROMATSU.jpg"
+    },
+    {
+      "number": "021/083",
+      "pokemonIndex": 21,
+      "version": 1,
+      "name": "Frogadier",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050105_P_GEKOGASHIRA.jpg"
+    },
+    {
+      "number": "022/083",
+      "pokemonIndex": 22,
+      "version": 1,
+      "name": "Mega Greninja ex",
+      "rarity": "Double Rare (RR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050106_P_MGEKKOUGAEX.jpg"
+    },
+    {
+      "number": "023/083",
+      "pokemonIndex": 23,
+      "version": 1,
+      "name": "Bergmite",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050107_P_KACHIKORU.jpg"
+    },
+    {
+      "number": "024/083",
+      "pokemonIndex": 24,
+      "version": 1,
+      "name": "Avalugg",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050108_P_KUREBESU.jpg"
+    },
+    {
+      "number": "025/083",
+      "pokemonIndex": 25,
+      "version": 1,
+      "name": "Wimpod",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050109_P_KOSOKUMUSHI.jpg"
+    },
+    {
+      "number": "026/083",
+      "pokemonIndex": 26,
+      "version": 1,
+      "name": "Golisopod",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050110_P_GUSOKUMUSHIXYA.jpg"
+    },
+    {
+      "number": "027/083",
+      "pokemonIndex": 27,
+      "version": 1,
+      "name": "Mareep",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050111_P_MERIPU.jpg"
+    },
+    {
+      "number": "028/083",
+      "pokemonIndex": 28,
+      "version": 1,
+      "name": "Flaaffy",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050112_P_MOKOKO.jpg"
+    },
+    {
+      "number": "029/083",
+      "pokemonIndex": 29,
+      "version": 1,
+      "name": "Ampharos",
+      "rarity": "Rare (R)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050113_P_DENRIXYUU.jpg"
+    },
+    {
+      "number": "030/083",
+      "pokemonIndex": 30,
+      "version": 1,
+      "name": "Emolga",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050114_P_EMONGA.jpg"
+    },
+    {
+      "number": "031/083",
+      "pokemonIndex": 31,
+      "version": 1,
+      "name": "Deoxys",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050115_P_DEOKISHISU.jpg"
+    },
+    {
+      "number": "032/083",
+      "pokemonIndex": 32,
+      "version": 1,
+      "name": "Deoxys",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050116_P_DEOKISHISU.jpg"
+    },
+    {
+      "number": "033/083",
+      "pokemonIndex": 33,
+      "version": 1,
+      "name": "Deoxys",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050117_P_DEOKISHISU.jpg"
+    },
+    {
+      "number": "034/083",
+      "pokemonIndex": 34,
+      "version": 1,
+      "name": "Deoxys",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050118_P_DEOKISHISU.jpg"
+    },
+    {
+      "number": "035/083",
+      "pokemonIndex": 35,
+      "version": 1,
+      "name": "Mega Floette ex",
+      "rarity": "Double Rare (RR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050119_P_MFURAETTEEX.jpg"
+    },
+    {
+      "number": "036/083",
+      "pokemonIndex": 36,
+      "version": 1,
+      "name": "Espurr",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050120_P_NIXYASUPA.jpg"
+    },
+    {
+      "number": "037/083",
+      "pokemonIndex": 37,
+      "version": 1,
+      "name": "Meowstic",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050121_P_NIXYAONIKUSU.jpg"
+    },
+    {
+      "number": "038/083",
+      "pokemonIndex": 38,
+      "version": 1,
+      "name": "Phantump",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050122_P_BOKURE.jpg"
+    },
+    {
+      "number": "039/083",
+      "pokemonIndex": 39,
+      "version": 1,
+      "name": "Trevenant",
+      "rarity": "Rare (R)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050123_P_OROTTO.jpg"
+    },
+    {
+      "number": "040/083",
+      "pokemonIndex": 40,
+      "version": 1,
+      "name": "Pumpkaboo",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050124_P_BAKETCHIXYA.jpg"
+    },
+    {
+      "number": "041/083",
+      "pokemonIndex": 41,
+      "version": 1,
+      "name": "Gourgeist ex",
+      "rarity": "Double Rare (RR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050125_P_PANPUJINEX.jpg"
+    },
+    {
+      "number": "042/083",
+      "pokemonIndex": 42,
+      "version": 1,
+      "name": "Xerneas",
+      "rarity": "Rare (R)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050126_P_ZERUNEASU.jpg"
+    },
+    {
+      "number": "043/083",
+      "pokemonIndex": 43,
+      "version": 1,
+      "name": "Sudowoodo",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050127_P_USOKKI.jpg"
+    },
+    {
+      "number": "044/083",
+      "pokemonIndex": 44,
+      "version": 1,
+      "name": "Phanpy",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050128_P_GOMAZOU.jpg"
+    },
+    {
+      "number": "045/083",
+      "pokemonIndex": 45,
+      "version": 1,
+      "name": "Donphan",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050129_P_DONFUAN.jpg"
+    },
+    {
+      "number": "046/083",
+      "pokemonIndex": 46,
+      "version": 1,
+      "name": "Baltoy",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050130_P_YAJIRON.jpg"
+    },
+    {
+      "number": "047/083",
+      "pokemonIndex": 47,
+      "version": 1,
+      "name": "Claydol",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050131_P_NENDORU.jpg"
+    },
+    {
+      "number": "048/083",
+      "pokemonIndex": 48,
+      "version": 1,
+      "name": "Zubat",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050132_P_ZUBATTO.jpg"
+    },
+    {
+      "number": "049/083",
+      "pokemonIndex": 49,
+      "version": 1,
+      "name": "Golbat",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050133_P_GORUBATTO.jpg"
+    },
+    {
+      "number": "050/083",
+      "pokemonIndex": 50,
+      "version": 1,
+      "name": "Crobat",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050134_P_KUROBATTO.jpg"
+    },
+    {
+      "number": "051/083",
+      "pokemonIndex": 51,
+      "version": 1,
+      "name": "Qwilfish",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050135_P_HARISEN.jpg"
+    },
+    {
+      "number": "052/083",
+      "pokemonIndex": 52,
+      "version": 1,
+      "name": "Stunky",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050136_P_SUKANPU.jpg"
+    },
+    {
+      "number": "053/083",
+      "pokemonIndex": 53,
+      "version": 1,
+      "name": "Skuntank",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050137_P_SUKATANKU.jpg"
+    },
+    {
+      "number": "054/083",
+      "pokemonIndex": 54,
+      "version": 1,
+      "name": "Trubbish",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050138_P_YABUKURON.jpg"
+    },
+    {
+      "number": "055/083",
+      "pokemonIndex": 55,
+      "version": 1,
+      "name": "Garbodor",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050139_P_DASUTODASU.jpg"
+    },
+    {
+      "number": "056/083",
+      "pokemonIndex": 56,
+      "version": 1,
+      "name": "Skrelp",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050140_P_KUZUMO.jpg"
+    },
+    {
+      "number": "057/083",
+      "pokemonIndex": 57,
+      "version": 1,
+      "name": "Beldum",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050141_P_DANBARU.jpg"
+    },
+    {
+      "number": "058/083",
+      "pokemonIndex": 58,
+      "version": 1,
+      "name": "Metang",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050142_P_METANGU.jpg"
+    },
+    {
+      "number": "059/083",
+      "pokemonIndex": 59,
+      "version": 1,
+      "name": "Metagross",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050143_P_METAGUROSU.jpg"
+    },
+    {
+      "number": "060/083",
+      "pokemonIndex": 60,
+      "version": 1,
+      "name": "Ferroseed",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050144_P_TESSHIDO.jpg"
+    },
+    {
+      "number": "061/083",
+      "pokemonIndex": 61,
+      "version": 1,
+      "name": "Ferrothorn",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050145_P_NATTOREI.jpg"
+    },
+    {
+      "number": "062/083",
+      "pokemonIndex": 62,
+      "version": 1,
+      "name": "Cobalion ex",
+      "rarity": "Double Rare (RR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050146_P_KOBARUONEX.jpg"
+    },
+    {
+      "number": "063/083",
+      "pokemonIndex": 63,
+      "version": 1,
+      "name": "Mega Dragalge ex",
+      "rarity": "Double Rare (RR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050147_P_MDORAMIDOROEX.jpg"
+    },
+    {
+      "number": "064/083",
+      "pokemonIndex": 64,
+      "version": 1,
+      "name": "Goomy",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050148_P_NUMERA.jpg"
+    },
+    {
+      "number": "065/083",
+      "pokemonIndex": 65,
+      "version": 1,
+      "name": "Sliggoo",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050149_P_NUMEIRU.jpg"
+    },
+    {
+      "number": "066/083",
+      "pokemonIndex": 66,
+      "version": 1,
+      "name": "Goodra",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050150_P_NUMERUGON.jpg"
+    },
+    {
+      "number": "067/083",
+      "pokemonIndex": 67,
+      "version": 1,
+      "name": "Tauros",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050151_P_KENTAROSU.jpg"
+    },
+    {
+      "number": "068/083",
+      "pokemonIndex": 68,
+      "version": 1,
+      "name": "Patrat",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050152_P_MINEZUMI.jpg"
+    },
+    {
+      "number": "069/083",
+      "pokemonIndex": 69,
+      "version": 1,
+      "name": "Watchog",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050153_P_MIRUHOGGU.jpg"
+    },
+    {
+      "number": "070/083",
+      "pokemonIndex": 70,
+      "version": 1,
+      "name": "Minccino",
+      "rarity": "Common (C)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050154_P_CHIRAMII.jpg"
+    },
+    {
+      "number": "071/083",
+      "pokemonIndex": 71,
+      "version": 1,
+      "name": "Cinccino ex",
+      "rarity": "Double Rare (RR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050155_P_CHIRACHINOEX.jpg"
+    },
+    {
+      "number": "072/083",
+      "pokemonIndex": 72,
+      "version": 1,
+      "name": "Special Red Card",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050156_T_SUPESHIXYARUREDDOKADO.jpg"
+    },
+    {
+      "number": "073/083",
+      "pokemonIndex": 73,
+      "version": 1,
+      "name": "Great Haul Net",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050157_T_TAIRIXYOUNETTO.jpg"
+    },
+    {
+      "number": "074/083",
+      "pokemonIndex": 74,
+      "version": 1,
+      "name": "Transformation Tome",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050158_T_HENKANOSHIXYO.jpg"
+    },
+    {
+      "number": "075/083",
+      "pokemonIndex": 75,
+      "version": 1,
+      "name": "AZ's Tranquility",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050159_T_AZNOYASURAGI.jpg"
+    },
+    {
+      "number": "076/083",
+      "pokemonIndex": 76,
+      "version": 1,
+      "name": "Philippe",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050160_T_JIPUSO.jpg"
+    },
+    {
+      "number": "077/083",
+      "pokemonIndex": 77,
+      "version": 1,
+      "name": "Roxie's Performance",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050161_T_HOMIKANOENSOU.jpg"
+    },
+    {
+      "number": "078/083",
+      "pokemonIndex": 78,
+      "version": 1,
+      "name": "Emma",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050162_T_MACHIERU.jpg"
+    },
+    {
+      "number": "079/083",
+      "pokemonIndex": 79,
+      "version": 1,
+      "name": "Ange Floette",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050163_T_ANJIXYUFURAETTE.jpg"
+    },
+    {
+      "number": "080/083",
+      "pokemonIndex": 80,
+      "version": 1,
+      "name": "Prism Tower",
+      "rarity": "Uncommon (U)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050164_T_PURIZUMUTAWA.jpg"
+    },
+    {
+      "number": "081/083",
+      "pokemonIndex": 81,
+      "version": 1,
+      "name": "Nitro Fire Energy",
+      "rarity": "Rare (R)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050165_E_NITOROHONOOENERUGI.jpg"
+    },
+    {
+      "number": "082/083",
+      "pokemonIndex": 82,
+      "version": 1,
+      "name": "Bubbly Water Energy",
+      "rarity": "Rare (R)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050166_E_BABURUMIZUENERUGI.jpg"
+    },
+    {
+      "number": "083/083",
+      "pokemonIndex": 83,
+      "version": 1,
+      "name": "Magnetic Metal Energy",
+      "rarity": "Rare (R)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050167_E_MAGUNETTOHAGANEENERUGI.jpg"
+    },
+    {
+      "number": "084/083",
+      "pokemonIndex": 84,
+      "version": 1,
+      "name": "Chespin",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050183_P_HARIMARON.jpg"
+    },
+    {
+      "number": "085/083",
+      "pokemonIndex": 85,
+      "version": 1,
+      "name": "Fennekin",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050184_P_FUOKKO.jpg"
+    },
+    {
+      "number": "086/083",
+      "pokemonIndex": 86,
+      "version": 1,
+      "name": "Froakie",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050185_P_KEROMATSU.jpg"
+    },
+    {
+      "number": "087/083",
+      "pokemonIndex": 87,
+      "version": 1,
+      "name": "Frogadier",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050186_P_GEKOGASHIRA.jpg"
+    },
+    {
+      "number": "088/083",
+      "pokemonIndex": 88,
+      "version": 1,
+      "name": "Ampharos",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050187_P_DENRIXYUU.jpg"
+    },
+    {
+      "number": "089/083",
+      "pokemonIndex": 89,
+      "version": 1,
+      "name": "Xerneas",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050188_P_ZERUNEASU.jpg"
+    },
+    {
+      "number": "090/083",
+      "pokemonIndex": 90,
+      "version": 1,
+      "name": "Claydol",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050189_P_NENDORU.jpg"
+    },
+    {
+      "number": "091/083",
+      "pokemonIndex": 91,
+      "version": 1,
+      "name": "Crobat",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050190_P_KUROBATTO.jpg"
+    },
+    {
+      "number": "092/083",
+      "pokemonIndex": 92,
+      "version": 1,
+      "name": "Metang",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050191_P_METANGU.jpg"
+    },
+    {
+      "number": "093/083",
+      "pokemonIndex": 93,
+      "version": 1,
+      "name": "Sliggoo",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050192_P_NUMEIRU.jpg"
+    },
+    {
+      "number": "094/083",
+      "pokemonIndex": 94,
+      "version": 1,
+      "name": "Tauros",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050193_P_KENTAROSU.jpg"
+    },
+    {
+      "number": "095/083",
+      "pokemonIndex": 95,
+      "version": 1,
+      "name": "Watchog",
+      "rarity": "Art Rare (AR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050194_P_MIRUHOGGU.jpg"
+    },
+    {
+      "number": "096/083",
+      "pokemonIndex": 96,
+      "version": 1,
+      "name": "Beedrill ex",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050195_P_SUPIAEX.jpg"
+    },
+    {
+      "number": "097/083",
+      "pokemonIndex": 97,
+      "version": 1,
+      "name": "Mega Pyroar ex",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050196_P_MKAENJISHIEX.jpg"
+    },
+    {
+      "number": "098/083",
+      "pokemonIndex": 98,
+      "version": 1,
+      "name": "Mega Greninja ex",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050197_P_MGEKKOUGAEX.jpg"
+    },
+    {
+      "number": "099/083",
+      "pokemonIndex": 99,
+      "version": 1,
+      "name": "Mega Floette ex",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050198_P_MFURAETTEEX.jpg"
+    },
+    {
+      "number": "100/083",
+      "pokemonIndex": 100,
+      "version": 1,
+      "name": "Gourgeist ex",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050199_P_PANPUJINEX.jpg"
+    },
+    {
+      "number": "101/083",
+      "pokemonIndex": 101,
+      "version": 1,
+      "name": "Cobalion ex",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050200_P_KOBARUONEX.jpg"
+    },
+    {
+      "number": "102/083",
+      "pokemonIndex": 102,
+      "version": 1,
+      "name": "Mega Dragalge ex",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050201_P_MDORAMIDOROEX.jpg"
+    },
+    {
+      "number": "103/083",
+      "pokemonIndex": 103,
+      "version": 1,
+      "name": "Cinccino ex",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050202_P_CHIRACHINOEX.jpg"
+    },
+    {
+      "number": "104/083",
+      "pokemonIndex": 104,
+      "version": 1,
+      "name": "Energy Retrieval",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050203_T_ENERUGIKAISHIXYUU.jpg"
+    },
+    {
+      "number": "105/083",
+      "pokemonIndex": 105,
+      "version": 1,
+      "name": "Jumbo Ice Cream",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050204_T_JIXYANBOAISU.jpg"
+    },
+    {
+      "number": "106/083",
+      "pokemonIndex": 106,
+      "version": 1,
+      "name": "Special Red Card",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050205_T_SUPESHIXYARUREDDOKADO.jpg"
+    },
+    {
+      "number": "107/083",
+      "pokemonIndex": 107,
+      "version": 1,
+      "name": "Tool Scrapper",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050206_T_TSURUSUKURAPPA.jpg"
+    },
+    {
+      "number": "108/083",
+      "pokemonIndex": 108,
+      "version": 1,
+      "name": "AZ's Tranquility",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050207_T_AZNOYASURAGI.jpg"
+    },
+    {
+      "number": "109/083",
+      "pokemonIndex": 109,
+      "version": 1,
+      "name": "Philippe",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050208_T_JIPUSO.jpg"
+    },
+    {
+      "number": "110/083",
+      "pokemonIndex": 110,
+      "version": 1,
+      "name": "Roxie's Performance",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050209_T_HOMIKANOENSOU.jpg"
+    },
+    {
+      "number": "111/083",
+      "pokemonIndex": 111,
+      "version": 1,
+      "name": "Emma",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050210_T_MACHIERU.jpg"
+    },
+    {
+      "number": "112/083",
+      "pokemonIndex": 112,
+      "version": 1,
+      "name": "Surfing Beach",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050211_T_NAMINORIBICHI.jpg"
+    },
+    {
+      "number": "113/083",
+      "pokemonIndex": 113,
+      "version": 1,
+      "name": "Prism Tower",
+      "rarity": "Super Rare (SR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050212_T_PURIZUMUTAWA.jpg"
+    },
+    {
+      "number": "114/083",
+      "pokemonIndex": 114,
+      "version": 1,
+      "name": "Mega Greninja ex",
+      "rarity": "Special Art Rare (SAR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050213_P_MGEKKOUGAEX.jpg"
+    },
+    {
+      "number": "115/083",
+      "pokemonIndex": 115,
+      "version": 1,
+      "name": "Mega Floette ex",
+      "rarity": "Special Art Rare (SAR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050214_P_MFURAETTEEX.jpg"
+    },
+    {
+      "number": "116/083",
+      "pokemonIndex": 116,
+      "version": 1,
+      "name": "Mega Dragalge ex",
+      "rarity": "Special Art Rare (SAR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050215_P_MDORAMIDOROEX.jpg"
+    },
+    {
+      "number": "117/083",
+      "pokemonIndex": 117,
+      "version": 1,
+      "name": "Cinccino ex",
+      "rarity": "Special Art Rare (SAR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050216_P_CHIRACHINOEX.jpg"
+    },
+    {
+      "number": "118/083",
+      "pokemonIndex": 118,
+      "version": 1,
+      "name": "AZ's Tranquility",
+      "rarity": "Special Art Rare (SAR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050217_T_AZNOYASURAGI.jpg"
+    },
+    {
+      "number": "119/083",
+      "pokemonIndex": 119,
+      "version": 1,
+      "name": "Roxie's Performance",
+      "rarity": "Special Art Rare (SAR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050218_T_HOMIKANOENSOU.jpg"
+    },
+    {
+      "number": "120/083",
+      "pokemonIndex": 120,
+      "version": 1,
+      "name": "Mega Greninja ex",
+      "rarity": "Mega Ultra Rare (MUR)",
+      "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050219_P_MGEKKOUGAEX.jpg"
+    }
+  ],
+  "groupByName": true
+}

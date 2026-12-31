@@ -316,7 +316,7 @@ function ShopPage() {
               to="/new-and-upcoming"
               style={{ background: '#131b28', color: '#ffffff', borderRadius: 2, padding: '11px 20px', fontSize: 12.5, fontWeight: 600, textDecoration: 'none' }}
             >
-              New &amp; upcoming
+              New
             </Link>
             <Link
               to="/shop"
@@ -403,7 +403,7 @@ function ShopPage() {
             value={sort}
             onChange={(e) => setSort(e.target.value as SortMode)}
             className="ebi-field"
-            style={{ border: '1px solid #e3e6ea', borderRadius: 2, padding: '8px 10px', fontSize: 12.5, background: '#ffffff', color: '#131b28', cursor: 'pointer' }}
+            style={{ border: '1px solid #858e9a', borderRadius: 2, padding: '8px 10px', fontSize: 12.5, background: '#ffffff', color: '#131b28', cursor: 'pointer' }}
           >
             <option value="featured">Featured</option>
             <option value="low">Price: low to high</option>

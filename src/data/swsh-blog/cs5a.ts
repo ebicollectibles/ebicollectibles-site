@@ -21,8 +21,8 @@ export const CS5A: SwshBlogSet = {
   cardListPath: '/sets/chinese/brave-stars-charm-cs5a',
   origins: ORIGINS,
   packs: [
-    { label: '5-card pack', detail: '1 holo per pack, 30 packs per box' },
-    { label: '25-card pack', detail: '5 holos per pack, 24 packs per box' },
+    { label: '5-card pack', detail: '1 holo per pack, sold as single packs, not by the box' },
+    { label: '25-card pack', detail: '5 holos per pack, 6 packs per box' },
   ],
   theme:
     "It is the Fire, Lightning, Psychic and Darkness half of Brave Stars, with Hisuian Typhlosion on the pack. It has Pok\u00e9mon VSTAR, Radiant Pok\u00e9mon and Art Rares, and seven Chinese Exclusives, among them the Charmander line.",
@@ -74,4 +74,7 @@ export const CS5A: SwshBlogSet = {
     HR: 'Rainbow Pokémon VSTAR and VMAX, and rainbow Supporters',
     UR: "Gold Pok\u00e9mon VSTAR, Items, Stadiums and Energy",
   },
+  chase: "Charizard V 152 is the Special Art Rare to chase, the same art as the English promo SWSH260, and Charizard VSTAR 158 is its rainbow. Cynthia's Ambition 157 is the Supporter Special Art Rare, and the gold Arceus VSTAR 172 sits near the top.",
+  originsHook: "Seven cards have no English twin: the Pokémon GO cards that the Simplified Chinese printing redrew, the Charmander line among them. The Charizard V Special Art Rare 152 matches the English promo SWSH260 rather than a set card.",
+  odds: {"order": ["C", "U", "R", "RH", "RR", "RRR", "K", "AR", "SR", "HR/SAR", "UR"], "pack": "5-card pack", "cardsPerPack": 5, "ratio": [{"tiers": ["C", "U"], "pct": 80}, {"tiers": ["R", "RH"], "pct": 13.73}, {"tiers": ["RR", "RRR", "K", "AR"], "pct": 5.51}, {"tiers": ["SR", "HR", "SAR", "UR"], "pct": 0.76}], "source": "pokemon.cn/tcg/product/15829"},
 }

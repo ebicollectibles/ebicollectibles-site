@@ -20,6 +20,7 @@ export function ExpressApplePayButton({
   blockedMessage,
   preorderAcknowledged,
   pendingOrderWaivesShipping,
+  addOnShipping,
   combineCandidate,
   shipTogether,
   onOrderPlaced,
@@ -46,6 +47,10 @@ export function ExpressApplePayButton({
   // button's Apple Pay sheet and the ShipTogetherChoice card the cart page
   // renders above it.
   pendingOrderWaivesShipping: boolean
+  // What this order pays for shipping while pendingOrderWaivesShipping is
+  // true: 0, or the envelope-to-box top-up (see addOnShippingFor in
+  // lib/products.ts). The cart page shows the note that explains it.
+  addOnShipping: number
   // The pending pre-order the shopper chose to wait for (see
   // combineWithOrderId in schema.ts), and whether they actually picked
   // that option — both null/false unless the cart page's ShipTogetherChoice
@@ -108,8 +113,12 @@ export function ExpressApplePayButton({
       try {
         const payments = window.Square.payments(SQUARE_APP_ID, SQUARE_LOCATION_ID)
 
-        const effectiveShippingCost = pendingOrderWaivesShipping || shipTogether ? 0 : cart.shippingCost
-        const initialTotal = cart.subtotal + effectiveShippingCost
+        const effectiveShippingCost = pendingOrderWaivesShipping ? addOnShipping : shipTogether ? 0 : cart.shippingCost
+        // Referral code (cart-context): off the subtotal only, tax on what's
+        // left, same as computeOrderTotals in placeOrder.
+        const discount = cart.referralDiscount
+        const discountItems = discount > 0 ? [{ label: `Code ${cart.referral?.code ?? ''}`.trim(), amount: (-discount).toFixed(2) }] : []
+        const initialTotal = Math.round((cart.subtotal - discount + effectiveShippingCost) * 100) / 100
         const initialCreditApplied = Math.min(creditBalance, initialTotal)
         const initialAmountDue = Math.max(0, Math.round((initialTotal - initialCreditApplied) * 100) / 100)
         // Nothing left to charge via card before tax is even known — Apple
@@ -138,6 +147,7 @@ export function ExpressApplePayButton({
           // every update below rather than only touching the tax entry.
           lineItems: [
             { label: 'Subtotal', amount: cart.subtotal.toFixed(2) },
+            ...discountItems,
             { label: 'Shipping', amount: effectiveShippingCost.toFixed(2) },
             ...(initialCreditApplied > 0 ? [{ label: 'Store credit', amount: (-initialCreditApplied).toFixed(2) }] : []),
           ],
@@ -148,9 +158,11 @@ export function ExpressApplePayButton({
             {
               id: 'flat',
               label:
-                pendingOrderWaivesShipping || shipTogether
+                effectiveShippingCost === 0 && (pendingOrderWaivesShipping || shipTogether)
                   ? 'Standard Shipping (free — combined order)'
-                  : 'Standard Shipping',
+                  : pendingOrderWaivesShipping
+                    ? 'Standard Shipping (combined order)'
+                    : 'Standard Shipping',
               amount: effectiveShippingCost.toFixed(2),
             },
           ],
@@ -192,8 +204,8 @@ export function ExpressApplePayButton({
           const { rate } = await getSalesTaxRate({
             data: { state: contact.state ?? '', city: contact.city ?? '', zip: contact.postalCode ?? '', street: contact.addressLines?.[0] ?? '' },
           }).catch(() => ({ rate: 0 }))
-          const tax = Math.round(cart.subtotal * rate * 100) / 100
-          const total = cart.subtotal + effectiveShippingCost + tax
+          const tax = Math.round((cart.subtotal - discount) * rate * 100) / 100
+          const total = Math.round((cart.subtotal - discount + effectiveShippingCost + tax) * 100) / 100
           const creditApplied = Math.min(creditBalance, total)
           const amountDue = Math.max(0, Math.round((total - creditApplied) * 100) / 100)
           creditAppliedRef.current = creditApplied
@@ -201,6 +213,7 @@ export function ExpressApplePayButton({
             total: { amount: amountDue.toFixed(2), label: 'EBI Collectibles' },
             lineItems: [
               { label: 'Subtotal', amount: cart.subtotal.toFixed(2) },
+              ...discountItems,
               { label: 'Shipping', amount: effectiveShippingCost.toFixed(2) },
               ...(rate > 0 ? [{ label: 'Tax', amount: tax.toFixed(2) }] : []),
               ...(creditApplied > 0 ? [{ label: 'Store credit', amount: (-creditApplied).toFixed(2) }] : []),
@@ -223,7 +236,7 @@ export function ExpressApplePayButton({
       cancelled = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cart.cartEmpty, cart.subtotal, cart.shippingCost, creditBalance, pendingOrderWaivesShipping, shipTogether])
+  }, [cart.cartEmpty, cart.subtotal, cart.shippingCost, cart.referralDiscount, cart.referral?.code, creditBalance, pendingOrderWaivesShipping, addOnShipping, shipTogether])
 
   const handleClick = async () => {
     if (blockedMessage) {

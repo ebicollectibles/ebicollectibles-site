@@ -107,6 +107,15 @@ left off.
   marketing, not store specific, no emojis, and links as clickable text,
   never a long raw URL. The post body may point to our listings.
 
+- Chinese Exclusive wording (2026-12-13, owner, from social): say it
+  positively. Call these cards a "Chinese Exclusive" and, where a newcomer
+  might need it, add "only released in China". Never frame a card by what
+  it lacks ("never printed in English", "you can't get it in English",
+  "no English version"). Applies to future posts: titles, banners, ledes,
+  FAQs and announcements. Do not assume the reader knows Chinese Pokémon
+  cards exist; explain once, plainly (official Pokémon cards in Simplified
+  Chinese since 2022), instead of using insider shorthand.
+
 ## Reporting
 
 End each piece of work with a short report for the owner: what you did, links

@@ -1,0 +1,9 @@
+{ "name": "gem7-only-exclusive", "theme": { "acc": "#ff7eb6", "acc2": "#ffc4dd" },
+  "hook": { "html": "Only one card in Gem Pack Vol. 7 is a <span class=\"acc\">Chinese Exclusive.</span>", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/Gem%207/Cards/0307.webp", "w": 440, "size": 92 },
+  "beats": [
+    { "q": "Which one?", "a": "Misty's Psyduck, 0307/07.", "small": "Full art by Cona Nitanda, new art drawn for this set.", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/Gem%207/Cards/0307.webp", "w": 380 },
+    { "q": "What else is in the set?", "a": "28 full arts, one for every Pokémon.", "small": "19 of the 28 are paired with a Trainer.", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/Gem%207/pokemon-tcg-chinese-gem-pack-vol7-art-rare-cards-collage-product-photo-badged.webp", "w": 720 },
+    { "q": "Wait, Pokémon cards come out in China?", "a": "Yep. Official ones, in Chinese, since 2022.", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/Gem%207/pokemon-tcg-chinese-gem-pack-vol7-psyduck-booster-pack-product-photo-badged.webp", "w": 400 },
+    { "q": "What's in a box?", "a": "18 packs, 4 holo cards each.", "small": "72 holo cards per box.", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/Gem%207/pokemon-tcg-chinese-gem-pack-vol7-psyduck-booster-pack-product-photo-badged.webp", "w": 400 },
+    { "q": "How much?", "a": "$34.99 a box.", "small": "Shipping from the US.", "img": "https://pub-3542440da5494e0aab4dd505a4e0a36a.r2.dev/Chinese/Gem%207/pokemon-tcg-chinese-gem-pack-vol7-psyduck-booster-pack-product-photo-badged.webp", "w": 400 }
+  ] }

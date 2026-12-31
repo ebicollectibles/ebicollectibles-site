@@ -182,6 +182,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <a href="#main-content" className="ebi-skip-link">
           Skip to main content
         </a>
+        <FocusOnNavigate />
         {/* prefetchUI off: this site uses its own login/signup forms (custom flows),
             never Clerk's prebuilt screens, so the ~220 KB @clerk/ui bundle is never needed.
             The core clerk-js (sessions, sign-in, SSO, captcha) still loads as before. */}
@@ -237,4 +238,37 @@ function MaintenancePage() {
       </p>
     </div>
   )
+}
+
+// After an in-app page change, a keyboard or screen reader user whose
+// focused link was removed with the old page would otherwise land back at
+// the top of the document. Only in that case, move focus to the new page's
+// h1 (or <main>). Leaves focus alone on first load, when it is still on a
+// link that survived (header, footer), and for #anchor jumps.
+function FocusOnNavigate() {
+  // resolvedLocation only changes once the new page has rendered.
+  const pathname = useRouterState({ select: (s) => s.resolvedLocation?.pathname })
+  const first = React.useRef(true)
+  React.useEffect(() => {
+    if (first.current) {
+      first.current = false
+      return
+    }
+    const id = requestAnimationFrame(() => {
+      if (window.location.hash) return
+      const active = document.activeElement
+      if (active && active !== document.body && active.isConnected) return
+      const main = document.getElementById('main-content')
+      if (!main) return
+      const h1 = main.querySelector('h1')
+      if (h1) {
+        if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1')
+        h1.focus({ preventScroll: true })
+      } else {
+        main.focus({ preventScroll: true })
+      }
+    })
+    return () => cancelAnimationFrame(id)
+  }, [pathname])
+  return null
 }

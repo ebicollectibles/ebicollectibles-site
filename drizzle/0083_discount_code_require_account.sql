@@ -1,0 +1,1 @@
+ALTER TABLE "referral_codes" ADD COLUMN "require_account" boolean DEFAULT false NOT NULL;

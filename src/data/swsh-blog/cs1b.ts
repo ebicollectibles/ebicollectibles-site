@@ -46,7 +46,7 @@ export const CS1B: SwshBlogSet = {
   headlineNote:
     'Cinderace prints at four rarities, from Cinderace V up to the rainbow Cinderace VMAX, and the gold Zacian V and Zamazenta V are the Legendary pair most collectors chase.',
   take:
-    "Dynamax Clash: Flame is the other half of the first release, and the one with the Legendary Pokémon of Sword and Shield. Cinderace leads the pack and the rainbow Hyper Rares, while gold Zacian V and Zamazenta V Ultra Rares sit at the top of the secret set. Pair it with Thunder for the full launch of the series.",
+    "Dynamax Clash: Flame is Thunder's partner in the release that opened the Simplified Chinese Sword & Shield series, and the half with the Legendary Pokémon of Sword and Shield. Cinderace leads the pack and the rainbow Hyper Rares, while gold Zacian V and Zamazenta V Ultra Rares sit at the top of the secret set. Pair it with Thunder for the full launch of the series.",
   ladderNames: [
     'Rillaboom V',
     'Rillaboom VMAX',
@@ -71,4 +71,7 @@ export const CS1B: SwshBlogSet = {
     { cn: '045', name: 'Fletchinder', zhCredit: 'Mitsuhiro Arita', enCredit: 'Mina Nakai' },
     { cn: '188', name: "Professor's Research", zhCredit: 'kirisAki', enCredit: 'Yusuke Ohmura' },
   ],
+  chase: "Cinderace VMAX 184 is the rainbow to chase, and the gold Zacian V 192 and Zamazenta V 193 are the Legendary pair. Flame has 10 Ultra Rares, more gold cards than any other Sword & Shield set in Chinese, and seven shiny VMAX-line Shiny Super Rares, Rillaboom, Centiskorch and Grimmsnarl among them.",
+  originsHook: "The gold Zacian V 192 and Zamazenta V 193 match the English Sword & Shield base set 211 and 212, and 32 cards match the Shining Fates Shiny Vault, including the shiny Rillaboom VMAX, Centiskorch VMAX and Grimmsnarl VMAX.",
+  odds: {"order": ["C", "U", "R", "RH", "RR", "RRR", "S", "SR", "HR", "SSR", "UR"], "pack": "25-card pack", "cardsPerPack": 25, "source": "pokemon.cn/tcg/product/16231"},
 }

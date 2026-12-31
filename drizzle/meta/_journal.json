@@ -561,6 +561,34 @@
       "when": 1796533040777,
       "tag": "0079_price_latest_checks",
       "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1797015084417,
+      "tag": "0080_products_unavailable",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1797216706036,
+      "tag": "0081_referral_codes",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1798314375386,
+      "tag": "0082_discount_code_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1798316111927,
+      "tag": "0083_discount_code_require_account",
+      "breakpoints": true
     }
   ]
 }
