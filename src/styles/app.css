@@ -843,3 +843,43 @@ button {
 .ebi-single-centering th { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #5a6875; font-weight: 500; text-align: left; padding: 2px 16px 4px 0; }
 .ebi-single-centering thead th { padding-right: 16px; }
 .ebi-single-centering td { padding: 2px 16px 2px 0; font-variant-numeric: tabular-nums; }
+
+/* Singles listing: gallery with a thumbnail rail, a buy box, and a details table. */
+.ebi-single-dialog.has-media { width: min(1180px, calc(100vw - 24px)); }
+.ebi-single-dialog.has-media .ebi-single-detail { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 32px; align-items: start; }
+.ebi-single-viewer { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ebi-single-thumbs { margin: 0; grid-template-columns: 1fr; gap: 8px; max-height: min(640px, calc(100dvh - 120px)); overflow-y: auto; padding: 2px; scrollbar-width: thin; }
+.ebi-single-thumbs button { border-radius: 6px; border: 1px solid #cfd5dd; background: #f3f5f8; }
+.ebi-single-thumbs button[aria-pressed='true'] { border: 2px solid #131b28; box-shadow: none; }
+.ebi-single-stage-wrap { min-width: 0; }
+.ebi-single-stage { position: relative; border-radius: 10px; background: #131b28; }
+.ebi-single-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgb(255 255 255 / 0.92); color: #131b28; font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center; box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); padding: 0 0 3px; }
+.ebi-single-nav.prev { left: 10px; }
+.ebi-single-nav.next { right: 10px; }
+.ebi-single-nav:hover { background: #ffffff; }
+.ebi-single-nav:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.ebi-single-count { position: absolute; left: 10px; top: 10px; background: rgb(19 27 40 / 0.78); color: #f3f5f8; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 999px; }
+.ebi-single-title { font-size: 24px; letter-spacing: -0.02em; font-weight: 700; margin: 8px 0 0; line-height: 1.2; }
+.ebi-single-condition { display: flex; gap: 10px; align-items: baseline; margin: 12px 0 0; font-size: 14.5px; }
+.ebi-single-condition span { color: #5a6875; }
+.ebi-single-condnote { margin: 8px 0 0; padding: 10px 12px; background: #f3f5f8; border-left: 3px solid #131b28; font-size: 13.5px; line-height: 1.5; color: #3d4a5c; }
+.ebi-single-buybox { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e3e6ea; }
+.ebi-single-bigprice { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+.ebi-single-buybox .ebi-single-copies { border-top: 0; padding-top: 0; margin-top: 14px; }
+.ebi-single-buybox .ebi-single-copies select { max-width: 420px; }
+.ebi-single-terms { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid #e3e6ea; font-size: 13.5px; line-height: 1.45; }
+.ebi-single-terms dt { color: #5a6875; }
+.ebi-single-terms dd { margin: 0; }
+.ebi-single-specs { grid-column: 1 / -1; border-top: 1px solid #e3e6ea; padding-top: 20px; }
+.ebi-single-specs h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.ebi-single-specs .ebi-single-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; border-top: 0; padding-top: 0; margin-top: 12px; }
+.ebi-single-specs .ebi-single-facts > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid #eef0f3; align-items: start; }
+.ebi-single-specs .ebi-single-facts dt { padding-top: 2px; }
+@media (max-width: 760px) {
+  .ebi-single-viewer { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ebi-single-thumbs { order: 2; grid-auto-flow: column; grid-auto-columns: 60px; grid-template-columns: none; overflow-x: auto; overflow-y: hidden; max-height: none; padding-bottom: 6px; }
+  .ebi-single-title { font-size: 21px; }
+  .ebi-single-bigprice { font-size: 26px; }
+  .ebi-single-specs .ebi-single-facts { grid-template-columns: minmax(0, 1fr); }
+  .ebi-single-specs .ebi-single-facts > div { grid-template-columns: 110px minmax(0, 1fr); }
+}

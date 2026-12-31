@@ -110,6 +110,9 @@ function Centering({ value }: { value: string }) {
 
 function CardImage({ product, size }: { product: Product; size: 'tile' | 'detail' }) {
   if (!product.img) {
+    // No generic image of the card yet: show the first photo of this copy.
+    const first = (product.images ?? []).find((src) => src && !/\.(mp4|webm)$/i.test(src))
+    if (first) return <img src={toMedia(first).view} alt={product.imgAlt ?? product.name} width={800} height={1000} loading={size === 'tile' ? 'lazy' : 'eager'} decoding="async" />
     return (
       <div className="ebi-single-noimg" aria-hidden="true">
         <span>{product.name}</span>
@@ -186,6 +189,10 @@ function SinglesPage() {
   const [shown, setShown] = React.useState(0)
   React.useEffect(() => setShown(0), [open?.id])
   const current = media[Math.min(shown, Math.max(0, media.length - 1))]
+  const step = (d: number) => setShown((i) => (i + d + media.length) % media.length)
+  const fact = (label: string) => details?.facts.find((f) => f.label.toLowerCase() === label)?.value
+  // Condition, grading and condition notes sit beside the price; the rest is the details table.
+  const specs = (details?.facts ?? []).filter((f) => !['condition', 'grading', 'condition notes'].includes(f.label.toLowerCase()))
 
   return (
     <section style={{ maxWidth: 1240, margin: '0 auto', padding: '40px 20px 80px' }}>
@@ -262,23 +269,11 @@ function SinglesPage() {
               <div
                 className="ebi-single-viewer"
                 onKeyDown={(e) => {
-                  if (e.key === 'ArrowRight') setShown((i) => (i + 1) % media.length)
-                  if (e.key === 'ArrowLeft') setShown((i) => (i + media.length - 1) % media.length)
+                  if (e.key === 'ArrowRight') step(1)
+                  if (e.key === 'ArrowLeft') step(-1)
                 }}
               >
-                <div className="ebi-single-stage">
-                  {current.video ? (
-                    <video key={current.src} src={current.src} poster={current.poster} controls playsInline loop muted preload="none" />
-                  ) : (
-                    <a href={current.src} target="_blank" rel="noopener noreferrer" title="Open full size">
-                      <img key={current.view} src={current.view} alt={`${open.name}: ${current.label.toLowerCase()}, photo of this copy`} decoding="async" />
-                    </a>
-                  )}
-                </div>
-                <p className="ebi-single-caption">
-                  <b>{current.label}</b> · {shown + 1} of {media.length} · this exact card{!current.video && ' · select the photo for full size'}
-                </p>
-                <ul className="ebi-single-thumbs" aria-label="Photos and video of this copy">
+                <ul className="ebi-single-thumbs" aria-label="Photos of this copy">
                   {media.map((m, i) => (
                     <li key={m.src}>
                       <button type="button" aria-label={`Show ${m.label.toLowerCase()}`} aria-pressed={i === shown} onClick={() => setShown(i)}>
@@ -292,6 +287,33 @@ function SinglesPage() {
                     </li>
                   ))}
                 </ul>
+                <div className="ebi-single-stage-wrap">
+                  <div className="ebi-single-stage">
+                    {current.video ? (
+                      <video key={current.src} src={current.src} poster={current.poster} controls playsInline loop muted preload="none" />
+                    ) : (
+                      <a href={current.src} target="_blank" rel="noopener noreferrer" title="Open full size">
+                        <img key={current.view} src={current.view} alt={`${open.name}: ${current.label.toLowerCase()}, photo of this copy`} decoding="async" />
+                      </a>
+                    )}
+                    {media.length > 1 && (
+                      <>
+                        <button type="button" className="ebi-single-nav prev" onClick={() => step(-1)} aria-label="Previous photo">
+                          ‹
+                        </button>
+                        <button type="button" className="ebi-single-nav next" onClick={() => step(1)} aria-label="Next photo">
+                          ›
+                        </button>
+                      </>
+                    )}
+                    <span className="ebi-single-count" aria-hidden="true">
+                      {shown + 1} / {media.length}
+                    </span>
+                  </div>
+                  <p className="ebi-single-caption">
+                    <b>{current.label}</b> · photo of this exact card{!current.video && ' · select it for full size'}
+                  </p>
+                </div>
               </div>
             ) : (
               <div className="ebi-single-detail-art">
@@ -301,50 +323,64 @@ function SinglesPage() {
             )}
             <div className="ebi-single-detail-body">
               <div style={monoLabel}>Single card</div>
-              <h2 id="single-dialog-title" style={{ fontSize: 26, letterSpacing: '-0.02em', fontWeight: 700, margin: '8px 0 0', lineHeight: 1.15 }}>
+              <h2 id="single-dialog-title" className="ebi-single-title">
                 {open.name}
               </h2>
-              <p style={{ fontSize: 22, fontWeight: 700, margin: '10px 0 0' }}>{priceLabel(open)}</p>
-
-              {copies.length > 1 && (
-                <div className="ebi-single-copies">
-                  <label className="ebi-single-copies-label" htmlFor="single-copy-select">
-                    Choose a copy · {copies.length} available
-                  </label>
-                  <select
-                    id="single-copy-select"
-                    value={open.id}
-                    onChange={(e) => navigate({ to: '/singles', search: { card: e.target.value }, resetScroll: false, replace: true })}
-                  >
-                    {copies.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {copyLabel(c)} · {formatMoney(c.price)}
-                      </option>
-                    ))}
-                  </select>
-                  <p>Each copy has its own photos and condition. Add more than one to the cart to buy several.</p>
-                </div>
+              {(fact('condition') || fact('grading')) && (
+                <p className="ebi-single-condition">
+                  <span>Condition</span>
+                  <b>{[fact('condition'), fact('grading')].filter(Boolean).join(' · ')}</b>
+                </p>
               )}
+              {fact('condition notes') && <p className="ebi-single-condnote">{fact('condition notes')}</p>}
 
-              {details.facts.length > 0 && (
+              <div className="ebi-single-buybox">
+                <p className="ebi-single-bigprice">{priceLabel(open)}</p>
+                {copies.length > 1 && (
+                  <div className="ebi-single-copies">
+                    <label className="ebi-single-copies-label" htmlFor="single-copy-select">
+                      Choose a copy · {copies.length} available
+                    </label>
+                    <select
+                      id="single-copy-select"
+                      value={open.id}
+                      onChange={(e) => navigate({ to: '/singles', search: { card: e.target.value }, resetScroll: false, replace: true })}
+                    >
+                      {copies.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {copyLabel(c)} · {formatMoney(c.price)}
+                        </option>
+                      ))}
+                    </select>
+                    <p>Each copy has its own photos and condition. Add more than one to the cart to buy several.</p>
+                  </div>
+                )}
+                <div style={{ marginTop: 16 }}>
+                  <AddToCartControl product={open} padding={15} fontSize={14} maxWidth={420} />
+                </div>
+                <dl className="ebi-single-terms">
+                  <dt>Availability</dt>
+                  <dd>{open.comingSoon ? 'Coming soon' : open.stock > 1 ? `${open.stock} available` : 'One available'}</dd>
+                  <dt>Shipping</dt>
+                  <dd>{formatMoney(STARBUCKS_PROMO_SHIPPING_RATE)} on an order with only singles. Ships from the US.</dd>
+                </dl>
+              </div>
+              {open.restockNote && <p className="ebi-single-note">{open.restockNote}</p>}
+            </div>
+
+            <div className="ebi-single-specs">
+              <h3>Item details</h3>
+              {specs.length > 0 && (
                 <dl className="ebi-single-facts">
-                  {details.facts.map((f) => (
-                    <React.Fragment key={f.label}>
+                  {specs.map((f) => (
+                    <div key={f.label}>
                       <dt>{f.label}</dt>
                       <dd>{f.label.toLowerCase() === 'centering' ? <Centering value={f.value} /> : f.value}</dd>
-                    </React.Fragment>
+                    </div>
                   ))}
                 </dl>
               )}
               {details.notes && <FormattedText text={details.notes} style={{ fontSize: 14.5, lineHeight: 1.6, color: '#3d4a5c', marginTop: 14 }} />}
-              {open.restockNote && <p className="ebi-single-note">{open.restockNote}</p>}
-
-              <div style={{ marginTop: 18 }}>
-                <AddToCartControl product={open} padding={14} fontSize={13.5} maxWidth={320} />
-              </div>
-              <p style={{ fontSize: 13, color: '#5a6875', margin: '10px 0 0' }}>
-                {open.comingSoon ? 'Coming soon.' : open.stock > 1 ? `${open.stock} available.` : 'One available.'} Ships from the US. {formatMoney(STARBUCKS_PROMO_SHIPPING_RATE)} shipping on an order with only singles.
-              </p>
             </div>
           </div>
         )}
