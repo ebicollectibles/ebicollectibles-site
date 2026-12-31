@@ -274,21 +274,21 @@ function SinglesPage() {
               <p style={{ fontSize: 22, fontWeight: 700, margin: '10px 0 0' }}>{priceLabel(open)}</p>
 
               {copies.length > 1 && (
-                <div className="ebi-single-copies" role="group" aria-label="Choose a copy">
-                  <span className="ebi-single-copies-label">Choose a copy · {copies.length} available</span>
-                  <div>
+                <div className="ebi-single-copies">
+                  <label className="ebi-single-copies-label" htmlFor="single-copy-select">
+                    Choose a copy · {copies.length} available
+                  </label>
+                  <select
+                    id="single-copy-select"
+                    value={open.id}
+                    onChange={(e) => navigate({ to: '/singles', search: { card: e.target.value }, resetScroll: false, replace: true })}
+                  >
                     {copies.map((c) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        aria-pressed={c.id === open.id}
-                        onClick={() => navigate({ to: '/singles', search: { card: c.id }, resetScroll: false, replace: true })}
-                      >
-                        <b>{copyLabel(c)}</b>
-                        <span>{formatMoney(c.price)}</span>
-                      </button>
+                      <option key={c.id} value={c.id}>
+                        {copyLabel(c)} · {formatMoney(c.price)}
+                      </option>
                     ))}
-                  </div>
+                  </select>
                   <p>Each copy has its own photos and condition. Add more than one to the cart to buy several.</p>
                 </div>
               )}
