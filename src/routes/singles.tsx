@@ -7,7 +7,8 @@ import { useCart } from '~/lib/cart-context'
 import { FLAT_SHIPPING_RATE, formatMoney, isSingle, parseSingleDetails, visibleSingles, type Product } from '~/lib/products'
 
 // Single cards for sale: one physical card per listing. Every card is a tile
-// here and opens its details in place; a single never gets a page of its own
+// here (copies of the same card share one tile and are chosen inside it) and
+// opens its details in place; a single never gets a page of its own
 // (routes/products.$id.tsx sends its product link here with ?card=<id>).
 //
 // The tile picture is a generic image of the card (product.img), the same for
@@ -60,6 +61,20 @@ function priceLabel(p: Product): string {
   return p.comingSoon && (p.hidePrice || p.price <= 0) ? 'Price to be announced' : formatMoney(p.price)
 }
 
+/** Copies of the same card share a variantGroupId; they show as one tile. */
+function groupKey(p: Product): string {
+  return p.variantGroupId || p.id
+}
+
+/** The card's name without a copy number, e.g. "Applin 1907/07 #0021" -> "Applin 1907/07". */
+function cardName(p: Product): string {
+  return p.name.replace(/\s+#\d+$/, '')
+}
+
+function copyLabel(p: Product): string {
+  return p.variantLabel?.trim() || p.name.match(/#\d+$/)?.[0] || p.name
+}
+
 function CardImage({ product, size }: { product: Product; size: 'tile' | 'detail' }) {
   if (!product.img) {
     return (
@@ -96,6 +111,15 @@ function SinglesPage() {
   const navigate = useNavigate()
   const singles = React.useMemo(() => visibleSingles(products), [products])
   const open = card ? singles.find((p) => p.id === card) : undefined
+  // One tile per card; copies of the same card are chosen inside its details.
+  const groups = React.useMemo(() => {
+    const map = new Map<string, Product[]>()
+    for (const p of singles) map.set(groupKey(p), [...(map.get(groupKey(p)) ?? []), p])
+    return [...map.values()].map((copies) =>
+      [...copies].sort((a, b) => (a.variantSortOrder ?? 0) - (b.variantSortOrder ?? 0) || a.name.localeCompare(b.name)),
+    )
+  }, [singles])
+  const copies = open ? (groups.find((g) => g.some((p) => p.id === open.id)) ?? [open]) : []
   // A link to a card that has since sold (or never existed) lands here too.
   const gone = !!card && !open && products.some((p) => p.id === card && isSingle(p))
 
@@ -116,6 +140,7 @@ function SinglesPage() {
     if (!dialog) return
     if (open && !dialog.open) dialog.showModal()
     if (!open && dialog.open) dialog.close()
+    if (open) openerRef.current = (groups.find((g) => g.some((p) => p.id === open.id)) ?? [open])[0].id
     if (!open && openerRef.current) {
       document.getElementById(`single-${openerRef.current}`)?.focus()
       openerRef.current = null
@@ -150,10 +175,14 @@ function SinglesPage() {
         </p>
       ) : (
         <ul className="ebi-singles-grid">
-          {singles.map((p) => {
+          {groups.map((group) => {
+            const p = group[0]
+            const many = group.length > 1
             const facts = parseSingleDetails(p.description).facts
             const condition = facts.find((f) => f.label.toLowerCase() === 'condition')?.value
             const meta = tileMeta(facts)
+            const low = Math.min(...group.map((c) => c.price))
+            const samePrice = group.every((c) => c.price === low)
             return (
               <li key={p.id}>
                 <button type="button" id={`single-${p.id}`} className="ebi-single-tile" onClick={() => show(p.id)} aria-haspopup="dialog">
@@ -161,11 +190,17 @@ function SinglesPage() {
                     <CardImage product={p} size="tile" />
                   </span>
                   <span className="ebi-single-body">
-                    <span className="ebi-single-name">{p.name}</span>
+                    <span className="ebi-single-name">{many ? cardName(p) : p.name}</span>
                     {meta && <span className="ebi-single-meta">{meta}</span>}
                     <span className="ebi-single-foot">
-                      <span className="ebi-single-price">{priceLabel(p)}</span>
-                      {p.comingSoon ? <span className="ebi-single-chip">Coming soon</span> : condition ? <span className="ebi-single-chip">{condition}</span> : null}
+                      <span className="ebi-single-price">{many && !samePrice ? `From ${formatMoney(low)}` : priceLabel(p)}</span>
+                      {many ? (
+                        <span className="ebi-single-chip">{group.length} copies</span>
+                      ) : p.comingSoon ? (
+                        <span className="ebi-single-chip">Coming soon</span>
+                      ) : condition ? (
+                        <span className="ebi-single-chip">{condition}</span>
+                      ) : null}
                     </span>
                   </span>
                 </button>
@@ -237,6 +272,26 @@ function SinglesPage() {
                 {open.name}
               </h2>
               <p style={{ fontSize: 22, fontWeight: 700, margin: '10px 0 0' }}>{priceLabel(open)}</p>
+
+              {copies.length > 1 && (
+                <div className="ebi-single-copies" role="group" aria-label="Choose a copy">
+                  <span className="ebi-single-copies-label">Choose a copy · {copies.length} available</span>
+                  <div>
+                    {copies.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        aria-pressed={c.id === open.id}
+                        onClick={() => navigate({ to: '/singles', search: { card: c.id }, resetScroll: false, replace: true })}
+                      >
+                        <b>{copyLabel(c)}</b>
+                        <span>{formatMoney(c.price)}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p>Each copy has its own photos and condition. Add more than one to the cart to buy several.</p>
+                </div>
+              )}
 
               {details.facts.length > 0 && (
                 <dl className="ebi-single-facts">
