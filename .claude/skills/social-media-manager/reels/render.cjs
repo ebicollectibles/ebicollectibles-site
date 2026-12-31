@@ -28,14 +28,16 @@ const u = (p) => 'file://' + p
 function prepImage(rel, cacheDir) {
   if (/^https:\/\//.test(rel)) {
     // Card scans from our own R2 CDN (as listed in src/data/*.json and chinese-exclusives.ts).
-    const out = path.join(cacheDir, rel.replace(/[^a-z0-9.]+/gi, '_'))
-    if (!fs.existsSync(out)) execFileSync('curl', ['-sf', '-o', out, rel])
-    return out
+    const raw = path.join(cacheDir, rel.replace(/[^a-z0-9.]+/gi, '_'))
+    if (!fs.existsSync(raw)) execFileSync('curl', ['-sf', '-o', raw, rel])
+    if (!/product-photo/.test(rel)) return raw
+    rel = null
+    var src = raw
   }
-  const src = path.join(ASSETS, rel)
+  if (rel !== null) var src = path.join(ASSETS, rel)
   if (!fs.existsSync(src)) throw new Error('Missing image ' + src)
-  if (!rel.startsWith('products/')) return src
-  const out = path.join(cacheDir, path.basename(rel).replace(/\.\w+$/, '') + '-trim.png')
+  if (rel !== null && !rel.startsWith('products/')) return src
+  const out = path.join(cacheDir, path.basename(src).replace(/\.\w+$/, '') + '-trim.png')
   if (!fs.existsSync(out)) {
     execFileSync('python3', ['-I', '-c', `
 import sys
@@ -105,6 +107,16 @@ const aDur = (s) => Math.max(3.0, words(s) / 3.5 + 1.4)
   }
   // Card-only guard (product photos are ignored by the guard; card scans are checked).
   guard.check(deck.name, slides)
+  const exData = fs.readFileSync(path.join(REPO, 'src/data/chinese-exclusives.ts'), 'utf8')
+  const claimRe = /Chinese Exclusive|only released in China|the chase of|the top one|the top card/i
+  const urlsUsed = (b) => JSON.stringify(b).match(/https:[^"]+\/Cards\/[^"]+/g) || []
+  const slideSrc = [deck.hook, ...deck.beats.flatMap((b) => [b, b])]
+  slides.forEach((html, i) => {
+    if (!claimRe.test(html.replace(/<[^>]+>/g, ' '))) return
+    for (const url of urlsUsed(slideSrc[i])) {
+      if (!exData.includes(url)) throw new Error(`EXCLUSIVE GUARD: "${deck.name}" slide ${i + 1} makes a claim next to ${url}, which is not in src/data/chinese-exclusives.ts. Do not post this.`)
+    }
+  })
 
   const browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } })

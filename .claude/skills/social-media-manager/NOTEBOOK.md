@@ -258,6 +258,18 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2026-12-30 · Owner: "Help me sell some gem7, bb, wf". Square stock:
+  Gem 7 box 28 ($34.99, was $37.99), Black Bolt slim 24 / jumbo 11, White
+  Flare slim 29 / jumbo 12 ($31.99 slim, $59.99 jumbo). Built one Reel per set
+  around its single verified Chinese Exclusive (Misty's Psyduck 0307/07, N's
+  Plan 173/086, Hilda 173/086), all facts from our set guides (odds: the
+  SR/SAR/BWR group about 1 in 27 slim or 1 in 5 jumbo; jumbo boxes about 1.2
+  top hits vs 0.55 slim). Scheduled: Gem 7 1/1 03:00, Black Bolt 1/1 09:00,
+  White Flare 1/2 09:00. renderer: R2 product photos now trimmed; any R2
+  /Cards/ scan next to a claim must appear in chinese-exclusives.ts.
+  Numbers 12/30 (IG): Pikachu size 24, Mimikyu size 8, Psyduck tote 7, all
+  low. Reach is falling across the board; Starbucks may be saturating.
+
 - 2026-12-30 · Owner approved pitches 1 and 2 ("Build 1 and 2").
   (1) "Size check #N": each lenticular single next to a standard card at
   true scale (renderer deck img {"compare": [stdCardURL, productPhoto]};
