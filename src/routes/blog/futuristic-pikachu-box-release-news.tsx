@@ -198,7 +198,7 @@ function FuturisticPikachuBoxPost() {
 
         <aside className="fact-box" aria-label="30th Celebration Futuristic Box key facts">
           {/* Same box as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('box')} alt="" loading="lazy" width={1100} height={754} />
+          <img src={img('box')} alt="30th Celebration Futuristic Box" loading="lazy" width={1100} height={754} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

@@ -408,7 +408,7 @@ function ProductDetailPage() {
                       overflow: 'hidden',
                     }}
                   >
-                    <img src={item.url} srcSet={thumbSrcSet(item.url)} sizes="96px" alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                    <img src={item.url} srcSet={thumbSrcSet(item.url)} sizes="96px" alt={`${item.imgAlt || product.name}, photo ${i + 1}`} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                   </button>
                 ))}
               </div>

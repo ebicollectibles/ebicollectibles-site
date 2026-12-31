@@ -217,7 +217,7 @@ function PikachuGiftBoxPost() {
 
         <aside className="fact-box" aria-label="Radiant Crystal Pikachu gift box key facts">
           {/* Same card as in the promo section below, where it is described, so this copy is decorative */}
-          <img src={img('pikachu-ex-promo')} alt="" loading="lazy" width={788} height={1100} />
+          <img src={img('pikachu-ex-promo')} alt="Radiant Crystal Pikachu gift box" loading="lazy" width={788} height={1100} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

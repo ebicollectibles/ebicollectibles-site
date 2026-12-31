@@ -180,7 +180,7 @@ function PostSetBox() {
 
         <aside className="fact-box" aria-label="Eevee and Friends Set Gift Box key facts">
           {/* Same box image as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('box')} alt="" loading="lazy" width={700} height={929} />
+          <img src={img('box')} alt="Eevee and Friends Set Gift Box" loading="lazy" width={700} height={929} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

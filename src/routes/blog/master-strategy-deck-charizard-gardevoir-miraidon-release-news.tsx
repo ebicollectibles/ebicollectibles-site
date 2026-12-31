@@ -246,7 +246,7 @@ function MasterStrategyDeckOnePost() {
 
         <aside className="fact-box" aria-label="Master Strategy deck building set key facts">
           {/* Same box as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('charizard-box')} alt="" loading="lazy" width={765} height={468} />
+          <img src={img('charizard-box')} alt="Master Strategy deck building set" loading="lazy" width={765} height={468} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

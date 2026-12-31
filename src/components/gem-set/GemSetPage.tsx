@@ -733,7 +733,7 @@ export function GemSetPage({
                         <input type="checkbox" className="have" checked={have.has(c.id)} onChange={() => toggleHave(c.id)} aria-label={haveLabel(c)} />
                       </label>
                     </td>
-                    <td className="thumb">{c.image ? <img src={c.image} alt="" loading="lazy" width={36} height={50} /> : null}</td>
+                    <td className="thumb">{c.image ? <img src={c.image} alt={`${c.name} ${cardNumber(c)}`} loading="lazy" width={36} height={50} /> : null}</td>
                     <td className="mono">
                       {c.id}/{c.suffix}
                     </td>
@@ -859,7 +859,7 @@ export function GemSetPage({
                   <div className="sibs" role="group" aria-labelledby="gem-set-lb-versions">
                     {openGroup!.cards.map((sib, i) => (
                       <button key={sib.id} type="button" aria-current={sib.id === openCard.id} aria-label={`Version ${i + 1}, ${cardNumber(sib)}, ${rarityName(sib.rarity)}`} onClick={() => open(sib.id)}>
-                        {sib.image ? <img src={sib.image} alt="" width={300} height={419} /> : <span className="sib-ph" aria-hidden="true" />}
+                        {sib.image ? <img src={sib.image} alt={`${sib.name} ${cardNumber(sib)}`} width={300} height={419} /> : <span className="sib-ph" aria-hidden="true" />}
                       </button>
                     ))}
                   </div>

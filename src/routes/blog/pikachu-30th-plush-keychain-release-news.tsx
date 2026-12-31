@@ -191,7 +191,7 @@ function Pikachu30thPlushKeychainPost() {
 
         <aside className="fact-box" aria-label="Pikachu plush keychain key facts">
           {/* Same photo as style 18 in the grid below, where it is described, so this copy is decorative */}
-          <img src={img('style-18')} alt="" loading="lazy" width={600} height={600} style={{ background: '#fff' }} />
+          <img src={img('style-18')} alt="Pikachu plush keychain" loading="lazy" width={600} height={600} style={{ background: '#fff' }} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

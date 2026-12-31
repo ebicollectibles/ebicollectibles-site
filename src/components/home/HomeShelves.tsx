@@ -169,7 +169,7 @@ export function HomeShelves({ products }: { products: Product[] }) {
             <li key={t.key}>
               <Link to="/shop" search={t.link.search as never} className="hv2-tile">
                 <div className="hv2-tile-img">
-                  {t.lead?.img && <ResponsiveImage desktop={t.lead.img} alt="" loading="lazy" sizes="(max-width: 700px) 40vw, 240px" />}
+                  {t.lead?.img && <ResponsiveImage desktop={t.lead.img} alt={t.lead.imgAlt || t.lead.name} loading="lazy" sizes="(max-width: 700px) 40vw, 240px" />}
                 </div>
                 <div className="hv2-tile-body">
                   <span className="hv2-tile-title">{t.title}</span>
@@ -213,7 +213,7 @@ export function HomeShelves({ products }: { products: Product[] }) {
             {guides.map((g) => (
               <li key={g.slug}>
                 <a href={g.path} className="hv2-guide">
-                  <img src={g.heroImage} alt="" loading="lazy" width={800} height={450} />
+                  <img src={g.heroImage} alt={`Banner for ${g.title}`} loading="lazy" width={800} height={450} />
                   <span className="hv2-guide-tag">{g.tag}</span>
                   <span className="hv2-guide-title">{g.title}</span>
                 </a>

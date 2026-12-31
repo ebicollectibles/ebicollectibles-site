@@ -212,7 +212,7 @@ function Japanese30thCelebrationPost() {
 
         <aside className="fact-box" aria-label="Japanese 30th Celebration key facts">
           {/* Same card as in the Pikachu ex section below, where it is described, so this copy is decorative */}
-          <img src={img('pikachu-ex-047')} alt="" loading="lazy" width={788} height={1100} />
+          <img src={img('pikachu-ex-047')} alt="Japanese 30th Celebration" loading="lazy" width={788} height={1100} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

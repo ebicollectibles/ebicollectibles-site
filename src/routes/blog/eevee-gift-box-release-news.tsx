@@ -212,7 +212,7 @@ function EeveeGiftBoxPost() {
 
         <aside className="fact-box" aria-label="Eevee and Friends gift box key facts">
           {/* Same box as in the box section below, where it is described, so this copy is decorative */}
-          <img src={img('box')} alt="" loading="lazy" width={1100} height={1081} />
+          <img src={img('box')} alt="Eevee and Friends gift box" loading="lazy" width={1100} height={1081} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

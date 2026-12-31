@@ -177,7 +177,7 @@ function PostBadge() {
 
         <aside className="fact-box" aria-label="Eevee and Friends Badge Set key facts">
           {/* Same box image as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('box')} alt="" loading="lazy" width={604} height={1280} />
+          <img src={img('box')} alt="Eevee and Friends Badge Set" loading="lazy" width={604} height={1280} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

@@ -259,7 +259,7 @@ function MegaMoncollePost() {
 
         <aside className="fact-box" aria-label="Mega Evolution Moncolle key facts">
           {/* The same figure is shown and described in the gallery, so this copy is decorative */}
-          <img src={img('charizard-y')} alt="" loading="lazy" width={580} height={552} style={{ objectFit: 'contain' }} />
+          <img src={img('charizard-y')} alt="Mega Evolution Moncolle" loading="lazy" width={580} height={552} style={{ objectFit: 'contain' }} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

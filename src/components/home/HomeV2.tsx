@@ -110,7 +110,7 @@ function MoreThanCards({ eligible }: { eligible: Product[] }) {
             <li key={t.key}>
               <Link to="/shop" search={t.search as never} className="hp2-cat">
                 <span className="hp2-cat-img">
-                  {t.lead?.img && <ResponsiveImage desktop={t.lead.img} alt="" loading="lazy" sizes="(max-width: 700px) 45vw, 280px" />}
+                  {t.lead?.img && <ResponsiveImage desktop={t.lead.img} alt={t.lead.imgAlt || t.lead.name} loading="lazy" sizes="(max-width: 700px) 45vw, 280px" />}
                 </span>
                 <span className="hp2-cat-title">{t.title}</span>
                 <span className="hp2-cat-sub">{t.blurb}</span>

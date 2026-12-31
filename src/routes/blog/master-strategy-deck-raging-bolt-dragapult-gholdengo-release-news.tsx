@@ -252,7 +252,7 @@ function MasterStrategyDeckTwoPost() {
 
         <aside className="fact-box" aria-label="Master Strategy deck building set key facts">
           {/* Same box as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('raging-bolt-box')} alt="" loading="lazy" width={765} height={470} />
+          <img src={img('raging-bolt-box')} alt="Master Strategy deck building set" loading="lazy" width={765} height={470} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

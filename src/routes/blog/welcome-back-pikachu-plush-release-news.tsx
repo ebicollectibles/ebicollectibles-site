@@ -202,7 +202,7 @@ function WelcomeBackPikachuPost() {
 
         <aside className="fact-box" aria-label="Welcome Back! Pikachu 1/1 key facts">
           {/* The same front photo is shown and described in the size section, so this copy is decorative */}
-          <img src={img('front')} alt="" loading="lazy" width={650} height={740} />
+          <img src={img('front')} alt="Welcome Back! Pikachu 1/1" loading="lazy" width={650} height={740} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

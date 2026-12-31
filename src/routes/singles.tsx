@@ -277,7 +277,7 @@ function SinglesPage() {
                   {media.map((m, i) => (
                     <li key={m.src}>
                       <button type="button" aria-label={`Show ${m.label.toLowerCase()}`} aria-pressed={i === shown} onClick={() => setShown(i)}>
-                        {m.thumb ? <img src={m.thumb} alt="" loading="lazy" decoding="async" /> : <span>{m.label}</span>}
+                        {m.thumb ? <img src={m.thumb} alt={`${m.label} photo`} loading="lazy" decoding="async" /> : <span>{m.label}</span>}
                         {m.video && (
                           <span className="ebi-single-play" aria-hidden="true">
                             ▶

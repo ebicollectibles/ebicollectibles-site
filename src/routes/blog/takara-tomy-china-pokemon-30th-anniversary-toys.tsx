@@ -306,7 +306,7 @@ function TakaraTomyChina30thPost() {
 
         <aside className="fact-box" aria-label="Takara Tomy China Pokémon 30th lineup key facts">
           {/* The same figure is shown and described in the Singing Pikachu section, so this copy is decorative */}
-          <img src={img('singing-pikachu')} alt="" loading="lazy" width={492} height={545} />
+          <img src={img('singing-pikachu')} alt="Takara Tomy China Pokémon 30th lineup" loading="lazy" width={492} height={545} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

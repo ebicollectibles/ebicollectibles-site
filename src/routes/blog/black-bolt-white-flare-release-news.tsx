@@ -202,7 +202,7 @@ function BlackBoltWhiteFlareReleasePost() {
         </p>
 
         <aside className="fact-box" aria-label="Black Bolt and White Flare key facts">
-          <img src={card(['bb', 174]).image} alt="" loading="lazy" width={300} height={419} />
+          <img src={card(['bb', 174]).image} alt="Black Bolt and White Flare" loading="lazy" width={300} height={419} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

@@ -83,7 +83,7 @@ export function HomeGuides({
                       src={g.heroImage.replace(/\.webp$/, '-800.webp')}
                       srcSet={`${g.heroImage.replace(/\.webp$/, '-800.webp')} 800w, ${g.heroImage} 1600w`}
                       sizes="(max-width: 700px) 78vw, 300px"
-                      alt=""
+                      alt={`Banner for ${g.title}`}
                       loading="lazy"
                       decoding="async"
                       width={800}

@@ -179,7 +179,7 @@ function PostGift() {
 
         <aside className="fact-box" aria-label="Eevee and Friends Collection Goods Gift Box key facts">
           {/* Same box image as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('box')} alt="" loading="lazy" width={700} height={1278} />
+          <img src={img('box')} alt="Eevee and Friends Collection Goods Gift Box" loading="lazy" width={700} height={1278} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

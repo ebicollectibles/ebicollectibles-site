@@ -228,7 +228,7 @@ function AuraSeekerPost() {
 
         <aside className="fact-box" aria-label="Aura Seeker key facts">
           {/* Same card as in the Mega Lucario section below, where it is described, so this copy is decorative */}
-          <img src={img('mega-lucario-z-ex')} alt="" loading="lazy" width={788} height={1100} />
+          <img src={img('mega-lucario-z-ex')} alt="Aura Seeker" loading="lazy" width={788} height={1100} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

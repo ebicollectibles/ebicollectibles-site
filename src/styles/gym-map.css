@@ -100,7 +100,7 @@
     /* One band per year under the slider, as wide as that year's share of the gyms. */
     .years { display: flex; gap: 3px; margin: 6px 0 0 76px; font-family: var(--f-mono); font-size: 11px; color: var(--slate); }
     .years span { flex-basis: 0; min-width: 0; min-height: 20px; border-top: 2px solid var(--line-2); padding-top: 4px; white-space: nowrap; overflow: hidden; }
-    .years small { opacity: .7; }
+    .years small { opacity: 1; color: #55606b; }
   }
 
   .btn-line {

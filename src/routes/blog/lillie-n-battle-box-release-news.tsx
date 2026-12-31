@@ -176,7 +176,7 @@ function LillieNBattleBoxPost() {
 
         <aside className="fact-box" aria-label="Lillie and N battle set box key facts">
           {/* Same box as in the Lillie section below, where it is described, so this copy is decorative */}
-          <img src={img('lillie-box')} alt="" loading="lazy" width={1094} height={739} />
+          <img src={img('lillie-box')} alt="Lillie and N battle set box" loading="lazy" width={1094} height={739} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

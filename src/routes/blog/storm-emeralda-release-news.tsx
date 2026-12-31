@@ -209,7 +209,7 @@ function StormEmeraldaPost() {
 
         <aside className="fact-box" aria-label="Storm Emeralda key facts">
           {/* Same card as in the Mega Rayquaza section below, where it is described, so this copy is decorative */}
-          <img src={img('mega-rayquaza-ex')} alt="" loading="lazy" width={788} height={1100} />
+          <img src={img('mega-rayquaza-ex')} alt="Storm Emeralda" loading="lazy" width={788} height={1100} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

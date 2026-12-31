@@ -244,7 +244,7 @@ function WinningPartnersPost() {
 
         <aside className="fact-box" aria-label="Winning Partners key facts">
           {/* Same box as in the collection box section below, where it is described, so this copy is decorative */}
-          <img src={img('collection-box')} alt="" loading="lazy" width={560} height={861} style={{ background: 'transparent', boxShadow: 'none' }} />
+          <img src={img('collection-box')} alt="Winning Partners" loading="lazy" width={560} height={861} style={{ background: 'transparent', boxShadow: 'none' }} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

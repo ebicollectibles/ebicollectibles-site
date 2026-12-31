@@ -237,7 +237,7 @@ function GemBadgeSetPost() {
 
         <aside className="fact-box" aria-label="Gem Pack Badge Set key facts">
           {/* Same pouch as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('bag')} alt="" loading="lazy" width={700} height={1421} />
+          <img src={img('bag')} alt="Gem Pack Badge Set" loading="lazy" width={700} height={1421} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

@@ -189,7 +189,7 @@ function LisiaGiftBoxPost() {
 
         <aside className="fact-box" aria-label="Lisia's Shine gift box key facts">
           {/* Same box as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('box')} alt="" loading="lazy" width={790} height={1000} />
+          <img src={img('box')} alt="Lisia's Shine gift box" loading="lazy" width={790} height={1000} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

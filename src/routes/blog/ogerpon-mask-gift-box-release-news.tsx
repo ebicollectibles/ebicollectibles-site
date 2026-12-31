@@ -199,7 +199,7 @@ function OgerponMaskGiftBoxPost() {
 
         <aside className="fact-box" aria-label="Ogerpon mask gift box key facts">
           {/* Same card as in the chase card section below, where it is described, so this copy is decorative */}
-          <img src={img('teal-mask-ogerpon-ex')} alt="" loading="lazy" width={788} height={1100} />
+          <img src={img('teal-mask-ogerpon-ex')} alt="Ogerpon mask gift box" loading="lazy" width={788} height={1100} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

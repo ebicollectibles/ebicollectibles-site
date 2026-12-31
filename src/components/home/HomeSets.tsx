@@ -93,7 +93,7 @@ export function HomeSets({ products }: { products: Product[] }) {
                   <span className="hp2-set-art">
                     <img
                       src={`/assets/sets/packs/${set.slug}.webp`}
-                      alt=""
+                      alt={`${set.name} booster pack`}
                       width={img.w}
                       height={img.h}
                       loading={i < 4 ? 'eager' : 'lazy'}

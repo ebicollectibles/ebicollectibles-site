@@ -228,7 +228,7 @@ function NuzzleCheeksPlushPost() {
 
         <aside className="fact-box" aria-label="Nuzzle Cheeks plush card display box key facts">
           {/* Same box as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('box')} alt="" loading="lazy" width={560} height={994} />
+          <img src={img('box')} alt="Nuzzle Cheeks plush card display box" loading="lazy" width={560} height={994} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

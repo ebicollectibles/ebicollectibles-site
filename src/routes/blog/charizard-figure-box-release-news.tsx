@@ -185,7 +185,7 @@ function CharizardFigureBoxPost() {
 
         <aside className="fact-box" aria-label="Charizard figure box key facts">
           {/* Same box as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('box')} alt="" loading="lazy" width={1000} height={1125} />
+          <img src={img('box')} alt="Charizard figure box" loading="lazy" width={1000} height={1125} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

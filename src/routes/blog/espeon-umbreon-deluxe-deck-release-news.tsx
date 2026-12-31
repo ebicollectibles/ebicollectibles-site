@@ -187,7 +187,7 @@ function EspeonUmbreonDeluxeDeckPost() {
 
         <aside className="fact-box" aria-label="Espeon ex and Umbreon ex deluxe deck set key facts">
           {/* Same card as in the decks section below, where it is described, so this copy is decorative */}
-          <img src={img('espeon-ex')} alt="" loading="lazy" width={788} height={1100} />
+          <img src={img('espeon-ex')} alt="Espeon ex and Umbreon ex deluxe deck set" loading="lazy" width={788} height={1100} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

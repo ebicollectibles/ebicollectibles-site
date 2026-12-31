@@ -176,7 +176,7 @@ function GreninjaSylveonDisplaySetPost() {
 
         <aside className="fact-box" aria-label="Greninja ex and Sylveon ex set key facts">
           {/* Same cards as in the promo section below, where they are described, so this copy is decorative */}
-          <img src={img('sylveon-ex-promo')} alt="" loading="lazy" width={788} height={1100} />
+          <img src={img('sylveon-ex-promo')} alt="Greninja ex and Sylveon ex set" loading="lazy" width={788} height={1100} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

@@ -189,7 +189,7 @@ function Collect151FirstPartnerDisplayPost() {
 
         <aside className="fact-box" aria-label="Collect 151 First Partner display set key facts">
           {/* Same card as in the promo section below, where it is described, so this copy is decorative */}
-          <img src={img('charmander-poke-ball')} alt="" loading="lazy" width={788} height={1100} />
+          <img src={img('charmander-poke-ball')} alt="Collect 151 First Partner display set" loading="lazy" width={788} height={1100} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

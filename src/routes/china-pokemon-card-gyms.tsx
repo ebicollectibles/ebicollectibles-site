@@ -686,7 +686,7 @@ function ChinaGymMapPage() {
           </span>
           <GiftTag gym={g} />
         </span>
-        {cardImage(g) && <img src={cardImage(g)!} alt="" loading="lazy" width={43} height={60} />}
+        {cardImage(g) && <img src={cardImage(g)!} alt={`${g.mascot} gym promo card`} loading="lazy" width={43} height={60} />}
       </span>
     </button>
   )
@@ -865,7 +865,7 @@ function ChinaGymMapPage() {
         </div>
       </div>
 
-      <main className="wrap gym-main">
+      <div className="wrap gym-main">
         <div className="gym-layout" id="map" ref={mapRef}>
             <div className="gym-map">
               <div className="gym-map-head">
@@ -1183,7 +1183,7 @@ function ChinaGymMapPage() {
               <div className="gym-grid">{gyms.map(tile)}</div>
             </section>
           ))}
-      </main>
+      </div>
 
       <section className="gym-about">
         <div className="wrap">

@@ -408,6 +408,15 @@ button {
   border-color: var(--ink) !important;
   outline: none;
 }
+/* Keyboard focus on form fields gets the same ring as everything else; the
+   fields set outline: none inline, so this has to be !important. */
+.ebi-field:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ink) !important;
+  outline-offset: 1px;
+}
 
 .ebi-cart-overlay {
   animation: ebiFade 180ms ease;

@@ -180,7 +180,7 @@ function DayNightGiftBoxPost() {
 
         <aside className="fact-box" aria-label="Day and Night gift box key facts">
           {/* Same box as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('box')} alt="" loading="lazy" width={1000} height={923} />
+          <img src={img('box')} alt="Day and Night gift box" loading="lazy" width={1000} height={923} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

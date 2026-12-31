@@ -238,7 +238,7 @@ function PostCoinBag() {
 
         <aside className="fact-box" aria-label="Chasing Glory Coin Set key facts">
           {/* Same bag image as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('bag')} alt="" loading="lazy" width={700} height={1389} />
+          <img src={img('bag')} alt="Chasing Glory Coin Set" loading="lazy" width={700} height={1389} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

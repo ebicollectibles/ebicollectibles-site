@@ -138,10 +138,10 @@ export function BlackFridayBanner() {
           <div className="bf-grp-wrap">
           <div className="bf-grp" aria-hidden="true">
             <div className="bf-shadow" />
-            <img className="bf-binder" src="/assets/home/bf-binder.webp" alt="" width={239} height={320} />
-            <img className="bf-gem" src="/assets/home/bf-gem7-pack.webp" alt="" width={180} height={320} />
-            <img className="bf-fig" src="/assets/home/bf-pikachu-figure.webp" alt="" width={262} height={320} />
-            <img className="bf-dn" src="/assets/home/bf-daynight-v2.webp" alt="" width={455} height={420} />
+            <img className="bf-binder" src="/assets/home/bf-binder.webp" alt="Pokémon card binder" width={239} height={320} />
+            <img className="bf-gem" src="/assets/home/bf-gem7-pack.webp" alt="Gem Pack Vol. 7 booster pack" width={180} height={320} />
+            <img className="bf-fig" src="/assets/home/bf-pikachu-figure.webp" alt="Pikachu figure" width={262} height={320} />
+            <img className="bf-dn" src="/assets/home/bf-daynight-v2.webp" alt="Day and Night bundle boxes" width={455} height={420} />
             <span className="bf-spark" style={{ left: 80, top: 6, fontSize: 18 }}>✦</span>
             <span className="bf-spark" style={{ left: 380, top: 20, fontSize: 13 }}>✦</span>
             <span className="bf-spark" style={{ left: 8, top: 36, fontSize: 12, color: '#f2a7c3' }}>✦</span>

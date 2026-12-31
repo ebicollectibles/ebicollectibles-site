@@ -77,8 +77,7 @@ export function ProductCard({
             desktop={product.img}
             tablet={product.imgTablet}
             mobile={product.imgMobile}
-            // The card's link already reads out the product name, so the photo is decorative here.
-            alt=""
+            alt={product.imgAlt || product.name}
             loading="lazy"
             priority={priority}
             style={{

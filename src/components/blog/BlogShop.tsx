@@ -158,7 +158,7 @@ export function ShopPanel({
                 {/* The photo repeats the titled link beside it, so it is kept
                     out of the tab order and hidden from screen readers. */}
                 <Link to="/products/$id" params={{ id: p.id }} className="shop-tile-img" tabIndex={-1} aria-hidden="true">
-                  {p.img && <img src={p.img} srcSet={thumbSrcSet(p.img)} sizes="(max-width: 640px) 96px, 240px" alt="" loading="lazy" width={240} height={240} />}
+                  {p.img && <img src={p.img} srcSet={thumbSrcSet(p.img)} sizes="(max-width: 640px) 96px, 240px" alt={p.imgAlt || p.name} loading="lazy" width={240} height={240} />}
                 </Link>
                 <div className="shop-tile-body">
                   {kind && <span className="shop-kind">{kind}</span>}

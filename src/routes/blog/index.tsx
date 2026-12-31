@@ -86,7 +86,7 @@ function BlogIndexPage() {
                 {/* Decorative here: the card's title, tag and excerpt follow
                     as text, and the whole card is one link. The banner's
                     full description (heroAlt) is on the post itself. */}
-                <img src={p.heroImage} alt="" loading="lazy" width={400} height={250} />
+                <img src={p.heroImage} alt={p.heroAlt || `Banner for ${p.title}`} loading="lazy" width={400} height={250} />
               </div>
               <div className="post-card-body">
                 <span className="post-card-date">

@@ -201,7 +201,7 @@ function JourneyGiftBoxesPost() {
 
         <aside className="fact-box" aria-label="Journey gift box key facts">
           {/* Same box as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('charizard-box')} alt="" loading="lazy" width={956} height={631} />
+          <img src={img('charizard-box')} alt="Journey gift box" loading="lazy" width={956} height={631} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>

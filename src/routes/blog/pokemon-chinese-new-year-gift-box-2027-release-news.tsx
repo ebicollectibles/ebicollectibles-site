@@ -212,7 +212,7 @@ function NewYearGiftBox2027Post() {
 
         <aside className="fact-box" aria-label="2027 Pokémon New Year gift box key facts">
           {/* Same box as in the contents section below, where it is described, so this copy is decorative */}
-          <img src={img('box')} alt="" loading="lazy" width={900} height={654} style={{ background: 'transparent', boxShadow: 'none' }} />
+          <img src={img('box')} alt="2027 Pokémon New Year gift box" loading="lazy" width={900} height={654} style={{ background: 'transparent', boxShadow: 'none' }} />
           <div>
             <p className="fact-box-title">Key facts</p>
             <dl>
