@@ -269,6 +269,7 @@ What it means for us (applied from 12/13):
   /Cards/ scan next to a claim must appear in chinese-exclusives.ts.
   Numbers 12/30 (IG): Pikachu size 24, Mimikyu size 8, Psyduck tote 7, all
   low. Reach is falling across the board; Starbucks may be saturating.
+  Owner: "Reels only" for these sets (no Reddit post).
 
 - 2026-12-30 · Owner approved pitches 1 and 2 ("Build 1 and 2").
   (1) "Size check #N": each lenticular single next to a standard card at
