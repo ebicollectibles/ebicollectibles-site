@@ -71,6 +71,25 @@ function CardImage({ product, size }: { product: Product; size: 'tile' | 'detail
   return <img src={product.img} alt={product.imgAlt ?? product.name} width={300} height={419} loading={size === 'tile' ? 'lazy' : 'eager'} decoding="async" />
 }
 
+// Media of the exact copy. Files under /assets/singles/ come in sizes made
+// when the listing was prepared: <name>.webp (full), <name>-md.webp (shown in
+// the viewer), <name>-thumb.webp; a video has <name>-poster.webp and a thumb.
+type Media = { src: string; label: string; video: boolean; view: string; thumb: string; poster?: string }
+
+function mediaLabel(src: string): string {
+  const name = (src.split('/').pop() ?? '').replace(/\.[a-z0-9]+$/i, '').replace(/^\d+[-_ ]*/, '')
+  const words = name.replace(/[-_]+/g, ' ').trim()
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : 'Photo'
+}
+
+function toMedia(src: string): Media {
+  const video = /\.(mp4|webm)$/i.test(src)
+  const sized = src.startsWith('/assets/singles/')
+  const base = src.replace(/\.[a-z0-9]+$/i, '')
+  if (video) return { src, label: mediaLabel(src), video, view: src, thumb: sized ? `${base}-thumb.webp` : '', poster: sized ? `${base}-poster.webp` : undefined }
+  return { src, label: mediaLabel(src), video, view: sized ? `${base}-md.webp` : src, thumb: sized ? `${base}-thumb.webp` : src }
+}
+
 function SinglesPage() {
   const { products } = useCart()
   const { card } = Route.useSearch()
@@ -104,8 +123,11 @@ function SinglesPage() {
   }, [open])
 
   const details = open ? parseSingleDetails(open.description) : null
-  // Photos of this exact copy: every image after the generic one.
-  const photos = open ? (open.images ?? []).filter((src) => src && src !== open.img) : []
+  // Photos and video of this exact copy: every image after the generic one.
+  const media = React.useMemo(() => (open ? (open.images ?? []).filter((src) => src && src !== open.img).map(toMedia) : []), [open])
+  const [shown, setShown] = React.useState(0)
+  React.useEffect(() => setShown(0), [open?.id])
+  const current = media[Math.min(shown, Math.max(0, media.length - 1))]
 
   return (
     <section style={{ maxWidth: 1240, margin: '0 auto', padding: '40px 20px 80px' }}>
@@ -155,7 +177,7 @@ function SinglesPage() {
 
       <dialog
         ref={dialogRef}
-        className="ebi-single-dialog"
+        className={media.length > 0 ? 'ebi-single-dialog has-media' : 'ebi-single-dialog'}
         aria-labelledby="single-dialog-title"
         onClose={() => open && close()}
         onClick={(e) => {
@@ -168,10 +190,47 @@ function SinglesPage() {
             <button type="button" className="ebi-single-close" onClick={close} aria-label="Close card details">
               ×
             </button>
-            <div className="ebi-single-detail-art">
-              <CardImage product={open} size="detail" />
-              {open.img && <p className="ebi-single-caption">Reference image of the card, not a photo of this copy.</p>}
-            </div>
+            {current ? (
+              <div
+                className="ebi-single-viewer"
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight') setShown((i) => (i + 1) % media.length)
+                  if (e.key === 'ArrowLeft') setShown((i) => (i + media.length - 1) % media.length)
+                }}
+              >
+                <div className="ebi-single-stage">
+                  {current.video ? (
+                    <video key={current.src} src={current.src} poster={current.poster} controls playsInline loop muted preload="none" />
+                  ) : (
+                    <a href={current.src} target="_blank" rel="noopener noreferrer" title="Open full size">
+                      <img key={current.view} src={current.view} alt={`${open.name}: ${current.label.toLowerCase()}, photo of this copy`} decoding="async" />
+                    </a>
+                  )}
+                </div>
+                <p className="ebi-single-caption">
+                  <b>{current.label}</b> · {shown + 1} of {media.length} · this exact card{!current.video && ' · select the photo for full size'}
+                </p>
+                <ul className="ebi-single-thumbs" aria-label="Photos and video of this copy">
+                  {media.map((m, i) => (
+                    <li key={m.src}>
+                      <button type="button" aria-label={`Show ${m.label.toLowerCase()}`} aria-pressed={i === shown} onClick={() => setShown(i)}>
+                        {m.thumb ? <img src={m.thumb} alt="" loading="lazy" decoding="async" /> : <span>{m.label}</span>}
+                        {m.video && (
+                          <span className="ebi-single-play" aria-hidden="true">
+                            ▶
+                          </span>
+                        )}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div className="ebi-single-detail-art">
+                <CardImage product={open} size="detail" />
+                {open.img && <p className="ebi-single-caption">Reference image of the card, not a photo of this copy.</p>}
+              </div>
+            )}
             <div className="ebi-single-detail-body">
               <div style={monoLabel}>Single card</div>
               <h2 id="single-dialog-title" style={{ fontSize: 26, letterSpacing: '-0.02em', fontWeight: 700, margin: '8px 0 0', lineHeight: 1.15 }}>
@@ -198,21 +257,6 @@ function SinglesPage() {
               <p style={{ fontSize: 13, color: '#5a6875', margin: '10px 0 0' }}>
                 One available. Ships from the US, {formatMoney(FLAT_SHIPPING_RATE)} flat shipping per order.
               </p>
-
-              {photos.length > 0 && (
-                <>
-                  <h3 style={{ ...monoLabel, margin: '24px 0 10px' }}>Photos of this copy</h3>
-                  <ul className="ebi-single-photos">
-                    {photos.map((src, i) => (
-                      <li key={src}>
-                        <a href={src} target="_blank" rel="noopener noreferrer">
-                          <img src={src} alt={`${open.name}, photo ${i + 1} of this copy`} loading="lazy" decoding="async" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
             </div>
           </div>
         )}
