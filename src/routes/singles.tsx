@@ -54,7 +54,7 @@ const monoLabel: React.CSSProperties = {
 /** The fact a tile leads with under the name, e.g. "Gem Pack Vol. 6 · 07/07". */
 function tileMeta(facts: { label: string; value: string }[]): string {
   const pick = (label: string) => facts.find((f) => f.label.toLowerCase() === label)?.value
-  return [pick('set'), pick('number')].filter(Boolean).join(' · ')
+  return [pick('set name') ?? pick('set'), pick('number')].filter(Boolean).join(' · ')
 }
 
 function priceLabel(p: Product): string {
