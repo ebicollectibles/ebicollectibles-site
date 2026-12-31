@@ -340,6 +340,9 @@ export function Header({
               Acrylics
             </Link>
           )}
+          <Link to="/singles" className="ebi-nav-link" style={{ color: navColor(pathname === '/singles'), padding: '4px 0' }}>
+            Singles
+          </Link>
           <Link to="/sets" style={{ color: navColor(pathname.startsWith('/sets')), padding: '4px 0', whiteSpace: 'nowrap' }}>
             Set Lists
           </Link>
