@@ -5,7 +5,7 @@
 
 const SITE_URL = 'https://ebicollectibles.com'
 
-const STATIC_PATHS = ['', '/shop', '/best-selling', '/new-and-upcoming', '/sets', '/sets/chinese', '/sets/japanese', '/shipping-policy', '/refund-policy', '/privacy', '/cookie-policy', '/terms-of-service']
+const STATIC_PATHS = ['', '/shop', '/singles', '/best-selling', '/new-and-upcoming', '/sets', '/sets/chinese', '/sets/japanese', '/shipping-policy', '/refund-policy', '/privacy', '/cookie-policy', '/terms-of-service']
 
 function xmlEscape(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
@@ -14,7 +14,8 @@ function xmlEscape(s: string): string {
 export async function handleSitemapRequest(): Promise<Response> {
   const { getDb } = await import('~/lib/db/client')
   const { products } = await import('~/lib/db/schema')
-  const { eq } = await import('drizzle-orm')
+  const { and, eq, ne } = await import('drizzle-orm')
+  const { SINGLES_CATEGORY } = await import('~/lib/products')
   const { GEM_SETS } = await import('~/data/gem-sets-index')
   const { LIVE_JAPANESE_SETS } = await import('~/data/japanese-sets-index')
   const db = getDb()
@@ -22,7 +23,8 @@ export async function handleSitemapRequest(): Promise<Response> {
   const rows = await db
     .select({ id: products.id, updatedAt: products.updatedAt })
     .from(products)
-    .where(eq(products.published, true))
+    // Singles have no page of their own, only a tile on /singles.
+    .where(and(eq(products.published, true), ne(products.category, SINGLES_CATEGORY)))
 
   const { readLiveMap } = await import('~/server/blog-status')
   const { BLOG_POSTS } = await import('~/data/blog-posts')

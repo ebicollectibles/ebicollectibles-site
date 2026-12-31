@@ -326,6 +326,9 @@ export function Header({
             <Link role="menuitem" to="/shop" search={{ subcategory: 'Binder' }} style={menuItemStyle}>
               Binders
             </Link>
+            <Link role="menuitem" to="/singles" style={menuItemStyle}>
+              Singles
+            </Link>
           </NavMenu>
           {SHOW_ACRYLICS && (
             <Link
@@ -480,6 +483,9 @@ export function Header({
           </Link>
           <Link to="/shop" search={{ subcategory: 'Binder' }} style={{ color: '#5a6875', padding: '10px 0', borderBottom: '1px solid #f0f2f4' }}>
             Binders
+          </Link>
+          <Link to="/singles" style={{ color: navColor(pathname === '/singles'), padding: '10px 0', borderBottom: '1px solid #f0f2f4' }}>
+            Singles
           </Link>
           {SHOW_ACRYLICS && (
             <Link

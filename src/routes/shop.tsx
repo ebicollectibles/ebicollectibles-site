@@ -2,13 +2,13 @@ import * as React from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ProductCard } from '~/components/ProductCard'
 import { useCart } from '~/lib/cart-context'
-import { getInStockVariant, inSubcategories, isOnSale, PRODUCT_CATEGORIES, SUBCATEGORIES_BY_CATEGORY, type ProductCategory, type ProductSubcategory } from '~/lib/products'
+import { getInStockVariant, inSubcategories, isOnSale, isSingle, SHOP_CATEGORIES, SUBCATEGORIES_BY_CATEGORY, type ProductCategory, type ProductSubcategory } from '~/lib/products'
 import { SHOW_ACRYLICS } from '~/lib/feature-flags'
 import { searchText, shopSearchSchema } from '~/lib/shop-search'
 
 // Same set of category pills shown everywhere on this page — computed once
 // so the filter panel and product-visibility check can't drift apart.
-const VISIBLE_CATEGORIES = PRODUCT_CATEGORIES.filter((cat) => SHOW_ACRYLICS || cat !== 'Acrylic Cases')
+const VISIBLE_CATEGORIES = SHOP_CATEGORIES.filter((cat) => SHOW_ACRYLICS || cat !== 'Acrylic Cases')
 
 const categoryLabel = (cat: ProductCategory) =>
   cat === 'Chinese Pokémon Products' ? 'Pokemon (Simplified Chinese)' : cat === 'Japanese Pokémon Products' ? 'Pokemon (Japanese)' : cat
@@ -85,7 +85,7 @@ function ShopPage() {
   // the nearest $10 so it isn't an oddly specific number, floored at $150
   // so the slider still has reasonable range on a catalog with nothing
   // expensive in it yet.
-  const priceCeiling = Math.max(150, ...products.map((p) => Math.ceil(p.price / 10) * 10))
+  const priceCeiling = Math.max(150, ...products.filter((p) => !isSingle(p)).map((p) => Math.ceil(p.price / 10) * 10))
 
   const [subcategories, setSubcategories] = React.useState<ProductSubcategory[]>(seedSubcategories())
   const [inStockOnly, setInStockOnly] = React.useState(false)
@@ -190,7 +190,7 @@ function ShopPage() {
   const matchedCategory =
     search.category && sameAsCategory(search.category)
       ? search.category
-      : PRODUCT_CATEGORIES.find((cat) => cat !== 'Japanese Pokémon Products' && sameAsCategory(cat))
+      : SHOP_CATEGORIES.find((cat) => cat !== 'Japanese Pokémon Products' && sameAsCategory(cat))
 
   const collectionHub = variantGroup ? products.find((p) => p.variantGroupId === variantGroup && p.notSellable) : undefined
 

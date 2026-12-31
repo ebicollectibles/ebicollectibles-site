@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { companionProductIds } from '~/data/blog-shop'
-import { createFileRoute, Link, notFound, useNavigate } from '@tanstack/react-router'
+import { createFileRoute, Link, notFound, redirect, useNavigate } from '@tanstack/react-router'
 import { AddToCartControl } from '~/components/AddToCartControl'
 import { FormattedText } from '~/components/FormattedText'
 import { NotifyMeButton } from '~/components/NotifyMeButton'
@@ -9,7 +9,7 @@ import { ResponsiveImage, thumbSrcSet } from '~/components/ResponsiveImage'
 import { trackEvent } from '~/lib/analytics'
 import { useCart } from '~/lib/cart-context'
 import { promoForBuyProduct, promoForGiftProduct } from '~/lib/promotions'
-import { FLAT_SHIPPING_RATE, formatMoney, getHubDisplayRange, getHubSale, getHubVariants, starbucksRelatedProducts, type Product } from '~/lib/products'
+import { FLAT_SHIPPING_RATE, formatMoney, getHubDisplayRange, getHubSale, getHubVariants, isSingle, starbucksRelatedProducts, type Product } from '~/lib/products'
 import { RETURN_POLICY_CATEGORY_URL, SHIPPING_HANDLING_MAX_DAYS, SHIPPING_HANDLING_MIN_DAYS, SHIPS_TO_COUNTRY } from '~/lib/policy'
 import { getProduct } from '~/server/products'
 import shareProductIds from '~/data/share-products.json'
@@ -48,6 +48,9 @@ export const Route = createFileRoute('/products/$id')({
     // NotFound page, which also carries noindex) rather than a 200 page
     // saying "not found", which search engines treat as a soft 404.
     if (!product) throw notFound()
+    // A single has no page of its own: cart, order and search links land on
+    // /singles with that card open, or just the page once it has sold.
+    if (isSingle(product)) throw redirect({ to: '/singles', search: { card: product.id } })
     return { ...product, blogGuides }
   },
   head: ({ loaderData, params }) => {
@@ -322,7 +325,7 @@ function ProductDetailPage() {
     // Companions first (a set's booster box and its binder), then the same
     // kind of product, then everything else.
     const companionIds = companionProductIds(product.id)
-    const others = products.filter((p) => p.id !== product.id)
+    const others = products.filter((p) => p.id !== product.id && !isSingle(p))
     const companions = companionIds.flatMap((id) => others.filter((p) => p.id === id))
     const remaining = others.filter((p) => !companionIds.includes(p.id))
     const sameType = remaining.filter((p) => p.subcategory === product.subcategory)

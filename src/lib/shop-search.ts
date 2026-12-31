@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ALL_SUBCATEGORIES, PRODUCT_CATEGORIES } from '~/lib/products'
+import { SHOP_CATEGORIES, SHOP_SUBCATEGORIES } from '~/lib/products'
 
 // Search params for /shop. Everything here is a filter on one catalog, so
 // a value that is unknown, mistyped or the wrong shape must degrade to
@@ -7,7 +7,7 @@ import { ALL_SUBCATEGORIES, PRODUCT_CATEGORIES } from '~/lib/products'
 // surfaces as an HTTP 500 for the whole page (`/shop?subcategory=123`,
 // `/shop?category=true`, `/shop?subcategories=Figure` all did). Hence the
 // per-field .catch(undefined).
-const subcategory = z.enum(ALL_SUBCATEGORIES as [string, ...string[]])
+const subcategory = z.enum(SHOP_SUBCATEGORIES as [string, ...string[]])
 
 // The router JSON-parses each query value, so free text that happens to be
 // all digits (`?q=151`) arrives as a number. Kept in the form it arrived
@@ -23,7 +23,7 @@ const saleFlag = z
   .transform((v) => (v === true || v === 'true' ? true : undefined))
 
 export const shopSearchSchema = z.object({
-  category: z.enum(PRODUCT_CATEGORIES).optional().catch(undefined),
+  category: z.enum(SHOP_CATEGORIES).optional().catch(undefined),
   subcategory: subcategory.optional().catch(undefined),
   // Plural variant, for a nav link that spans more than one subcategory at
   // once (e.g. "Figures & Plush") — subcategory (singular) still works
