@@ -101,7 +101,7 @@ function BeijingDongzhimenDojoPost() {
         <>
           <p>
             Bastiodon is the Steel and Rock-type Shield Pokémon from Pokémon Diamond and Pearl, the evolution of Shieldon. Pokémon
-            China lists the gift as a Bastiodon phone stand (<Zh>手机支架</Zh>), one per person, and has not published its size.
+            China lists the gift as a Bastiodon phone stand (<Zh>手机支架</Zh>), one per person.
           </p>
           <p>
             It is the fourth dojo this year to open with a gift instead of a card, after Xi’an, which ran a stamp rally for opening

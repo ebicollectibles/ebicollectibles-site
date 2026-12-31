@@ -119,7 +119,7 @@ const FAQ = [
   },
   {
     q: 'How big is the Pikachu and Clodsire sleigh plush?',
-    a: 'Pokémon China has not listed a size. The Japanese version on Pokémon Center Online measures 17.5 × 41 × 16 cm. The Japanese listing also says Pikachu comes out of the sleigh, so other plush can take a ride.',
+    a: 'The Japanese version on Pokémon Center Online measures 17.5 × 41 × 16 cm. The Japanese listing also says Pikachu comes out of the sleigh, so other plush can take a ride.',
   },
   {
     q: 'Are the small Christmas Pikachu dolls a blind box?',

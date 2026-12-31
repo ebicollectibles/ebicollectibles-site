@@ -162,7 +162,7 @@ const FAQ = [
   },
   {
     q: 'What are the pull rates for Collect 151?',
-    a: 'Pokémon China has not published an odds chart for Collect 151, so we do not give pull rates. Its announcements say a 5-card pack has 1 holo and a 20-card pack has 7.',
+    a: 'Pokémon China’s announcements say a 5-card pack has 1 holo and a 20-card pack has 7. Those are the only official numbers, so this guide gives no pull rates.',
   },
   {
     q: 'Does Collect 151 have Trainer cards?',
@@ -337,7 +337,7 @@ function Collect151SetGuide() {
         </p>
         <p>
           Journey came in 5-card packs. Pokémon China lists Hope, Surprise and Gathering in two sizes: a 5-card pack with 1 holo and a
-          20-card pack with 7 holos. It has not published an odds chart for any of them, so this guide gives no pull rates.
+          20-card pack with 7 holos. Those are the only official numbers, so this guide gives no pull rates.
         </p>
 
         <h2 id="which-release">Which release has which chase card</h2>

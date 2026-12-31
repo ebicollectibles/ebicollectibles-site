@@ -43,10 +43,6 @@ const FAQ: DojoFaq[] = [
     q: 'Can I get the Cottonee promo from outside China?',
     a: 'Only through someone who visits the dojo for you, such as a friend or a shopping agent, or on the secondhand market. Pokémon China hands it out in person at the Nantong dojo only.',
   },
-  {
-    q: 'Is a Wuxi dojo coming too?',
-    a: 'Pokémon China listed a Wuxi dojo among its upcoming dojos in November 2026, but has not announced an opening date or a promo for it.',
-  },
 ]
 
 export const Route = createFileRoute('/blog/nantong-card-dojo-cottonee-promo-release-news')({
@@ -62,7 +58,7 @@ function NantongDojoPost() {
       post={post}
       d={d}
       liveAt={status.liveAt}
-      lede="Cottonee is the promo card of Pokémon China’s next card dojo. The official dojo in Nantong opens on Friday, December 18, 2026, and until February 17, 2027 it gives a Cottonee card, numbered 497/SV-P, to customers who make a qualifying purchase. Pokémon China made 30,000 of them."
+      lede="Cottonee is the promo card of Pokémon China’s next card dojo. The official dojo in Nantong opened on Friday, December 18, 2026, and until February 17, 2027 it gives a Cottonee card, numbered 497/SV-P, to customers who make a qualifying purchase. Pokémon China made 30,000 of them."
       intro={
         <>
           <p>
@@ -73,7 +69,7 @@ function NantongDojoPost() {
           </p>
           <p>
             Nantong, in Jiangsu province on the north bank of the Yangtze across from Shanghai, was on Pokémon China’s list of
-            upcoming dojos in November. Pokémon China announced its opening on December 16: it opens on December 18, and its card
+            upcoming dojos in November. Pokémon China announced its opening on December 16: it opened on December 18, and its card
             is Cottonee.
           </p>
         </>

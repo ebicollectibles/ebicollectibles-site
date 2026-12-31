@@ -1528,7 +1528,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/nantong-card-dojo-cottonee-promo-release-news',
     title: 'Cottonee 497/SV-P: The Promo Card of Pokémon China’s New Nantong Card Dojo',
     excerpt:
-      'Cottonee is the opening promo card of Pokémon China’s official card dojo in Nantong, opening December 18, 2026 with the card handed out until February 17, 2027. The card, how to get one, and where the dojo is.',
+      'Cottonee is the opening promo card of Pokémon China’s official card dojo in Nantong, which opened December 18, 2026, with the card handed out until February 17, 2027. The card, how to get one, and where the dojo is.',
     seoTitle: 'Cottonee 497/SV-P Promo: Pokémon China Nantong Card Dojo',
     seoDescription:
       'Cottonee 497/SV-P is the opening promo card of Pokémon China’s Nantong card dojo, Dec 18, 2026 to Feb 17, 2027: the card, how to get it and where.',
@@ -1544,7 +1544,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     path: '/blog/guangzhou-liwan-card-dojo-steenee-promo-release-news',
     title: 'Steenee 435/SV-P: The Promo Card of Pokémon China’s New Guangzhou Liwan Card Dojo',
     excerpt:
-      'Steenee is the opening promo card of Pokémon China’s Guangzhou Liwan card dojo, the dojo named after it, opening December 19, 2026 with the card handed out until February 18, 2027. The card, how to get one, and the other Guangdong promos.',
+      'Steenee is the opening promo card of Pokémon China’s Guangzhou Liwan card dojo, the dojo named after it, which opened December 19, 2026, with the card handed out until February 18, 2027. The card, how to get one, and the other Guangdong promos.',
     seoTitle: 'Steenee 435/SV-P Promo: Guangzhou Liwan Card Dojo',
     seoDescription:
       'Steenee 435/SV-P is the opening promo card of Pokémon China’s Guangzhou Liwan card dojo, Dec 19, 2026 to Feb 18, 2027: the card and how to get it.',
@@ -1574,12 +1574,12 @@ export const BLOG_POSTS: BlogPostSummary[] = [
   {
     slug: 'xiamen-card-dojo-brionne-keyring-release-news',
     path: '/blog/xiamen-card-dojo-brionne-keyring-release-news',
-    title: 'Xiamen Card Dojo Opens December 19 With a Brionne Keyring',
+    title: 'Xiamen Card Dojo Opened December 19 With a Brionne Keyring',
     excerpt:
-      'Pokémon China’s official card dojo in Xiamen opens on December 19, 2026, and its opening gift is a Brionne acrylic keyring instead of a promo card: 12,000 of them, until February 18, 2027. How to get one and where the dojo is.',
+      'Pokémon China’s official card dojo in Xiamen opened on December 19, 2026, and its opening gift is a Brionne acrylic keyring instead of a promo card: 12,000 of them, until February 18, 2027. How to get one and where the dojo is.',
     seoTitle: 'Xiamen Pokémon Card Dojo Opening: Brionne Keyring Gift',
     seoDescription:
-      'Pokémon China’s Xiamen card dojo opens Dec 19, 2026 with a Brionne acrylic keyring as its opening gift, 12,000 made: how to get one and where the dojo is.',
+      'Pokémon China’s Xiamen card dojo opened Dec 19, 2026 with a Brionne acrylic keyring as its opening gift, 12,000 made: how to get one and where the dojo is.',
     tag: 'News',
     date: '2026-12-17',
     heroImage: `${SITE_URL}/assets/blog/xiamen-card-dojo-brionne-keyring-release-news-hero-v1.webp`,

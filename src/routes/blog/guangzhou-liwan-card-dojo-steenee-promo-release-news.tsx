@@ -37,10 +37,6 @@ const FAQ: DojoFaq[] = [
     a: 'On L1 of the 广州荔湾领展广场 mall at 8 Huangsha Avenue, Liwan district. Pokémon China gives the address as 广州市荔湾区黄沙大道路8号广州荔湾领展广场 L1层.',
   },
   {
-    q: 'Is there a second new dojo in Guangzhou?',
-    a: 'Pokémon China has listed a second upcoming Guangzhou dojo named after Lurantis (宝可梦官方卡牌道馆-广州（兰螳花）), but has not announced its opening date or promo.',
-  },
-  {
     q: 'Who illustrated the Steenee promo?',
     a: 'Kariya, as printed on the card. Kariya also illustrated Mienfoo 368/SV-P, the promo of the Foshan dojo.',
   },
@@ -63,7 +59,7 @@ function GuangzhouLiwanDojoPost() {
       post={post}
       d={d}
       liveAt={status.liveAt}
-      lede="Steenee gets a Pokémon card dojo of its own in Guangzhou. Pokémon China’s Liwan dojo, named after Steenee, opens on Saturday, December 19, 2026, and until February 18, 2027 it gives a Steenee card, numbered 435/SV-P, to customers who make a qualifying purchase. Pokémon China made 30,000 of them."
+      lede="Steenee gets a Pokémon card dojo of its own in Guangzhou. Pokémon China’s Liwan dojo, named after Steenee, opened on Saturday, December 19, 2026, and until February 18, 2027 it gives a Steenee card, numbered 435/SV-P, to customers who make a qualifying purchase. Pokémon China made 30,000 of them."
       intro={
         <>
           <p>

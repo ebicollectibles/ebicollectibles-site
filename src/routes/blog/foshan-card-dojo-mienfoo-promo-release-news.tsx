@@ -41,7 +41,7 @@ const FAQ: DojoFaq[] = [
   },
   {
     q: 'Who illustrated the Mienfoo promo?',
-    a: 'Kariya, as printed on the card. Kariya also illustrated Steenee 435/SV-P, the promo of the Guangzhou Liwan dojo that opens on December 19, 2026.',
+    a: 'Kariya, as printed on the card. Kariya also illustrated Steenee 435/SV-P, the promo of the Guangzhou Liwan dojo that opened on December 19, 2026.',
   },
   {
     q: 'Can I get the Mienfoo promo from outside China?',

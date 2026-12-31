@@ -85,8 +85,8 @@ const FAQ = [
     a: '173: cards 001 to 165 with the set number 103, plus 8 basic Energy cards that print no number. The main set is 001 to 103, and 104 to 165 are numbered after it.',
   },
   {
-    q: 'What are the pull rates for 30th Celebration?',
-    a: 'The Pokémon Company has not published pull rates for the Japanese set. What is official is the pack itself: 6 holo cards, with one special 30th Pikachu and one basic Energy in every pack, and 20 packs in a box.',
+    q: 'What is guaranteed in a 30th Celebration pack?',
+    a: 'The pack itself: 6 holo cards, with one special 30th Pikachu and one basic Energy in every pack, and 20 packs in a box.',
   },
   {
     q: 'What is a Futuristic Rare?',

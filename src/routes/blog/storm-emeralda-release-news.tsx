@@ -87,8 +87,8 @@ const FAQ = [
     a: 'Mega Rayquaza ex has four versions: the Double Rare 058/076, the Super Rare 095/076, the Special Art Rare 110/076 by Kazuki Minami, and the Mega Ultra Rare 113/076, the last card in the set.',
   },
   {
-    q: 'What are the pull rates for Storm Emeralda?',
-    a: 'The Pokémon Company has not published pull rates for the Japanese set. The official facts are the pack and box: 5 cards a pack, packed at random, and 30 packs a box. The top of the set is the six Special Art Rares and the Mega Ultra Rare Mega Rayquaza ex 113/076.',
+    q: 'What comes in a Storm Emeralda pack and box?',
+    a: 'The official facts are the pack and box: 5 cards a pack, packed at random, and 30 packs a box. The top of the set is the six Special Art Rares and the Mega Ultra Rare Mega Rayquaza ex 113/076.',
   },
   {
     q: 'Does Storm Emeralda have basic Energy cards?',

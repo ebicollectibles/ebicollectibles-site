@@ -66,7 +66,7 @@ function XiamenDojoPost() {
       post={post}
       d={d}
       liveAt={status.liveAt}
-      lede="Brionne is the face of Pokémon China’s new card dojo in Xiamen. The official dojo opens on Saturday, December 19, 2026, and instead of a promo card, its opening gift is a Brionne acrylic keyring. There are 12,000 of them, handed out until February 18, 2027."
+      lede="Brionne is the face of Pokémon China’s new card dojo in Xiamen. The official dojo opened on Saturday, December 19, 2026, and instead of a promo card, its opening gift is a Brionne acrylic keyring. There are 12,000 of them, handed out until February 18, 2027."
       intro={
         <>
           <p>

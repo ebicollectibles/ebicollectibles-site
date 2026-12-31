@@ -252,7 +252,7 @@ function Collect151JourneyReleasePost() {
 
         <h2 id="packs">Pack size</h2>
         <p>
-          Journey came in 5-card packs. That is the pack in every Journey product Pokémon China announced, from the fridge magnet set to the gift boxes below. Pokémon China has not published an odds chart for Collect 151.
+          Journey came in 5-card packs. That is the pack in every Journey product Pokémon China announced, from the fridge magnet set to the gift boxes below.
         </p>
         <p>
           The later releases each favor three types among their Poké Ball and Master Ball pattern holos. Pokémon China named no

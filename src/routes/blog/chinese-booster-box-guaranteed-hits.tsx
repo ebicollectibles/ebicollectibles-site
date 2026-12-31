@@ -149,7 +149,7 @@ const FAQ = [
   },
   {
     q: 'Do Collect 151 boxes have guaranteed hits?',
-    a: 'Pokémon China has not published an odds chart for Collect 151, so we give no pull rates for it. Its announcements say a 5-card pack has 1 holo and a 20-card pack has 7. Nothing is promised per box.',
+    a: 'Pokémon China’s announcements say a 5-card pack has 1 holo and a 20-card pack has 7. That is the only guarantee: nothing more is promised per box.',
   },
   {
     q: 'Do Chinese Gem Pack boxes guarantee a full art?',
@@ -516,8 +516,7 @@ function ChineseBoosterBoxGuaranteedHitsPost() {
             <strong>
               <Link to="/blog/collect-151-set-guide">Collect 151</Link>:
             </strong>{' '}
-            Pok&eacute;mon China has not published an odds chart, so we give no pull rates. A 5-card pack has 1 holo and a 20-card pack
-            has 7.
+            A 5-card pack has 1 holo and a 20-card pack has 7, and that is the only guarantee.
           </li>
           <li>
             <strong>

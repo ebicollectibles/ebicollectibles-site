@@ -258,7 +258,7 @@ function Collect151GatheringReleasePost() {
 
         <h2 id="packs">Pack sizes and boosted types</h2>
         <p>
-          Gathering comes in two sizes: a 5-card pack with 1 holo and a 20-card pack with 7 holos. Pokémon China has not published an odds chart for Collect 151.
+          Gathering comes in two sizes: a 5-card pack with 1 holo and a 20-card pack with 7 holos.
         </p>
         <h3>More Fire, Lightning and Fighting pattern holos</h3>
         <p>
