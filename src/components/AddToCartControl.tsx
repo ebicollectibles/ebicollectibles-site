@@ -163,6 +163,7 @@ export function AddToCartControl({
     <button
       onClick={handleAdd}
       disabled={disabledState}
+      aria-label={`${justAdded ? 'Added to cart' : btnLabel}: ${product.name}`}
       className="ebi-atc-btn"
       style={{
         marginTop,

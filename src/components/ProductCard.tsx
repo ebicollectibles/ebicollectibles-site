@@ -69,7 +69,10 @@ export function ProductCard({
       <Link
         to="/products/$id"
         params={{ id: linkId }}
-        style={{ display: 'contents', color: 'inherit', textDecoration: 'none' }}
+        // A real box, not display: contents: browsers skip a display: contents
+        // link when tabbing, which left the card with no keyboard way to open
+        // the product.
+        style={{ display: 'flex', flexDirection: 'column', color: 'inherit', textDecoration: 'none' }}
       >
       <div style={{ position: 'relative', aspectRatio: '1 / 1', background: '#f6f7f8', overflow: 'hidden' }}>
         {product.img ? (
@@ -77,7 +80,7 @@ export function ProductCard({
             desktop={product.img}
             tablet={product.imgTablet}
             mobile={product.imgMobile}
-            alt={product.imgAlt || product.name}
+            alt={product.imgAlt || `${product.name} product photo`}
             loading="lazy"
             priority={priority}
             style={{
@@ -241,6 +244,7 @@ export function ProductCard({
             fontWeight: 600,
             textDecoration: 'none',
           }}
+          aria-label={`View options for ${product.name}`}
         >
           View options
         </Link>
@@ -268,6 +272,7 @@ export function ProductCard({
             fontWeight: 600,
             textDecoration: 'none',
           }}
+          aria-label={`View options${hubVariants.length > 0 ? ` (${hubVariants.length})` : ''} for ${product.name}`}
         >
           View options{hubVariants.length > 0 ? ` (${hubVariants.length})` : ''}
         </Link>
