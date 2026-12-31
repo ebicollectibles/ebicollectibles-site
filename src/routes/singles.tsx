@@ -79,7 +79,7 @@ type Media = { src: string; label: string; video: boolean; view: string; thumb: 
 function mediaLabel(src: string): string {
   const name = (src.split('/').pop() ?? '').replace(/\.[a-z0-9]+$/i, '').replace(/^\d+[-_ ]*/, '')
   const words = name.replace(/[-_]+/g, ' ').trim()
-  return words ? words.charAt(0).toUpperCase() + words.slice(1) : 'Photo'
+  return words ? (words.charAt(0).toUpperCase() + words.slice(1)).replace(/pokemon/gi, 'Pokémon') : 'Photo'
 }
 
 function toMedia(src: string): Media {
