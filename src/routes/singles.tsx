@@ -75,6 +75,39 @@ function copyLabel(p: Product): string {
   return p.variantLabel?.trim() || p.name.match(/#\d+$/)?.[0] || p.name
 }
 
+/**
+ * Centering written with four ratios (front left/right, front top/bottom,
+ * back left/right, back top/bottom) shows as a small table; anything else
+ * shows as written.
+ */
+function Centering({ value }: { value: string }) {
+  const r = value.match(/\d{1,2}\s*\/\s*\d{1,2}/g)?.map((x) => x.replace(/\s+/g, ''))
+  if (!r || r.length !== 4) return <>{value}</>
+  return (
+    <table className="ebi-single-centering">
+      <thead>
+        <tr>
+          <td />
+          <th scope="col">Left / right</th>
+          <th scope="col">Top / bottom</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Front</th>
+          <td>{r[0]}</td>
+          <td>{r[1]}</td>
+        </tr>
+        <tr>
+          <th scope="row">Back</th>
+          <td>{r[2]}</td>
+          <td>{r[3]}</td>
+        </tr>
+      </tbody>
+    </table>
+  )
+}
+
 function CardImage({ product, size }: { product: Product; size: 'tile' | 'detail' }) {
   if (!product.img) {
     return (
@@ -298,7 +331,7 @@ function SinglesPage() {
                   {details.facts.map((f) => (
                     <React.Fragment key={f.label}>
                       <dt>{f.label}</dt>
-                      <dd>{f.value}</dd>
+                      <dd>{f.label.toLowerCase() === 'centering' ? <Centering value={f.value} /> : f.value}</dd>
                     </React.Fragment>
                   ))}
                 </dl>
