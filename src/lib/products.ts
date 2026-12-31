@@ -1,6 +1,9 @@
 import { SHOW_ACRYLICS } from './feature-flags'
 
-export const PRODUCT_CATEGORIES = ['Chinese Pokémon Products', 'Japanese Pokémon Products', 'Acrylic Cases'] as const
+// One physical card per listing. Shown only on /singles, never in the shop
+// grid, home shelves or on a product page of its own (see isSingle below).
+export const SINGLES_CATEGORY = 'Singles'
+export const PRODUCT_CATEGORIES = ['Chinese Pokémon Products', 'Japanese Pokémon Products', 'Acrylic Cases', SINGLES_CATEGORY] as const
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number]
 
 export type ProductSubcategory =
@@ -14,6 +17,7 @@ export type ProductSubcategory =
   | 'Booster Box Case'
   | 'SPC Box Case'
   | 'First Partner Case'
+  | 'Single Card'
 
 // Which subcategories are valid under each category — drives the dependent
 // dropdown in the admin product form and the grouped shop filter. "Gem
@@ -27,9 +31,14 @@ export const SUBCATEGORIES_BY_CATEGORY: Record<ProductCategory, ProductSubcatego
   // (/shop?category=Japanese…), so it never mixes in Chinese boxes.
   'Japanese Pokémon Products': ['Booster Box', 'Special Products'],
   'Acrylic Cases': ['ETB Case', 'Booster Box Case', 'SPC Box Case', 'First Partner Case'],
+  Singles: ['Single Card'],
 }
 
 export const ALL_SUBCATEGORIES: ProductSubcategory[] = [...new Set(Object.values(SUBCATEGORIES_BY_CATEGORY).flat())]
+
+/** The categories and product types /shop can filter by. Singles have their own page. */
+export const SHOP_CATEGORIES = PRODUCT_CATEGORIES.filter((c) => c !== SINGLES_CATEGORY)
+export const SHOP_SUBCATEGORIES = ALL_SUBCATEGORIES.filter((s) => s !== 'Single Card')
 
 export interface Product {
   id: string
@@ -134,6 +143,34 @@ export function inSubcategories(p: Pick<Product, 'subcategory' | 'name'>, subs: 
   if (subs.includes('Figure') && /figure|palm-size/i.test(p.name)) return true
   if (subs.includes('Plush') && /plush/i.test(p.name)) return true
   return false
+}
+
+export function isSingle(p: Pick<Product, 'category'>): boolean {
+  return p.category === SINGLES_CATEGORY
+}
+
+/**
+ * The singles shoppers can see: in stock, or announced as coming soon. A sold
+ * card is simply left out, so nothing lingers as "Sold out". Newest first
+ * (the catalog arrives oldest first).
+ */
+export function visibleSingles(products: Product[]): Product[] {
+  return products.filter((p) => isSingle(p) && !p.unavailable && (p.comingSoon || p.stock > 0)).reverse()
+}
+
+/**
+ * Splits a single's description into its facts and its notes. Lines written
+ * as "Condition: Near mint" become the facts table; everything else is notes.
+ */
+export function parseSingleDetails(description: string | undefined): { facts: { label: string; value: string }[]; notes: string } {
+  const facts: { label: string; value: string }[] = []
+  const notes: string[] = []
+  for (const line of (description ?? '').split(/\r?\n/)) {
+    const m = /^\s*([A-Za-z][A-Za-z /]{1,23}):\s+(\S.*?)\s*$/.exec(line)
+    if (m) facts.push({ label: m[1], value: m[2] })
+    else notes.push(line)
+  }
+  return { facts, notes: notes.join('\n').trim() }
 }
 
 export const FLAT_SHIPPING_RATE = 10

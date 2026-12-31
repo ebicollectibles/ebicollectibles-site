@@ -5,7 +5,7 @@ import { getDb } from '~/lib/db/client'
 import { products as productsTable } from '~/lib/db/schema'
 import { overlaySquareData } from './square'
 import { cached, clearCached } from './edge-cache'
-import type { Product } from '~/lib/products'
+import { isSingle, type Product } from '~/lib/products'
 
 // The published catalog as stored in the database, before live Square prices
 // and stock are laid over it. Every page load needs it (routes/__root.tsx)
@@ -105,6 +105,8 @@ function toProduct(row: typeof productsTable.$inferSelect): Product {
     variantGroupId: row.variantGroupId ?? undefined,
     variantLabel: row.variantLabel ?? undefined,
     variantSortOrder: row.variantSortOrder ?? undefined,
-    hideFromShopGrid: row.hideFromShopGrid,
+    // Singles only ever show on /singles, so they are kept out of every grid,
+    // shelf and sale list whatever the admin box says.
+    hideFromShopGrid: row.hideFromShopGrid || isSingle({ category: row.category as Product['category'] }),
   }
 }

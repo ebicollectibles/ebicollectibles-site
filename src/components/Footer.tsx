@@ -81,6 +81,9 @@ export function Footer() {
                 Binders
               </Link>
             </li>
+            <li>
+              <Link to="/singles">Singles</Link>
+            </li>
             {SHOW_ACRYLICS && (
               <li>
                 <Link to="/shop" search={{ category: 'Acrylic Cases' }}>

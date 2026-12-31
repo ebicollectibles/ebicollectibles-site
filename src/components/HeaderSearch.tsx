@@ -2,6 +2,7 @@ import * as React from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useCart } from '~/lib/cart-context'
 import { SHOW_ACRYLICS } from '~/lib/feature-flags'
+import { isSingle, visibleSingles } from '~/lib/products'
 
 const MAX_RESULTS = 6
 
@@ -27,8 +28,8 @@ export function HeaderSearch({
 
   const query = value.trim().toLowerCase()
   const matches = query
-    ? products
-        .filter((p) => !p.hideFromShopGrid && (SHOW_ACRYLICS || p.category !== 'Acrylic Cases') && p.name.toLowerCase().includes(query))
+    ? [...products.filter((p) => !p.hideFromShopGrid && (SHOW_ACRYLICS || p.category !== 'Acrylic Cases')), ...visibleSingles(products)]
+        .filter((p) => p.name.toLowerCase().includes(query))
         .slice(0, MAX_RESULTS)
     : []
 
@@ -48,7 +49,9 @@ export function HeaderSearch({
   const goToProduct = (id: string) => {
     setOpen(false)
     onNavigate?.()
-    navigate({ to: '/products/$id', params: { id } })
+    const match = products.find((p) => p.id === id)
+    if (match && isSingle(match)) navigate({ to: '/singles', search: { card: id } })
+    else navigate({ to: '/products/$id', params: { id } })
   }
 
   const submitFullSearch = () => {
