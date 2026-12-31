@@ -14,7 +14,7 @@ import {
   hasMixedDelayedShipment,
   hasMixedPreorderCart,
 } from '~/lib/order-math'
-import { STARBUCKS_PROMO_SHIPPING_RATE, envelopeTopUpNote, formatMoney } from '~/lib/products'
+import { STARBUCKS_PROMO_SHIPPING_RATE, envelopeTopUpNote, formatMoney, isStarbucksPromo } from '~/lib/products'
 import { thumbSrcSet } from '~/components/ResponsiveImage'
 import { FreeGiftRows } from '~/components/FreeGiftRows'
 import { ContestCartNote } from '~/components/ContestCartNote'
@@ -248,7 +248,9 @@ function CartPage() {
               <div style={{ fontSize: 11.5, color: '#5a6875', marginTop: 8 }}>Shipping and tax are calculated at checkout.</div>
               {!cartEmpty && shippingCost === STARBUCKS_PROMO_SHIPPING_RATE && (
                 <div style={{ fontSize: 12.5, color: '#a85b2c', marginTop: 8, lineHeight: 1.5 }}>
-                  Shipping is {formatMoney(STARBUCKS_PROMO_SHIPPING_RATE)} on any order with just Starbucks promos. It may ship in a plain envelope without tracking.
+                  {lines.every((l) => isStarbucksPromo(l.id))
+                    ? `Shipping is ${formatMoney(STARBUCKS_PROMO_SHIPPING_RATE)} on any order with just Starbucks promos. It may ship in a plain envelope without tracking.`
+                    : `Shipping is ${formatMoney(STARBUCKS_PROMO_SHIPPING_RATE)} on any order with only single cards.`}
                 </div>
               )}
               {!cartEmpty && pendingOrderWaivesShipping && addOnShipping > 0 && envelopeOrder && (

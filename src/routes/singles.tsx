@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { AddToCartControl } from '~/components/AddToCartControl'
 import { FormattedText } from '~/components/FormattedText'
 import { useCart } from '~/lib/cart-context'
-import { FLAT_SHIPPING_RATE, formatMoney, isSingle, parseSingleDetails, visibleSingles, type Product } from '~/lib/products'
+import { STARBUCKS_PROMO_SHIPPING_RATE, formatMoney, isSingle, parseSingleDetails, visibleSingles, type Product } from '~/lib/products'
 
 // Single cards for sale: one physical card per listing. Every card is a tile
 // here (copies of the same card share one tile and are chosen inside it) and
@@ -310,7 +310,7 @@ function SinglesPage() {
                 <AddToCartControl product={open} padding={14} fontSize={13.5} maxWidth={320} />
               </div>
               <p style={{ fontSize: 13, color: '#5a6875', margin: '10px 0 0' }}>
-                {open.comingSoon ? 'Coming soon.' : open.stock > 1 ? `${open.stock} available.` : 'One available.'} Ships from the US, {formatMoney(FLAT_SHIPPING_RATE)} flat shipping per order.
+                {open.comingSoon ? 'Coming soon.' : open.stock > 1 ? `${open.stock} available.` : 'One available.'} Ships from the US. {formatMoney(STARBUCKS_PROMO_SHIPPING_RATE)} shipping on an order with only singles.
               </p>
             </div>
           </div>

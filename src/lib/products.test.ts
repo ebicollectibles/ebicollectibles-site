@@ -277,3 +277,26 @@ describe('shipTogetherChoiceOffered', () => {
     expect(shipTogetherChoiceOffered({ cartHasPreorder: true, hasPendingPreorder: true, addOnRuleApplies: false })).toBe(false)
   })
 })
+
+describe('singles shipping', () => {
+  const single = 'single-applin-1907-07-0021'
+  const single2 = 'single-mistys-psyduck-0307-07-0023'
+  const card = 'pokemon-chinese-starbucks-lenticular-cards-pikachu'
+  const box = 'gem-pack-vol-7-booster-box'
+
+  it('charges the envelope rate for singles only', () => {
+    expect(_flatShip([single])).toBe(1.99)
+    expect(_flatShip([single, single2])).toBe(1.99)
+  })
+  it('charges the envelope rate for singles with Starbucks cards', () => {
+    expect(_flatShip([single, card])).toBe(1.99)
+  })
+  it('charges the normal rate when a boxed product is in the cart', () => {
+    expect(_flatShip([single, box])).toBe(10)
+  })
+  it('charges the top-up for a boxed add-on after a singles order', () => {
+    expect(addOnShippingFor([box], [{ shippingCost: 1.99, productIds: [single] }])).toBe(8)
+    expect(addOnShippingFor([single2], [{ shippingCost: 1.99, productIds: [single] }])).toBe(0)
+    expect(addOnShippingFor([single], [{ shippingCost: 10, productIds: [box] }])).toBe(0)
+  })
+})

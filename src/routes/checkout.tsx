@@ -22,7 +22,7 @@ import {
   MIXED_PREORDER_ERROR,
 } from '~/lib/order-math'
 import { BLOCK_HI_AK_CHECKOUT } from '~/lib/feature-flags'
-import { STARBUCKS_PROMO_SHIPPING_RATE, envelopeTopUpNote, formatMoney } from '~/lib/products'
+import { STARBUCKS_PROMO_SHIPPING_RATE, envelopeTopUpNote, formatMoney, isStarbucksPromo } from '~/lib/products'
 import { US_STATES } from '~/lib/us-states'
 import { useAuth } from '@clerk/tanstack-react-start'
 import { useSignIn } from '@clerk/tanstack-react-start/legacy'
@@ -1224,7 +1224,7 @@ function CheckoutPage() {
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{shippingLabel}</span>
               )}
             </div>
-            {!shipChoicePending && !cart.cartEmpty && shippingCost === STARBUCKS_PROMO_SHIPPING_RATE && (
+            {!shipChoicePending && !cart.cartEmpty && shippingCost === STARBUCKS_PROMO_SHIPPING_RATE && cart.lines.every((l) => isStarbucksPromo(l.id)) && (
               <div style={{ fontSize: 11.5, color: '#a85b2c', marginTop: -4 }}>
                 May ship in a plain envelope without tracking.
               </div>

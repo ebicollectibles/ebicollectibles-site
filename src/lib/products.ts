@@ -185,8 +185,23 @@ export function isStarbucksPromo(productId: string): boolean {
   return productId.startsWith(STARBUCKS_PROMO_ID_PREFIX)
 }
 
+// Single cards ship the same way (owner's call, Dec 31, 2026): an order with
+// only singles, or only singles and Starbucks promos, pays the envelope rate.
+// A single is recognised by its product id, so every single's id must start
+// with this prefix.
+const SINGLE_ID_PREFIX = 'single-'
+
+export function isSingleId(productId: string): boolean {
+  return productId.startsWith(SINGLE_ID_PREFIX)
+}
+
+/** Ships in an envelope: a Starbucks promo card or a single card. */
+export function shipsInEnvelope(productId: string): boolean {
+  return isStarbucksPromo(productId) || isSingleId(productId)
+}
+
 export function flatShippingRateFor(productIds: string[]): number {
-  return productIds.length > 0 && productIds.every(isStarbucksPromo) ? STARBUCKS_PROMO_SHIPPING_RATE : FLAT_SHIPPING_RATE
+  return productIds.length > 0 && productIds.every(shipsInEnvelope) ? STARBUCKS_PROMO_SHIPPING_RATE : FLAT_SHIPPING_RATE
 }
 
 // What an add-on order pays when the order it joins was only ever charged for
@@ -223,7 +238,7 @@ export function addOnShippingFor(
   // than promo cards, or paid at least the top-up in shipping. An order with
   // no items on record counts as boxed, so a gap in the data never charges.
   const boxAlreadyPaid = pendingOrders.some(
-    (o) => o.shippingCost >= ENVELOPE_TO_BOX_SHIPPING_TOP_UP || o.productIds.length === 0 || !o.productIds.every(isStarbucksPromo),
+    (o) => o.shippingCost >= ENVELOPE_TO_BOX_SHIPPING_TOP_UP || o.productIds.length === 0 || !o.productIds.every(shipsInEnvelope),
   )
   return boxAlreadyPaid ? 0 : ENVELOPE_TO_BOX_SHIPPING_TOP_UP
 }
