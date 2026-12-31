@@ -255,7 +255,7 @@ function SinglesPage() {
                 <AddToCartControl product={open} padding={14} fontSize={13.5} maxWidth={320} />
               </div>
               <p style={{ fontSize: 13, color: '#5a6875', margin: '10px 0 0' }}>
-                One available. Ships from the US, {formatMoney(FLAT_SHIPPING_RATE)} flat shipping per order.
+                {open.comingSoon ? 'Coming soon.' : open.stock > 1 ? `${open.stock} available.` : 'One available.'} Ships from the US, {formatMoney(FLAT_SHIPPING_RATE)} flat shipping per order.
               </p>
             </div>
           </div>
