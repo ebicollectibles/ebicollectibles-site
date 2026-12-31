@@ -5,6 +5,11 @@
 // welcome codes; no referral codes have been issued.
 export const REFERRAL_CODES_ENABLED = true
 
+// Hides the "Have a code?" box on the cart and checkout pages while codes
+// stay switched on. A code already applied to a cart still shows and counts.
+// Hidden at the owner's request on Dec 31, 2026.
+export const CODE_BOX_VISIBLE = false
+
 // Temporary on/off switch for the whole Acrylic Cases category, at Leon's
 // request — flip back to true to bring it back. Kept here (not inline)
 // since it's referenced from nav (header + footer) as well as shop

@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useCart } from '~/lib/cart-context'
 import { formatMoney } from '~/lib/products'
 import { checkReferralCode } from '~/server/referral-codes'
-import { REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
+import { CODE_BOX_VISIBLE, REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
 
 // "Have a code?" box on the cart and checkout pages, for referral and
 // welcome codes. Applying a code
@@ -10,7 +10,9 @@ import { REFERRAL_CODES_ENABLED } from '~/lib/feature-flags'
 // checkout and into both Apple Pay buttons. The server checks it again when
 // the order is placed.
 export function ReferralCodeField({ email }: { email?: string }) {
+  const cart = useCart()
   if (!REFERRAL_CODES_ENABLED) return null
+  if (!CODE_BOX_VISIBLE && !cart.referral) return null
   return <ReferralCodeFieldInner email={email} />
 }
 
