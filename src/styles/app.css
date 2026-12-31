@@ -770,3 +770,48 @@ button {
 
 /* Visible to screen readers only. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Singles (routes/singles.tsx): one tile per card, details in a dialog. */
+.ebi-singles-grid { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.ebi-single-tile { display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; background: #ffffff; border: 1px solid #e3e6ea; border-radius: 4px; padding: 0; cursor: pointer; color: #131b28; font: inherit; overflow: hidden; transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
+.ebi-single-tile:hover { border-color: #131b28; box-shadow: 0 8px 24px rgb(19 27 40 / 0.1); transform: translateY(-2px); }
+.ebi-single-tile:focus-visible { outline: 2px solid #131b28; outline-offset: 2px; }
+.ebi-single-art { display: grid; place-items: center; background: #f3f5f8; padding: 18px 18px 14px; }
+.ebi-single-art img { display: block; width: 100%; max-width: 190px; height: auto; border-radius: 6px; box-shadow: 0 6px 16px rgb(19 27 40 / 0.18); }
+.ebi-single-noimg { width: 100%; max-width: 190px; aspect-ratio: 300 / 419; display: grid; place-items: center; text-align: center; padding: 12px; border-radius: 6px; border: 1px dashed #b8c0cc; background: #ffffff; color: #5a6875; font-size: 12.5px; line-height: 1.35; }
+.ebi-single-body { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; flex: 1; }
+.ebi-single-name { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.ebi-single-meta { font-size: 12.5px; color: #5a6875; }
+.ebi-single-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; }
+.ebi-single-price { font-size: 15px; font-weight: 700; }
+.ebi-single-chip { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid #cfd5dd; border-radius: 999px; padding: 3px 8px; color: #3d4a5c; white-space: nowrap; }
+.ebi-single-note { margin: 16px 0 0; padding: 10px 12px; background: #f3f5f8; border-left: 3px solid #131b28; font-size: 14px; line-height: 1.5; color: #3d4a5c; }
+
+.ebi-single-dialog { width: min(880px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 6px; background: #ffffff; color: #131b28; box-shadow: 0 24px 64px rgb(0 0 0 / 0.35); overflow: auto; }
+.ebi-single-dialog::backdrop { background: rgb(19 27 40 / 0.6); }
+.ebi-single-detail { position: relative; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; padding: 28px; }
+.ebi-single-detail-art { background: #f3f5f8; border-radius: 4px; padding: 20px; align-self: start; }
+.ebi-single-detail-art img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 22px rgb(19 27 40 / 0.2); }
+.ebi-single-detail-art .ebi-single-noimg { max-width: none; }
+.ebi-single-caption { margin: 10px 0 0; font-size: 12px; line-height: 1.4; color: #5a6875; text-align: center; }
+.ebi-single-detail-body { min-width: 0; padding-right: 28px; }
+.ebi-single-close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; display: grid; place-items: center; background: transparent; border: 0; border-radius: 50%; font-size: 26px; line-height: 1; color: #131b28; cursor: pointer; }
+.ebi-single-close:hover { background: #f3f5f8; }
+.ebi-single-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 16px 0 0; font-size: 14px; line-height: 1.45; border-top: 1px solid #e3e6ea; padding-top: 14px; }
+.ebi-single-facts dt { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #5a6875; padding-top: 3px; }
+.ebi-single-facts dd { margin: 0; }
+.ebi-single-photos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.ebi-single-photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; border: 1px solid #e3e6ea; }
+
+@media (max-width: 720px) {
+  .ebi-singles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ebi-single-art { padding: 12px 12px 10px; }
+  .ebi-single-foot { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .ebi-single-detail { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px 16px 22px; }
+  .ebi-single-detail-art { max-width: 240px; margin: 0 auto; padding: 14px; }
+  .ebi-single-detail-body { padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ebi-single-tile { transition: none; }
+  .ebi-single-tile:hover { transform: none; }
+}

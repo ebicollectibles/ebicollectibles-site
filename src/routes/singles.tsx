@@ -1,0 +1,222 @@
+import * as React from 'react'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
+import { z } from 'zod'
+import { AddToCartControl } from '~/components/AddToCartControl'
+import { FormattedText } from '~/components/FormattedText'
+import { useCart } from '~/lib/cart-context'
+import { FLAT_SHIPPING_RATE, formatMoney, isSingle, parseSingleDetails, visibleSingles, type Product } from '~/lib/products'
+
+// Single cards for sale: one physical card per listing. Every card is a tile
+// here and opens its details in place; a single never gets a page of its own
+// (routes/products.$id.tsx sends its product link here with ?card=<id>).
+//
+// The tile picture is a generic image of the card (product.img), the same for
+// every copy of that card. Photos of the exact copy, when the owner adds any,
+// are the product's other images and only show inside its details.
+
+const SITE_URL = 'https://ebicollectibles.com'
+const TITLE = 'Pokémon Singles'
+const DESCRIPTION = 'Single Pokémon cards for sale, one of each: Simplified Chinese and Japanese chase cards and promos, each listed with its condition.'
+
+const singlesSearchSchema = z.object({
+  // The router JSON-parses query values, so an all-digit id arrives as a number.
+  card: z
+    .union([z.string(), z.number()])
+    .transform((v) => String(v))
+    .optional()
+    .catch(undefined),
+})
+
+export const Route = createFileRoute('/singles')({
+  validateSearch: singlesSearchSchema,
+  head: () => ({
+    meta: [
+      { title: `${TITLE} — EBI Collectibles` },
+      { name: 'description', content: DESCRIPTION },
+      { property: 'og:title', content: `${TITLE} — EBI Collectibles` },
+      { property: 'og:description', content: DESCRIPTION },
+      { property: 'og:url', content: `${SITE_URL}/singles` },
+    ],
+    links: [{ rel: 'canonical', href: `${SITE_URL}/singles` }],
+  }),
+  component: SinglesPage,
+})
+
+const monoLabel: React.CSSProperties = {
+  fontFamily: "'IBM Plex Mono', monospace",
+  fontSize: 10.5,
+  letterSpacing: '0.14em',
+  textTransform: 'uppercase',
+  color: '#131b28',
+}
+
+/** The fact a tile leads with under the name, e.g. "Gem Pack Vol. 6 · 07/07". */
+function tileMeta(facts: { label: string; value: string }[]): string {
+  const pick = (label: string) => facts.find((f) => f.label.toLowerCase() === label)?.value
+  return [pick('set'), pick('number')].filter(Boolean).join(' · ')
+}
+
+function priceLabel(p: Product): string {
+  return p.comingSoon && (p.hidePrice || p.price <= 0) ? 'Price to be announced' : formatMoney(p.price)
+}
+
+function CardImage({ product, size }: { product: Product; size: 'tile' | 'detail' }) {
+  if (!product.img) {
+    return (
+      <div className="ebi-single-noimg" aria-hidden="true">
+        <span>{product.name}</span>
+      </div>
+    )
+  }
+  return <img src={product.img} alt={product.imgAlt ?? product.name} width={300} height={419} loading={size === 'tile' ? 'lazy' : 'eager'} decoding="async" />
+}
+
+function SinglesPage() {
+  const { products } = useCart()
+  const { card } = Route.useSearch()
+  const navigate = useNavigate()
+  const singles = React.useMemo(() => visibleSingles(products), [products])
+  const open = card ? singles.find((p) => p.id === card) : undefined
+  // A link to a card that has since sold (or never existed) lands here too.
+  const gone = !!card && !open && products.some((p) => p.id === card && isSingle(p))
+
+  const dialogRef = React.useRef<HTMLDialogElement>(null)
+  const openerRef = React.useRef<string | null>(null)
+
+  const show = (id: string) => {
+    openerRef.current = id
+    navigate({ to: '/singles', search: { card: id }, resetScroll: false })
+  }
+  const close = React.useCallback(() => {
+    navigate({ to: '/singles', search: {}, resetScroll: false, replace: true })
+  }, [navigate])
+
+  // The details open as a modal dialog, so focus stays inside and Esc closes it.
+  React.useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (open && !dialog.open) dialog.showModal()
+    if (!open && dialog.open) dialog.close()
+    if (!open && openerRef.current) {
+      document.getElementById(`single-${openerRef.current}`)?.focus()
+      openerRef.current = null
+    }
+  }, [open])
+
+  const details = open ? parseSingleDetails(open.description) : null
+  // Photos of this exact copy: every image after the generic one.
+  const photos = open ? (open.images ?? []).filter((src) => src && src !== open.img) : []
+
+  return (
+    <section style={{ maxWidth: 1240, margin: '0 auto', padding: '40px 20px 80px' }}>
+      <div style={monoLabel}>Shop</div>
+      <h1 style={{ fontSize: 38, letterSpacing: '-0.025em', fontWeight: 700, margin: '10px 0 0' }}>Singles</h1>
+      <p style={{ fontSize: 15.5, lineHeight: 1.6, color: '#3d4a5c', margin: '12px 0 0', maxWidth: 640 }}>
+        Individual cards, one of each. Every listing is a single physical card, described as it is. Select a card for its condition and details.
+      </p>
+
+      {gone && (
+        <p role="status" className="ebi-single-note">
+          That card has sold. Here is what is available now.
+        </p>
+      )}
+
+      <h2 className="sr-only">Cards</h2>
+      {singles.length === 0 ? (
+        <p style={{ margin: '36px 0 0', fontSize: 15.5, color: '#3d4a5c' }}>
+          No singles are listed right now. <Link to="/shop">Browse the shop</Link>.
+        </p>
+      ) : (
+        <ul className="ebi-singles-grid">
+          {singles.map((p) => {
+            const facts = parseSingleDetails(p.description).facts
+            const condition = facts.find((f) => f.label.toLowerCase() === 'condition')?.value
+            const meta = tileMeta(facts)
+            return (
+              <li key={p.id}>
+                <button type="button" id={`single-${p.id}`} className="ebi-single-tile" onClick={() => show(p.id)} aria-haspopup="dialog">
+                  <span className="ebi-single-art">
+                    <CardImage product={p} size="tile" />
+                  </span>
+                  <span className="ebi-single-body">
+                    <span className="ebi-single-name">{p.name}</span>
+                    {meta && <span className="ebi-single-meta">{meta}</span>}
+                    <span className="ebi-single-foot">
+                      <span className="ebi-single-price">{priceLabel(p)}</span>
+                      {p.comingSoon ? <span className="ebi-single-chip">Coming soon</span> : condition ? <span className="ebi-single-chip">{condition}</span> : null}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+
+      <dialog
+        ref={dialogRef}
+        className="ebi-single-dialog"
+        aria-labelledby="single-dialog-title"
+        onClose={() => open && close()}
+        onClick={(e) => {
+          // A click on the backdrop (the dialog element itself) closes it.
+          if (e.target === e.currentTarget) close()
+        }}
+      >
+        {open && details && (
+          <div className="ebi-single-detail">
+            <button type="button" className="ebi-single-close" onClick={close} aria-label="Close card details">
+              ×
+            </button>
+            <div className="ebi-single-detail-art">
+              <CardImage product={open} size="detail" />
+              {open.img && <p className="ebi-single-caption">Reference image of the card, not a photo of this copy.</p>}
+            </div>
+            <div className="ebi-single-detail-body">
+              <div style={monoLabel}>Single card</div>
+              <h2 id="single-dialog-title" style={{ fontSize: 26, letterSpacing: '-0.02em', fontWeight: 700, margin: '8px 0 0', lineHeight: 1.15 }}>
+                {open.name}
+              </h2>
+              <p style={{ fontSize: 22, fontWeight: 700, margin: '10px 0 0' }}>{priceLabel(open)}</p>
+
+              {details.facts.length > 0 && (
+                <dl className="ebi-single-facts">
+                  {details.facts.map((f) => (
+                    <React.Fragment key={f.label}>
+                      <dt>{f.label}</dt>
+                      <dd>{f.value}</dd>
+                    </React.Fragment>
+                  ))}
+                </dl>
+              )}
+              {details.notes && <FormattedText text={details.notes} style={{ fontSize: 14.5, lineHeight: 1.6, color: '#3d4a5c', marginTop: 14 }} />}
+              {open.restockNote && <p className="ebi-single-note">{open.restockNote}</p>}
+
+              <div style={{ marginTop: 18 }}>
+                <AddToCartControl product={open} padding={14} fontSize={13.5} maxWidth={320} />
+              </div>
+              <p style={{ fontSize: 13, color: '#5a6875', margin: '10px 0 0' }}>
+                One available. Ships from the US, {formatMoney(FLAT_SHIPPING_RATE)} flat shipping per order.
+              </p>
+
+              {photos.length > 0 && (
+                <>
+                  <h3 style={{ ...monoLabel, margin: '24px 0 10px' }}>Photos of this copy</h3>
+                  <ul className="ebi-single-photos">
+                    {photos.map((src, i) => (
+                      <li key={src}>
+                        <a href={src} target="_blank" rel="noopener noreferrer">
+                          <img src={src} alt={`${open.name}, photo ${i + 1} of this copy`} loading="lazy" decoding="async" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+      </dialog>
+    </section>
+  )
+}
