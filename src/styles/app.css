@@ -909,3 +909,17 @@ textarea:focus-visible {
   .ebi-single-dialog.has-media .ebi-single-close { position: fixed; top: 10px; right: 10px; z-index: 2; background: rgb(255 255 255 / 0.92); box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); }
   .ebi-single-dialog.has-media .ebi-single-count { left: 12px; top: 12px; }
 }
+
+/* Photo arrows stay out of the way: small, at the very edge, and only shown
+   while the pointer is over the photo or an arrow has keyboard focus. On
+   touch screens they are hidden; a swipe or the thumbnails change the photo. */
+.ebi-single-nav { width: 34px; height: 34px; font-size: 20px; opacity: 0; transition: opacity 0.15s ease; background: rgb(255 255 255 / 0.85); }
+.ebi-single-nav.prev { left: 6px; }
+.ebi-single-nav.next { right: 6px; }
+.ebi-single-stage:hover .ebi-single-nav, .ebi-single-nav:focus-visible { opacity: 1; }
+.ebi-single-swipehint { display: none; }
+@media (hover: none) {
+  .ebi-single-nav { display: none; }
+  .ebi-single-swipehint { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .ebi-single-nav { transition: none; } }

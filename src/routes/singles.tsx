@@ -189,6 +189,7 @@ function SinglesPage() {
   const [shown, setShown] = React.useState(0)
   React.useEffect(() => setShown(0), [open?.id])
   const current = media[Math.min(shown, Math.max(0, media.length - 1))]
+  const touchX = React.useRef<number | null>(null)
   const step = (d: number) => setShown((i) => (i + d + media.length) % media.length)
   const fact = (label: string) => details?.facts.find((f) => f.label.toLowerCase() === label)?.value
   // Condition, grading and condition notes sit beside the price; the rest is the details table.
@@ -286,7 +287,19 @@ function SinglesPage() {
                   ))}
                 </ul>
                 <div className="ebi-single-stage-wrap">
-                  <div className="ebi-single-stage">
+                  <div
+                    className="ebi-single-stage"
+                    onTouchStart={(e) => {
+                      touchX.current = e.touches[0].clientX
+                    }}
+                    onTouchEnd={(e) => {
+                      if (touchX.current == null || media.length < 2) return
+                      const dx = e.changedTouches[0].clientX - touchX.current
+                      touchX.current = null
+                      // A sideways swipe of a thumb's width changes the photo.
+                      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1)
+                    }}
+                  >
                     {current.video ? (
                       <video key={current.src} src={current.src} poster={current.poster} controls playsInline loop muted preload="none" />
                     ) : (
@@ -309,7 +322,7 @@ function SinglesPage() {
                     </span>
                   </div>
                   <p className="ebi-single-caption">
-                    <b>{current.label}</b> · photo of this exact card{!current.video && ' · select it for full size'}
+                    <b>{current.label}</b> · photo of this exact card{!current.video && ' · select it for full size'}{media.length > 1 && <span className="ebi-single-swipehint"> · swipe for more</span>}
                   </p>
                 </div>
               </div>
