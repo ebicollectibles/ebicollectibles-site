@@ -224,6 +224,8 @@ function SinglesPage() {
             const meta = tileMeta(facts)
             const low = Math.min(...group.map((c) => c.price))
             const samePrice = group.every((c) => c.price === low)
+            // Cards in hand: each listing counts its stock, so a sealed promo with 4 in stock reads "4 copies".
+            const units = group.reduce((n, c) => n + Math.max(1, c.stock), 0)
             return (
               <li key={p.id}>
                 <button type="button" id={`single-${p.id}`} className="ebi-single-tile" onClick={() => show(p.id)} aria-haspopup="dialog">
@@ -238,7 +240,7 @@ function SinglesPage() {
                       {p.comingSoon && !many ? (
                         <span className="ebi-single-chip">Coming soon</span>
                       ) : (
-                        <span className="ebi-single-chip">{group.length === 1 ? '1 copy' : `${group.length} copies`}</span>
+                        <span className="ebi-single-chip">{units === 1 ? '1 copy' : `${units} copies`}</span>
                       )}
                     </span>
                   </span>
