@@ -97,6 +97,7 @@ pitches (3 more myths / This or that / Chinese Exclusive of the day).
 ### Experiments
 | Start | Variable | A vs B | Read after | Result |
 |---|---|---|---|---|
+| 1/1 | Second slot time: 7pm ET (16:00 PT) instead of noon ET (owner: "Try 7pm ET") | IG views at 48h vs noon posts 15, 44, 7, 9, 5 | 1/3 review (Black Bolt 1/1, White Flare 1/2) | |
 | 12/30 | Explainer hook: "Starbucks China made two sets of these Pokémon cards" (in-store vs delivery, 09:00) vs the size hook (Gengar 106, Pikachu 13) | IG views and skip at 48h | 1/1 review | |
 | 12/28 | Size hook repeat: Pikachu lenticular "bigger than a Pokémon card" (03:00) vs Gengar version (103) | IG views and skip at 48h: does the size hook replicate? | 12/30 review | |
 | 12/27 | Tote focus: one design (Gengar tote, 03:00) vs the all-four totes Reel (70 views on 12/24), same "gave away" angle | IG views and skip at 48h | 12/29 review | |
