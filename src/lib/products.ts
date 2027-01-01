@@ -151,11 +151,18 @@ export function isSingle(p: Pick<Product, 'category'>): boolean {
 
 /**
  * The singles shoppers can see: in stock, or announced as coming soon. A sold
- * card is simply left out, so nothing lingers as "Sold out". Newest first
- * (the catalog arrives oldest first).
+ * card is simply left out, so nothing lingers as "Sold out". Chase cards come
+ * first and gym promos after them, newest first within each (the catalog
+ * arrives oldest first).
  */
 export function visibleSingles(products: Product[]): Product[] {
-  return products.filter((p) => isSingle(p) && !p.unavailable && (p.comingSoon || p.stock > 0)).reverse()
+  const shown = products.filter((p) => isSingle(p) && !p.unavailable && (p.comingSoon || p.stock > 0)).reverse()
+  return [...shown.filter((p) => !isGymPromo(p)), ...shown.filter(isGymPromo)]
+}
+
+/** A gym opening promo listing: its product id starts with single-gym-promo-. */
+export function isGymPromo(p: Pick<Product, 'id'>): boolean {
+  return p.id.startsWith('single-gym-promo-')
 }
 
 /**

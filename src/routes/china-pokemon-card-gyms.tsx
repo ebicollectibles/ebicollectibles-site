@@ -36,8 +36,6 @@ export const Route = createFileRoute('/china-pokemon-card-gyms')({
   head: () => ({
     meta: [
       { title: `${TITLE} — EBI Collectibles` },
-      // Not public yet: the owner has not turned this page live. Remove this line (and add the path to the sitemap) when they do.
-      { name: 'robots', content: 'noindex, nofollow' },
       { name: 'description', content: DESCRIPTION },
       { property: 'og:title', content: TITLE },
       { property: 'og:description', content: DESCRIPTION },

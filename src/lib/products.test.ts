@@ -300,3 +300,12 @@ describe('singles shipping', () => {
     expect(addOnShippingFor([single], [{ shippingCost: 10, productIds: [box] }])).toBe(0)
   })
 })
+
+describe('visibleSingles order', () => {
+  it('shows chase cards before gym promos, newest first within each', async () => {
+    const { visibleSingles } = await import('./products')
+    const single = (id: string) => product({ id, category: 'Singles', stock: 1 })
+    const list = [single('single-applin-0021'), single('single-gym-promo-spinda'), single('single-hilda-0026'), single('single-gym-promo-onix')]
+    expect(visibleSingles(list).map((p) => p.id)).toEqual(['single-hilda-0026', 'single-applin-0021', 'single-gym-promo-onix', 'single-gym-promo-spinda'])
+  })
+})
