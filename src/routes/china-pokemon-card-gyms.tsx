@@ -229,7 +229,7 @@ function ChinaGymMapPage() {
   const [selectedId, setSelectedId] = React.useState<string>(DEFAULT_GYM.id)
   const [view, setView] = React.useState<View>(FULL_VIEW)
   const [playing, setPlaying] = React.useState(false)
-  const [copied, setCopied] = React.useState<'address' | 'link' | null>(null)
+  const [copied, setCopied] = React.useState<'link' | null>(null)
   const [hover, setHover] = React.useState<string | null>(null)
   const [dragging, setDragging] = React.useState(false)
   const [moving, setMoving] = React.useState(false)
@@ -599,15 +599,6 @@ function ChinaGymMapPage() {
     try {
       await navigator.clipboard.writeText(`${window.location.origin}${PAGE_PATH}#gym=${selected.id}`)
       setCopied('link')
-    } catch {
-      setCopied(null)
-    }
-  }
-
-  const copyAddress = async () => {
-    try {
-      await navigator.clipboard.writeText(selected.addressZh)
-      setCopied('address')
     } catch {
       setCopied(null)
     }
@@ -1139,9 +1130,6 @@ function ChinaGymMapPage() {
                 <div className="txt" lang="zh-Hans">
                   {selected.addressZh}
                 </div>
-                <button type="button" className="btn-line" onClick={copyAddress}>
-                  {copied === 'address' ? 'Copied' : 'Copy address'}
-                </button>
               </div>
               <div className="nav">
                 <button type="button" className="btn-line" disabled={selectedIndex === 0} onClick={() => selectGym(CHINA_GYMS[Math.max(0, selectedIndex - 1)])}>
@@ -1165,10 +1153,10 @@ function ChinaGymMapPage() {
         </div>
 
         <h2 className="gym-sec-head">
-          <span>{listView === 'city' ? 'Gyms by city' : 'All gyms in opening order'}</span>
+          <span>{listView === 'city' ? 'Gyms by city' : 'All gyms, newest first'}</span>
         </h2>
         {filtered.length === 0 && <p className="gym-empty">No gym matches that search.</p>}
-        {listView === 'order' && <div className="gym-grid">{filtered.map(tile)}</div>}
+        {listView === 'order' && <div className="gym-grid">{[...filtered].reverse().map(tile)}</div>}
         {listView === 'city' &&
           cityGroups.map(({ city, gyms }) => (
             <section key={city}>
