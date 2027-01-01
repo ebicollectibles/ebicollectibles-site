@@ -309,3 +309,16 @@ describe('visibleSingles order', () => {
     expect(visibleSingles(list).map((p) => p.id)).toEqual(['single-hilda-0026', 'single-applin-0021', 'single-gym-promo-onix', 'single-gym-promo-spinda'])
   })
 })
+
+describe('gym promo listings', () => {
+  it('reads the promo number from the listing id and finds the listing for a gym', async () => {
+    const { gymPromoNumber, gymPromoListing } = await import('./products')
+    const spinda = product({ id: 'single-gym-promo-spinda-243-sv-p', category: 'Singles', stock: 4 })
+    const sold = product({ id: 'single-gym-promo-onix-086-sv-p', category: 'Singles', stock: 0 })
+    expect(gymPromoNumber(spinda)).toBe('243/SV-P')
+    expect(gymPromoNumber(product({ id: 'single-applin-1907-07-0021', category: 'Singles' }))).toBeNull()
+    expect(gymPromoListing([spinda, sold], '243/SV-P')?.id).toBe(spinda.id)
+    expect(gymPromoListing([spinda, sold], '086/SV-P')).toBeUndefined()
+    expect(gymPromoListing([spinda, sold], undefined)).toBeUndefined()
+  })
+})

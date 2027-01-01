@@ -4,6 +4,8 @@ import gemSetCssUrl from '~/styles/gem-set.css?url'
 import gymMapCssUrl from '~/styles/gym-map.css?url'
 import { CHINA_GYMS, gymLabel, gymsByCity, type ChinaGym } from '~/data/china-gyms'
 import { getBlogPostStatus } from '~/server/blog-status'
+import { useCart } from '~/lib/cart-context'
+import { formatMoney, gymPromoListing, visibleSingles, isGymPromo } from '~/lib/products'
 import {
   GYM_MAP_BOUNDS,
   GYM_MAP_HEIGHT,
@@ -595,6 +597,11 @@ function ChinaGymMapPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q])
 
+  // The selected gym's promo card, when it is for sale on the Singles page.
+  const { products } = useCart()
+  const promoListing = gymPromoListing(products, selected.promoNumber)
+  const promosForSale = React.useMemo(() => visibleSingles(products).filter(isGymPromo).length, [products])
+
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(`${window.location.origin}${PAGE_PATH}#gym=${selected.id}`)
@@ -1144,6 +1151,11 @@ function ChinaGymMapPage() {
                 <button type="button" className="btn-line" onClick={copyLink}>
                   {copied === 'link' ? 'Link copied' : 'Copy link'}
                 </button>
+                {promoListing && (
+                  <Link className="btn-line wide gym-buy" to="/singles" search={{ card: promoListing.id }}>
+                    Buy the {selected.mascot} promo · {formatMoney(promoListing.price)} →
+                  </Link>
+                )}
                 <a className="btn-line wide" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selected.addressZh)}`} target="_blank" rel="noopener noreferrer">
                   Open in maps ↗
                 </a>
@@ -1186,6 +1198,13 @@ function ChinaGymMapPage() {
               {PROMO_COUNT} of the {TOTAL} gyms have a promo card of their mascot, numbered in the Simplified Chinese SV-P promo series. A gym gives its card out in store, with a qualifying purchase, for a limited time around its opening, so
               each card is tied to one place and one moment. The other gyms marked their opening with a small gift such as a bookmark or keychain.
             </p>
+            {promosForSale > 0 && (
+              <p>
+                <Link to="/singles" search={{}} style={{ color: 'inherit', fontWeight: 600 }}>
+                  Gym promo cards in stock →
+                </Link>
+              </p>
+            )}
           </div>
           <div>
             <h2>How fast the map filled in</h2>

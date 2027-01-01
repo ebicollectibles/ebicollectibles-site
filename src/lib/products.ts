@@ -165,6 +165,17 @@ export function isGymPromo(p: Pick<Product, 'id'>): boolean {
   return p.id.startsWith('single-gym-promo-')
 }
 
+/** The promo number a gym promo listing is for ("243/SV-P"), read from its id (single-gym-promo-spinda-243-sv-p). */
+export function gymPromoNumber(p: Pick<Product, 'id'>): string | null {
+  const m = isGymPromo(p) ? /-(\d{3})-sv-p$/.exec(p.id) : null
+  return m ? `${m[1]}/SV-P` : null
+}
+
+/** The listing on the Singles page for a gym's promo card, when one is for sale. */
+export function gymPromoListing(products: Product[], promoNumber: string | undefined): Product | undefined {
+  return promoNumber ? visibleSingles(products).find((p) => gymPromoNumber(p) === promoNumber) : undefined
+}
+
 /**
  * Splits a single's description into its facts and its notes. Lines written
  * as "Condition: Near mint" become the facts table; everything else is notes.
