@@ -1,21 +1,36 @@
 import { and, eq, inArray } from 'drizzle-orm'
 import type { getDb } from '~/lib/db/client'
 import { refundEvents } from '~/lib/db/schema'
-import { commissionAfterRefunds, toCents } from '~/lib/refunds'
+import { commissionAfterRefunds, isShippingOnlyRefund, toCents } from '~/lib/refunds'
 
-/** Completed refund total per order, in dollars. */
-export async function completedRefundTotals(db: ReturnType<typeof getDb>, orderIds: string[]): Promise<Map<string, number>> {
-  const totals = new Map<string, number>()
-  if (orderIds.length === 0) return totals
+async function refundSplit(db: ReturnType<typeof getDb>, orderIds: string[]) {
+  const goods = new Map<string, number>()
+  const shipping = new Map<string, number>()
+  if (orderIds.length === 0) return { goods, shipping }
   const rows = await db
-    .select({ orderId: refundEvents.orderId, amount: refundEvents.amount })
+    .select({ orderId: refundEvents.orderId, amount: refundEvents.amount, reason: refundEvents.reason })
     .from(refundEvents)
     .where(and(eq(refundEvents.status, 'COMPLETED'), inArray(refundEvents.orderId, orderIds)))
   for (const r of rows) {
     if (!r.orderId) continue
-    totals.set(r.orderId, (totals.get(r.orderId) ?? 0) + toCents(Number(r.amount ?? 0)) / 100)
+    const into = isShippingOnlyRefund(r.reason) ? shipping : goods
+    into.set(r.orderId, (into.get(r.orderId) ?? 0) + toCents(Number(r.amount ?? 0)) / 100)
   }
-  return totals
+  return { goods, shipping }
+}
+
+/**
+ * Completed refund total per order, in dollars, that counts against
+ * commission. Shipping refunds are left out: commission is earned on the
+ * item subtotal, so giving a customer their shipping back does not touch it.
+ */
+export async function completedRefundTotals(db: ReturnType<typeof getDb>, orderIds: string[]): Promise<Map<string, number>> {
+  return (await refundSplit(db, orderIds)).goods
+}
+
+/** Completed shipping refunds per order, in dollars. Shown as a note; never reduces commission. */
+export async function shippingRefundTotals(db: ReturnType<typeof getDb>, orderIds: string[]): Promise<Map<string, number>> {
+  return (await refundSplit(db, orderIds)).shipping
 }
 
 /**

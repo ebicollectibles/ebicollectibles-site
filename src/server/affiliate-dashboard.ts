@@ -3,7 +3,7 @@ import { desc, eq, inArray } from 'drizzle-orm'
 import { getDb } from '~/lib/db/client'
 import { affiliateContacts, affiliateProducts, affiliates, orderItems, orders, products } from '~/lib/db/schema'
 import type { AffiliateDashboardData } from '~/components/AffiliateDashboard'
-import { adjustCommission, completedRefundTotals } from './affiliate-refunds'
+import { adjustCommission, completedRefundTotals, shippingRefundTotals } from './affiliate-refunds'
 import { getCurrentCustomer } from './customer-auth'
 
 /**
@@ -49,6 +49,7 @@ export async function buildAffiliateDashboard(affiliateId: string): Promise<Affi
       affiliateCommission: orders.affiliateCommission,
       affiliateCommissionRate: orders.affiliateCommissionRate,
       affiliateCommissionPaidAt: orders.affiliateCommissionPaidAt,
+      fulfillmentStatus: orders.fulfillmentStatus,
     })
     .from(orders)
     .where(eq(orders.affiliateId, affiliate.id))
@@ -57,6 +58,7 @@ export async function buildAffiliateDashboard(affiliateId: string): Promise<Affi
   // Refunds reduce commission by the share of the subtotal refunded (see
   // commissionAfterRefunds), same rule as adminListAffiliates.
   const refundTotals = await completedRefundTotals(db, orderRows.map((o) => o.id))
+  const shippingRefunds = await shippingRefundTotals(db, orderRows.map((o) => o.id))
 
   // Per-item breakdown for each of this affiliate's orders — lets the
   // dashboard show which specific lines earned what, not just the one
@@ -103,7 +105,19 @@ export async function buildAffiliateDashboard(affiliateId: string): Promise<Affi
       commissionRate: i.affiliateCommissionRate,
       commission: Number(i.affiliateCommission ?? 0),
     }))
-    return { orderNo: o.orderNo, createdAt: o.createdAt, subtotal: o.subtotal, commission, commissionRate: o.affiliateCommissionRate, paid, refunded, partlyRefunded, items }
+    // A short note for the partner wherever an order's commission is not
+    // simply rate x subtotal, so nothing in the report needs explaining.
+    const shipBack = shippingRefunds.get(o.id) ?? 0
+    const note = refunded
+      ? o.fulfillmentStatus === 'cancelled'
+        ? 'Order cancelled and refunded. No commission is earned.'
+        : 'Order returned and refunded. No commission is earned.'
+      : partlyRefunded
+        ? 'Part of this order was refunded, so the commission was reduced by the same share.'
+        : shipBack > 0
+          ? 'Shipping was refunded to the customer. Commission is earned on items only, so it is not affected.'
+          : undefined
+    return { orderNo: o.orderNo, createdAt: o.createdAt, subtotal: o.subtotal, commission, commissionRate: o.affiliateCommissionRate, paid, refunded, partlyRefunded, note, items }
   })
 
   return {

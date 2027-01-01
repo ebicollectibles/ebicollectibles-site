@@ -125,6 +125,16 @@ export function customerRefundList(
 }
 
 /**
+ * True when a refund gave back shipping, not goods. Commission is earned on
+ * the item subtotal only, so a shipping refund must not reduce it. Shipping
+ * refunds are recognised by their reason: the admin form's shipping presets
+ * and refunds made for combined or overcharged shipping all say "shipping".
+ */
+export function isShippingOnlyRefund(reason: string | null | undefined): boolean {
+  return /\bshipping\b/i.test(reason ?? '') && !/cancel/i.test(reason ?? '')
+}
+
+/**
  * Affiliate commission left after refunds. Commission is earned on the
  * order's item subtotal, so refunds reduce it in proportion to how much of
  * the subtotal came back: refund $10 of a $100 subtotal and the commission

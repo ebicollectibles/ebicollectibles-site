@@ -39,6 +39,8 @@ export type AffiliateDashboardData = {
     refunded: boolean
     // Some of the order was refunded, so commission was reduced in proportion.
     partlyRefunded?: boolean
+    // Why this order's commission is not simply rate x subtotal, when it isn't.
+    note?: string
     items: Array<{ productName: string; productImg?: string; unitPrice: number; qty: number; commissionRate: number | null; commission: number }>
   }>
 }
@@ -294,6 +296,7 @@ export function AffiliateDashboardView({ affiliate, heading = 'Affiliate' }: { a
                       <td style={{ ...td, color: o.refunded ? '#5a6875' : o.paid ? '#3f7a63' : '#a85b2c' }}>
                         {o.refunded ? 'Refunded' : o.paid ? 'Paid' : 'Owed'}
                         {o.partlyRefunded && <span style={{ display: 'block', fontSize: 11, color: '#5a6875' }}>Part refunded</span>}
+                        {o.note && <span style={{ display: 'block', fontSize: 11, color: '#5a6875', maxWidth: 260, lineHeight: 1.4, marginTop: 2 }}>{o.note}</span>}
                       </td>
                     </tr>
                     {expanded && o.items.length > 0 && (
