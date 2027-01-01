@@ -259,6 +259,15 @@ What it means for us (applied from 12/13):
 
 ## Lessons learned (newest first; read before building anything)
 
+- 2027-01-01 · Daily review (IG views). Snorlax tote final 112. Size check
+  #1 Ditto (12/31 03:00) 25, "You can't get this" in-store pack (12/31
+  09:00) 5. Mimikyu size 11, two-sets 6. 1/1 Gem 7 and Black Bolt not synced.
+  Sales: Gem 7 boxes 28 to 24 on 12/31 afternoon (before the Gem 7 Reel, so
+  not from it). Lesson: tote "gave away" Reels are the only Starbucks format
+  still pulling 80+ at 6am; size check and can't-get both started weak.
+  Scheduled 1/2 03:00: Slowpoke tote (last unused design, 9 in stock).
+  1/2 16:00: White Flare (already set). Experiment running: 7pm ET slot.
+
 - 2026-12-31 · Daily review (IG views). Snorlax tote (12/30 03:00) 111,
   the best since the pivot. "Two sets" explainer (12/30 09:00) 5. Slot gap
   is now clear over the last week: 03:00 PT posts 106, 81, 111, 24, 8 vs

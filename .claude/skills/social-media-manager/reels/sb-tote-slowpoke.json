@@ -1,0 +1,8 @@
+{ "name": "sb-tote-slowpoke", "theme": { "acc": "#f5a3c7", "acc2": "#ffd9ea" },
+  "hook": { "html": "Starbucks China <span class=\"acc\">gave this Slowpoke bag away.</span>", "img": "products/pokemon-chinese-starbucks-tote-bag-slowpoke-v2-badged.webp", "w": 440, "size": 100 },
+  "beats": [
+    { "q": "Gave it away?", "a": "Free with a qualifying purchase.", "small": "Mainland China, from December 4, 2026.", "img": "products/pokemon-chinese-starbucks-tote-bag-slowpoke-v2-badged.webp", "w": 380 },
+    { "q": "How many were there?", "a": "20,000 bags across four designs.", "img": "products/pokemon-chinese-starbucks-tote-bags-four-designs-v2-badged.webp", "w": 820 },
+    { "q": "Is it big?", "a": "13.5 L.", "small": "Folds into its own drawstring pouch.", "img": "products/pokemon-chinese-starbucks-tote-bag-slowpoke-v2-badged.webp", "w": 380 },
+    { "q": "Which one are you taking?", "a": "Slowpoke, Psyduck, Snorlax or Gengar? Comment it.", "img": "products/pokemon-chinese-starbucks-tote-bags-carried-v2-badged.webp", "w": 440 }
+  ] }
