@@ -171,10 +171,12 @@ function SinglesPage() {
 
   const show = (id: string) => {
     openerRef.current = id
-    navigate({ to: '/singles', search: { card: id }, resetScroll: false })
+    navigate({ to: '/singles', search: (prev) => ({ ...prev, card: id }), resetScroll: false })
   }
   const close = React.useCallback(() => {
-    navigate({ to: '/singles', search: {}, resetScroll: false, replace: true })
+    // Keeps ?ref= and UTM tags on the URL: the cookie banner cannot be used
+    // while a card is open, so they must still be there once it closes.
+    navigate({ to: '/singles', search: (prev) => ({ ...prev, card: undefined }), resetScroll: false, replace: true })
   }, [navigate])
 
   // The details open as a modal dialog, so focus stays inside and Esc closes it.
@@ -364,7 +366,7 @@ function SinglesPage() {
                     <select
                       id="single-copy-select"
                       value={open.id}
-                      onChange={(e) => navigate({ to: '/singles', search: { card: e.target.value }, resetScroll: false, replace: true })}
+                      onChange={(e) => navigate({ to: '/singles', search: (prev) => ({ ...prev, card: e.target.value }), resetScroll: false, replace: true })}
                     >
                       {copies.map((c) => (
                         <option key={c.id} value={c.id}>
