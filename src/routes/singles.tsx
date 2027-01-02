@@ -358,10 +358,12 @@ function SinglesPage() {
 
               <div className="ebi-single-buybox">
                 <p className="ebi-single-bigprice">{priceLabel(open)}</p>
-                {copies.length > 1 && (
+                {/* A numbered copy (#0026) always shows the copy picker, even when it is the only one,
+                    so every photographed single reads the same way. Gym promos have no copy number. */}
+                {(copies.length > 1 || /^#\d+$/.test(copyLabel(open))) && (
                   <div className="ebi-single-copies">
                     <label className="ebi-single-copies-label" htmlFor="single-copy-select">
-                      Choose a copy · {copies.length} available
+                      {copies.length > 1 ? 'Choose a copy' : 'Copy'} · {copies.length} available
                     </label>
                     <select
                       id="single-copy-select"
@@ -374,7 +376,7 @@ function SinglesPage() {
                         </option>
                       ))}
                     </select>
-                    <p>Each copy has its own photos and condition. Add more than one to the cart to buy several.</p>
+                    <p>{copies.length > 1 ? 'Each copy has its own photos and condition. Add more than one to the cart to buy several.' : 'The photos and condition shown are of this exact copy.'}</p>
                   </div>
                 )}
                 <div style={{ marginTop: 16 }}>
