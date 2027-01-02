@@ -39,7 +39,7 @@ export const Route = createFileRoute('/products/$id')({
   // Separate from the cart's product list (populated by the root loader) —
   // this exists purely to give head() below something to build per-product
   // meta tags from; the page itself still reads from useCart() as before.
-  loader: async ({ params }) => {
+  loader: async ({ params, location }) => {
     const [product, blogGuides] = await Promise.all([
       getProduct({ data: { id: params.id } }),
       getBlogGuidesFor({ data: { productId: params.id } }).catch(() => []),
@@ -50,7 +50,12 @@ export const Route = createFileRoute('/products/$id')({
     if (!product) throw notFound()
     // A single has no page of its own: cart, order and search links land on
     // /singles with that card open, or just the page once it has sold.
-    if (isSingle(product)) throw redirect({ to: '/singles', search: { card: product.id } })
+    // Tracking on the link (?ref= affiliate code, UTM tags) rides along, or
+    // an affiliate's link to a single would lose its credit in the redirect.
+    if (isSingle(product)) {
+      const carried = Object.fromEntries(Object.entries((location.search ?? {}) as Record<string, unknown>).filter(([k]) => k === 'ref' || k.startsWith('utm_')))
+      throw redirect({ to: '/singles', search: { ...carried, card: product.id } })
+    }
     return { ...product, blogGuides }
   },
   head: ({ loaderData, params }) => {

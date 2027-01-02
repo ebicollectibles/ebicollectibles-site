@@ -27,7 +27,8 @@ const singlesSearchSchema = z.object({
     .transform((v) => String(v))
     .optional()
     .catch(undefined),
-})
+  // Tracking params (?ref=, UTM tags) stay on the URL; the root layout reads them.
+}).passthrough()
 
 export const Route = createFileRoute('/singles')({
   validateSearch: singlesSearchSchema,
