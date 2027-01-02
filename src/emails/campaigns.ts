@@ -1,4 +1,5 @@
 import { auraSeekerPreorder } from './aura-seeker-preorder'
+import { chineseExclusiveSingles } from './chinese-exclusive-singles'
 import { dittoSquishy } from './ditto-squishy'
 import { gemMiniBinders } from './gem-mini-binders'
 import { newYearStarbucks } from './new-year-starbucks'
@@ -19,6 +20,6 @@ export interface ListCampaign {
 }
 
 // Every list email the admin Subscribers page can send. Add new ones here.
-export const CAMPAIGNS: readonly ListCampaign[] = [radiantPikachuPreorder, auraSeekerPreorder, dittoSquishy, gemMiniBinders, pokemonStarbucks, newYearStarbucks]
+export const CAMPAIGNS: readonly ListCampaign[] = [radiantPikachuPreorder, auraSeekerPreorder, dittoSquishy, gemMiniBinders, pokemonStarbucks, newYearStarbucks, chineseExclusiveSingles]
 export type CampaignId = string
 export const campaignById = (id: string) => CAMPAIGNS.find((c) => c.id === id)
