@@ -322,3 +322,24 @@ describe('gym promo listings', () => {
     expect(gymPromoListing([spinda, sold], undefined)).toBeUndefined()
   })
 })
+
+describe('sealedBoxesForSingle', () => {
+  it('offers in-stock booster boxes of the set the single comes from', async () => {
+    const { sealedBoxesForSingle } = await import('./products')
+    const box = (id: string, name: string, stock = 5) => product({ id, name, stock, subcategory: 'Booster Box' })
+    const list = [
+      box('g6', 'Pokemon TCG: Gem Volume 6 Booster Box (Simplified Chinese)'),
+      box('g1', 'Pokemon TCG: Gem Volume 1 Booster Box (Simplified Chinese)'),
+      box('g10', 'Pokemon TCG: Gem Volume 10 Booster Box (Simplified Chinese)'),
+      box('bbj', 'Pokemon TCG: Black Bolt Booster Box - Jumbo (Simplified Chinese)'),
+      box('bbs', 'Pokemon TCG: Black Bolt Booster Box - Slim (Simplified Chinese)', 0),
+      product({ id: 'single-x', name: 'Black Bolt single', category: 'Singles', stock: 1 }),
+    ]
+    const single = (setName: string) => ({ description: `Card ID: 1\nSet name: ${setName}\nNumber: 1/1` })
+    expect(sealedBoxesForSingle(list, single('Gem Pack Vol. 6')).map((p) => p.id)).toEqual(['g6'])
+    expect(sealedBoxesForSingle(list, single('Gem Pack Vol. 1')).map((p) => p.id)).toEqual(['g1'])
+    expect(sealedBoxesForSingle(list, single('Black Bolt')).map((p) => p.id)).toEqual(['bbj'])
+    expect(sealedBoxesForSingle(list, single('SV-P Promo'))).toEqual([])
+    expect(sealedBoxesForSingle(list, { description: 'No set here' })).toEqual([])
+  })
+})

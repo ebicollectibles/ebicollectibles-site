@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { AddToCartControl } from '~/components/AddToCartControl'
 import { FormattedText } from '~/components/FormattedText'
 import { useCart } from '~/lib/cart-context'
-import { STARBUCKS_PROMO_SHIPPING_RATE, formatMoney, gymPromoNumber, isSingle, parseSingleDetails, visibleSingles, type Product } from '~/lib/products'
+import { STARBUCKS_PROMO_SHIPPING_RATE, formatMoney, gymPromoNumber, isSingle, parseSingleDetails, sealedBoxesForSingle, visibleSingles, type Product } from '~/lib/products'
 import { CHINA_GYMS, gymLabel } from '~/data/china-gyms'
 
 // Single cards for sale: one physical card per listing. Every card is a tile
@@ -157,6 +157,8 @@ function SinglesPage() {
     )
   }, [singles])
   const copies = open ? (groups.find((g) => g.some((p) => p.id === open.id)) ?? [open]) : []
+  // Sealed boxes of the open card's set, for a shopper who would rather open the set.
+  const sealed = React.useMemo(() => (open ? sealedBoxesForSingle(products, open) : []), [products, open])
   // A gym promo links to its gym on the gym map.
   const openPromo = open ? gymPromoNumber(open) : null
   const openGym = openPromo ? CHINA_GYMS.find((g) => g.promoNumber === openPromo) : undefined
@@ -398,6 +400,22 @@ function SinglesPage() {
                 </dl>
               )}
               {details.notes && <FormattedText text={details.notes} style={{ fontSize: 14.5, lineHeight: 1.6, color: '#3d4a5c', marginTop: 14 }} />}
+              {sealed.length > 0 && (
+                <div className="ebi-single-sealed">
+                  <h3>Buy the set sealed</h3>
+                  <ul>
+                    {sealed.map((box) => (
+                      <li key={box.id}>
+                        <Link to="/products/$id" params={{ id: box.id }}>
+                          <img src={box.img} alt="" width={64} height={64} loading="lazy" decoding="async" />
+                          <span className="name">{box.name}</span>
+                          <span className="price">{formatMoney(box.price)}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {openGym && (
                 <p style={{ fontSize: 14.5, marginTop: 14 }}>
                   <a href={`/china-pokemon-card-gyms#gym=${openGym.id}`} style={{ color: '#131b28', fontWeight: 600 }}>

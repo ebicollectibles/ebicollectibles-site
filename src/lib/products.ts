@@ -177,6 +177,27 @@ export function gymPromoListing(products: Product[], promoNumber: string | undef
 }
 
 /**
+ * Sealed booster boxes of the set a single comes from, for a shopper who
+ * decides to open the set instead. The set is read from the single's
+ * "Set name" fact ("Gem Pack Vol. 6" matches "Gem Volume 6 Booster Box",
+ * "Black Bolt" matches both Black Bolt boxes). In stock only; a promo card
+ * (no set on sale as a box) returns nothing.
+ */
+export function sealedBoxesForSingle(products: Product[], single: Pick<Product, 'description'>): Product[] {
+  const setName = parseSingleDetails(single.description).facts.find((f) => f.label.toLowerCase() === 'set name')?.value
+  if (!setName) return []
+  const needle = setName.replace(/Gem Pack Vol\.?\s*(\d+)/i, 'Gem Volume $1').trim().toLowerCase()
+  if (needle.length < 4) return []
+  const gem = /^gem volume \d+$/.test(needle)
+  return products.filter((p) => {
+    if (isSingle(p) || p.subcategory !== 'Booster Box' || p.notSellable || p.unavailable || p.comingSoon || p.stock <= 0) return false
+    const name = p.name.toLowerCase()
+    // "Gem Volume 1" must not match "Gem Volume 10".
+    return gem ? new RegExp(`${needle}(?!\\d)`).test(name) : name.includes(needle)
+  })
+}
+
+/**
  * Splits a single's description into its facts and its notes. Lines written
  * as "Condition: Near mint" become the facts table; everything else is notes.
  */

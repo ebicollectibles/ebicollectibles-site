@@ -881,6 +881,13 @@ textarea:focus-visible {
 .ebi-single-terms dd { margin: 0; }
 .ebi-single-specs { grid-column: 1 / -1; border-top: 1px solid #e3e6ea; padding-top: 20px; }
 .ebi-single-specs h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.ebi-single-sealed { margin-top: 22px; border-top: 1px solid #e3e6ea; padding-top: 18px; }
+.ebi-single-sealed ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.ebi-single-sealed a { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 8px 14px 8px 8px; border: 1px solid #e3e6ea; border-radius: 4px; color: #131b28; text-decoration: none; }
+.ebi-single-sealed a:hover { border-color: #131b28; }
+.ebi-single-sealed img { width: 64px; height: 64px; object-fit: contain; }
+.ebi-single-sealed .name { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.ebi-single-sealed .price { font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
 .ebi-single-specs .ebi-single-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; border-top: 0; padding-top: 0; margin-top: 12px; }
 .ebi-single-specs .ebi-single-facts > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid #eef0f3; align-items: start; }
 .ebi-single-specs .ebi-single-facts dt { padding-top: 2px; }
