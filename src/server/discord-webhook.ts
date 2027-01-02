@@ -9,7 +9,7 @@ import { and, eq } from 'drizzle-orm'
 import { getDb } from '~/lib/db/client'
 import { dropnotifyAlertEvents, products as productsTable } from '~/lib/db/schema'
 
-export type DropnotifyAlertTrigger = 'admin_save' | 'square_inventory'
+export type DropnotifyAlertTrigger = 'admin_save' | 'square_inventory' | 'ping_endpoint'
 
 const SITE_URL = 'https://ebicollectibles.com'
 // The referral code DropNotify's own traffic should be attributed under —
@@ -204,4 +204,44 @@ export async function handleSquareInventoryCountUpdate(catalogObjectId: string, 
       await rearmDropnotifyAlert(db, p.id)
     }
   }
+}
+
+// POST /api/dropnotify/ping?id=<product id>: sends one product's alert
+// without an admin session, for products that are not linked to Square
+// (singles and other site-stocked items have no Square stock change to
+// trigger on, so until now only an admin Save could fire theirs). Approved
+// by the owner on 1/1/2027.
+//
+// It can only send an alert the owner has already switched on and that is
+// still armed, exactly once (the same claim an admin Save makes), so a
+// stranger calling it cannot ping anything that was not about to ping
+// anyway. Square-linked products are refused: their alert belongs to their
+// Square stock.
+export async function handleDropnotifyPing(request: Request): Promise<Response> {
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
+  if (request.method !== 'POST') return json({ error: 'POST only' }, 405)
+  const id = new URL(request.url).searchParams.get('id')?.trim()
+  if (!id || id.length > 200) return json({ sent: false, reason: 'no product id' }, 400)
+  const db = getDb()
+  const [p] = await db
+    .select({
+      id: productsTable.id,
+      name: productsTable.name,
+      price: productsTable.price,
+      stock: productsTable.stock,
+      img: productsTable.img,
+      published: productsTable.published,
+      dropnotifyAlert: productsTable.dropnotifyAlert,
+      squareVariationId: productsTable.squareVariationId,
+    })
+    .from(productsTable)
+    .where(eq(productsTable.id, id))
+    .limit(1)
+  if (!p) return json({ sent: false, reason: 'not found' }, 404)
+  if (p.squareVariationId) return json({ sent: false, reason: 'Square-linked: pings on a Square stock change' })
+  if (!isDropnotifyAlertable(p)) return json({ sent: false, reason: 'alert is off, or the product is unpublished or out of stock' })
+  if (!(await claimDropnotifyAlert(db, p.id))) return json({ sent: false, reason: 'already pinged' })
+  await sendDropnotifyAlert({ id: p.id, name: p.name, price: Number(p.price), stock: p.stock, img: p.img }, 'ping_endpoint')
+  return json({ sent: true, id: p.id })
 }

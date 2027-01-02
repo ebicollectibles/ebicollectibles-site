@@ -112,6 +112,11 @@ const entry: ServerEntry = {
       const { handlePriceTrackerTick } = await import('~/server/price-tracker')
       return handlePriceTrackerTick(request)
     }
+    // Sends one armed DropNotify alert for a product that is not linked to Square. See discord-webhook.ts.
+    if (url.pathname === '/api/dropnotify/ping') {
+      const { handleDropnotifyPing } = await import('~/server/discord-webhook')
+      return handleDropnotifyPing(request)
+    }
     if (request.method === 'POST' && url.pathname === CSP_REPORT_PATH) {
       return handleCspReport(request)
     }
