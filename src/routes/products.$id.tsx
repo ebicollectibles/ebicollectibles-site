@@ -268,10 +268,13 @@ function ProductDetailPage() {
     if (!notSellable) return own
     // A hub can lead with the same photo one of its variants uses (e.g. the
     // sealed box shot). Show it once, in the hub's position, tagged with
-    // that variant so picking the option still jumps to it.
+    // that variant so picking the option still jumps to it. Only a variant's
+    // own lead photo tags a hub photo: a photo every variant shares (a back
+    // view, a group shot) stays untagged, or the first variant would claim
+    // it and picking that option would jump to a photo of another design.
     const variantPhotos = variants.flatMap((v) => photosOf(v, v.id))
     const merged = own.map((o) => {
-      const match = variantPhotos.find((v) => v.url === o.url)
+      const match = variantPhotos.find((v) => v.isHero && v.url === o.url)
       return match ? { ...o, variantId: match.variantId } : o
     })
     const shown = new Set(merged.map((o) => o.url))
