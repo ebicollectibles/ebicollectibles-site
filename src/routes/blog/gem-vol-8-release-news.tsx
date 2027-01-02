@@ -96,15 +96,15 @@ const FAQ = [
   },
   {
     q: 'How many cards are in a pack?',
-    a: 'Four, and every one is a holo. Pokémon China has not listed the booster box size for Vol. 8 yet. Vols. 4 to 7 came in boxes of 18 packs.',
+    a: 'Four, and every one is a holo. Vols. 4 to 7 came in boxes of 18 packs.',
   },
   {
     q: 'How many cards are in Gem Vol 8?',
-    a: 'Pokémon China has not given the card count yet. Each Pokémon gets seven numbered cards, 01 to 07, the same as Vols. 4 to 7, which had 196 cards each.',
+    a: 'Each Pokémon gets seven numbered cards, 01 to 07, as the Flaaffy full art 0607/07 shows. Vols. 4 to 7 used the same numbering and had 196 cards each.',
   },
   {
     q: 'What are the odds of pulling a full art?',
-    a: 'Pokémon China has not published the Vol. 8 odds chart yet. In Vols. 4 to 7 the full arts made up 1.81% of the print run, about one in every 14 packs.',
+    a: 'In Vols. 4 to 7 the full arts made up 1.81% of the print run, about one in every 14 packs.',
     link: { to: '/blog/chinese-gem-pack-hit-rates', before: 'See how that works out per box in our ', label: 'Gem Pack hit rates guide', after: '.' },
   },
   {
@@ -277,7 +277,7 @@ function GemVol8Post() {
 
         <h2 id="revealed-so-far">Cards revealed so far</h2>
         <p>
-          Pokémon China has not published the full card list yet. Its Vol. 8 key visual shows five full arts side by side: Togekiss,
+          Pokémon China’s Vol. 8 key visual shows five full arts side by side: Togekiss,
           Meowth, Flaaffy, Budew and Dreepy. Here is everything revealed so far.
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-0" tabIndex={0}>
@@ -350,7 +350,7 @@ function GemVol8Post() {
             </tbody>
           </table>
         </div>
-        <p className="table-note">Rarity symbols as printed on Flaaffy's cards. Pokémon China has not published the Vol. 8 print shares yet.</p>
+        <p className="table-note">Rarity symbols as printed on Flaaffy's cards.</p>
 
         <h2 id="flaaffy-versions">Flaaffy, six holo versions</h2>
         <p>
@@ -373,11 +373,10 @@ function GemVol8Post() {
 
         <h2 id="packs-and-boxes">Packs, boxes and odds</h2>
         <p>
-          Each pack holds 4 cards, and all of them are holos. Pokémon China has not listed a booster box for Vol. 8 yet. Vols. 4 to 7
-          came in boxes of 18 packs, 72 cards in total.
+          Each pack holds 4 cards, and all of them are holos. Vols. 4 to 7 came in boxes of 18 packs, 72 cards in total.
         </p>
         <p>
-          The odds chart is not out yet either. In Vols. 4 to 7 the full arts made up 1.81% of the print run, which averaged about 1.3
+          In Vols. 4 to 7 the full arts made up 1.81% of the print run, which averaged about 1.3
           full arts per 18-pack box. Our <Link to="/blog/chinese-gem-pack-hit-rates">Gem Pack hit rates guide</Link> breaks those
           numbers down volume by volume. New to the line? Start with <Link to="/blog/what-is-a-gem-pack">what a Gem Pack is</Link>.
         </p>

@@ -176,6 +176,9 @@ const SOURCES = [
   },
 ]
 
+// Early play event: pokemon.cn/tcg/event/25253.html (2026-12-31): Jan 9, 2027, 33 dojos, max 64 each, random
+// 嗨皮卡组 训练家的宝可梦 + 6 jumbo packs, 30-min build, 3 Swiss Bo1 rounds, a slim pack per round, pack corners snipped.
+// Entry fee left out on purpose (no prices).
 const TOC = [
   { id: 'ascended-heroes', label: 'Why it is called the Chinese Ascended Heroes' },
   { id: 'slim-or-jumbo', label: 'Slim or jumbo?' },
@@ -189,6 +192,7 @@ const TOC = [
   { id: 'parallels', label: 'Poké Ball and Master Ball holos' },
   { id: 'japanese-sets', label: 'Which Japanese sets are in CM1C?' },
   { id: 'winning-partners', label: 'Winning Partners display frames, sleeves and gift boxes, out the same day' },
+  { id: 'early-play', label: 'Early play at the dojos on January 9' },
   { id: 'where-to-buy', label: 'Where to find it' },
   { id: 'faq', label: 'FAQ' },
 ]
@@ -231,8 +235,12 @@ const FAQ = [
     a: 'Your opponent takes 3 Prize cards, one more than for a regular Pokémon ex. In return, Mega Evolution Pokémon ex have very high HP and strong attacks.',
   },
   {
-    q: 'How many packs are in a booster box?',
-    a: 'Pokémon China has not announced box sizes for CM1C yet. For reference, Chasing Glory (July 2026) came in 15-pack slim boxes and 6-pack jumbo boxes.',
+    q: 'Can I play Chinese Ascended Heroes before January 15?',
+    a: 'In China, yes. Pokémon China’s early play event on January 9, 2027 runs at 33 official card dojos. Each player opens six jumbo packs and a random Trainer’s Pokémon Happy Deck, builds a 60-card deck and plays three rounds, with a slim pack after each round.',
+  },
+  {
+    q: 'How were recent Chinese booster boxes packed?',
+    a: 'The last main Simplified Chinese set, Chasing Glory (July 2026), came in 15-pack slim boxes and 6-pack jumbo boxes.',
   },
   {
     q: 'Can I play CM1C cards in tournaments?',
@@ -613,7 +621,7 @@ function ChineseAscendedHeroesReleasePost() {
 
         <h2 id="card-list">Every card revealed so far</h2>
         <p>
-          The full card list is not out yet. These are the 30 cards Pokémon China showed in its announcement, with the illustrator
+          These are the 30 cards Pokémon China showed in its announcement, with the illustrator
           printed on each card. Names are English translations of the Simplified Chinese names.
         </p>
         <div className="table-scroll" role="group" aria-labelledby="tbl-list" tabIndex={0}>
@@ -698,6 +706,27 @@ function ChineseAscendedHeroesReleasePost() {
           ex, plus display frames, sleeves or metal magnets from 14 Trainer and partner pairs. Our{' '}
           <Link to="/blog/chinese-winning-partners-gift-boxes-release-news">Winning Partners display frames, sleeves and gift boxes post</Link> covers all three.
         </p>
+
+        <h2 id="early-play">Early play at the dojos on January 9</h2>
+        <p>
+          Players in China get to open Chinese Ascended Heroes six days early. On January 9, 2027, Pokémon China runs an early play
+          event (<Zh>抢先体验活动</Zh>) at 33 official card dojos across the country, with up to 64 players at each one.
+        </p>
+        <ul>
+          <li>
+            Every player gets a random Trainer’s Pokémon Happy Deck (<Zh>嗨皮卡组 训练家的宝可梦</Zh>) and six 20-card jumbo packs of
+            Chinese Ascended Heroes.
+          </li>
+          <li>
+            Players open the packs on the spot and have 30 minutes to build a 60-card deck, with no more than four copies of any card
+            except basic Energy. Trading is not allowed.
+          </li>
+          <li>Three rounds of best-of-one Swiss follow, and every player gets a 5-card slim pack after each round.</li>
+          <li>
+            Staff snip a corner of each event jumbo pack before handing it out, so a jumbo pack with a cut corner is one from this
+            event.
+          </li>
+        </ul>
 
         <h2 id="where-to-buy">Where to find it</h2>
         <p>
